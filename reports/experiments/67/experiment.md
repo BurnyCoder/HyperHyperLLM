@@ -16,7 +16,13 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|67|HyperHyperLLM token LR 0.002|0|trained|—|—|—|63.98|42.00|0.55|16.72|2.21|
+|67|HyperHyperLLM token LR 0.002|0|evaluated|2.731|15.346|0.400|63.98|42.00|0.55|16.72|2.21|
+
+[Endpoint metrics](../../../results/67/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E16.0|Token, two generators|—|196,252|2.73085|15.346|39.98%|53.62|
 
 **prompt**
 
@@ -55,3 +61,21 @@ Timmy was so excited to see the ball and he was so excited. He was so excited</p
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>ients.
+
+One day, she saw a big, a little girl named Lily. She wanted to help her mom and dad. She was so excited to see the puppy. She was so excited to see the puppy and she was very happy.
+
+After a while, Lily was so excited. She was so excited to see the puppy and she was so excited. She was so excited to see the pu</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
