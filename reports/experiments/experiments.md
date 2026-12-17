@@ -2,7 +2,7 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
-**10/81 trained · 10 models evaluated · 40/199 scheduled evaluations completed.** 71 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 6.45 min and evaluation 5.27 min. Remaining training forecast 437–2365 min (7.28–39.42 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**11/81 trained · 10 models evaluated · 40/199 scheduled evaluations completed.** 70 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 6.84 min and evaluation 5.27 min. Remaining training forecast 436–2362 min (7.27–39.37 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -79,7 +79,7 @@
 |71|HyperLLM prompt dense|1|planned|—|—|—|—|—|—|—|—|
 |72|HyperHyperLLM prompt dense|2|planned|—|—|—|—|—|—|—|—|
 |73|HyperLLM prompt dense|2|planned|—|—|—|—|—|—|—|—|
-|74|HN ← 02 code seed 1|0|planned|—|—|—|—|—|—|—|—|
+|74|HN ← 02 code seed 1|0|trained|—|—|—|0.38|10.46|0.05|19.29|1.67|
 |75|HN ← 06 code seed 1|0|planned|—|—|—|—|—|—|—|—|
 |76|HN ← 10 code seed 1|0|planned|—|—|—|—|—|—|—|—|
 |77|HN ← 02 code seed 2|0|planned|—|—|—|—|—|—|—|—|
@@ -101,3 +101,4 @@
 - [16 · HN ← 06](16/experiment.md) — Regression objective from first logged 1.841378 to 0.004525. Weight error alone cannot establish functional preservation.
 - [17 · HN ← 10](17/experiment.md) — Regression objective from first logged 1.844569 to 0.004330. Weight error alone cannot establish functional preservation.
 - [18 · HHN ← 15,16,17](18/experiment.md) — Regression objective from first logged 1.553827 to 0.002437. Weight error alone cannot establish functional preservation.
+- [74 · HN ← 02 code seed 1](74/experiment.md) — Regression objective from first logged 1.838480 to 0.004182. Weight error alone cannot establish functional preservation.
