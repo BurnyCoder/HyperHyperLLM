@@ -16,7 +16,15 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|10|Direct Transformer|2|trained|—|—|—|0.78|12.16|0.15|23.90|1.78|
+|10|Direct Transformer|2|evaluated|2.908|18.311|0.367|0.78|12.16|0.15|23.90|1.78|
+
+[Endpoint metrics](../../../results/10/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E01.0|Add-one bigram|—|196,252|3.43437|31.012|22.80%|0.45|
+|E02.0|Direct|—|196,252|2.90750|18.311|36.70%|0.41|
+|E04.0|Untrained|—|196,252|7.26840|1434.249|0.17%|0.33|
 
 **prompt**
 
@@ -59,3 +67,21 @@ Timmy was very happy. He was very happy</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>ients and a big, and a little girl named Lily. She was so excited to see what she was.
+
+One day, she saw a big, a little girl named Lily. She was so excited to see what she was. She was so excited to see what she was. She was so excited to see what she was.
+
+Lily was so excited to see her mom. She was so happy and she was so excited. She was so excited to</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
