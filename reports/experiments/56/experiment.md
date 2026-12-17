@@ -16,7 +16,16 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|56|HyperHyperLLM static|2|trained|—|—|—|0.78|8.68|0.16|15.40|1.95|
+|56|HyperHyperLLM static|2|evaluated|3.071|21.560|0.339|0.78|8.68|0.16|15.40|1.95|
+
+[Endpoint metrics](../../../results/56/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E03.0|Static|—|196,252|3.07085|21.560|33.90%|0.55|
+|E04.0|Untrained|—|196,252|7.37307|1592.512|0.32%|0.36|
+|E08.0|Static noise on Network 2|—|196,252|3.07495|21.649|33.79%|0.49|
+|E08.1|Static noise on Network 3|—|196,252|3.07289|21.604|33.87%|0.69|
 
 **prompt**
 
@@ -57,3 +66,21 @@ The little girl was so excited to help him. He was so excited to help him and sa
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>. She was so excited to see what was a big, but she was too faster.
+
+One day, she saw a big, a little girl named Lily&#x27;s friend. She was so excited to see what was a big, but she was too. She wanted to go to the park and said, &quot;I want to go to the park, I can&#x27;t worry.
+
+The little girl&#x27;s mom and said, &quot;I&#x27;m going to be careful,</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
