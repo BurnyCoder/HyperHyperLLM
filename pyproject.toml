@@ -3,9 +3,20 @@ name = "hyperhyperllm"
 version = "0.1.0"
 requires-python = ">=3.12,<3.14"
 dependencies = [
-    "torch==2.15.0", "numpy", "pyarrow", "tokenizers>=0.21,<1", "huggingface-hub",
-    "safetensors", "psutil", "python-dotenv", "matplotlib", "pymupdf",
-    "reportlab", "nvidia-ml-py", "pillow"
+    "torch==2.15.0",
+    "numpy",
+    "pyarrow",
+    "tokenizers>=0.21,<1",
+    "huggingface-hub",
+    "safetensors",
+    "psutil",
+    "python-dotenv",
+    "matplotlib",
+    "pymupdf",
+    "reportlab",
+    "nvidia-ml-py",
+    "pillow",
+    "filelock>=4.6.1",
 ]
 
 [dependency-groups]

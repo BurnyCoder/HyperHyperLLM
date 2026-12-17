@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 290" width="1140" height="290" role="img" aria-labelledby="title description">
+  <title id="title">HyperHyperLLM weight generation</title>
+  <desc id="description">The outer generator supplies every hypernetwork parameter. That hypernetwork supplies every Transformer parameter. The resulting language model predicts a continuation. The drawings are schematic.</desc>
+  <defs>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#8093b9" opacity=".22"/></pattern>
+    <pattern id="matrix" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="10" height="10" rx="1" fill="#8fe9db"/>
+      <rect x="13" y="1" width="10" height="10" rx="1" fill="#458c91"/>
+      <rect x="1" y="13" width="10" height="10" rx="1" fill="#30707e"/>
+      <rect x="13" y="13" width="10" height="10" rx="1" fill="#62c6bd"/>
+    </pattern>
+    <linearGradient id="links"><stop stop-color="#ffd6a8"/><stop offset="1" stop-color="#ff764e"/></linearGradient>
+    <linearGradient id="violet" x2="1" y2="1"><stop stop-color="#bdb6ff"/><stop offset="1" stop-color="#7468d6"/></linearGradient>
+    <linearGradient id="navy" x2="1" y2="1"><stop stop-color="#19284b"/><stop offset="1" stop-color="#0e1731"/></linearGradient>
+    <g id="fan" stroke="url(#links)" opacity=".55" fill="none">
+      <path d="M0 0 55 -55 M0 0 55 -33 M0 0 55 -11 M0 0 55 11 M0 0 55 33 M0 0 55 55"/>
+    </g>
+    <g id="net">
+      <use href="#fan" transform="translate(0 -36) skewY(33.2)"/>
+      <use href="#fan" transform="translate(0 -12) skewY(12.3)"/>
+      <use href="#fan" transform="translate(0 12) skewY(-12.3)"/>
+      <use href="#fan" transform="translate(0 36) skewY(-33.2)"/>
+      <g fill="#ff845e" stroke="#ffc594"><circle cy="-36" r="5"/><circle cy="-12" r="5"/><circle cy="12" r="5"/><circle cy="36" r="5"/></g>
+    </g>
+    <g id="plane">
+      <rect x="-4" y="-4" width="104" height="104" rx="4" fill="#132845" stroke="#99f7e3" stroke-width="1.5"/>
+      <rect width="96" height="96" fill="url(#matrix)"/>
+    </g>
+    <g id="block">
+      <path d="M-82 0 0 32 82 0V10L0 42 -82 10Z" fill="#585390" stroke="#aca2ff"/>
+      <path d="M0 32 82 0V10L0 42Z" fill="#39376e"/>
+      <path d="M-82 0 0 -32 82 0 0 32Z" fill="url(#violet)" stroke="#d3ccff" stroke-width="1.5"/>
+    </g>
+    <g id="flow">
+      <path d="M0 0H147M139 -6L147 0 139 6" fill="none" stroke="#9eabc8" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M8 0H123" stroke="#fefdfb" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 110" class="pulse"/>
+      <text x="74" y="24" font-size="13" fill="#c6d1ed">all weights</text>
+    </g>
+    <style>
+      text {font-family: 'Segoe UI', sans-serif}
+      .tag {font: bold 13px 'Consolas', monospace;letter-spacing: 1.8px}
+      .name {font-size: 24px;font-weight: 600;fill: #f9faff;letter-spacing: -.5px}
+      .note {font-size: 15px;fill: #c6d1ed}
+      @media (prefers-reduced-motion: no-preference) { .pulse {animation: slide 2.8s linear infinite} }
+      @keyframes slide { to {stroke-dashoffset:-119} }
+    </style>
+  </defs>
+  <rect width="1140" height="290" fill="url(#navy)"/>
+  <rect width="1140" height="290" fill="url(#grid)"/>
+  <g text-anchor="middle">
+    <g transform="translate(195 0)">
+      <text class="tag" y="37" fill="#ff9e7b">01 / OUTER GENERATOR</text>
+      <g transform="translate(0 126)">
+        <use href="#net" x="-55"/><use href="#net" transform="translate(55 0) scale(-1 1)"/>
+        <g fill="#ffb584" stroke="#ffe0bd"><circle cy="-55" r="5"/><circle cy="-33" r="5"/><circle cy="-11" r="5"/><circle cy="11" r="5"/><circle cy="33" r="5"/><circle cy="55" r="5"/></g>
+        <path d="M-95 0 -55 -36 M-95 0 -55 -12 M-95 0 -55 12 M-95 0 -55 36 M95 0 55 -36 M95 0 55 -12 M95 0 55 12 M95 0 55 36" stroke="#ffaf7b" fill="none" opacity=".7"/>
+        <g fill="#ff9e7b"><circle cx="-95" r="5"/><circle cx="95" r="5"/></g>
+      </g>
+      <text class="name" y="228">Hyperhypernetwork</text>
+      <text class="note" y="254">Builds the weight generator</text>
+    </g>
+    <use href="#flow" x="309" y="126"/>
+    <text x="383" y="113" font-size="20" fill="#8fe9db">θ₂</text>
+    <g transform="translate(570 0)">
+      <text class="tag" y="37" fill="#8fe9db">02 / GENERATED</text>
+      <g transform="translate(-79 96) matrix(.86 -.4 0 1 0 0)">
+        <use href="#plane" transform="translate(0 0)" opacity=".42"/>
+        <use href="#plane" transform="translate(32 15)" opacity=".7"/>
+        <use href="#plane" transform="translate(64 30)" opacity=".9"/>
+        <use href="#plane" transform="translate(90 42)"/>
+      </g>
+      <text class="name" y="228">Hypernetwork</text>
+      <text class="note" y="254">Builds the entire decoder</text>
+    </g>
+    <use href="#flow" x="684" y="126"/>
+    <text x="758" y="113" font-size="20" fill="#beb4ff">θ₃</text>
+    <g transform="translate(945 0)">
+      <text class="tag" y="37" fill="#beb4ff">03 / GENERATED</text>
+      <use href="#block" y="156" opacity=".8"/>
+      <use href="#block" y="133" opacity=".87"/>
+      <use href="#block" y="110" opacity=".94"/>
+      <use href="#block" y="87"/>
+      <path d="M-37 87 -5 75 M-26 91 13 76 M-15 95 26 79 M-4 99 17 91" stroke="#322e64" stroke-width="4" stroke-linecap="round"/>
+      <text class="name" y="228">Transformer</text>
+      <text class="note" y="254">Predicts the next story token</text>
+    </g>
+  </g>
+</svg>

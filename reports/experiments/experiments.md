@@ -1,0 +1,86 @@
+# Experiments
+
+[Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
+
+**0/73 trained · 0 models evaluated · 0/187 scheduled evaluations completed.** 73 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 0.00 min and evaluation 0.00 min. Remaining training forecast 442–2382 min (7.37–39.70 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+
+|Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|01|HyperHyperLLM prompt|0|planned|—|—|—|—|—|—|—|—|
+|02|Direct Transformer|0|planned|—|—|—|—|—|—|—|—|
+|03|Direct · matched|0|planned|—|—|—|—|—|—|—|—|
+|04|HyperLLM prompt|0|planned|—|—|—|—|—|—|—|—|
+|05|HyperHyperLLM prompt|1|planned|—|—|—|—|—|—|—|—|
+|06|Direct Transformer|1|planned|—|—|—|—|—|—|—|—|
+|07|Direct · matched|1|planned|—|—|—|—|—|—|—|—|
+|08|HyperLLM prompt|1|planned|—|—|—|—|—|—|—|—|
+|09|HyperHyperLLM prompt|2|planned|—|—|—|—|—|—|—|—|
+|10|Direct Transformer|2|planned|—|—|—|—|—|—|—|—|
+|11|Direct · matched|2|planned|—|—|—|—|—|—|—|—|
+|12|HyperLLM prompt|2|planned|—|—|—|—|—|—|—|—|
+|13|HyperHyperLLM prompt LR 0.0005|0|planned|—|—|—|—|—|—|—|—|
+|14|HyperHyperLLM prompt LR 0.002|0|planned|—|—|—|—|—|—|—|—|
+|15|HN ← 02|0|planned|—|—|—|—|—|—|—|—|
+|16|HN ← 06|0|planned|—|—|—|—|—|—|—|—|
+|17|HN ← 10|0|planned|—|—|—|—|—|—|—|—|
+|18|HHN ← 15,16,17|0|planned|—|—|—|—|—|—|—|—|
+|19|HN ← 02 mse|0|planned|—|—|—|—|—|—|—|—|
+|20|HN ← 06 mse|0|planned|—|—|—|—|—|—|—|—|
+|21|HN ← 10 mse|0|planned|—|—|—|—|—|—|—|—|
+|22|HHN ← 19,20,21|0|planned|—|—|—|—|—|—|—|—|
+|23|HHN ← 15,16,17 mse|0|planned|—|—|—|—|—|—|—|—|
+|24|HN ← 02 cosine|0|planned|—|—|—|—|—|—|—|—|
+|25|HN ← 06 cosine|0|planned|—|—|—|—|—|—|—|—|
+|26|HN ← 10 cosine|0|planned|—|—|—|—|—|—|—|—|
+|27|HHN ← 24,25,26|0|planned|—|—|—|—|—|—|—|—|
+|28|HHN ← 15,16,17 cosine|0|planned|—|—|—|—|—|—|—|—|
+|29|HN ← 02 width 128|0|planned|—|—|—|—|—|—|—|—|
+|30|HN ← 06 width 128|0|planned|—|—|—|—|—|—|—|—|
+|31|HN ← 10 width 128|0|planned|—|—|—|—|—|—|—|—|
+|32|HHN ← 29,30,31|0|planned|—|—|—|—|—|—|—|—|
+|33|HHN ← 15,16,17 width 128|0|planned|—|—|—|—|—|—|—|—|
+|34|HN ← 02 chunk 64|0|planned|—|—|—|—|—|—|—|—|
+|35|HN ← 06 chunk 64|0|planned|—|—|—|—|—|—|—|—|
+|36|HN ← 10 chunk 64|0|planned|—|—|—|—|—|—|—|—|
+|37|HHN ← 34,35,36|0|planned|—|—|—|—|—|—|—|—|
+|38|HHN ← 15,16,17 chunk 64|0|planned|—|—|—|—|—|—|—|—|
+|39|HHN ← 15|0|planned|—|—|—|—|—|—|—|—|
+|40|HHN ← 16|0|planned|—|—|—|—|—|—|—|—|
+|41|HHN ← 17|0|planned|—|—|—|—|—|—|—|—|
+|42|HHN ← 15,16|0|planned|—|—|—|—|—|—|—|—|
+|43|HHN ← 15,17|0|planned|—|—|—|—|—|—|—|—|
+|44|HHN ← 16,17|0|planned|—|—|—|—|—|—|—|—|
+|45|HHN ← 15,16,17 early|0|planned|—|—|—|—|—|—|—|—|
+|46|HN ← 02|10|planned|—|—|—|—|—|—|—|—|
+|47|HN ← 06|11|planned|—|—|—|—|—|—|—|—|
+|48|HN ← 10|12|planned|—|—|—|—|—|—|—|—|
+|49|HHN ← 46,47,48|0|planned|—|—|—|—|—|—|—|—|
+|50|HHN ← 15,16,17|1|planned|—|—|—|—|—|—|—|—|
+|51|HHN ← 15,16,17|2|planned|—|—|—|—|—|—|—|—|
+|52|HyperHyperLLM static|0|planned|—|—|—|—|—|—|—|—|
+|53|HyperLLM static|0|planned|—|—|—|—|—|—|—|—|
+|54|HyperHyperLLM static|1|planned|—|—|—|—|—|—|—|—|
+|55|HyperLLM static|1|planned|—|—|—|—|—|—|—|—|
+|56|HyperHyperLLM static|2|planned|—|—|—|—|—|—|—|—|
+|57|HyperLLM static|2|planned|—|—|—|—|—|—|—|—|
+|58|HyperHyperLLM static LR 0.0005|0|planned|—|—|—|—|—|—|—|—|
+|59|HyperHyperLLM static LR 0.002|0|planned|—|—|—|—|—|—|—|—|
+|60|HyperHyperLLM token|0|planned|—|—|—|—|—|—|—|—|
+|61|HyperLLM token|0|planned|—|—|—|—|—|—|—|—|
+|62|HyperHyperLLM token|1|planned|—|—|—|—|—|—|—|—|
+|63|HyperLLM token|1|planned|—|—|—|—|—|—|—|—|
+|64|HyperHyperLLM token|2|planned|—|—|—|—|—|—|—|—|
+|65|HyperLLM token|2|planned|—|—|—|—|—|—|—|—|
+|66|HyperHyperLLM token LR 0.0005|0|planned|—|—|—|—|—|—|—|—|
+|67|HyperHyperLLM token LR 0.002|0|planned|—|—|—|—|—|—|—|—|
+|68|HyperHyperLLM prompt dense|0|planned|—|—|—|—|—|—|—|—|
+|69|HyperLLM prompt dense|0|planned|—|—|—|—|—|—|—|—|
+|70|HyperHyperLLM prompt dense|1|planned|—|—|—|—|—|—|—|—|
+|71|HyperLLM prompt dense|1|planned|—|—|—|—|—|—|—|—|
+|72|HyperHyperLLM prompt dense|2|planned|—|—|—|—|—|—|—|—|
+|73|HyperLLM prompt dense|2|planned|—|—|—|—|—|—|—|—|
+|L01|HyperHyperLLM prompt large|0|planned|—|—|—|—|—|—|—|—|
+|L02|HyperHyperLLM static large|0|planned|—|—|—|—|—|—|—|—|
+|L03|HyperHyperLLM token large|0|planned|—|—|—|—|—|—|—|—|
+
+
