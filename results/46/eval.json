@@ -1,0 +1,146 @@
+{
+  "id": "46",
+  "nll": 2.967970277110285,
+  "ppl": 19.45239652467272,
+  "accuracy": 0.35466644925911583,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "6d53f0991f0d786b68f759e7aca2d7807f86eea7fb948031c935f01af147a8e3",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E05.0.npz": "0d0740651cd724c2957295e076b79ae7af058c0a4e83ffd0df414ff1815a75b7"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom said, \"I'm going to go to the park!\"\n\nHer mom said, \"I'm sorry, I'm going to play with your toys.\"\n\nThe little girl was so excited to go to the park. She was so excited to go to the park. She was so excited to see the pless and said, \"I'm sorry, I'm sorry for you. I want to go to the park.\"\n\nThe little girl was",
+      "eos": false,
+      "repeated_trigram_fraction": 0.37234042553191493,
+      "train_8gram_fraction": 0.449438202247191,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, but he was playing with his friends. He was so excited to play with his friends, but he was too.\n\nTimmy's mom said, \"I'm sorry, I can't to play with you, but you have to play with your toys.\" Timmy was so excited and said, \"I'm sorry, but I have to play with your toys.\"\n\nTimmy was so excited and said, \"I'm sorry, but I can",
+      "eos": false,
+      "repeated_trigram_fraction": 0.3085106382978723,
+      "train_8gram_fraction": 0.3146067415730337,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "ients. One day, she saw a big, she saw a big party. She was so excited to go to the park and she was very happy.\n\nThe little girl was so excited to go to the park. She was so excited to go to the park and she was very happy. She was so excited to see the pless and she was very happy.\n\nThe little girl was so excited to go to the pless the",
+      "eos": false,
+      "repeated_trigram_fraction": 0.4787234042553191,
+      "train_8gram_fraction": 0.449438202247191,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {},
+  "endpoints": {
+    "E05.0": {
+      "nll": 2.967970277110285,
+      "accuracy": 0.35466644925911583,
+      "ppl": 19.45239652467272,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E05.0.npz",
+      "original_id": "02",
+      "target_id": "02",
+      "target_error": {
+        "mse": 6.38045821688138e-05,
+        "normalized_mse": 0.004038258921355009,
+        "cosine": 0.9982247948646545,
+        "tensor_mse": [
+          6.324902642518282e-05,
+          5.1699738833121955e-05,
+          3.6191820981912315e-05,
+          2.8601551093743183e-05,
+          2.9176342650316656e-05,
+          5.762160071753897e-06,
+          9.721541573526338e-06,
+          6.076064528315328e-05,
+          8.554824489692692e-06,
+          1.8985982023878023e-05,
+          6.559179746545851e-05,
+          4.975998308509588e-05,
+          4.9295071221422404e-05,
+          1.3855305951437913e-05,
+          4.755486770591233e-06,
+          5.5845237511675805e-05,
+          1.4377399566001259e-05,
+          0.00028621111414395273,
+          0.0001077417255146429
+        ]
+      },
+      "decoder_error": {
+        "mse": 6.38045821688138e-05,
+        "normalized_mse": 0.004038258921355009,
+        "cosine": 0.9982247948646545,
+        "tensor_mse": [
+          6.324902642518282e-05,
+          5.1699738833121955e-05,
+          3.6191820981912315e-05,
+          2.8601551093743183e-05,
+          2.9176342650316656e-05,
+          5.762160071753897e-06,
+          9.721541573526338e-06,
+          6.076064528315328e-05,
+          8.554824489692692e-06,
+          1.8985982023878023e-05,
+          6.559179746545851e-05,
+          4.975998308509588e-05,
+          4.9295071221422404e-05,
+          1.3855305951437913e-05,
+          4.755486770591233e-06,
+          5.5845237511675805e-05,
+          1.4377399566001259e-05,
+          0.00028621111414395273,
+          0.0001077417255146429
+        ]
+      },
+      "vs_original": {
+        "02": {
+          "kl": 0.0396624405093518,
+          "agreement": 0.8392729755620325,
+          "delta_nll": 0.04233616434487386
+        },
+        "06": {
+          "kl": 0.4442029720955073,
+          "agreement": 0.6285999633124758,
+          "delta_nll": 0.05033906347934147
+        },
+        "10": {
+          "kl": 0.4428884670552322,
+          "agreement": 0.6335171106536494,
+          "delta_nll": 0.06046855320269451
+        }
+      },
+      "seconds": 2.1089999999967404
+    }
+  },
+  "seconds": 7.671999999998661,
+  "hardware": {
+    "cpu_pct": 13.5,
+    "ram_gib": 1.76894,
+    "vram_gib": 0.08747,
+    "reserved_gib": 0.14062,
+    "gpu_pct": 5.0,
+    "device_gib": 2.01022,
+    "temp_c": 49,
+    "clock_mhz": 1976.8,
+    "watts": 14.3374,
+    "board_kwh": 3.2691449444408295e-05
+  },
+  "finished": "2026-12-17T08:45:25+00:00"
+}
