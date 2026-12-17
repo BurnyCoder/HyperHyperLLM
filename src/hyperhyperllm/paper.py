@@ -606,7 +606,7 @@ def _graphic(study, poster):
         _curve(p, 686, 76)
         p.label(48, 788, BYLINE, 9.5, color=MUTED)
     p.block(0, p.height-35, 612, 35, INK)
-    p.label(48, p.height-14, "github.com/BurnyCoder/HyperHyperLLM", 9.1, "Bold", WHITE)
+    p.label(48, p.height-14, BASE.removeprefix("https://"), 9.1, "Bold", WHITE, 326)
     p.label(564, p.height-14, p.progress, 8.5, "Sans", "#76DED3", right=True)
     p.save()
     path = Path("docs") / ("poster.png" if poster else "social.png")

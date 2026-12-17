@@ -49,7 +49,8 @@ def test_small_end_to_end(tmp_path):
     assert public["tokenizer"]["vocab_size"] == 1024
     assert _story(1) not in json.dumps(public)
     assert public["excluded"]["train"]["window_exact"] > 0
-    arrays = [data.load(tmp_path, name) for name in ("train", "dev", "test")]
+    # Copy out of the mappings so Windows permits the later corruption check.
+    arrays = [np.array(data.load(tmp_path, name)) for name in ("train", "dev", "test")]
     assert [a.shape for a in arrays] == [(32, 128), (2, 128), (4, 128)]
     for matrix in arrays:
         assert np.all(matrix[:, 0] == 1) and np.all(matrix[:, 32] > 0)
