@@ -16,3 +16,4 @@
 - [75 · HN ← 06 code seed 1](75/experiment.md) — Regression objective from first logged 1.897858 to 0.000014. Weight error alone cannot establish functional preservation.
 - [76 · HN ← 10 code seed 1](76/experiment.md) — Regression objective from first logged 1.845989 to 0.004726. Weight error alone cannot establish functional preservation.
 - [77 · HN ← 02 code seed 2](77/experiment.md) — Regression objective from first logged 1.832005 to 0.004560. Weight error alone cannot establish functional preservation.
+- [78 · HN ← 06 code seed 2](78/experiment.md) — Regression objective from first logged 1.839325 to 0.004520. Weight error alone cannot establish functional preservation.
