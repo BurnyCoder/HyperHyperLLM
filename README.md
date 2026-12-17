@@ -18,9 +18,9 @@ The animation covers the first training seed and the initialization follow-up. U
 
 ## Live study record
 
-**51/82 trained · 50 models evaluated · 118/199 scheduled evaluations completed.** 31 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 172.06 min and evaluation 20.84 min. Remaining training forecast 311–1719 min (5.18–28.65 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**51/82 trained · 51 models evaluated · 120/199 scheduled evaluations completed.** 31 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 172.06 min and evaluation 21.22 min. Remaining training forecast 311–1719 min (5.18–28.65 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.1288 kWh across 101 measured stages out of 101. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.1289 kWh across 102 measured stages out of 102. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 ### Which model predicts the story best?
 
@@ -46,6 +46,7 @@ Sampled GPU board energy was 0.1288 kWh across 101 measured stages out of 101. T
 |Prompt|[0]|0.03718|[0.03359, 0.04084]|preliminary|
 |Static|[0]|0.05793|[0.05443, 0.06152]|preliminary|
 |Token|[0]|0.04710|[0.04324, 0.05089]|preliminary|
+|Dense|[0]|0.00514|[0.00101, 0.00928]|preliminary|
 |Prompt vs direct|[0]|0.14867|[0.14432, 0.15298]|preliminary|
 |Prompt vs matched|[0]|0.17616|[0.17185, 0.18039]|preliminary|
 |Mean across schedules|[0]|0.04740|[0.04468, 0.05015]|preliminary|
@@ -127,6 +128,12 @@ These are complete greedy samples on the first development story. The model pick
 <p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom said, &quot;Mommy, I want to play with it.&quot;<br><br>Lucy was so excited to see the party. She was so excited to see the party. She was so excited to see the party.<br><br>When she got to the party, she saw a big party. She was so excited! She asked her mom, &quot;Mommy, what is that?&quot;<br><br>Her mom said, &quot;Yes</p>
 
 [Full panel](results/68/eval.json) · Stopped at length limit
+
+### 69 · HyperLLM prompt dense
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom came to her room and said, &quot;Don&#x27;t worry, I&#x27;m going to be a piece of the room. It&#x27;s so much funny.<br><br>Lucy was very excited. She wanted to play with her mom and dad. She said, &quot;I&#x27;m sorry, I&#x27;m going to be a piece of the piece of the piece of the piece of the piece of the piece.</p>
+
+[Full panel](results/69/eval.json) · Stopped at length limit
 
 <details>
 <summary>Additional ablations and initialization controls</summary>
@@ -324,7 +331,7 @@ Run `uv run hyperhyperllm dashboard` in a second terminal. Reuse both paths to r
 |60|HyperHyperLLM token|0|evaluated|3.006|20.208|0.356|74.37|40.07|0.55|22.48|2.20|
 |61|HyperLLM token|0|evaluated|2.959|19.279|0.362|69.03|23.06|0.38|22.33|2.20|
 |68|HyperHyperLLM prompt dense|0|evaluated|2.445|11.526|0.448|2.01|22.44|1.04|17.62|2.22|
-|69|HyperLLM prompt dense|0|trained|—|—|—|1.66|10.06|0.41|10.91|2.20|
+|69|HyperLLM prompt dense|0|evaluated|2.439|11.467|0.450|1.66|10.06|0.41|10.91|2.20|
 
 GPU and CPU are sampled means. GPU activity covers the device and CPU covers the system. VRAM is the peak tensor allocation tracked by PyTorch, and RAM is peak process-tree resident memory. Accuracy here is a fraction. The [restart record](reports/reviews/02-restart.md) explains the interruption in run 03 and partial hardware coverage. No paid GPU compute. Local logs and restart checkpoints are private.
 

@@ -52,6 +52,23 @@
       "negative": 0
     },
     {
+      "name": "Dense",
+      "seeds": [
+        0
+      ],
+      "verdict": "preliminary",
+      "delta": 0.0051435249206696594,
+      "low": 0.0010108573933375877,
+      "high": 0.009277954503543252,
+      "values": [
+        0.0051435249206696594
+      ],
+      "sd": null,
+      "minimum": 0.0051435249206696594,
+      "maximum": 0.0051435249206696594,
+      "negative": 0
+    },
+    {
       "name": "Prompt vs direct",
       "seeds": [
         0

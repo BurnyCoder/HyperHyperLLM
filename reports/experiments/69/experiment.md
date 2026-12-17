@@ -17,7 +17,13 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|69|HyperLLM prompt dense|0|trained|—|—|—|1.66|10.06|0.41|10.91|2.20|
+|69|HyperLLM prompt dense|0|evaluated|2.439|11.467|0.450|1.66|10.06|0.41|10.91|2.20|
+
+[Endpoint metrics](../../../results/69/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E22.0|Dense, one generator|—|196,252|2.43947|11.467|44.97%|0.55|
 
 **prompt**
 
@@ -54,3 +60,21 @@ Timmy said, &quot;I want to play with it?&quot;</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>ibles and her parents. One day, she was playing in the kitchen and she was very excited. She wanted to go to the kitchen, but she was too hot.
+
+Then, she was so excited to see the kitchen. She was so excited and she ran to the kitchen. She was so excited that she could not find it. She was so excited!
+
+The</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>

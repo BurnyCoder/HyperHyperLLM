@@ -2,15 +2,16 @@
 
 **Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**51/82 trained · 50 models evaluated · 118/199 scheduled evaluations completed.** 31 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 172.06 min and evaluation 20.84 min. Remaining training forecast 311–1719 min (5.18–28.65 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**51/82 trained · 51 models evaluated · 120/199 scheduled evaluations completed.** 31 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 172.06 min and evaluation 21.22 min. Remaining training forecast 311–1719 min (5.18–28.65 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.1288 kWh across 101 measured stages out of 101. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.1289 kWh across 102 measured stages out of 102. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
 |Prompt|[0]|0.03718|[0.03359, 0.04084]|preliminary|
 |Static|[0]|0.05793|[0.05443, 0.06152]|preliminary|
 |Token|[0]|0.04710|[0.04324, 0.05089]|preliminary|
+|Dense|[0]|0.00514|[0.00101, 0.00928]|preliminary|
 |Prompt vs direct|[0]|0.14867|[0.14432, 0.15298]|preliminary|
 |Prompt vs matched|[0]|0.17616|[0.17185, 0.18039]|preliminary|
 |Mean across schedules|[0]|0.04740|[0.04468, 0.05015]|preliminary|
@@ -128,3 +129,9 @@ Lucy was so excited to see the party. She was so excited to see the party. She w
 When she got to the party, she saw a big party. She was so excited! She asked her mom, &quot;Mommy, what is that?&quot;
 
 Her mom said, &quot;Yes</pre>
+
+### 69 · HyperLLM prompt dense
+
+<pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her →  mom came to her room and said, &quot;Don&#x27;t worry, I&#x27;m going to be a piece of the room. It&#x27;s so much funny.
+
+Lucy was very excited. She wanted to play with her mom and dad. She said, &quot;I&#x27;m sorry, I&#x27;m going to be a piece of the piece of the piece of the piece of the piece of the piece.</pre>
