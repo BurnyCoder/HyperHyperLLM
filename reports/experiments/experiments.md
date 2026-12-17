@@ -8,6 +8,8 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 
 **82/82 trained · 82 models evaluated · 199/199 scheduled evaluations completed.** We also evaluated one additional model at a larger scale. Recorded training 593.03 min and evaluation 38.25 min. All runs used local hardware with no GPU rental fees.
 
+**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 0/65 trained · 0 evaluated · 0 failed.** Recorded training 0.00 min and evaluation 0.00 min.
+
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 |01|HyperHyperLLM prompt|0|evaluated|3.074|21.635|0.338|1.06|28.30|0.53|17.09|2.19|
@@ -94,6 +96,71 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 |L01|HyperHyperLLM prompt large|0|evaluated|2.520|12.432|0.438|5.24|32.74|0.64|24.75|2.12|
 |L02|HyperHyperLLM static large|0|not selected|—|—|—|—|—|—|—|—|
 |L03|HyperHyperLLM token large|0|not selected|—|—|—|—|—|—|—|—|
+|82|HyperHyperLLM prompt LR 0.002 · repeat of 14|0|planned|—|—|—|—|—|—|—|—|
+|83|HyperLLM prompt LR 0.002|0|planned|—|—|—|—|—|—|—|—|
+|84|Direct Transformer LR 0.002|0|planned|—|—|—|—|—|—|—|—|
+|85|Direct · matched LR 0.002|0|planned|—|—|—|—|—|—|—|—|
+|86|HyperHyperLLM prompt LR 0.002|1|planned|—|—|—|—|—|—|—|—|
+|87|HyperLLM prompt LR 0.002|1|planned|—|—|—|—|—|—|—|—|
+|88|Direct Transformer LR 0.002|1|planned|—|—|—|—|—|—|—|—|
+|89|Direct · matched LR 0.002|1|planned|—|—|—|—|—|—|—|—|
+|90|HyperHyperLLM prompt LR 0.002|2|planned|—|—|—|—|—|—|—|—|
+|91|HyperLLM prompt LR 0.002|2|planned|—|—|—|—|—|—|—|—|
+|92|Direct Transformer LR 0.002|2|planned|—|—|—|—|—|—|—|—|
+|93|Direct · matched LR 0.002|2|planned|—|—|—|—|—|—|—|—|
+|94|HyperHyperLLM prompt LR 0.004|0|planned|—|—|—|—|—|—|—|—|
+|95|HyperLLM prompt LR 0.004|0|planned|—|—|—|—|—|—|—|—|
+|96|Direct Transformer LR 0.004|0|planned|—|—|—|—|—|—|—|—|
+|97|Direct · matched LR 0.004|0|planned|—|—|—|—|—|—|—|—|
+|98|HyperHyperLLM prompt LR 0.004|1|planned|—|—|—|—|—|—|—|—|
+|99|HyperLLM prompt LR 0.004|1|planned|—|—|—|—|—|—|—|—|
+|100|Direct Transformer LR 0.004|1|planned|—|—|—|—|—|—|—|—|
+|101|Direct · matched LR 0.004|1|planned|—|—|—|—|—|—|—|—|
+|102|HyperHyperLLM prompt LR 0.004|2|planned|—|—|—|—|—|—|—|—|
+|103|HyperLLM prompt LR 0.004|2|planned|—|—|—|—|—|—|—|—|
+|104|Direct Transformer LR 0.004|2|planned|—|—|—|—|—|—|—|—|
+|105|Direct · matched LR 0.004|2|planned|—|—|—|—|—|—|—|—|
+|106|HyperHyperLLM prompt LR 0.008|0|planned|—|—|—|—|—|—|—|—|
+|107|HyperLLM prompt LR 0.008|0|planned|—|—|—|—|—|—|—|—|
+|108|Direct Transformer LR 0.008|0|planned|—|—|—|—|—|—|—|—|
+|109|Direct · matched LR 0.008|0|planned|—|—|—|—|—|—|—|—|
+|110|HyperHyperLLM prompt LR 0.008|1|planned|—|—|—|—|—|—|—|—|
+|111|HyperLLM prompt LR 0.008|1|planned|—|—|—|—|—|—|—|—|
+|112|Direct Transformer LR 0.008|1|planned|—|—|—|—|—|—|—|—|
+|113|Direct · matched LR 0.008|1|planned|—|—|—|—|—|—|—|—|
+|114|HyperHyperLLM prompt LR 0.008|2|planned|—|—|—|—|—|—|—|—|
+|115|HyperLLM prompt LR 0.008|2|planned|—|—|—|—|—|—|—|—|
+|116|Direct Transformer LR 0.008|2|planned|—|—|—|—|—|—|—|—|
+|117|Direct · matched LR 0.008|2|planned|—|—|—|—|—|—|—|—|
+|118|HyperHyperLLM prompt LR 0.016|0|planned|—|—|—|—|—|—|—|—|
+|119|HyperLLM prompt LR 0.016|0|planned|—|—|—|—|—|—|—|—|
+|120|Direct Transformer LR 0.016|0|planned|—|—|—|—|—|—|—|—|
+|121|Direct · matched LR 0.016|0|planned|—|—|—|—|—|—|—|—|
+|122|HyperHyperLLM prompt LR 0.016|1|planned|—|—|—|—|—|—|—|—|
+|123|HyperLLM prompt LR 0.016|1|planned|—|—|—|—|—|—|—|—|
+|124|Direct Transformer LR 0.016|1|planned|—|—|—|—|—|—|—|—|
+|125|Direct · matched LR 0.016|1|planned|—|—|—|—|—|—|—|—|
+|126|HyperHyperLLM prompt LR 0.016|2|planned|—|—|—|—|—|—|—|—|
+|127|HyperLLM prompt LR 0.016|2|planned|—|—|—|—|—|—|—|—|
+|128|Direct Transformer LR 0.016|2|planned|—|—|—|—|—|—|—|—|
+|129|Direct · matched LR 0.016|2|planned|—|—|—|—|—|—|—|—|
+|130|HyperHyperLLM static LR 0.002|0|planned|—|—|—|—|—|—|—|—|
+|131|HyperLLM static LR 0.002|0|planned|—|—|—|—|—|—|—|—|
+|132|HyperHyperLLM static LR 0.004|0|planned|—|—|—|—|—|—|—|—|
+|133|HyperLLM static LR 0.004|0|planned|—|—|—|—|—|—|—|—|
+|134|HyperHyperLLM static LR 0.008|0|planned|—|—|—|—|—|—|—|—|
+|135|HyperLLM static LR 0.008|0|planned|—|—|—|—|—|—|—|—|
+|136|HyperHyperLLM static LR 0.016|0|planned|—|—|—|—|—|—|—|—|
+|137|HyperLLM static LR 0.016|0|planned|—|—|—|—|—|—|—|—|
+|138|HyperHyperLLM prompt dense LR 0.00025|0|planned|—|—|—|—|—|—|—|—|
+|139|HyperLLM prompt dense LR 0.00025|0|planned|—|—|—|—|—|—|—|—|
+|140|HyperHyperLLM prompt dense LR 0.0005|0|planned|—|—|—|—|—|—|—|—|
+|141|HyperLLM prompt dense LR 0.0005|0|planned|—|—|—|—|—|—|—|—|
+|142|HyperHyperLLM prompt dense LR 0.002|0|planned|—|—|—|—|—|—|—|—|
+|143|HyperLLM prompt dense LR 0.002|0|planned|—|—|—|—|—|—|—|—|
+|144|HyperHyperLLM prompt dense LR 0.004|0|planned|—|—|—|—|—|—|—|—|
+|145|HyperLLM prompt dense LR 0.004|0|planned|—|—|—|—|—|—|—|—|
+|146|Direct Transformer · repeat of 02|0|planned|—|—|—|—|—|—|—|—|
 
 - [01 · HyperHyperLLM prompt](01/experiment.md) — Small development panel NLL from 7.420 to 3.071. Inspect held-out comparisons before interpreting this trajectory.
 - [02 · Direct Transformer](02/experiment.md) — Small development panel NLL from 7.496 to 2.933. Inspect held-out comparisons before interpreting this trajectory.

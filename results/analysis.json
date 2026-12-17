@@ -19,7 +19,14 @@
       "sd": 0.00887179718192143,
       "minimum": 0.03718064570790887,
       "maximum": 0.05483883122698568,
-      "negative": 0
+      "negative": 0,
+      "seed_interval": {
+        "mean": 0.04550777356807165,
+        "sd": 0.00887179718192143,
+        "low": 0.023469007616631492,
+        "high": 0.0675465395195118,
+        "df": 2
+      }
     },
     {
       "name": "Static",
@@ -40,7 +47,14 @@
       "sd": 0.009900053809856105,
       "minimum": 0.057925167923480056,
       "maximum": 0.07756969559505654,
-      "negative": 0
+      "negative": 0,
+      "seed_interval": {
+        "mean": 0.06703230972347934,
+        "sd": 0.009900053809856105,
+        "low": 0.04243921270513337,
+        "high": 0.09162540674182532,
+        "df": 2
+      }
     },
     {
       "name": "Token",
@@ -61,7 +75,14 @@
       "sd": 0.00834727498814308,
       "minimum": 0.031116126856166233,
       "maximum": 0.04709742972093551,
-      "negative": 0
+      "negative": 0,
+      "seed_interval": {
+        "mean": 0.040500393421195505,
+        "sd": 0.00834727498814308,
+        "low": 0.019764612832019166,
+        "high": 0.06123617401037185,
+        "df": 2
+      }
     },
     {
       "name": "Dense",
@@ -82,7 +103,14 @@
       "sd": 0.015765290200963084,
       "minimum": 0.0051435249206696594,
       "maximum": 0.03596181962828942,
-      "negative": 0
+      "negative": 0,
+      "seed_interval": {
+        "mean": 0.018628912678518492,
+        "sd": 0.015765290200963084,
+        "low": -0.02053423924785468,
+        "high": 0.05779206460489167,
+        "df": 2
+      }
     },
     {
       "name": "Prompt vs direct",
@@ -103,7 +131,14 @@
       "sd": 0.023844859700380434,
       "minimum": 0.11534707881851548,
       "maximum": 0.16155373505433704,
-      "negative": 0
+      "negative": 0,
+      "seed_interval": {
+        "mean": 0.14185694789987582,
+        "sd": 0.023844859700380434,
+        "low": 0.08262303268453747,
+        "high": 0.20109086311521418,
+        "df": 2
+      }
     },
     {
       "name": "Prompt vs matched",
@@ -124,7 +159,14 @@
       "sd": 0.007041593602986004,
       "minimum": 0.16773714358681927,
       "maximum": 0.18172319703415973,
-      "negative": 0
+      "negative": 0,
+      "seed_interval": {
+        "mean": 0.1752068315149969,
+        "sd": 0.007041593602986004,
+        "low": 0.15771454329434165,
+        "high": 0.19269911973565218,
+        "df": 2
+      }
     },
     {
       "name": "Mean across schedules",
@@ -145,7 +187,14 @@
       "sd": 0.006542173935207603,
       "minimum": 0.04707401209246268,
       "maximum": 0.05856538350284233,
-      "negative": 0
+      "negative": 0,
+      "seed_interval": {
+        "mean": 0.05101349223758216,
+        "sd": 0.006542173935207603,
+        "low": 0.03476183124769171,
+        "high": 0.06726515322747262,
+        "df": 2
+      }
     }
   ],
   "interventions": {
@@ -445,5 +494,932 @@
         }
       }
     }
+  },
+  "tuning": {
+    "grid": {
+      "primary": [
+        0.001,
+        0.002,
+        0.004,
+        0.008,
+        0.016
+      ],
+      "static": [
+        0.001,
+        0.002,
+        0.004,
+        0.008,
+        0.016
+      ],
+      "dense": [
+        0.00025,
+        0.0005,
+        0.001,
+        0.002,
+        0.004
+      ]
+    },
+    "cells": [
+      {
+        "family": "primary",
+        "arm": "two",
+        "seed": 0,
+        "lr": 0.001,
+        "id": "01",
+        "dev": 3.0858876533029482,
+        "test": 3.0743041541276823,
+        "accuracy": 0.33814687238856167,
+        "status": "complete"
+      },
+      {
+        "family": "primary",
+        "arm": "direct",
+        "seed": 0,
+        "lr": 0.001,
+        "id": "02",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "matched",
+        "seed": 0,
+        "lr": 0.001,
+        "id": "03",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "one",
+        "seed": 0,
+        "lr": 0.001,
+        "id": "04",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "two",
+        "seed": 1,
+        "lr": 0.001,
+        "id": "05",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "direct",
+        "seed": 1,
+        "lr": 0.001,
+        "id": "06",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "matched",
+        "seed": 1,
+        "lr": 0.001,
+        "id": "07",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "one",
+        "seed": 1,
+        "lr": 0.001,
+        "id": "08",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "two",
+        "seed": 2,
+        "lr": 0.001,
+        "id": "09",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "direct",
+        "seed": 2,
+        "lr": 0.001,
+        "id": "10",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "matched",
+        "seed": 2,
+        "lr": 0.001,
+        "id": "11",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "one",
+        "seed": 2,
+        "lr": 0.001,
+        "id": "12",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "static",
+        "arm": "two",
+        "seed": 0,
+        "lr": 0.001,
+        "id": "52",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "static",
+        "arm": "one",
+        "seed": 0,
+        "lr": 0.001,
+        "id": "53",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "dense",
+        "arm": "two",
+        "seed": 0,
+        "lr": 0.001,
+        "id": "68",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "dense",
+        "arm": "one",
+        "seed": 0,
+        "lr": 0.001,
+        "id": "69",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "two",
+        "seed": 0,
+        "lr": 0.002,
+        "id": "82",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "one",
+        "seed": 0,
+        "lr": 0.002,
+        "id": "83",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "direct",
+        "seed": 0,
+        "lr": 0.002,
+        "id": "84",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "matched",
+        "seed": 0,
+        "lr": 0.002,
+        "id": "85",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "two",
+        "seed": 1,
+        "lr": 0.002,
+        "id": "86",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "one",
+        "seed": 1,
+        "lr": 0.002,
+        "id": "87",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "direct",
+        "seed": 1,
+        "lr": 0.002,
+        "id": "88",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "matched",
+        "seed": 1,
+        "lr": 0.002,
+        "id": "89",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "two",
+        "seed": 2,
+        "lr": 0.002,
+        "id": "90",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "one",
+        "seed": 2,
+        "lr": 0.002,
+        "id": "91",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "direct",
+        "seed": 2,
+        "lr": 0.002,
+        "id": "92",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "matched",
+        "seed": 2,
+        "lr": 0.002,
+        "id": "93",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "two",
+        "seed": 0,
+        "lr": 0.004,
+        "id": "94",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "one",
+        "seed": 0,
+        "lr": 0.004,
+        "id": "95",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "direct",
+        "seed": 0,
+        "lr": 0.004,
+        "id": "96",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "matched",
+        "seed": 0,
+        "lr": 0.004,
+        "id": "97",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "two",
+        "seed": 1,
+        "lr": 0.004,
+        "id": "98",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "one",
+        "seed": 1,
+        "lr": 0.004,
+        "id": "99",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "direct",
+        "seed": 1,
+        "lr": 0.004,
+        "id": "100",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "matched",
+        "seed": 1,
+        "lr": 0.004,
+        "id": "101",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "two",
+        "seed": 2,
+        "lr": 0.004,
+        "id": "102",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "one",
+        "seed": 2,
+        "lr": 0.004,
+        "id": "103",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "direct",
+        "seed": 2,
+        "lr": 0.004,
+        "id": "104",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "matched",
+        "seed": 2,
+        "lr": 0.004,
+        "id": "105",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "two",
+        "seed": 0,
+        "lr": 0.008,
+        "id": "106",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "one",
+        "seed": 0,
+        "lr": 0.008,
+        "id": "107",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "direct",
+        "seed": 0,
+        "lr": 0.008,
+        "id": "108",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "matched",
+        "seed": 0,
+        "lr": 0.008,
+        "id": "109",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "two",
+        "seed": 1,
+        "lr": 0.008,
+        "id": "110",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "one",
+        "seed": 1,
+        "lr": 0.008,
+        "id": "111",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "direct",
+        "seed": 1,
+        "lr": 0.008,
+        "id": "112",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "matched",
+        "seed": 1,
+        "lr": 0.008,
+        "id": "113",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "two",
+        "seed": 2,
+        "lr": 0.008,
+        "id": "114",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "one",
+        "seed": 2,
+        "lr": 0.008,
+        "id": "115",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "direct",
+        "seed": 2,
+        "lr": 0.008,
+        "id": "116",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "matched",
+        "seed": 2,
+        "lr": 0.008,
+        "id": "117",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "two",
+        "seed": 0,
+        "lr": 0.016,
+        "id": "118",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "one",
+        "seed": 0,
+        "lr": 0.016,
+        "id": "119",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "direct",
+        "seed": 0,
+        "lr": 0.016,
+        "id": "120",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "matched",
+        "seed": 0,
+        "lr": 0.016,
+        "id": "121",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "two",
+        "seed": 1,
+        "lr": 0.016,
+        "id": "122",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "one",
+        "seed": 1,
+        "lr": 0.016,
+        "id": "123",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "direct",
+        "seed": 1,
+        "lr": 0.016,
+        "id": "124",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "matched",
+        "seed": 1,
+        "lr": 0.016,
+        "id": "125",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "two",
+        "seed": 2,
+        "lr": 0.016,
+        "id": "126",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "one",
+        "seed": 2,
+        "lr": 0.016,
+        "id": "127",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "direct",
+        "seed": 2,
+        "lr": 0.016,
+        "id": "128",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "primary",
+        "arm": "matched",
+        "seed": 2,
+        "lr": 0.016,
+        "id": "129",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "static",
+        "arm": "two",
+        "seed": 0,
+        "lr": 0.002,
+        "id": "130",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "static",
+        "arm": "one",
+        "seed": 0,
+        "lr": 0.002,
+        "id": "131",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "static",
+        "arm": "two",
+        "seed": 0,
+        "lr": 0.004,
+        "id": "132",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "static",
+        "arm": "one",
+        "seed": 0,
+        "lr": 0.004,
+        "id": "133",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "static",
+        "arm": "two",
+        "seed": 0,
+        "lr": 0.008,
+        "id": "134",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "static",
+        "arm": "one",
+        "seed": 0,
+        "lr": 0.008,
+        "id": "135",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "static",
+        "arm": "two",
+        "seed": 0,
+        "lr": 0.016,
+        "id": "136",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "static",
+        "arm": "one",
+        "seed": 0,
+        "lr": 0.016,
+        "id": "137",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "dense",
+        "arm": "two",
+        "seed": 0,
+        "lr": 0.00025,
+        "id": "138",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "dense",
+        "arm": "one",
+        "seed": 0,
+        "lr": 0.00025,
+        "id": "139",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "dense",
+        "arm": "two",
+        "seed": 0,
+        "lr": 0.0005,
+        "id": "140",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "dense",
+        "arm": "one",
+        "seed": 0,
+        "lr": 0.0005,
+        "id": "141",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "dense",
+        "arm": "two",
+        "seed": 0,
+        "lr": 0.002,
+        "id": "142",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "dense",
+        "arm": "one",
+        "seed": 0,
+        "lr": 0.002,
+        "id": "143",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "dense",
+        "arm": "two",
+        "seed": 0,
+        "lr": 0.004,
+        "id": "144",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "dense",
+        "arm": "one",
+        "seed": 0,
+        "lr": 0.004,
+        "id": "145",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      }
+    ],
+    "selection": {
+      "dense": {
+        "one": null,
+        "two": null
+      },
+      "primary": {
+        "direct": null,
+        "matched": null,
+        "one": null,
+        "two": null
+      },
+      "static": {
+        "one": null,
+        "two": null
+      }
+    },
+    "arms": {},
+    "contrasts": [],
+    "hypotheses": {},
+    "checks": []
   }
 }
