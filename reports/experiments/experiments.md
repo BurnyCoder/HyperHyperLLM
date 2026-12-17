@@ -2,7 +2,7 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
-**79/82 trained · 78 models evaluated · 193/199 scheduled evaluations completed.** 3 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 588.05 min and evaluation 37.76 min. Remaining training forecast 7–31 min (0.12–0.52 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**79/82 trained · 79 models evaluated · 195/199 scheduled evaluations completed.** 3 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 588.05 min and evaluation 37.88 min. Remaining training forecast 7–31 min (0.12–0.52 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -75,7 +75,7 @@
 |67|HyperHyperLLM token LR 0.002|0|evaluated|2.731|15.346|0.400|63.98|42.00|0.55|16.72|2.21|
 |68|HyperHyperLLM prompt dense|0|evaluated|2.445|11.526|0.448|2.01|22.44|1.04|17.62|2.22|
 |69|HyperLLM prompt dense|0|evaluated|2.439|11.467|0.450|1.66|10.06|0.41|10.91|2.20|
-|70|HyperHyperLLM prompt dense|1|trained|—|—|—|1.81|26.87|1.04|7.96|2.21|
+|70|HyperHyperLLM prompt dense|1|evaluated|2.462|11.725|0.445|1.81|26.87|1.04|7.96|2.21|
 |71|HyperLLM prompt dense|1|planned|—|—|—|—|—|—|—|—|
 |72|HyperHyperLLM prompt dense|2|planned|—|—|—|—|—|—|—|—|
 |73|HyperLLM prompt dense|2|planned|—|—|—|—|—|—|—|—|
