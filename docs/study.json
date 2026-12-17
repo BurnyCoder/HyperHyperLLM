@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T13:51:32+00:00",
+  "updated": "2026-12-17T13:53:22+00:00",
   "runs": [
     {
       "id": "01",
@@ -91451,7 +91451,7 @@
       "lr": 0.001,
       "profile": "U",
       "name": "HyperLLM token",
-      "status": "trained",
+      "status": "evaluated",
       "train": {
         "id": "65",
         "updates": 2048,
@@ -94071,6 +94071,98 @@
           "1024": "81dc6768bee076968f2f76effb23f4e65e089033c2ef1d83d00c65e7eaa4d395",
           "2048": "60960de0433c0b98800d9a64394c12b829b7c6673b6f1eb26fdc776c11bc5339"
         }
+      },
+      "eval": {
+        "id": "65",
+        "nll": 2.9670657979032535,
+        "ppl": 19.434810190924747,
+        "accuracy": 0.36149440515255893,
+        "lineage": {
+          "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+          "model": "60960de0433c0b98800d9a64394c12b829b7c6673b6f1eb26fdc776c11bc5339",
+          "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+          "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+          "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+        },
+        "scores": {
+          "E14.0.npz": "6d0e9d3f48a77a0fd08eaa71839e1eba7e6c54c460b303392aa91a946a06a8ab",
+          "E15.0.npz": "2e0629ce83f0b077cbfb17fc8604c6f0c06ad6fd7ab6475a7ec9a51b2488cf0f"
+        },
+        "examples": [
+          {
+            "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+            "output": " mom said, \"I'm sorry, I want to go to the park. Inside, she arrived at the park. \n\nSuddenly, she heard a loud noise. She was so excited to go to the park with her mom. She was so excited to play with her mom. She was so excited and said, \"I'm going to go to the park. \n\nThe little girl was so excited. She said, \"I'm going",
+            "eos": false,
+            "repeated_trigram_fraction": 0.2978723404255319,
+            "train_8gram_fraction": 0.5168539325842697,
+            "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+            "output": " saw a big, but he was very happy. He was so excited and he wanted to play with his friends.\n\nTimmy's mom said, \"Hello, I want to play with your toys. You can't find a big, but he was so happy. He was so happy and he wanted to play with it.\n\nTimmy's mom told him to the park tower. He was so excited and said, \"I'm going to",
+            "eos": false,
+            "repeated_trigram_fraction": 0.24468085106382975,
+            "train_8gram_fraction": 0.42696629213483145,
+            "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+            "output": "ients.\n\nOne day, she went to the park with her mom and dad said, \"I'm going to go to the park. Inside, she arrived at the pink, she would be careful. She was so excited and the park, she saw a big, and she was so excited.\n\nThe little girl was so excited and said, \"I'm going to go to the top.\"\n\nThe little girl",
+            "eos": false,
+            "repeated_trigram_fraction": 0.17021276595744683,
+            "train_8gram_fraction": 0.3146067415730337,
+            "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+            "target_index": 0,
+            "length": 96
+          }
+        ],
+        "eos_rate": 0.0,
+        "weights": {
+          "level_3": {
+            "mean": 0.005562364123761654,
+            "std": 0.19687294960021973,
+            "prompt_difference_rms": 0.029232919216156006
+          },
+          "token_change_rms": 0.019258486106991768
+        },
+        "endpoints": {
+          "E14.0": {
+            "nll": 2.9670657979032535,
+            "accuracy": 0.36149440515255893,
+            "ppl": 19.434810190924747,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E14.0.npz",
+            "seconds": 32.75
+          },
+          "E15.0": {
+            "nll": 7.373055776398446,
+            "accuracy": 0.0031795854309764997,
+            "ppl": 1592.4926569231927,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E15.0.npz",
+            "seconds": 32.890999999995984
+          }
+        },
+        "seconds": 71.2809999999954,
+        "hardware": {
+          "cpu_pct": 15.34167,
+          "ram_gib": 1.73096,
+          "vram_gib": 0.20141,
+          "reserved_gib": 0.25391,
+          "gpu_pct": 28.94444,
+          "device_gib": 2.11733,
+          "temp_c": 64,
+          "clock_mhz": 2631.69444,
+          "watts": 40.05017,
+          "board_kwh": 0.0008098666311110788
+        },
+        "finished": "2026-12-17T13:53:04+00:00"
       }
     },
     {
@@ -114273,18 +114365,20 @@
       "name": "Token",
       "seeds": [
         0,
-        1
+        1,
+        2
       ],
-      "verdict": "preliminary",
-      "delta": 0.04519252670371014,
-      "low": 0.04244683427279882,
-      "high": 0.04793388367105354,
+      "verdict": "contradicts lower NLL",
+      "delta": 0.040500393421195505,
+      "low": 0.03825501037506242,
+      "high": 0.042802576598954506,
       "values": [
         0.04709742972093551,
-        0.043287623686484776
+        0.043287623686484776,
+        0.031116126856166233
       ],
-      "sd": 0.002693939681965543,
-      "minimum": 0.043287623686484776,
+      "sd": 0.00834727498814308,
+      "minimum": 0.031116126856166233,
       "maximum": 0.04709742972093551,
       "negative": 0
     },
@@ -114351,18 +114445,20 @@
       "name": "Mean across schedules",
       "seeds": [
         0,
-        1
+        1,
+        2
       ],
-      "verdict": "preliminary",
-      "delta": 0.0529832323101419,
-      "low": 0.05098466333836867,
-      "high": 0.05492880644346249,
+      "verdict": "contradicts lower NLL",
+      "delta": 0.05101349223758216,
+      "low": 0.04941457317947866,
+      "high": 0.052614243998499656,
       "values": [
         0.04740108111744148,
-        0.05856538350284233
+        0.05856538350284233,
+        0.04707401209246268
       ],
-      "sd": 0.00789435392393409,
-      "minimum": 0.04740108111744148,
+      "sd": 0.006542173935207603,
+      "minimum": 0.04707401209246268,
       "maximum": 0.05856538350284233,
       "negative": 0
     }

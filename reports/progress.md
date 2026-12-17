@@ -2,19 +2,19 @@
 
 **Prompt conditioning** — Across 3 matched training seeds, the loss with two generators was 0.0455 nats per token higher compared with one generator. The paired difference was +0.0455 (95% story interval +0.0435 to +0.0475). The result contradicts lower NLL with two generators. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**78/82 trained · 77 models evaluated · 191/199 scheduled evaluations completed.** 4 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 586.24 min and evaluation 36.57 min. Remaining training forecast 10–46 min (0.17–0.77 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**78/82 trained · 78 models evaluated · 193/199 scheduled evaluations completed.** 4 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 586.24 min and evaluation 37.76 min. Remaining training forecast 10–46 min (0.17–0.77 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.4661 kWh across 155 measured stages out of 155. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.4669 kWh across 156 measured stages out of 156. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
 |Prompt|[0, 1, 2]|0.04551|[0.04350, 0.04753]|contradicts lower NLL|
 |Static|[0, 1, 2]|0.06703|[0.06504, 0.06907]|contradicts lower NLL|
-|Token|[0, 1]|0.04519|[0.04245, 0.04793]|preliminary|
+|Token|[0, 1, 2]|0.04050|[0.03826, 0.04280]|contradicts lower NLL|
 |Dense|[0]|0.00514|[0.00101, 0.00928]|preliminary|
 |Prompt vs direct|[0, 1, 2]|0.14186|[0.13925, 0.14452]|contradicts lower NLL|
 |Prompt vs matched|[0, 1, 2]|0.17521|[0.17245, 0.17796]|contradicts lower NLL|
-|Mean across schedules|[0, 1]|0.05298|[0.05098, 0.05493]|preliminary|
+|Mean across schedules|[0, 1, 2]|0.05101|[0.04941, 0.05261]|contradicts lower NLL|
 
 Functional preservation across known checkpoints — contradicted. See the [paired estimates](../results/analysis.json).
 
@@ -57,13 +57,13 @@ Mean difference [95% interval] **-0.074022 [-0.078560, -0.069475]**.
 |Stage|Runs|Minutes|Mean GPU %|Tensor peak GiB|Device peak GiB|Mean CPU %|Process RAM peak GiB|
 |---|---:|---:|---:|---:|---:|---:|---:|
 |train|78|586.24|4.0–42.0|0.041–1.043|1.967–4.080|10.9–40.3|1.667–2.217|
-|eval|77|36.57|0.4–49.1|0.068–0.375|1.876–2.930|7.6–34.7|1.451–2.713|
+|eval|78|37.76|0.4–49.1|0.068–0.375|1.876–2.930|7.6–34.7|1.451–2.713|
 
 Ranges span completed runs. GPU activity and device memory include other workloads. CPU is system-wide. Tensor peaks include allocations tracked by PyTorch. Recorded seconds omit environment startup, publication, review and discarded work. For an interrupted stage, the hardware measurements can cover only the latest process.
 
 ## Remaining mandatory runs in order
 
-65 → 70 → 71 → 72 → 73
+70 → 71 → 72 → 73
 
 [Run definitions and forecasts](runs.md) · [Real-time local progress](http://127.0.0.1:8765/)
 
@@ -135,7 +135,7 @@ Ranges span completed runs. GPU activity and device memory include other workloa
 |62|HyperHyperLLM token|1|evaluated|2.970|19.490|0.363|86.11|30.84|0.55|13.73|2.20|
 |63|HyperLLM token|1|evaluated|2.927|18.665|0.369|61.33|24.88|0.38|15.42|2.20|
 |64|HyperHyperLLM token|2|evaluated|2.998|20.049|0.357|64.79|41.26|0.55|15.15|2.21|
-|65|HyperLLM token|2|trained|—|—|—|60.08|25.22|0.38|15.25|2.20|
+|65|HyperLLM token|2|evaluated|2.967|19.435|0.361|60.08|25.22|0.38|15.25|2.20|
 |66|HyperHyperLLM token LR 0.0005|0|evaluated|3.343|28.305|0.306|63.65|42.02|0.55|17.13|2.20|
 |67|HyperHyperLLM token LR 0.002|0|evaluated|2.731|15.346|0.400|63.98|42.00|0.55|16.72|2.21|
 |68|HyperHyperLLM prompt dense|0|evaluated|2.445|11.526|0.448|2.01|22.44|1.04|17.62|2.22|

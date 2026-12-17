@@ -2,19 +2,19 @@
 
 **Prompt conditioning** — Across 3 matched training seeds, the loss with two generators was 0.0455 nats per token higher compared with one generator. The paired difference was +0.0455 (95% story interval +0.0435 to +0.0475). The result contradicts lower NLL with two generators. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**78/82 trained · 77 models evaluated · 191/199 scheduled evaluations completed.** 4 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 586.24 min and evaluation 36.57 min. Remaining training forecast 10–46 min (0.17–0.77 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**78/82 trained · 78 models evaluated · 193/199 scheduled evaluations completed.** 4 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 586.24 min and evaluation 37.76 min. Remaining training forecast 10–46 min (0.17–0.77 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.4661 kWh across 155 measured stages out of 155. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.4669 kWh across 156 measured stages out of 156. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
 |Prompt|[0, 1, 2]|0.04551|[0.04350, 0.04753]|contradicts lower NLL|
 |Static|[0, 1, 2]|0.06703|[0.06504, 0.06907]|contradicts lower NLL|
-|Token|[0, 1]|0.04519|[0.04245, 0.04793]|preliminary|
+|Token|[0, 1, 2]|0.04050|[0.03826, 0.04280]|contradicts lower NLL|
 |Dense|[0]|0.00514|[0.00101, 0.00928]|preliminary|
 |Prompt vs direct|[0, 1, 2]|0.14186|[0.13925, 0.14452]|contradicts lower NLL|
 |Prompt vs matched|[0, 1, 2]|0.17521|[0.17245, 0.17796]|contradicts lower NLL|
-|Mean across schedules|[0, 1]|0.05298|[0.05098, 0.05493]|preliminary|
+|Mean across schedules|[0, 1, 2]|0.05101|[0.04941, 0.05261]|contradicts lower NLL|
 
 Functional preservation across known checkpoints — contradicted. See the [paired estimates](../results/analysis.json).
 
