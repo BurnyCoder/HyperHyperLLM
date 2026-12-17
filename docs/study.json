@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T13:59:15+00:00",
+  "updated": "2026-12-17T14:00:17+00:00",
   "runs": [
     {
       "id": "01",
@@ -103336,7 +103336,7 @@
       "profile": "B",
       "generator": "dense",
       "name": "HyperLLM prompt dense",
-      "status": "trained",
+      "status": "evaluated",
       "train": {
         "id": "71",
         "updates": 2048,
@@ -104238,6 +104238,122 @@
           "1024": "39a3250241e10863cd247a5cbfd13b434e58be5d601f340642dcb1f32bae4d17",
           "2048": "4e8ca5707985ec59ab21b890ed62bf95283aee58ff21a70cf82bba552f9b6f8f"
         }
+      },
+      "eval": {
+        "id": "71",
+        "nll": 2.425761144170756,
+        "ppl": 11.310835320068742,
+        "accuracy": 0.4525253245826794,
+        "lineage": {
+          "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+          "model": "4e8ca5707985ec59ab21b890ed62bf95283aee58ff21a70cf82bba552f9b6f8f",
+          "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+          "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+          "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+        },
+        "scores": {
+          "E22.0.npz": "7e347eaa19adfe8da3f16ce07f8c1c01a6a6aa5ffa738b9ae5b3a7997259489d"
+        },
+        "examples": [
+          {
+            "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+            "output": " mom said, \"Mommy, can I have a big party.\"\n\nLucy was very excited and asked, \"What is that?\" Her mom said, \"Yes, I can help you. I want to play with you.\"\n\nLucy was so happy and said, \"Yes, I can't play with you.\"\n\nLucy was so happy and said, \"Yes, I can't play with you.\" Lucy was so happy and said",
+            "eos": false,
+            "repeated_trigram_fraction": 0.3829787234042553,
+            "train_8gram_fraction": 0.39325842696629215,
+            "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+            "output": " saw a big, red ball. He wanted to play with the ball, but he was too high.\n\nTimmy's friend, Timmy, came to his friend, Timmy. He was sad and didn't want to play with his friends. Timmy was sad and didn't want to play with his friends. Timmy was sad and didn't want to play with his friends.\n\nTimmy's friend, Timmy. He asked his friends if he could play with his",
+            "eos": false,
+            "repeated_trigram_fraction": 0.37234042553191493,
+            "train_8gram_fraction": 0.3146067415730337,
+            "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+            "output": "ients and her mom had a big smile. She would go to the park and play with her friends.\n\nOne day, the little girl was playing with her friends. She was so excited to play with her friends. She ran to the park and saw a big, red ball. She wanted to play with the ball, but she couldn't find it.\n\nThe little girl was so excited to play with her friends. She ran to the ball and saw",
+            "eos": false,
+            "repeated_trigram_fraction": 0.23404255319148937,
+            "train_8gram_fraction": 0.5617977528089888,
+            "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+            "target_index": 0,
+            "length": 96
+          }
+        ],
+        "eos_rate": 0.0,
+        "weights": {
+          "level_3": {
+            "mean": -0.0009177282336167991,
+            "std": 0.20906761288642883,
+            "prompt_difference_rms": 0.003184415865689516,
+            "singular_values": [
+              2.08589143568294,
+              1.9438004775553055,
+              1.4495808029336659,
+              1.3924198081374215,
+              1.1628905882017688,
+              1.0570818018878971,
+              0.9720463258863848,
+              0.7600240952710936,
+              0.697207978286218,
+              0.5712641636477038,
+              0.4979741883920317,
+              0.4599954066785694,
+              0.4151311308240653,
+              0.3906268438152083,
+              0.37903025834159004,
+              0.3488388692725344,
+              0.27571897315303917,
+              0.22983653440769541,
+              0.19111928203869244,
+              0.18432333340460694,
+              0.17033600499416093,
+              0.14609465735672067,
+              0.12240003040032836,
+              0.10742336864163292,
+              0.07435506227372599,
+              0.06909780245074885,
+              0.060385036875908266,
+              0.0446166643058854,
+              0.029622657810390893,
+              0.012071553361237207,
+              0.006800428740489857,
+              1.0043296973764692e-06
+            ],
+            "participation_ratio": 7.256787190636512
+          }
+        },
+        "endpoints": {
+          "E22.0": {
+            "nll": 2.425761144170756,
+            "accuracy": 0.4525253245826794,
+            "ppl": 11.310835320068742,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E22.0.npz",
+            "seconds": 0.5940000000045984
+          }
+        },
+        "seconds": 6.312999999994645,
+        "hardware": {
+          "cpu_pct": 7.25,
+          "ram_gib": 1.89385,
+          "vram_gib": 0.15295,
+          "reserved_gib": 0.1875,
+          "gpu_pct": 3.5,
+          "device_gib": 2.05428,
+          "temp_c": 46,
+          "clock_mhz": 1387.5,
+          "watts": 7.32425,
+          "board_kwh": 1.5437188611109e-05
+        },
+        "finished": "2026-12-17T13:59:59+00:00"
       }
     },
     {
@@ -116365,18 +116481,20 @@
     {
       "name": "Dense",
       "seeds": [
-        0
+        0,
+        1
       ],
       "verdict": "preliminary",
-      "delta": 0.0051435249206696594,
-      "low": 0.0010108573933375877,
-      "high": 0.009277954503543252,
+      "delta": 0.020552672274479537,
+      "low": 0.017611759416888632,
+      "high": 0.02351185333078199,
       "values": [
-        0.0051435249206696594
+        0.0051435249206696594,
+        0.03596181962828942
       ],
-      "sd": null,
+      "sd": 0.021791825172363423,
       "minimum": 0.0051435249206696594,
-      "maximum": 0.0051435249206696594,
+      "maximum": 0.03596181962828942,
       "negative": 0
     },
     {

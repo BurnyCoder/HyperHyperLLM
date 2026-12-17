@@ -2,16 +2,16 @@
 
 **Prompt conditioning** — Across 3 matched training seeds, the loss with two generators was 0.0455 nats per token higher compared with one generator. The paired difference was +0.0455 (95% story interval +0.0435 to +0.0475). The result contradicts lower NLL with two generators. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**80/82 trained · 79 models evaluated · 195/199 scheduled evaluations completed.** 2 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 589.66 min and evaluation 37.88 min. Remaining training forecast 5–23 min (0.08–0.38 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**80/82 trained · 80 models evaluated · 196/199 scheduled evaluations completed.** 2 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 589.66 min and evaluation 37.98 min. Remaining training forecast 5–23 min (0.08–0.38 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.4683 kWh across 159 measured stages out of 159. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.4684 kWh across 160 measured stages out of 160. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
 |Prompt|[0, 1, 2]|0.04551|[0.04350, 0.04753]|contradicts lower NLL|
 |Static|[0, 1, 2]|0.06703|[0.06504, 0.06907]|contradicts lower NLL|
 |Token|[0, 1, 2]|0.04050|[0.03826, 0.04280]|contradicts lower NLL|
-|Dense|[0]|0.00514|[0.00101, 0.00928]|preliminary|
+|Dense|[0, 1]|0.02055|[0.01761, 0.02351]|preliminary|
 |Prompt vs direct|[0, 1, 2]|0.14186|[0.13925, 0.14452]|contradicts lower NLL|
 |Prompt vs matched|[0, 1, 2]|0.17521|[0.17245, 0.17796]|contradicts lower NLL|
 |Mean across schedules|[0, 1, 2]|0.05101|[0.04941, 0.05261]|contradicts lower NLL|
