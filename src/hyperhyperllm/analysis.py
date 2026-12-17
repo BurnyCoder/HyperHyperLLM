@@ -102,6 +102,15 @@ def contrast(a,b,swap=False):
         return diff,count
 
 
+def intervention(rid, label):
+    """Paired effect of one intervention plus how many stories (or swap pairs) got worse.
+
+    The count shows whether a mean shift is broad or carried by a few units.
+    """
+    d, c = contrast(endpoint(rid, label), endpoint(rid), label[:3] in ("E11", "E18", "E23"))
+    return dict(paired(d, c), raised=int((d > 0).sum()), units=len(d))
+
+
 def _mean_contrast(pairs):
     """Averaging numerators is valid only with identical story denominators."""
     counts = pairs[0][1]
@@ -154,12 +163,12 @@ def analyze():
     summary("Mean across schedules",joint)
     extra={}
     for rid in sorted(complete):
-        if rid.startswith("L"):
+        # Tuning runs report their swaps inside tuning(); this table keeps the registered panel.
+        if rid.startswith("L") or not registered(RUNS[rid]):
             continue
         for label in groups(RUNS[rid]):
             if label[:3] in ("E08","E11","E12","E13","E18","E19","E23"):
-                d,c=contrast(endpoint(rid,label),endpoint(rid),label[:3] in ("E11","E18","E23"))
-                extra[f"{rid}-{label}"]=paired(d,c)
+                extra[f"{rid}-{label}"]=intervention(rid,label)
     preservation={}
     if {"02", "06", "10", "18"} <= complete:
         for i,rid in enumerate(["02","06","10"]):
@@ -302,4 +311,8 @@ def tuning():
             a, b = (read(RESULTS / k / "eval.json")["nll"] for k in (rid, r["check"]))
             result["checks"].append(dict(id=rid, reference=r["check"], nll=a, reference_nll=b,
                                          difference=a - b, holds=abs(a - b) <= .005))
+    # Prompt swaps at other rates test whether context use depends on the step size.
+    result["swaps"] = {f"{c['id']}-{label}": dict(intervention(c["id"], label), lr=c["lr"], seed=c["seed"])
+                       for c in grid if c["status"] == "complete" and c["arm"] == "two"
+                       for label in groups(RUNS[c["id"]]) if label[:3] in ("E11", "E23")}
     return result
