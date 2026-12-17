@@ -2,7 +2,7 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
-**8/73 trained · 7 models evaluated · 25/187 scheduled evaluations completed.** 65 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 5.65 min and evaluation 2.50 min. Remaining training forecast 431–2345 min (7.18–39.08 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**8/73 trained · 8 models evaluated · 28/187 scheduled evaluations completed.** 65 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 5.65 min and evaluation 3.04 min. Remaining training forecast 431–2345 min (7.18–39.08 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -21,7 +21,7 @@
 |13|HyperHyperLLM prompt LR 0.0005|0|planned|—|—|—|—|—|—|—|—|
 |14|HyperHyperLLM prompt LR 0.002|0|planned|—|—|—|—|—|—|—|—|
 |15|HN ← 02|0|evaluated|2.926|18.652|0.363|0.28|7.50|0.05|23.63|1.67|
-|16|HN ← 06|0|trained|—|—|—|0.40|10.62|0.05|22.95|1.67|
+|16|HN ← 06|0|evaluated|2.969|19.467|0.353|0.40|10.62|0.05|22.95|1.67|
 |17|HN ← 10|0|planned|—|—|—|—|—|—|—|—|
 |18|HHN ← 15,16,17|0|planned|—|—|—|—|—|—|—|—|
 |19|HN ← 02 mse|0|planned|—|—|—|—|—|—|—|—|
