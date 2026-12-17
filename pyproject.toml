@@ -1,0 +1,27 @@
+[project]
+name = "hyperhyperllm"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "torch==2.15.0", "numpy", "pyarrow", "tokenizers>=0.21,<1", "huggingface-hub",
+    "safetensors", "psutil", "python-dotenv", "matplotlib", "pymupdf",
+    "reportlab", "nvidia-ml-py", "pillow"
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff", "playwright"]
+
+[build-system]
+requires = ["uv_build>=0.9"]
+build-backend = "uv_build"
+
+[project.scripts]
+hyperhyperllm = "hyperhyperllm.cli:main"
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.uv.sources]
+torch = [{index = "pytorch-cu132", marker = "sys_platform == 'win32' or sys_platform == 'linux'"}]
