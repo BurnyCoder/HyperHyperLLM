@@ -2,9 +2,9 @@
 
 **Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**11/81 trained · 10 models evaluated · 40/199 scheduled evaluations completed.** 70 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 6.84 min and evaluation 5.27 min. Remaining training forecast 436–2362 min (7.27–39.37 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**11/81 trained · 11 models evaluated · 41/199 scheduled evaluations completed.** 70 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 6.84 min and evaluation 5.46 min. Remaining training forecast 436–2362 min (7.27–39.37 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.0047 kWh across 21 measured stages out of 21. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.0048 kWh across 22 measured stages out of 22. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
@@ -109,7 +109,7 @@ Pending complete paired evidence.
 |71|HyperLLM prompt dense|1|planned|—|—|—|—|—|—|—|—|
 |72|HyperHyperLLM prompt dense|2|planned|—|—|—|—|—|—|—|—|
 |73|HyperLLM prompt dense|2|planned|—|—|—|—|—|—|—|—|
-|74|HN ← 02 code seed 1|0|trained|—|—|—|0.38|10.46|0.05|19.29|1.67|
+|74|HN ← 02 code seed 1|0|evaluated|2.977|19.624|0.351|0.38|10.46|0.05|19.29|1.67|
 |75|HN ← 06 code seed 1|0|planned|—|—|—|—|—|—|—|—|
 |76|HN ← 10 code seed 1|0|planned|—|—|—|—|—|—|—|—|
 |77|HN ← 02 code seed 2|0|planned|—|—|—|—|—|—|—|—|
