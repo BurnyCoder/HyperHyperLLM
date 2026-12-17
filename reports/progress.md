@@ -8,9 +8,9 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 
 **82/82 trained · 82 models evaluated · 199/199 scheduled evaluations completed.** We also evaluated one additional model at a larger scale. Recorded training 593.03 min and evaluation 38.25 min. All runs used local hardware with no GPU rental fees.
 
-**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 1/65 trained · 1 evaluated · 0 failed.** Recorded training 0.92 min and evaluation 0.13 min.
+**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 2/65 trained · 2 evaluated · 0 failed.** Recorded training 1.69 min and evaluation 0.23 min.
 
-Sampled GPU board energy was 0.4706 kWh across 166 measured stages out of 166. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.4710 kWh across 168 measured stages out of 168. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 ### Results across three training seeds
 
@@ -121,8 +121,8 @@ Mean difference [95% interval] **-0.074022 [-0.078560, -0.069475]**.
 
 |Stage|Runs|Minutes|Mean GPU %|Tensor peak GiB|Device peak GiB|Mean CPU %|Process RAM peak GiB|
 |---|---:|---:|---:|---:|---:|---:|---:|
-|train|83|593.95|4.0–42.0|0.041–1.043|1.967–4.080|8.0–40.3|1.667–2.217|
-|eval|83|38.37|0.4–49.1|0.068–0.375|1.876–2.930|7.2–34.7|1.451–2.713|
+|train|84|594.72|4.0–42.0|0.041–1.043|1.967–4.080|8.0–40.3|1.667–2.217|
+|eval|84|38.48|0.4–49.1|0.066–0.375|1.876–2.930|7.2–34.7|1.442–2.713|
 
 Ranges span completed runs. GPU activity and device memory include other workloads. CPU is system-wide. Tensor peaks include allocations tracked by PyTorch. Recorded seconds omit environment startup, publication, review and discarded work. For an interrupted stage, the hardware measurements can cover only the latest process.
 
@@ -284,4 +284,4 @@ No mandatory runs remaining
 |143|HyperLLM prompt dense LR 0.002|0|planned|—|—|—|—|—|—|—|—|
 |144|HyperHyperLLM prompt dense LR 0.004|0|planned|—|—|—|—|—|—|—|—|
 |145|HyperLLM prompt dense LR 0.004|0|planned|—|—|—|—|—|—|—|—|
-|146|Direct Transformer · repeat of 02|0|planned|—|—|—|—|—|—|—|—|
+|146|Direct Transformer · repeat of 02|0|evaluated|2.926|18.646|0.363|0.77|8.00|0.15|17.78|1.75|

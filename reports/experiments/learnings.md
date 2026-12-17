@@ -85,3 +85,4 @@
 - [81 · HHN ← 15,16,17 code roll +2](81/experiment.md) — Regression objective from first logged 1.551955 to 0.004667. Weight error alone cannot establish functional preservation.
 - [L01 · HyperHyperLLM prompt large](L01/experiment.md) — Small development panel NLL from 7.505 to 2.499. Inspect held-out comparisons before interpreting this trajectory.
 - [82 · HyperHyperLLM prompt LR 0.002 · repeat of 14](82/experiment.md) — Small development panel NLL from 7.420 to 2.742. Inspect held-out comparisons before interpreting this trajectory.
+- [146 · Direct Transformer · repeat of 02](146/experiment.md) — Small development panel NLL from 7.496 to 2.933. Inspect held-out comparisons before interpreting this trajectory.

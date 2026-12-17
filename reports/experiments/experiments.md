@@ -8,7 +8,7 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 
 **82/82 trained · 82 models evaluated · 199/199 scheduled evaluations completed.** We also evaluated one additional model at a larger scale. Recorded training 593.03 min and evaluation 38.25 min. All runs used local hardware with no GPU rental fees.
 
-**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 1/65 trained · 1 evaluated · 0 failed.** Recorded training 0.92 min and evaluation 0.13 min.
+**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 2/65 trained · 2 evaluated · 0 failed.** Recorded training 1.69 min and evaluation 0.23 min.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -160,7 +160,7 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 |143|HyperLLM prompt dense LR 0.002|0|planned|—|—|—|—|—|—|—|—|
 |144|HyperHyperLLM prompt dense LR 0.004|0|planned|—|—|—|—|—|—|—|—|
 |145|HyperLLM prompt dense LR 0.004|0|planned|—|—|—|—|—|—|—|—|
-|146|Direct Transformer · repeat of 02|0|planned|—|—|—|—|—|—|—|—|
+|146|Direct Transformer · repeat of 02|0|evaluated|2.926|18.646|0.363|0.77|8.00|0.15|17.78|1.75|
 
 - [01 · HyperHyperLLM prompt](01/experiment.md) — Small development panel NLL from 7.420 to 3.071. Inspect held-out comparisons before interpreting this trajectory.
 - [02 · Direct Transformer](02/experiment.md) — Small development panel NLL from 7.496 to 2.933. Inspect held-out comparisons before interpreting this trajectory.
@@ -245,3 +245,4 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 - [81 · HHN ← 15,16,17 code roll +2](81/experiment.md) — Regression objective from first logged 1.551955 to 0.004667. Weight error alone cannot establish functional preservation.
 - [L01 · HyperHyperLLM prompt large](L01/experiment.md) — Small development panel NLL from 7.505 to 2.499. Inspect held-out comparisons before interpreting this trajectory.
 - [82 · HyperHyperLLM prompt LR 0.002 · repeat of 14](82/experiment.md) — Small development panel NLL from 7.420 to 2.742. Inspect held-out comparisons before interpreting this trajectory.
+- [146 · Direct Transformer · repeat of 02](146/experiment.md) — Small development panel NLL from 7.496 to 2.933. Inspect held-out comparisons before interpreting this trajectory.

@@ -1,0 +1,80 @@
+{
+  "id": "146",
+  "nll": 2.925634124300908,
+  "ppl": 18.646046212796033,
+  "accuracy": 0.3632268715732833,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "73cc9d274ab6b5df86ca302815b8875db564744ebb5ff20e24ecf1d3680c51e9",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E02.0.npz": "0d986908c9df7a79925a636f876f4288f09d0adfe470649166c76ddda0c762e1"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom said, \"I'm going to play with you. I want to play with her mom and play with her. It was a big, but it was too.\n\nSuddenly, Lily's mom came to the park. She was so excited to see the pet and she was very happy. She was so excited to see the patch and she was very happy. She was so happy to the patch and she was very happy.\n\nA",
+      "eos": false,
+      "repeated_trigram_fraction": 0.26595744680851063,
+      "train_8gram_fraction": 0.14606741573033707,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, he saw a big, and saw a big tree. He was very happy.\n\nTimmy was very sad. He was very happy. He was so excited to play with his friends. He was so excited to play with his friends.\n\nTimmy was very sad. He was so excited to play with his friends. He was so excited to play with his friends. He was so happy. He was so happy. He was so happy.",
+      "eos": false,
+      "repeated_trigram_fraction": 0.6063829787234043,
+      "train_8gram_fraction": 0.2808988764044944,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "iver of her. One day, she saw a big, she saw a big path. She was so excited to the park and she was very happy.\n\nThe little girl was so excited to the little girl. She was so excited to the little girl and she was very happy. She was so excited to the little girl and she was very happy. She was so excited to the little girl and she was very happy.\n\nThe little girl was so",
+      "eos": false,
+      "repeated_trigram_fraction": 0.5425531914893618,
+      "train_8gram_fraction": 0.24719101123595505,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_3": {
+      "mean": 0.0004282744775991887,
+      "std": 0.13410578668117523
+    }
+  },
+  "endpoints": {
+    "E02.0": {
+      "nll": 2.925634124300908,
+      "accuracy": 0.3632268715732833,
+      "ppl": 18.646046212796033,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E02.0.npz",
+      "seconds": 0.5620000000053551
+    }
+  },
+  "seconds": 6.375,
+  "hardware": {
+    "cpu_pct": 9.125,
+    "ram_gib": 1.4417,
+    "vram_gib": 0.0658,
+    "reserved_gib": 0.0918,
+    "gpu_pct": 2.25,
+    "device_gib": 2.27227,
+    "temp_c": 49,
+    "clock_mhz": 1380.0,
+    "watts": 8.93825,
+    "board_kwh": 1.8124601388886692e-05
+  },
+  "finished": "2026-12-17T16:34:29+00:00"
+}
