@@ -13,6 +13,7 @@ wheels/
 !.env.example
 logs/
 .private/
+tmp/
 *.pt
 *.bin
 *.safetensors
