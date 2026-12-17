@@ -1,4 +1,6 @@
 # HyperHyperLLM | Preregistration
+
+**Amendment log** — [17 December 2026 · Shared initialization](amendment-initialization.md) adds a post hoc investigation after 18. Its outcomes are separate from the [original frozen protocol](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/907f5a62c21365c9cd0da014bf3838206b5c9eb4/reports/preregistration.md).
 Libor “Burny” Burian · Hypercurious Lab · 17 December 2026
 
 This document and [the run ledger](runs.md) are frozen before executing any models. Amend through a dated, linked addendum, retaining failures and the original analysis. Public results are cumulative. No decision on architecture, optimizer, budget, split, or stopping may depend on comparative test results.

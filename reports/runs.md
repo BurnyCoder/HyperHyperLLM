@@ -1,5 +1,7 @@
 # Experiment ledger
 
+**17 December 2026 amendment** — Insert [74–81](amendment-initialization.md) between 18 and 19 to investigate a shared-initialization confound observed in 15–18. The amended schedule contains 81 mandatory training runs and 199 evaluations, plus the optional scale run. The new table gives the additional costs. The original order and estimates below are preserved for reference. [Current progress](progress.md) covers the amended order.
+
 Each ID is permanent. Read the queue in [the machine-readable design](../design.json) from left to right. L is one optional larger run, priority L01, L02, L03. All entries pending at registration. Estimates are unmeasured, assume serial local GPU execution and no charges for rented compute. Actuals appear in [progress](progress.md). CPU is the fraction of all logical cores, GPU activity is device-wide, memory additional. All runs use [these training budgets, splits, definitions and stopping rules](preregistration.md). The design contains original estimates for later comparison.
 
 ## Training order
