@@ -17,6 +17,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
+from .reporting import swap_range
+
 BASE = "https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation"
 REPO = BASE + "/blob/main/"
 SITE = "https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/"
@@ -173,6 +175,28 @@ def _finding(p):
             f"(Δ = {a-b:+.4f} nats/token). This single pair is preliminary.")
 
 
+def _context(p):
+    """How much the generated decoder depended on its prompt, from the swap interventions."""
+    prompt, token = swap_range(p.interventions, "E11"), swap_range(p.interventions, "E18")
+    if not prompt:
+        return ""
+    text = (f"Swapping prompts between stories changed loss by at most {prompt['high']:+.4f} nats "
+            "per token, so prompt-conditioned decoders were nearly static")
+    if token:
+        text += f"; per-token swaps raised it by {token['low']:+.2f} to {token['high']:+.2f}"
+    return text + ". "
+
+
+def _seed_sentence(tests):
+    """Seed-level paired t-intervals include training variation; the story bootstrap does not."""
+    rows = [(label, tests[name].get("seed_interval")) for name, label in
+            (("Prompt", "one generator"), ("Prompt vs direct", "direct"), ("Prompt vs matched", "matched"))]
+    if not all(seed for _, seed in rows):
+        return "Only three training seeds were tested."
+    parts = ", ".join(f"{label} [{seed['low']:+.3f}, {seed['high']:+.3f}]" for label, seed in rows)
+    return f"Seed-level paired t-intervals (three seeds, df = 2) are {parts}."
+
+
 def _intro(p):
     p.header("Research question")
     p.label(48, 87, "HyperHyperLLM", 31, "Bold")
@@ -182,8 +206,8 @@ def _intro(p):
     p.body(198, _headline(p) + " We compared held-out TinyStories loss at the registered "
            "learning rate [1, 2]. The first network reads a prompt and writes every weight of a "
            "second network, which writes every weight of a Transformer. " + _finding(p)
-           + " The interval conditions on these fits. Compute and trainable parameter counts differ. "
-           + _staged(p), size=9.8)
+           + " Story intervals hold these fits fixed. Compute and trainable parameter counts differ. "
+           + _context(p) + _staged(p), size=9.8)
     _chain(p, 316)
     p.body(437, "Figure 1. The two weight vectors are differentiable outputs. The decoder also "
            "receives the visible text. Each forward pass in training rebuilds both vectors.",
@@ -192,7 +216,7 @@ def _intro(p):
     p.body(516, "An ordinary decoder learns a single set of weights. A hypernetwork can generate "
            "weights as a function of its input [3]. Nesting generators has precedents in "
            "hyperhypernetworks [4, 17] and recursive classifier generation [5]. Schmidhuber’s "
-           "fast weights [16] inspired hierarchical updates for language models [6]. Here we test "
+           "fast weights [16] led to preliminary hierarchical fast-weight language models [6]. Here we test "
            "two complete generations, "
            "including the word representations and final projection, under matched decoder size "
            "and story exposure. We make no priority claim for the broader idea.")
@@ -387,19 +411,19 @@ def _main_results(p):
         p.label(564, y, f'[{row["low"]:+.5f}, {row["high"]:+.5f}]', 9.3, right=True)
     p.body(497, "Positive differences favor the comparator. All entries use nats per target token. "
            "The paired bootstrap resamples held-out stories together across fits. The intervals "
-           "describe story sampling for these checkpoints. Only three training seeds were tested.")
-    p.heading(560, "Does this ranking survive a change in learning rate?")
+           "describe story sampling for these checkpoints. " + _seed_sentence(tests))
+    p.heading(574, "Does this ranking survive a change in learning rate?")
     a = _score(p, "14").get("nll")
     if a is not None and all(a < _score(p, rid)["nll"] for rid in ("02", "03", "04")):
         bigram = _score(p, "02").get("endpoints", {}).get("E01.0", {}).get("nll")
         control = (f' The default prompt model beat the bigram control (NLL {bigram:.4f}, Appendix D).'
                    if bigram is not None and bigram > _score(p, "01")["nll"] else "")
-        p.body(584, f'At seed 0, doubling the peak rate from {p.runs["01"]["lr"]} to '
+        p.body(598, f'At seed 0, doubling the peak rate from {p.runs["01"]["lr"]} to '
                f'{p.runs["14"]["lr"]} lowered two-generator NLL to {a:.4f} (run 14), below the '
                "three default neural baselines. Only the two-generator model received this sweep. "
                "The ranking at equal tuning budgets remains unknown." + control)
     else:
-        p.body(584, "Compare runs 01, 13 and 14 at seed zero. A balanced sweep would also tune "
+        p.body(598, "Compare runs 01, 13 and 14 at seed zero. A balanced sweep would also tune "
                "the direct and single-generator models, selecting settings on development data.")
     p.source(665, "Learning-rate sensitivity   /   All settings and seed-zero contrasts  ↗", REPO+"reports/reviews/10-sensitivity.md")
     p.source(689, "Interactive study   /   Inspect the runs and story continuations  ↗", SITE)
@@ -677,40 +701,46 @@ def _assignment_results(p):
 
 
 def _discussion(p):
+    """Each block starts below the previous one so longer data-derived text cannot overlap."""
     p.header("Discussion and references")
     p.heading(76, "5    Discussion, limitations and conclusion")
     if p.preservation.get("verdict") == "contradicted" and all(
             r["seeds"] == [0, 1, 2] and r["minimum"] > 0 for r in p.comparisons) and len(p.comparisons) == 7:
-        p.body(98, _headline(p) + " This holds for prompt conditioning at the registered rate. "
-               "One generator also won every alternative depth comparison. Per-token swaps hurt "
-               "more than prompt swaps (Appendix C). Dense models had lower losses and far more "
-               "parameters. Different compute, parameter counts and sensitivity to learning rate "
-               "prevent attributing the gaps to depth alone.", size=9.6)
+        y = p.body(98, _headline(p) + " This holds at the registered rate, which every arm shared "
+                   "without per-arm tuning [20, 21]. One generator also won every alternative depth "
+                   "comparison. Prompt swaps barely changed loss, unlike per-token swaps (Appendix C). "
+                   "Dense decoders have the direct model’s size; under Adam the one-generator dense output "
+                   "projection alone can move each decoder weight up to eight times further per step [19]. "
+                   "Weight decay acts on different "
+                   "raw parameters in each arm, and the sensitivity runs reused the test set. These "
+                   "confounds prevent attributing the gaps to depth alone.", size=9.6)
     else:
-        p.body(98, _finding(p) + " Decoder size and examples are matched, but optimized "
-               "parameter counts and computation differ. A prompt swap tests dependence on the "
-               "conditioning path. A change in loss alone cannot establish what it encodes.")
+        y = p.body(98, _finding(p) + " Decoder size and examples are matched, but optimized "
+                   "parameter counts and computation differ. A prompt swap tests dependence on the "
+                   "conditioning path. A change in loss alone cannot establish what it encodes.")
     if p.initialization:
-        p.body(183, _staged(p) + " Shared draws for source A confound identity with initialization "
-               "(Appendix E). All targets were known. Short stories and few seeds limit "
-               "generalization. See [2] for planned extensions.", size=9.6)
-        p.source(250, "Audit    /    Seed variation, intervention checks and reconstruction  ↗",
-                 REPO+"reports/reviews/11-final.md")
+        y = p.body(y + 6, _staged(p) + " Shared draws for source A confound identity with initialization "
+                   "(Appendix E). All targets were known. Short stories and few seeds limit "
+                   "generalization. See [2] for planned extensions.", size=9.6)
+        p.source(y + 8, "Audit    /    Independent audit of methods, statistics and claims  ↗",
+                 REPO+"reports/reviews/13-independent-audit.md")
+        y += 24
     else:
-        p.body(181, "Short synthetic stories and three seeds limit generalization. The staged model "
-               "can memorize known identities and may require more storage than its targets. "
-               "Follow-up studies should test all-Transformer chains, larger corpora, deeper "
-               "hierarchies, other modalities and pretrained open-weight and frontier baselines. "
-               "Report these additional comparisons separately from matched training [2].")
-    p.heading(278, "References and reproducibility")
+        y = p.body(y + 6, "Short synthetic stories and three seeds limit generalization. The staged model "
+                   "can memorize known identities and may require more storage than its targets. "
+                   "Follow-up studies should test all-Transformer chains, larger corpora, deeper "
+                   "hierarchies, other modalities and pretrained open-weight and frontier baselines. "
+                   "Report these additional comparisons separately from matched training [2].")
+    y += 22
+    p.heading(y, "References and reproducibility")
     refs = [
         ("Preregistered hypotheses, exclusion rules and statistical plan", REPO+"reports/preregistration.md"),
         ("Architecture, dataset, run contracts and future research", REPO+"reports/plan.md"),
         ("Ha et al. HyperNetworks", "1609.09106"),
-        ("Lutati and Wolf. HyperHyperNetworks", "https://proceedings.mlr.press/v139/lutati21a.html"),
+        ("Lutati and Wolf. HyperHyperNetworks for the Design of Antenna Arrays. ICML (2021)", "https://proceedings.mlr.press/v139/lutati21a.html"),
         ("Zhou. Universal Hypernetworks for Arbitrary Models", "2604.02215"),
         ("Irie et al. Going Beyond Linear Transformers with Recurrent Fast Weight Programmers", "2106.06295"),
-        ("Schürholt et al. Hyper-Representations as Generative Models", "2209.14733"),
+        ("Schürholt et al. Hyper-Representations as Generative Models: Sampling Unseen Neural Network Weights", "2209.14733"),
         ("Knyazev et al. Theta: A Foundation Model of Neural Networks", "2612.25075"),
         ("Weight Space Labs. Theta project and reconstruction examples", "https://weightspacelabs.ai/theta/"),
         ("Ainsworth et al. Git Re-Basin", "2209.04836"),
@@ -722,18 +752,24 @@ def _discussion(p):
         ("Schmidhuber. Learning to Control Fast-Weight Memories. Neural Computation (1992)", "https://people.idsia.ch/~juergen/fastweights/"),
         ("Liao, Liu and Tegmark. Generating Interpretable Networks using Hypernetworks", "2312.03051"),
         ("von Oswald et al. Continual Learning with Hypernetworks", "1906.00695"),
+        ("Kingma and Ba. Adam: A Method for Stochastic Optimization", "1412.6980"),
+        ("Melis et al. On the State of the Art of Evaluation in Neural Language Models", "1707.05589"),
+        ("Lones. How to Avoid Machine Learning Pitfalls: A Guide for Academic Researchers", "2108.02497"),
     ]
     for i, (title, url) in enumerate(refs, 1):
         if not url.startswith("https"):
             title += "   ·   arXiv " + url
             url = "https://arxiv.org/abs/" + url
-        p.source(286+17*i, f"[{i:02d}]   {title}  ↗", url)
-    p.body(615, "Each reference links to its source. Use uv sync --frozen to restore dependencies "
-           "and uv run hyperhyperllm report to rebuild the tables and graphics from archived "
-           "results. Full implementation and evaluation settings accompany the code.", size=9.4)
-    p.heading(676, "AI statement")
-    p.body(698, "Codex wrote this codebase and paper. Human cleanup and rewriting are in progress. "
-           "A human provided the exact specification that Codex executed.", size=9.5)
+        p.source(y+8+14.5*i, f"[{i:02d}]   {title}  ↗", url)
+    y = p.body(y+8+14.5*len(refs)+16, "Use uv sync --frozen to restore dependencies and uv run "
+               "hyperhyperllm report to rebuild every table and graphic from archived results.", size=9.4)
+    p.heading(y + 16, "AI statement")
+    y = p.body(y + 38, "Codex wrote the original codebase and paper. Claude Code (Anthropic) performed the "
+           "independent audit and the learning-rate tuning amendment and revised this codebase and "
+           "paper. Human cleanup and rewriting are in progress. A human provided the exact "
+           "specifications that both executed.", size=9.5)
+    if y > 742:
+        raise ValueError("Discussion page overflows its footer")
     p.showPage()
 
 

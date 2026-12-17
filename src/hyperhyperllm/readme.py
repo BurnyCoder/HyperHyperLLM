@@ -4,14 +4,15 @@ import math
 import re
 
 from . import crossover
-from .reporting import baseline_summary, headline, main_table, seed_table
+from .reporting import baseline_summary, headline, main_table, seed_table, swap_range
 from .study import ROOT
 
 SITE = "https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/"
 
 
-def opening(result, rows, preservation):
+def opening(result, rows, preservation, interventions=None):
     """Lead with the registered test, keeping the bigram and separate fits in scope."""
+    interventions = interventions or {}
     if not result:
         return "The full comparison with one generator and both direct models is pending."
     pair = result["primary"]
@@ -35,6 +36,15 @@ def opening(result, rows, preservation):
         f"{pair['high']:+.4f}). Geometric mean perplexity was **{change}**. The interval describes "
         "variation across test stories for these fitted models. [Paired analysis](results/analysis.json)",
     ]
+    arms = {a["key"]: a for a in result["arms"]}
+    start = [rows[d]["eval"]["nll"] - rows[m]["eval"]["nll"]
+             for d, m in zip(arms["direct"]["ids"], arms["matched"]["ids"], strict=True)]
+    if all(v > 0 for v in start):
+        lines.append("**Starting values alone moved loss by a similar amount.** The two direct models differ "
+                     "only in their starting weights, which have the same per-tensor scale. Starting from "
+                     f"HyperHyperLLM’s initial decoder lowered loss on all three seeds, by {min(start):.4f} to "
+                     f"{max(start):.4f} nats per token. Effects of the main comparison’s size can therefore "
+                     "arise from initialization alone. [Independent audit](reports/reviews/13-independent-audit.md)")
     if result.get("reversal"):
         lines.append("**Did tuning change the ranking?** " + result["reversal"] +
                      " [Learning-rate comparison](reports/reviews/10-sensitivity.md) · [Run 14](results/14/eval.json)")
@@ -44,19 +54,32 @@ def opening(result, rows, preservation):
                      f"(results/02/eval.json), which uses only the previous token "
                      f"({rows['01']['eval']['accuracy']:.2%} versus {bigram['accuracy']:.2%} accuracy). "
                      "The generated stories still repeated phrases.")
-    if all("E18.0" in rows.get(i, {}).get("eval", {}).get("endpoints", {}) for i in ("60", "62", "64")):
-        lines.append("**Did the generated weights use context?** When the generators rebuilt weights for "
-                     "every token, [swapping their input between stories](reports/progress.md#token-conditioning-swaps) "
-                     "increased loss on every tested story pair. The decoder still saw the original text.")
+    token, prompt = swap_range(interventions, "E18"), swap_range(interventions, "E11")
+    if token and prompt:
+        dense = swap_range(interventions, "E23")
+        lines.append(
+            "**Did the generated weights use context?** Only weakly, unless the generators rebuilt weights at "
+            f"every token. There, [swapping their input between stories](results/analysis.json) raised loss by "
+            f"{token['low']:+.2f} to {token['high']:+.2f} nats per token, on {_share(token)} story pairs. "
+            "Swapping the opening given to the "
+            f"prompt-conditioned two-generator models changed loss by only {prompt['low']:+.4f} to "
+            f"{prompt['high']:+.4f} nats per token, raising it on {min(prompt['raised'])/prompt['units']:.0%}–"
+            f"{max(prompt['raised'])/prompt['units']:.0%} of pairs"
+            + (f" (dense generators: at most {dense['high']:+.4f})" if dense else "") +
+            ". So the prompt-conditioned decoders were nearly the same for every story, and the main "
+            "comparison is between differently parameterized, almost static decoders. "
+            "The decoder still saw the original text in every swap.")
     if preservation.get("verdict") == "contradicted":
         lines.append("**Could we rebuild trained models instead?** After two rounds of [weight reconstruction]"
                      "(#what-survives-reconstruction), the models failed the prespecified test for preserving "
-                     "prediction quality. Shared starting values helped explain some unusually close first-round fits.")
+                     "prediction quality. In a post hoc follow-up, shared starting values explained most of the "
+                     "unusually close first-round fits.")
     return "\n\n".join(lines)
 
 
-def overview(rows, comparisons, assignments, preservation, *, show_primary=True):
+def overview(rows, comparisons, assignments, preservation, interventions=None, *, show_primary=True):
     """Distinguish the fixed seed-zero illustration from the primary multi-seed test."""
+    interventions = interventions or {}
     pair = next((p for p in comparisons if p["name"] == "Prompt"), None)
     if not pair:
         return "The paired prompt comparison is pending. The study tracks both prediction quality and training cost."
@@ -92,7 +115,7 @@ def overview(rows, comparisons, assignments, preservation, *, show_primary=True)
                      f"one-generator model reached {rows['69']['eval']['accuracy']:.2%}. "
                      f"The two-generator model trained {ratio:.1f} times as many parameters as the larger "
                      f"chunked model, which reached {large['eval']['accuracy']:.2%}. "
-                     "The [comparison](reports/reviews/09-dense-and-scaling.md) explains why capacity matters here.")
+                     + _dense_caveat(rows, interventions))
     if preservation and assignments.get("inner") and assignments.get("outer"):
         verdict = "failed" if preservation["verdict"]=="contradicted" else preservation["verdict"]
         lines.append(f"**Starting weights mattered.** The [separate reconstruction experiment](reports/reviews/04-reconstruction.md) "
@@ -100,6 +123,34 @@ def overview(rows, comparisons, assignments, preservation, *, show_primary=True)
                      "each individual generator did best when it started with the same random numbers as its target. "
                      "Moving the outer generator’s first block of starting values helped two targets and hurt the third.")
     return "\n\n".join(lines) or "The initial comparison is available in the paired results below."
+
+
+def _share(swap):
+    """How many swap pairs got worse in each fit, without repeating identical counts."""
+    low, high, units = min(swap["raised"]), max(swap["raised"]), swap["units"]
+    if low == high == units:
+        return f"all {units:,}"
+    return f"{low:,}–{high:,} of {units:,}" if low != high else f"{low:,} of {units:,}"
+
+
+def _dense_caveat(rows, interventions):
+    """Keep the parameter count separate from the size of the decoder that makes predictions."""
+    swap = swap_range(interventions, "E23")
+    # The direct model optimizes exactly the decoder, so its count is the decoder size.
+    decoder = rows["02"]["train"]["params"]
+    ratio = rows["68"]["train"]["params"] / decoder
+    text = (f"The dense generators trained {ratio:.0f} times as many parameters as the direct model, "
+            f"but they still emitted a {decoder:,}-weight decoder of the same shape. ")
+    if swap:
+        text += (f"Swapping their prompts changed loss by at most {swap['high']:+.4f} nats per token, "
+                 "so the extra parameters did not produce a prompt-dependent decoder. ")
+    return text + ("Larger capacity therefore does not explain the gain by itself. One untested explanation "
+                   "is optimization: with Adam, the output projection alone can move a weight emitted by the "
+                   "one-generator dense model up to eight times further per step than a directly trained "
+                   "weight at the same learning rate, before counting updates to the prompt encoder. The "
+                   "[learning-rate amendment](reports/amendment-tuning.md) tests this by tuning every arm. "
+                   "[Dense comparison](reports/reviews/09-dense-and-scaling.md) · "
+                   "[Independent audit](reports/reviews/13-independent-audit.md)")
 
 
 def scorecard(rows):
@@ -191,8 +242,9 @@ def stage_results(rows, preservation):
     return "\n".join(table)
 
 
-def render(rows,comparisons,assignments,preservation,plots,progress,contrast,resources):
+def render(rows,comparisons,assignments,preservation,plots,progress,contrast,resources,interventions=None):
     """One template owns the layout. Replace named slots once so model text stays literal."""
+    interventions = interventions or {}
     template=(ROOT/"templates/README.md.in").read_text(encoding="utf-8")
     media = ""
     if assignments.get("outer") and (ROOT/"docs/evidence.gif").exists():
@@ -211,8 +263,8 @@ def render(rows,comparisons,assignments,preservation,plots,progress,contrast,res
                  "[Audit script](scripts/audit_assignment.py)\n")
     figures="\n\n".join(f"![{p['title']}](docs/{p['url']})" for p in plots)
     result = baseline_summary(rows, comparisons)
-    slots=dict(opening=opening(result, rows, preservation),
-               overview=overview(rows,comparisons,assignments,preservation,show_primary=not result), motion=media,
+    slots=dict(opening=opening(result, rows, preservation, interventions),
+               overview=overview(rows,comparisons,assignments,preservation,interventions,show_primary=not result), motion=media,
                progress=progress.strip(), seeds=seed_table(rows, comparisons, include_main=not result).strip(), scorecard=scorecard(rows),
                contrast=(headline(comparisons)+contrast).strip(),
                examples=examples(rows), preservation=stage_results(rows,preservation),
