@@ -6,6 +6,25 @@ We compare this with training the same small decoder directly and with generatin
 
 [Research plan and to-do list](reports/plan.md) · [Preregistration](reports/preregistration.md) · [Run matrix](reports/runs.md) · [Progress](reports/progress.md) · [Literature](reports/literature-review.md) · [Methods](reports/standardized-methods-review.md) · [Prior art](reports/state-of-the-art-review.md) · [Collection](https://huggingface.co/collections/BurnyCoder/hyperhyperllm-6b2335577d950870b34590e2)
 
+[Interactive explorer](https://burnycoder.github.io/HyperHyperLLM/) · [Paper](reports/paper.pdf) · [Install, train and reproduce](docs/guide.md) · [Released checkpoints](https://huggingface.co/BurnyCoder/HyperHyperLLM) · [Current comparisons](#live-study-record)
+
+![A prompt generates a hypernetwork that generates the full Transformer](docs/architecture.svg)
+
+## Getting started
+
+Use Python 3.12 and [uv](https://docs.astral.sh/uv/). Run from the repository root. See the [guide](docs/guide.md) for all variants and the data license.
+
+```powershell
+uv sync --frozen
+Copy-Item .env.example .env
+uv run pytest -q
+uv run hyperhyperllm prepare
+uv run hyperhyperllm train --mode prompt
+uv run hyperhyperllm evaluate --run 01
+uv run hyperhyperllm generate --prompt "Once upon a time"
+uv run hyperhyperllm report
+```
+
 ## How the study works
 
 A GRU reads the visible prompt. A nonlinear generator emits a full hypernetwork in parallel chunks. The generated hypernetwork emits a causal Transformer. Its continuation loss flows through both generation steps. We compare prompt, static, regenerated-per-token and single-vector dense generation. The staged variant instead fits known checkpoints by normalized squared error. The central claim concerns a paired loss difference across matched story windows. The [statistical protocol](reports/preregistration.md) separates training variability from uncertainty across stories.
@@ -31,3 +50,39 @@ See [all individual plans and resource estimates](reports/runs.md). No paid GPU 
 - [ ] Generalize to n full weight generators.
 - [ ] Investigate other modalities.
 - [ ] Compare open-weight and frontier LLMs separately from matched training.
+
+<!-- live-report -->
+## Live study record
+
+**0/73 trained · 0 models evaluated · 0/187 scheduled evaluations completed.** 73 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 0.00 min and evaluation 0.00 min. Remaining training forecast 442–2382 min (7.37–39.70 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+
+Waiting for matched held-out scores.
+
+Negative differences favor the first model. Intervals describe variation across stories conditional on the trained checkpoints. Single-seed results are preliminary. Accuracy is a fraction. GPU and CPU are sampled means. Memory is the measured peak, with VRAM from the PyTorch allocator.
+
+|Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|01|HyperHyperLLM prompt|0|planned|—|—|—|—|—|—|—|—|
+|02|Direct Transformer|0|planned|—|—|—|—|—|—|—|—|
+|03|Direct · matched|0|planned|—|—|—|—|—|—|—|—|
+|04|HyperLLM prompt|0|planned|—|—|—|—|—|—|—|—|
+|15|HN ← 02|0|planned|—|—|—|—|—|—|—|—|
+|18|HHN ← 15,16,17|0|planned|—|—|—|—|—|—|—|—|
+|52|HyperHyperLLM static|0|planned|—|—|—|—|—|—|—|—|
+|53|HyperLLM static|0|planned|—|—|—|—|—|—|—|—|
+|60|HyperHyperLLM token|0|planned|—|—|—|—|—|—|—|—|
+|61|HyperLLM token|0|planned|—|—|—|—|—|—|—|—|
+|68|HyperHyperLLM prompt dense|0|planned|—|—|—|—|—|—|—|—|
+|69|HyperLLM prompt dense|0|planned|—|—|—|—|—|—|—|—|
+
+[All runs](reports/progress.md) · [Experiment notes](reports/experiments/experiments.md) · [Held-out analysis](results/analysis.json)
+
+
+
+
+
+## Visual guide
+
+![Study overview](docs/social.png)
+
+![Research poster](docs/poster.png)

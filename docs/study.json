@@ -1,0 +1,1112 @@
+{
+  "updated": "2026-12-17T01:18:09+00:00",
+  "runs": [
+    {
+      "id": "01",
+      "mode": "prompt",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "P",
+      "name": "HyperHyperLLM prompt",
+      "status": "planned"
+    },
+    {
+      "id": "02",
+      "mode": "direct",
+      "levels": 0,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "D",
+      "name": "Direct Transformer",
+      "status": "planned"
+    },
+    {
+      "id": "03",
+      "mode": "direct",
+      "levels": 0,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "D",
+      "matched": true,
+      "name": "Direct · matched",
+      "status": "planned"
+    },
+    {
+      "id": "04",
+      "mode": "prompt",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "H",
+      "name": "HyperLLM prompt",
+      "status": "planned"
+    },
+    {
+      "id": "05",
+      "mode": "prompt",
+      "levels": 2,
+      "seed": 1,
+      "lr": 0.001,
+      "profile": "P",
+      "name": "HyperHyperLLM prompt",
+      "status": "planned"
+    },
+    {
+      "id": "06",
+      "mode": "direct",
+      "levels": 0,
+      "seed": 1,
+      "lr": 0.001,
+      "profile": "D",
+      "name": "Direct Transformer",
+      "status": "planned"
+    },
+    {
+      "id": "07",
+      "mode": "direct",
+      "levels": 0,
+      "seed": 1,
+      "lr": 0.001,
+      "profile": "D",
+      "matched": true,
+      "name": "Direct · matched",
+      "status": "planned"
+    },
+    {
+      "id": "08",
+      "mode": "prompt",
+      "levels": 1,
+      "seed": 1,
+      "lr": 0.001,
+      "profile": "H",
+      "name": "HyperLLM prompt",
+      "status": "planned"
+    },
+    {
+      "id": "09",
+      "mode": "prompt",
+      "levels": 2,
+      "seed": 2,
+      "lr": 0.001,
+      "profile": "P",
+      "name": "HyperHyperLLM prompt",
+      "status": "planned"
+    },
+    {
+      "id": "10",
+      "mode": "direct",
+      "levels": 0,
+      "seed": 2,
+      "lr": 0.001,
+      "profile": "D",
+      "name": "Direct Transformer",
+      "status": "planned"
+    },
+    {
+      "id": "11",
+      "mode": "direct",
+      "levels": 0,
+      "seed": 2,
+      "lr": 0.001,
+      "profile": "D",
+      "matched": true,
+      "name": "Direct · matched",
+      "status": "planned"
+    },
+    {
+      "id": "12",
+      "mode": "prompt",
+      "levels": 1,
+      "seed": 2,
+      "lr": 0.001,
+      "profile": "H",
+      "name": "HyperLLM prompt",
+      "status": "planned"
+    },
+    {
+      "id": "13",
+      "mode": "prompt",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.0005,
+      "profile": "P",
+      "name": "HyperHyperLLM prompt LR 0.0005",
+      "status": "planned"
+    },
+    {
+      "id": "14",
+      "mode": "prompt",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.002,
+      "profile": "P",
+      "name": "HyperHyperLLM prompt LR 0.002",
+      "status": "planned"
+    },
+    {
+      "id": "15",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "02"
+      ],
+      "name": "HN ← 02",
+      "status": "planned"
+    },
+    {
+      "id": "16",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "06"
+      ],
+      "name": "HN ← 06",
+      "status": "planned"
+    },
+    {
+      "id": "17",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "10"
+      ],
+      "name": "HN ← 10",
+      "status": "planned"
+    },
+    {
+      "id": "18",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "15",
+        "16",
+        "17"
+      ],
+      "name": "HHN ← 15,16,17",
+      "status": "planned"
+    },
+    {
+      "id": "19",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "02"
+      ],
+      "loss": "mse",
+      "name": "HN ← 02 mse",
+      "status": "planned"
+    },
+    {
+      "id": "20",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "06"
+      ],
+      "loss": "mse",
+      "name": "HN ← 06 mse",
+      "status": "planned"
+    },
+    {
+      "id": "21",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "10"
+      ],
+      "loss": "mse",
+      "name": "HN ← 10 mse",
+      "status": "planned"
+    },
+    {
+      "id": "22",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "19",
+        "20",
+        "21"
+      ],
+      "name": "HHN ← 19,20,21",
+      "status": "planned"
+    },
+    {
+      "id": "23",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "15",
+        "16",
+        "17"
+      ],
+      "loss": "mse",
+      "name": "HHN ← 15,16,17 mse",
+      "status": "planned"
+    },
+    {
+      "id": "24",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "02"
+      ],
+      "loss": "cosine",
+      "name": "HN ← 02 cosine",
+      "status": "planned"
+    },
+    {
+      "id": "25",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "06"
+      ],
+      "loss": "cosine",
+      "name": "HN ← 06 cosine",
+      "status": "planned"
+    },
+    {
+      "id": "26",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "10"
+      ],
+      "loss": "cosine",
+      "name": "HN ← 10 cosine",
+      "status": "planned"
+    },
+    {
+      "id": "27",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "24",
+        "25",
+        "26"
+      ],
+      "name": "HHN ← 24,25,26",
+      "status": "planned"
+    },
+    {
+      "id": "28",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "15",
+        "16",
+        "17"
+      ],
+      "loss": "cosine",
+      "name": "HHN ← 15,16,17 cosine",
+      "status": "planned"
+    },
+    {
+      "id": "29",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "02"
+      ],
+      "hidden": 128,
+      "name": "HN ← 02 width 128",
+      "status": "planned"
+    },
+    {
+      "id": "30",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "06"
+      ],
+      "hidden": 128,
+      "name": "HN ← 06 width 128",
+      "status": "planned"
+    },
+    {
+      "id": "31",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "10"
+      ],
+      "hidden": 128,
+      "name": "HN ← 10 width 128",
+      "status": "planned"
+    },
+    {
+      "id": "32",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "29",
+        "30",
+        "31"
+      ],
+      "name": "HHN ← 29,30,31",
+      "status": "planned"
+    },
+    {
+      "id": "33",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "15",
+        "16",
+        "17"
+      ],
+      "hidden": 128,
+      "name": "HHN ← 15,16,17 width 128",
+      "status": "planned"
+    },
+    {
+      "id": "34",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "02"
+      ],
+      "chunk": 64,
+      "name": "HN ← 02 chunk 64",
+      "status": "planned"
+    },
+    {
+      "id": "35",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "06"
+      ],
+      "chunk": 64,
+      "name": "HN ← 06 chunk 64",
+      "status": "planned"
+    },
+    {
+      "id": "36",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "10"
+      ],
+      "chunk": 64,
+      "name": "HN ← 10 chunk 64",
+      "status": "planned"
+    },
+    {
+      "id": "37",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "34",
+        "35",
+        "36"
+      ],
+      "name": "HHN ← 34,35,36",
+      "status": "planned"
+    },
+    {
+      "id": "38",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "15",
+        "16",
+        "17"
+      ],
+      "chunk": 64,
+      "name": "HHN ← 15,16,17 chunk 64",
+      "status": "planned"
+    },
+    {
+      "id": "39",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "15"
+      ],
+      "name": "HHN ← 15",
+      "status": "planned"
+    },
+    {
+      "id": "40",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "16"
+      ],
+      "name": "HHN ← 16",
+      "status": "planned"
+    },
+    {
+      "id": "41",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "17"
+      ],
+      "name": "HHN ← 17",
+      "status": "planned"
+    },
+    {
+      "id": "42",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "15",
+        "16"
+      ],
+      "name": "HHN ← 15,16",
+      "status": "planned"
+    },
+    {
+      "id": "43",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "15",
+        "17"
+      ],
+      "name": "HHN ← 15,17",
+      "status": "planned"
+    },
+    {
+      "id": "44",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "16",
+        "17"
+      ],
+      "name": "HHN ← 16,17",
+      "status": "planned"
+    },
+    {
+      "id": "45",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "15",
+        "16",
+        "17"
+      ],
+      "source_step": 1024,
+      "name": "HHN ← 15,16,17 early",
+      "status": "planned"
+    },
+    {
+      "id": "46",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 10,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "02"
+      ],
+      "name": "HN ← 02",
+      "status": "planned"
+    },
+    {
+      "id": "47",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 11,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "06"
+      ],
+      "name": "HN ← 06",
+      "status": "planned"
+    },
+    {
+      "id": "48",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 12,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "10"
+      ],
+      "name": "HN ← 10",
+      "status": "planned"
+    },
+    {
+      "id": "49",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "46",
+        "47",
+        "48"
+      ],
+      "name": "HHN ← 46,47,48",
+      "status": "planned"
+    },
+    {
+      "id": "50",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 1,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "15",
+        "16",
+        "17"
+      ],
+      "name": "HHN ← 15,16,17",
+      "status": "planned"
+    },
+    {
+      "id": "51",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 2,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "15",
+        "16",
+        "17"
+      ],
+      "name": "HHN ← 15,16,17",
+      "status": "planned"
+    },
+    {
+      "id": "52",
+      "mode": "static",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "name": "HyperHyperLLM static",
+      "status": "planned"
+    },
+    {
+      "id": "53",
+      "mode": "static",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "D",
+      "name": "HyperLLM static",
+      "status": "planned"
+    },
+    {
+      "id": "54",
+      "mode": "static",
+      "levels": 2,
+      "seed": 1,
+      "lr": 0.001,
+      "profile": "HH",
+      "name": "HyperHyperLLM static",
+      "status": "planned"
+    },
+    {
+      "id": "55",
+      "mode": "static",
+      "levels": 1,
+      "seed": 1,
+      "lr": 0.001,
+      "profile": "D",
+      "name": "HyperLLM static",
+      "status": "planned"
+    },
+    {
+      "id": "56",
+      "mode": "static",
+      "levels": 2,
+      "seed": 2,
+      "lr": 0.001,
+      "profile": "HH",
+      "name": "HyperHyperLLM static",
+      "status": "planned"
+    },
+    {
+      "id": "57",
+      "mode": "static",
+      "levels": 1,
+      "seed": 2,
+      "lr": 0.001,
+      "profile": "D",
+      "name": "HyperLLM static",
+      "status": "planned"
+    },
+    {
+      "id": "58",
+      "mode": "static",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.0005,
+      "profile": "HH",
+      "name": "HyperHyperLLM static LR 0.0005",
+      "status": "planned"
+    },
+    {
+      "id": "59",
+      "mode": "static",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.002,
+      "profile": "HH",
+      "name": "HyperHyperLLM static LR 0.002",
+      "status": "planned"
+    },
+    {
+      "id": "60",
+      "mode": "token",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "T",
+      "name": "HyperHyperLLM token",
+      "status": "planned"
+    },
+    {
+      "id": "61",
+      "mode": "token",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "U",
+      "name": "HyperLLM token",
+      "status": "planned"
+    },
+    {
+      "id": "62",
+      "mode": "token",
+      "levels": 2,
+      "seed": 1,
+      "lr": 0.001,
+      "profile": "T",
+      "name": "HyperHyperLLM token",
+      "status": "planned"
+    },
+    {
+      "id": "63",
+      "mode": "token",
+      "levels": 1,
+      "seed": 1,
+      "lr": 0.001,
+      "profile": "U",
+      "name": "HyperLLM token",
+      "status": "planned"
+    },
+    {
+      "id": "64",
+      "mode": "token",
+      "levels": 2,
+      "seed": 2,
+      "lr": 0.001,
+      "profile": "T",
+      "name": "HyperHyperLLM token",
+      "status": "planned"
+    },
+    {
+      "id": "65",
+      "mode": "token",
+      "levels": 1,
+      "seed": 2,
+      "lr": 0.001,
+      "profile": "U",
+      "name": "HyperLLM token",
+      "status": "planned"
+    },
+    {
+      "id": "66",
+      "mode": "token",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.0005,
+      "profile": "T",
+      "name": "HyperHyperLLM token LR 0.0005",
+      "status": "planned"
+    },
+    {
+      "id": "67",
+      "mode": "token",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.002,
+      "profile": "T",
+      "name": "HyperHyperLLM token LR 0.002",
+      "status": "planned"
+    },
+    {
+      "id": "68",
+      "mode": "prompt",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "A",
+      "generator": "dense",
+      "name": "HyperHyperLLM prompt dense",
+      "status": "planned"
+    },
+    {
+      "id": "69",
+      "mode": "prompt",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "B",
+      "generator": "dense",
+      "name": "HyperLLM prompt dense",
+      "status": "planned"
+    },
+    {
+      "id": "70",
+      "mode": "prompt",
+      "levels": 2,
+      "seed": 1,
+      "lr": 0.001,
+      "profile": "A",
+      "generator": "dense",
+      "name": "HyperHyperLLM prompt dense",
+      "status": "planned"
+    },
+    {
+      "id": "71",
+      "mode": "prompt",
+      "levels": 1,
+      "seed": 1,
+      "lr": 0.001,
+      "profile": "B",
+      "generator": "dense",
+      "name": "HyperLLM prompt dense",
+      "status": "planned"
+    },
+    {
+      "id": "72",
+      "mode": "prompt",
+      "levels": 2,
+      "seed": 2,
+      "lr": 0.001,
+      "profile": "A",
+      "generator": "dense",
+      "name": "HyperHyperLLM prompt dense",
+      "status": "planned"
+    },
+    {
+      "id": "73",
+      "mode": "prompt",
+      "levels": 1,
+      "seed": 2,
+      "lr": 0.001,
+      "profile": "B",
+      "generator": "dense",
+      "name": "HyperLLM prompt dense",
+      "status": "planned"
+    },
+    {
+      "id": "L01",
+      "mode": "prompt",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "L1",
+      "large": true,
+      "name": "HyperHyperLLM prompt large",
+      "status": "planned"
+    },
+    {
+      "id": "L02",
+      "mode": "static",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "L2",
+      "large": true,
+      "name": "HyperHyperLLM static large",
+      "status": "planned"
+    },
+    {
+      "id": "L03",
+      "mode": "token",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "L3",
+      "large": true,
+      "name": "HyperHyperLLM token large",
+      "status": "planned"
+    }
+  ],
+  "order": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "06",
+    "10",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "52",
+    "53",
+    "60",
+    "61",
+    "L",
+    "68",
+    "69",
+    "13",
+    "14",
+    "45",
+    "58",
+    "59",
+    "66",
+    "67",
+    "05",
+    "07",
+    "08",
+    "09",
+    "11",
+    "12",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "54",
+    "55",
+    "56",
+    "57",
+    "62",
+    "63",
+    "64",
+    "65",
+    "70",
+    "71",
+    "72",
+    "73"
+  ],
+  "profiles": {
+    "P": [
+      3,
+      9,
+      "30–95",
+      "2–4",
+      "6–19",
+      "2–5"
+    ],
+    "D": [
+      1,
+      4,
+      "10–65",
+      "1–2",
+      "6–19",
+      "1.5–4"
+    ],
+    "H": [
+      2,
+      6,
+      "25–90",
+      "1.5–3",
+      "6–19",
+      "2–4"
+    ],
+    "HN": [
+      1,
+      3,
+      "10–70",
+      "1–2",
+      "6–19",
+      "1.5–3"
+    ],
+    "HH": [
+      1,
+      5,
+      "15–80",
+      "1–2.5",
+      "6–19",
+      "1.5–4"
+    ],
+    "T": [
+      50,
+      300,
+      "45–100",
+      "2–4.5",
+      "6–25",
+      "2–5"
+    ],
+    "U": [
+      35,
+      180,
+      "40–100",
+      "1.5–3.5",
+      "6–25",
+      "2–5"
+    ],
+    "A": [
+      3,
+      15,
+      "40–95",
+      "2–4.5",
+      "6–25",
+      "2–5"
+    ],
+    "B": [
+      2,
+      8,
+      "25–90",
+      "1.5–3.5",
+      "6–25",
+      "2–5"
+    ],
+    "L1": [
+      5,
+      25,
+      "40–100",
+      "2.5–5",
+      "6–25",
+      "2–6"
+    ],
+    "L2": [
+      3,
+      10,
+      "20–85",
+      "1.5–3",
+      "6–19",
+      "2–5"
+    ],
+    "L3": [
+      220,
+      1320,
+      "50–100",
+      "2.5–5",
+      "6–25",
+      "2–6"
+    ]
+  },
+  "comparisons": [],
+  "preservation": {},
+  "interventions": {},
+  "figures": []
+}
