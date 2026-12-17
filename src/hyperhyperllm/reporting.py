@@ -311,7 +311,8 @@ def extension_section(grown, tuned, base, amendment):
             new_arm = grown["arms"].get(fam, {}).get(arm)
             after = (f"{_rate(pick['lr'])}{' (grid edge)' if pick['edge'] else ''}" if pick else "pending")
             test = (f"{tuned['arms'][fam][arm]['test']:.4f} → **{new_arm['test']:.4f}**" if new_arm else "pending")
-            lines.append(f"|{FAMILY_NAMES[fam]}{ARM_LABELS_TEXT[arm]}|{rates}|{_rate(old['lr'])} → {after}|{test}|")
+            name = ARM_LABELS_TEXT[arm] if fam == "primary" else FAMILY_NAMES[fam] + ARM_LABELS_TEXT[arm].lower()
+            lines.append(f"|{name}|{rates}|{_rate(old['lr'])} → {after}|{test}|")
     if grown.get("contrasts"):
         lines += ["", "|Extended comparison|Rates|Δ NLL|95% story interval|95% seed interval (t, df=2)|Verdict|",
                   "|---|---|---:|---|---|---|"]
@@ -327,7 +328,9 @@ def extension_section(grown, tuned, base, amendment):
                   f"P2, no primary arm selects 0.064: {verdict(hyp['P2'])} "
                   f"({', '.join(f'{k} {_rate(v)}' for k, v in hyp['P2']['selected'].items())}). "
                   f"P3, both dense arms select at least 0.008: {verdict(hyp['P3'])} "
-                  f"({', '.join(f'{k} {_rate(v)}' for k, v in hyp['P3']['selected'].items())})."]
+                  f"({', '.join(f'{k} {_rate(v)}' for k, v in hyp['P3']['selected'].items())}).",
+                  "", f"[Review of the extension]({amendment.replace('amendment-tuning-extension.md', 'reviews/15-extension-review.md')}): "
+                  "the rung-2 decisions, the near-tie that moved the direct model and every number traced."]
     return lines
 
 

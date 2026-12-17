@@ -541,6 +541,33 @@ def _tuning(p):
     p.showPage()
 
 
+def _key(means, lr):
+    """Rates are float keys in memory and string keys after a JSON round trip."""
+    return means[lr] if lr in means else means[str(lr)]
+
+
+def _extension_reading(t, g):
+    """What moved, by how much on development and test stories, and the remaining dense gap."""
+    parts = []
+    for arm in ("one", "direct", "matched"):
+        old, new = t["selection"]["primary"][arm], g["selection"]["primary"][arm]
+        if new["lr"] != old["lr"]:
+            margin = _key(new["means"], old["lr"]) - _key(new["means"], new["lr"])
+            before, after = t["arms"]["primary"][arm]["test"], g["arms"]["primary"][arm]["test"]
+            parts.append(f"The {ARM_NAMES[arm]} arm moved from {old['lr']:g} to {new['lr']:g} by a development "
+                         f"margin of {margin:.5f} nats, just past the 0.0001 tie rule; its test NLL changed by "
+                         f"{after - before:+.4f}, so the two rates are practically tied.")
+    dense = g["arms"].get("dense", {}).get("one")
+    pick = g["selection"]["primary"]["direct"]["lr"]
+    direct0 = next((c["test"] for c in g["cells"] if (c["family"], c["arm"], c["seed"], c["lr"]) ==
+                    ("primary", "direct", 0, pick)), None)
+    if dense and direct0 is not None:
+        parts.append(f"On seed 0, with both arms at interior optima, the dense one-generator model scored "
+                     f"{dense['test']:.4f} against {direct0:.4f} for direct ({direct0 - dense['test']:.4f} nats; "
+                     "one seed, no interval).")
+    return " ".join(parts)
+
+
 def _extension(p):
     """Second registered amendment: the edge arms searched one doubling past their optimum."""
     g = (p.tuning or {}).get("extension")
@@ -557,7 +584,7 @@ def _extension(p):
                + grid_status(g["cells"])
                + (f" Runs {', '.join(skipped)} were not needed under the rung-2 rule." if skipped else ""),
                size=9.6)
-    labels = ("Arm", "Grid rate", "Extended", "Test (grid)", "Test (extended)")
+    labels = ("Arm", "Grid rate", "Extended", "Grid test", "Extended test")
     positions = (58, 330, 404, 480, 554)
     rows = [(fam, arm) for fam in ("primary", "static", "dense") for arm in ("two", "one", "direct", "matched")
             if any(c["family"] == fam and c["arm"] == arm and c["lr"] not in t["grid"][fam] for c in g["cells"])]
@@ -568,6 +595,7 @@ def _extension(p):
             old, new = t["selection"][fam][arm], (g["selection"].get(fam) or {}).get(arm)
             after = g["arms"].get(fam, {}).get(arm)
             name = {"primary": "", "static": "Static · ", "dense": "Dense · "}[fam] + ARM_NAMES[arm]
+            name = name[0].upper() + name[1:]
             cells = (name + (" (3 seeds)" if fam == "primary" else " (seed 0)"), f'{old["lr"]:g}',
                      f'{new["lr"]:g}' + (" edge" if new["edge"] else "") if new else "pending",
                      f'{t["arms"][fam][arm]["test"]:.4f}', f'{after["test"]:.4f}' if after else "pending")
@@ -593,6 +621,7 @@ def _extension(p):
                    f'({", ".join(f"{k} {v:g}" for k, v in h["P2"]["selected"].items())}). P3, both dense arms '
                    f'select at least 0.008: {word(h["P3"])} '
                    f'({", ".join(f"{k} {v:g}" for k, v in h["P3"]["selected"].items())}).', size=9.6)
+    y = p.body(y + 6, _extension_reading(t, g), size=9.6)
     if y > 700:
         raise ValueError(f"Extension page overflows (y = {y:.0f})")
     p.source(713, "Amendment   /   Extension grid, rung-2 rule and predictions registered before training  ↗",
