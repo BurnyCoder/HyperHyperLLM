@@ -2,7 +2,7 @@
 
 **Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**10/73 trained · 10 models evaluated · 40/187 scheduled evaluations completed.** 63 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 6.45 min and evaluation 5.27 min. Remaining training forecast 429–2337 min (7.15–38.95 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**10/81 trained · 10 models evaluated · 40/199 scheduled evaluations completed.** 71 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 6.45 min and evaluation 5.27 min. Remaining training forecast 437–2365 min (7.28–39.42 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 Sampled GPU board energy was 0.0046 kWh across 20 measured stages out of 20. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
@@ -15,6 +15,22 @@ Sampled GPU board energy was 0.0046 kWh across 20 measured stages out of 20. Thi
 Functional preservation across known checkpoints — contradicted. See the [paired estimates](../results/analysis.json).
 
 Negative differences favor the first model. Intervals describe variation across stories conditional on the trained checkpoints. Single-seed results are preliminary. Accuracy is a fraction. GPU and CPU are sampled means. Memory is the measured peak, with VRAM from the PyTorch allocator.
+
+## Code assignment crossover · descriptive post hoc analysis
+
+Cells show held-out negative log likelihood (NLL) in nats per target token. For each target, subtract the mean of the other two rows from the bold cell. Negative differences favor the designated assignment. The overall difference weights the three targets equally. Paired 95% story bootstrap intervals are unadjusted and conditional on these fitted models.
+
+### Inner generator
+
+The code seed matches the direct model seed on the diagonal. Initial projection weights stay fixed across rows.
+
+Pending complete paired evidence.
+
+### Outer generator
+
+Roll +i gives target i the original first block of codes. All three inner generators shared an initialization, so this is a block assignment contrast without a unique seed match. Target order stays fixed.
+
+Pending complete paired evidence.
 
 **Reconstruction caveat** — A post hoc [initialization audit](../results/initialization.json) found shared starting draws between source A and the first code tables at both levels. A’s advantage cannot be attributed to model identity alone. See the [reconstruction review](reviews/04-reconstruction.md).
 

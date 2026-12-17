@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T01:55:35+00:00",
+  "updated": "2026-12-17T01:59:03+00:00",
   "runs": [
     {
       "id": "01",
@@ -14186,6 +14186,122 @@
       "status": "planned"
     },
     {
+      "id": "74",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "02"
+      ],
+      "code_seed": 1,
+      "name": "HN ← 02 code seed 1",
+      "status": "planned"
+    },
+    {
+      "id": "75",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "06"
+      ],
+      "code_seed": 1,
+      "name": "HN ← 06 code seed 1",
+      "status": "planned"
+    },
+    {
+      "id": "76",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "10"
+      ],
+      "code_seed": 1,
+      "name": "HN ← 10 code seed 1",
+      "status": "planned"
+    },
+    {
+      "id": "77",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "02"
+      ],
+      "code_seed": 2,
+      "name": "HN ← 02 code seed 2",
+      "status": "planned"
+    },
+    {
+      "id": "78",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "06"
+      ],
+      "code_seed": 2,
+      "name": "HN ← 06 code seed 2",
+      "status": "planned"
+    },
+    {
+      "id": "79",
+      "mode": "staged",
+      "levels": 1,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HN",
+      "parents": [
+        "10"
+      ],
+      "code_seed": 2,
+      "name": "HN ← 10 code seed 2",
+      "status": "planned"
+    },
+    {
+      "id": "80",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "15",
+        "16",
+        "17"
+      ],
+      "code_roll": 1,
+      "name": "HHN ← 15,16,17 code roll +1",
+      "status": "planned"
+    },
+    {
+      "id": "81",
+      "mode": "staged",
+      "levels": 2,
+      "seed": 0,
+      "lr": 0.001,
+      "profile": "HH",
+      "parents": [
+        "15",
+        "16",
+        "17"
+      ],
+      "code_roll": 2,
+      "name": "HHN ← 15,16,17 code roll +2",
+      "status": "planned"
+    },
+    {
       "id": "L01",
       "mode": "prompt",
       "levels": 2,
@@ -14230,6 +14346,14 @@
     "16",
     "17",
     "18",
+    "74",
+    "75",
+    "76",
+    "77",
+    "78",
+    "79",
+    "80",
+    "81",
     "19",
     "20",
     "21",
@@ -14544,5 +14668,9 @@
         "initial_outer_codes_vs_trained_hypernetwork_r": 0.0027004472986444186
       }
     ]
+  },
+  "assignments": {
+    "inner": {},
+    "outer": {}
   }
 }

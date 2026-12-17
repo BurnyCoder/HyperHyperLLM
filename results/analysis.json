@@ -86,5 +86,9 @@
       "high": 1.705088915600563
     },
     "verdict": "contradicted"
+  },
+  "assignments": {
+    "inner": {},
+    "outer": {}
   }
 }
