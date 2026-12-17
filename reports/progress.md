@@ -2,9 +2,9 @@
 
 **Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**18/81 trained · 17 models evaluated · 49/199 scheduled evaluations completed.** 63 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 9.34 min and evaluation 6.66 min. Remaining training forecast 429–2337 min (7.15–38.95 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**18/81 trained · 18 models evaluated · 52/199 scheduled evaluations completed.** 63 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 9.34 min and evaluation 7.16 min. Remaining training forecast 429–2337 min (7.15–38.95 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.0060 kWh across 35 measured stages out of 35. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.0061 kWh across 36 measured stages out of 36. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
@@ -37,7 +37,14 @@ Mean difference [95% interval] **-0.048312 [-0.048957, -0.047654]**.
 
 Roll +i gives target i the original first block of codes. All three inner generators shared an initialization, so this is a block assignment contrast without a unique seed match. Target order stays fixed.
 
-Pending complete paired evidence.
+Mean difference [95% interval] **-0.074022 [-0.078560, -0.069475]**.
+
+|Assignment|Target 15|Target 16|Target 17|
+|---|---:|---:|---:|
+|Roll +0|**[3.057347](../results/18/E06.0.npz)**|[4.592089](../results/18/E06.1.npz)|[3.895240](../results/18/E06.2.npz)|
+|Roll +1|[3.127393](../results/80/E06.0.npz)|**[4.236461](../results/80/E06.1.npz)**|[5.064761](../results/80/E06.2.npz)|
+|Roll +2|[3.190241](../results/81/E06.0.npz)|[4.728779](../results/81/E06.1.npz)|**[4.783377](../results/81/E06.2.npz)**|
+|Difference [95% interval]|-0.101470 [-0.104672, -0.098297]|-0.423973 [-0.432202, -0.415629]|+0.303376 [+0.291940, +0.314776]|
 
 **Reconstruction caveat** — A post hoc [initialization audit](../results/initialization.json) found shared starting draws between source A and the first code tables at both levels. A’s advantage cannot be attributed to model identity alone. See the [reconstruction review](reviews/04-reconstruction.md).
 
@@ -123,7 +130,7 @@ Pending complete paired evidence.
 |78|HN ← 06 code seed 2|0|evaluated|2.965|19.401|0.354|0.32|10.45|0.05|23.99|1.67|
 |79|HN ← 10 code seed 2|0|evaluated|2.911|18.381|0.366|0.35|10.58|0.05|18.28|1.67|
 |80|HHN ← 15,16,17 code roll +1|0|evaluated|4.143|62.983|0.208|0.43|12.36|0.07|18.57|1.67|
-|81|HHN ← 15,16,17 code roll +2|0|trained|—|—|—|0.44|12.53|0.07|24.21|1.67|
+|81|HHN ← 15,16,17 code roll +2|0|evaluated|4.234|69.002|0.190|0.44|12.53|0.07|24.21|1.67|
 |L01|HyperHyperLLM prompt large|0|planned|—|—|—|—|—|—|—|—|
 |L02|HyperHyperLLM static large|0|planned|—|—|—|—|—|—|—|—|
 |L03|HyperHyperLLM token large|0|planned|—|—|—|—|—|—|—|—|
