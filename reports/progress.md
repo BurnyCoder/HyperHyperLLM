@@ -8,9 +8,9 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 
 **82/82 trained · 82 models evaluated · 199/199 scheduled evaluations completed.** We also evaluated one additional model at a larger scale. Recorded training 593.03 min and evaluation 38.25 min. All runs used local hardware with no GPU rental fees.
 
-**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 13/65 trained · 13 evaluated · 0 failed.** Recorded training 10.55 min and evaluation 1.39 min.
+**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 25/65 trained · 25 evaluated · 0 failed.** Recorded training 19.96 min and evaluation 2.68 min.
 
-Sampled GPU board energy was 0.4760 kWh across 190 measured stages out of 190. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.4813 kWh across 214 measured stages out of 214. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 ### Results across three training seeds
 
@@ -121,8 +121,8 @@ Mean difference [95% interval] **-0.074022 [-0.078560, -0.069475]**.
 
 |Stage|Runs|Minutes|Mean GPU %|Tensor peak GiB|Device peak GiB|Mean CPU %|Process RAM peak GiB|
 |---|---:|---:|---:|---:|---:|---:|---:|
-|train|95|603.58|4.0–42.0|0.041–1.043|1.967–4.080|8.0–40.3|1.667–2.217|
-|eval|95|39.64|0.2–49.1|0.066–0.375|1.876–2.930|7.2–34.7|1.442–2.713|
+|train|107|613.00|4.0–42.0|0.041–1.043|1.967–4.080|8.0–40.3|1.667–2.217|
+|eval|107|40.92|0.2–49.1|0.066–0.375|1.876–2.930|7.2–34.7|1.441–2.713|
 
 Ranges span completed runs. GPU activity and device memory include other workloads. CPU is system-wide. Tensor peaks include allocations tracked by PyTorch. Recorded seconds omit environment startup, publication, review and discarded work. For an interrupted stage, the hardware measurements can cover only the latest process.
 
@@ -232,18 +232,18 @@ No mandatory runs remaining
 |91|HyperLLM prompt LR 0.002|2|evaluated|2.722|15.210|0.399|0.79|23.36|0.36|20.26|2.15|
 |92|Direct Transformer LR 0.002|2|evaluated|2.655|14.227|0.411|0.75|8.09|0.15|17.74|1.75|
 |93|Direct · matched LR 0.002|2|evaluated|2.643|14.057|0.413|0.70|8.36|0.15|17.14|1.75|
-|94|HyperHyperLLM prompt LR 0.004|0|planned|—|—|—|—|—|—|—|—|
-|95|HyperLLM prompt LR 0.004|0|planned|—|—|—|—|—|—|—|—|
-|96|Direct Transformer LR 0.004|0|planned|—|—|—|—|—|—|—|—|
-|97|Direct · matched LR 0.004|0|planned|—|—|—|—|—|—|—|—|
-|98|HyperHyperLLM prompt LR 0.004|1|planned|—|—|—|—|—|—|—|—|
-|99|HyperLLM prompt LR 0.004|1|planned|—|—|—|—|—|—|—|—|
-|100|Direct Transformer LR 0.004|1|planned|—|—|—|—|—|—|—|—|
-|101|Direct · matched LR 0.004|1|planned|—|—|—|—|—|—|—|—|
-|102|HyperHyperLLM prompt LR 0.004|2|planned|—|—|—|—|—|—|—|—|
-|103|HyperLLM prompt LR 0.004|2|planned|—|—|—|—|—|—|—|—|
-|104|Direct Transformer LR 0.004|2|planned|—|—|—|—|—|—|—|—|
-|105|Direct · matched LR 0.004|2|planned|—|—|—|—|—|—|—|—|
+|94|HyperHyperLLM prompt LR 0.004|0|evaluated|2.546|12.752|0.429|0.88|32.39|0.53|17.50|2.15|
+|95|HyperLLM prompt LR 0.004|0|evaluated|2.488|12.038|0.441|0.83|19.58|0.36|22.18|2.15|
+|96|Direct Transformer LR 0.004|0|evaluated|2.486|12.010|0.439|0.68|8.05|0.15|17.56|1.75|
+|97|Direct · matched LR 0.004|0|evaluated|2.482|11.968|0.440|0.76|7.92|0.15|21.55|1.75|
+|98|HyperHyperLLM prompt LR 0.004|1|evaluated|2.556|12.887|0.428|0.87|26.44|0.53|16.11|2.15|
+|99|HyperLLM prompt LR 0.004|1|evaluated|2.505|12.248|0.438|0.84|20.54|0.36|20.48|2.15|
+|100|Direct Transformer LR 0.004|1|evaluated|2.468|11.793|0.443|0.73|7.87|0.15|20.95|1.75|
+|101|Direct · matched LR 0.004|1|evaluated|2.486|12.013|0.440|0.65|8.62|0.15|15.61|1.75|
+|102|HyperHyperLLM prompt LR 0.004|2|evaluated|2.557|12.901|0.426|0.92|31.83|0.53|27.04|2.15|
+|103|HyperLLM prompt LR 0.004|2|evaluated|2.514|12.360|0.437|0.89|21.04|0.36|27.41|2.15|
+|104|Direct Transformer LR 0.004|2|evaluated|2.486|12.011|0.441|0.69|9.14|0.15|20.17|1.75|
+|105|Direct · matched LR 0.004|2|evaluated|2.485|12.004|0.441|0.68|9.29|0.15|18.42|1.75|
 |106|HyperHyperLLM prompt LR 0.008|0|planned|—|—|—|—|—|—|—|—|
 |107|HyperLLM prompt LR 0.008|0|planned|—|—|—|—|—|—|—|—|
 |108|Direct Transformer LR 0.008|0|planned|—|—|—|—|—|—|—|—|

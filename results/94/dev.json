@@ -1,0 +1,16 @@
+{
+  "id": "94",
+  "label": "E09.0",
+  "nll": 2.5522774054892223,
+  "accuracy": 0.4266998105095866,
+  "tokens": 49079,
+  "stories": 512,
+  "model": "83880dca8c547d9595d53f891065e6947c9880e7e348a27002b9a4d1e6d380b1",
+  "windows": "a783fdab6b6b4d8d02ae99cba46d171d4e8bf95a5e762a98ecd6abd1d9e83135",
+  "stories_sha256": "f8b6b89bcfe234486637f07b84b9585ba3b543c46f4a0fb9dc3973f5fee4382a",
+  "scores": {
+    "E09.0.npz": "58415621e55afc139ff99595847a338aa93c0b4ac6d7656d1e91aebb8565d6e9"
+  },
+  "seconds": 1.4689999999973224,
+  "finished": "2026-12-17T16:51:33+00:00"
+}
