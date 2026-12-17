@@ -10,7 +10,7 @@ from .study import ROOT
 SITE = "https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/"
 
 
-def opening(result, rows, preservation, interventions=None):
+def opening(result, rows, preservation, interventions=None, tuned=None):
     """Lead with the registered test, keeping the bigram and separate fits in scope."""
     interventions = interventions or {}
     if not result:
@@ -46,7 +46,11 @@ def opening(result, rows, preservation, interventions=None):
                      f"{max(start):.4f} nats per token. Effects of the main comparison’s size can therefore "
                      "arise from initialization alone. [Independent audit](reports/reviews/13-independent-audit.md)")
     if result.get("reversal"):
-        lines.append("**Did tuning change the ranking?** " + result["reversal"] +
+        tuned_rows = (tuned or {}).get("contrasts", [])
+        after = (" When every model received the same learning-rate search on development stories, all three "
+                 "baselines again beat HyperHyperLLM ([equal tuning](#does-the-ranking-survive-equal-learning-rate-tuning))."
+                 if len(tuned_rows) == 3 and all(c["verdict"] == "contradicts lower NLL" for c in tuned_rows) else "")
+        lines.append("**Did tuning change the ranking?** " + result["reversal"] + after +
                      " [Learning-rate comparison](reports/reviews/10-sensitivity.md) · [Run 14](results/14/eval.json)")
     bigram = rows["02"]["eval"].get("endpoints", {}).get("E01.0")
     if bigram and rows["01"]["eval"]["nll"] < bigram["nll"]:
@@ -66,9 +70,9 @@ def opening(result, rows, preservation, interventions=None):
             f"{prompt['high']:+.4f} nats per token, raising it on {min(prompt['raised'])/prompt['units']:.0%}–"
             f"{max(prompt['raised'])/prompt['units']:.0%} of pairs"
             + (f" (dense generators: at most {dense['high']:+.4f})" if dense else "") +
-            ". So the prompt-conditioned decoders were nearly the same for every story, and the main "
-            "comparison is between differently parameterized, almost static decoders. "
-            "The decoder still saw the original text in every swap.")
+            ". So at the registered learning rate the prompt-conditioned decoders were nearly the same for "
+            "every story, and the main comparison is between differently parameterized, almost static "
+            "decoders. The decoder still saw the original text in every swap." + _swap_growth(tuned))
     if preservation.get("verdict") == "contradicted":
         lines.append("**Could we rebuild trained models instead?** After two rounds of [weight reconstruction]"
                      "(#what-survives-reconstruction), the models failed the prespecified test for preserving "
@@ -152,6 +156,18 @@ def plain_tuning(tuned):
             "each tried the same learning rates, and we picked each model’s best setting on separate practice "
             f"stories before testing. After this tuning, from best to worst, the order was {ranked}. "
             + depth)
+
+
+def _swap_growth(tuned):
+    """How the two-generator prompt swap changes at the rate the tuning selected."""
+    pick = ((tuned or {}).get("selection", {}).get("primary") or {}).get("two")
+    swaps = [v for k, v in (tuned or {}).get("swaps", {}).items()
+             if k.endswith("-E11.0") and pick and v["lr"] == pick["lr"]]
+    if not swaps:
+        return ""
+    return (f" Prompt use grew with the learning rate: at the two-generator model’s tuned rate ({pick['lr']:g}) "
+            f"the swap raised loss by {min(v['delta'] for v in swaps):+.4f} to {max(v['delta'] for v in swaps):+.4f}. "
+            "[By rate](#does-the-ranking-survive-equal-learning-rate-tuning)")
 
 
 def _share(swap):
@@ -292,7 +308,7 @@ def render(rows,comparisons,assignments,preservation,plots,progress,contrast,res
                  "[Audit script](scripts/audit_assignment.py)\n")
     figures="\n\n".join(f"![{p['title']}](docs/{p['url']})" for p in plots)
     result = baseline_summary(rows, comparisons)
-    slots=dict(opening=opening(result, rows, preservation, interventions),
+    slots=dict(opening=opening(result, rows, preservation, interventions, tuned),
                overview=overview(rows,comparisons,assignments,preservation,interventions,show_primary=not result), motion=media,
                progress=progress.strip(), seeds=seed_table(rows, comparisons, include_main=not result).strip(), scorecard=scorecard(rows),
                contrast=(headline(comparisons)+contrast).strip(),

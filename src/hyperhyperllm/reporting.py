@@ -238,9 +238,36 @@ def costs(runs):
             "of the computer. Power before a process restart may be missing.\n\n")
 
 
+ARM_NAMES = {"two": "two-generator", "one": "one-generator", "direct": "direct", "matched": "matched direct"}
+
+
+def _series(words):
+    """'a', 'a and b', 'a, b and c'."""
+    return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
+
+
 def _rate(lr):
     """Print learning rates without float noise (0.002, 0.00025)."""
     return f"{lr:g}"
+
+
+def swap_by_rate(swaps):
+    """Prompt-swap effect of the two-generator prompt fits at each rate (exploratory, not registered)."""
+    rows = {}
+    for key, v in swaps.items():
+        if key.endswith("-E11.0"):
+            rows.setdefault(v["lr"], []).append(v)
+    if not rows:
+        return []
+    lines = ["", "**Does prompt use depend on the learning rate?** Exploratory: the swap endpoint was scheduled "
+             "for every two-generator prompt fit, but the amendment registered no prediction for it. Positive "
+             "values mean loss rose when each story received another story’s opening.", "",
+             "|Peak rate|Swap Δ NLL by seed|Swap pairs with higher loss, by seed|", "|---:|---|---|"]
+    for lr, fits in sorted(rows.items()):
+        fits = sorted(fits, key=lambda v: v["seed"])
+        lines.append(f"|{_rate(lr)}|{', '.join(f'{v['delta']:+.4f}' for v in fits)}|"
+                     f"{', '.join(f'{v['raised']}/{v['units']}' for v in fits)}|")
+    return lines
 
 
 def tuning_section(tuned, base="results", amendment="reports/amendment-tuning.md", figure="docs/tuning.png"):
@@ -271,8 +298,12 @@ def tuning_section(tuned, base="results", amendment="reports/amendment-tuning.md
     for row in tuned["contrasts"]:
         lines.append(f"|{row['name']}|{_rate(row['lr'][0])} vs {_rate(row['lr'][1])}|{row['delta']:+.5f}|"
                      f"[{row['low']:+.5f}, {row['high']:+.5f}]|{seed_interval(row)}|{comparison_label(row)}|")
+    edge = [ARM_NAMES[k] for k in ("two", "one", "direct", "matched") if tuned["selection"]["primary"][k]["edge"]]
     lines += ["", "Positive differences favor the comparator, as in the registered table. "
-              "Selection used development stories only.", ""]
+              "Selection used development stories only."
+              + (f" The {_series(edge)} arm{'s' if len(edge) > 1 else ''} selected an edge of the grid. As "
+                 "registered, no runs were added, so those arms might improve further at other rates."
+                 if edge else ""), ""]
     hyp = tuned["hypotheses"]
     verdict = lambda h: "**holds**" if h["holds"] else "**falsified**"
     lines.append("**Prespecified predictions.** "
@@ -283,7 +314,8 @@ def tuning_section(tuned, base="results", amendment="reports/amendment-tuning.md
                  f"H3, tuned direct reaches ≤ {hyp['H3']['threshold']:.4f}, half-way to the dense one-generator "
                  f"mean {hyp['H3']['dense_one']:.4f}: {verdict(hyp['H3'])} (tuned direct "
                  f"{hyp['H3']['direct_tuned']:.4f}).")
-    checks = "; ".join(f"run {c['id']} vs {c['reference']} Δ {c['difference']:+.4f}"
+    checks = "; ".join(f"run {c['id']} vs {c['reference']} " + ("identical test NLL" if c["difference"] == 0
+                       else f"Δ {c['difference']:+.4f}")
                        + ("" if c["holds"] else " (outside ±0.005)") for c in tuned["checks"])
     agree = tuned.get("agreement")
     lines.append("")
@@ -300,11 +332,7 @@ def tuning_section(tuned, base="results", amendment="reports/amendment-tuning.md
     if side:
         lines += ["", "Static and dense arms were tuned on seed 0 only and are descriptive.", "",
                   "|Arm (seed 0)|Selected rate|Test NLL tuned|Test NLL at 0.001|Run|", "|---|---:|---:|---:|---|", *side]
-    swaps = tuned.get("swaps", {})
-    if swaps:
-        high = max(v["delta"] for v in swaps.values())
-        lines += ["", f"Prompt swaps at every rate changed loss by at most {high:+.4f} nats per token "
-                  f"({len(swaps)} two-generator fits)."]
+    lines += swap_by_rate(tuned.get("swaps", {}))
     lines += ["", f"![Development loss against peak learning rate for every tuned arm]({figure})", ""]
     return "\n".join(lines)
 
