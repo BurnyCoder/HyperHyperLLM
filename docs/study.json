@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T08:50:47+00:00",
+  "updated": "2026-12-17T08:51:58+00:00",
   "runs": [
     {
       "id": "01",
@@ -62897,7 +62897,7 @@
         "48"
       ],
       "name": "HHN ← 46,47,48",
-      "status": "trained",
+      "status": "evaluated",
       "train": {
         "id": "49",
         "updates": 4096,
@@ -64006,6 +64006,413 @@
           "2048": "6292be35f77f04a75338e6fd265ca493c177e629ab476b7ca7df9dbb5b3723a4",
           "4096": "3d1db95988e2b3f6e885b47bcd50659783a3bae7f21ba38e9e045060888a0228"
         }
+      },
+      "eval": {
+        "id": "49",
+        "nll": 3.8912166285537055,
+        "ppl": 48.97042911812946,
+        "accuracy": 0.21177873346513665,
+        "lineage": {
+          "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+          "model": "3d1db95988e2b3f6e885b47bcd50659783a3bae7f21ba38e9e045060888a0228",
+          "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+          "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+          "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+        },
+        "scores": {
+          "E06.0.npz": "0f482bfbcab8e9c8b5f59a369ecdad3ce604a034f8339878e44185831da95e75",
+          "E06.1.npz": "af44dc0881d78e1e8ba0adfaa1dd3e0658ebe7805d763b8db4f4d808d0a0a315",
+          "E06.2.npz": "ea00167610826a4362b90a6c2533d440b08b24537a0b0ee1804b5e5defd6f6ea"
+        },
+        "examples": [
+          {
+            "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+            "output": " mom saidld.\n\nSara got outside to play with her mom's mom's mom's mom's voice. Lily was excited she asked Lily, \"Wh a big, I're time to find a little girl. It's mom said Lilâ€™mma's nothing going to findttttens.\"\n\nSara was playing outside to play with the park. She was playing outside to play with her mom's not",
+            "eos": false,
+            "repeated_trigram_fraction": 0.17021276595744683,
+            "train_8gram_fraction": 0.0,
+            "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+            "output": " was playing outside to play with a big, but he was nothing.\n\nSame bear asked Tommy, \"It's a big, but you can I have you can't find anym?\" Tim said sorry.\n\nTimmy's mom said sorry. He was sad \"It's a big, but you can't find a big tree. It's noticed a big tree look. It's noticed a big tree. It was noting. Tim",
+            "eos": false,
+            "repeated_trigram_fraction": 0.23404255319148937,
+            "train_8gram_fraction": 0.011235955056179775,
+            "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+            "output": "ard.\n\nOne day, her mom said to do. She was playing outside her mom.\n\nHer little girl was playing outside her mom. It was playing outside. It was playing outside. It was playing outside.\n\nHer little girl was playing outside her mom. She was playing outside.\n\nHer little girl. She was playing outside her mom's noticed a big tree. She was playing outside.\n\nHer little girl.",
+            "eos": false,
+            "repeated_trigram_fraction": 0.5531914893617021,
+            "train_8gram_fraction": 0.02247191011235955,
+            "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+            "output": " friend, a big, a big, a big, a big, a big, a big, a big, a big, airs. They were scared and saw many friends. They were scared and saw many friends. They were scared and shout. They were scared and shout. They were scared and shout. They were scared and shout. They were scared and shout. They were scared and shout. They were scared and shout. They",
+            "eos": false,
+            "repeated_trigram_fraction": 0.7872340425531915,
+            "train_8gram_fraction": 0.0,
+            "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+            "target_index": 1,
+            "length": 96
+          },
+          {
+            "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+            "output": "llect a big, hellect a big, hell. They were scared and saw many friends. They were scared and saw many a big, butterf. They were scared they. They were scared and saw many a big, butterf. They were scared they. They were scared they and shout. They were scared they and shout. They were scared they and shout. They were scared they. They were scared they and shout. They",
+            "eos": false,
+            "repeated_trigram_fraction": 0.6702127659574468,
+            "train_8gram_fraction": 0.0,
+            "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+            "target_index": 1,
+            "length": 96
+          },
+          {
+            "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+            "output": "ge and play with her friends.\nOne day, a big, a big, a big, a big, a big, a big, a big, airs. They were scared and saw many a big, a big, a big, airs. They were scared and saw many a big, and saw a big, a big, a big, a big, a big, a big, a big, airs. They were scared and saw",
+            "eos": false,
+            "repeated_trigram_fraction": 0.7021276595744681,
+            "train_8gram_fraction": 0.011235955056179775,
+            "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+            "target_index": 1,
+            "length": 96
+          },
+          {
+            "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+            "output": " mom came a moment and said they werelding. Lily, Lily's mom, they were not not not not to her mom. Lily's mom, Lily's mom came a moment and said they werelding. Lily's mom, Lily's mom came a moment and said they werelding. Lily's mom, Lily's mom, Lily's mom, Lily's mom, Lily's mom. Lily's mom, Lily's mom, Lily's mom.",
+            "eos": false,
+            "repeated_trigram_fraction": 0.6808510638297872,
+            "train_8gram_fraction": 0.0,
+            "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+            "target_index": 2,
+            "length": 96
+          },
+          {
+            "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+            "output": " noticed arrizyment. Timmy's mom, Timmy's mom, Timmy's momently grabbed to the told. Timmy's mom, Timmy's mom, Timmy's mom. Timmy's mom, Timmy's mom, Timmy's mom. Timmy's mom, Timmy's mom, Timmy's mom. Timmy's mom, Timmy's mom, Timmy's mom. Timmy's mom, Timmy's mom, Timmy's mom. Timmy's mom, Timmy",
+            "eos": false,
+            "repeated_trigram_fraction": 0.7127659574468085,
+            "train_8gram_fraction": 0.0,
+            "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+            "target_index": 2,
+            "length": 96
+          },
+          {
+            "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+            "output": ". One day they were not not to the meterr. They were noticed arrivels. They were not not not not belmir that they were not not not not belield arrivels. They were not not not belield arrivels. They were not not not be meterr. They were not like the pull of the pull of the pull of",
+            "eos": false,
+            "repeated_trigram_fraction": 0.5212765957446808,
+            "train_8gram_fraction": 0.0,
+            "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+            "target_index": 2,
+            "length": 96
+          }
+        ],
+        "eos_rate": 0.0,
+        "weights": {},
+        "endpoints": {
+          "E06.0": {
+            "nll": 3.9633501321930025,
+            "accuracy": 0.2126092982491898,
+            "ppl": 52.63335962892775,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E06.0.npz",
+            "original_id": "02",
+            "target_id": "46",
+            "target_error": {
+              "mse": 5.952664287178777e-05,
+              "normalized_mse": 0.0016707783797755837,
+              "cosine": 0.9990789294242859,
+              "tensor_mse": [
+                5.505941589944996e-05,
+                0.0004214006767142564,
+                0.0001986802089959383
+              ]
+            },
+            "decoder_error": {
+              "mse": 0.0011858429061248899,
+              "normalized_mse": 0.07485301047563553,
+              "cosine": 0.9674136638641357,
+              "tensor_mse": [
+                0.001305154524743557,
+                0.0006063172477297485,
+                0.001067601377144456,
+                0.0010021096095442772,
+                0.0007762906025163829,
+                0.00017045720596797764,
+                0.00012874428648501635,
+                0.0012759265955537558,
+                0.00013513036537915468,
+                9.561337355989963e-05,
+                0.0012692457530647516,
+                0.0011579112615436316,
+                0.0011051584733650088,
+                0.0003775295917876065,
+                0.0001893115695565939,
+                0.0013016511220484972,
+                0.0001922596275107935,
+                0.002194670494645834,
+                0.0016888107638806105
+              ]
+            },
+            "vs_one_stage": {
+              "mse": 0.0011204873444512486,
+              "normalized_mse": 0.0711328461766243,
+              "cosine": 0.9691654443740845,
+              "tensor_mse": [
+                0.0012421078281477094,
+                0.0005355892353691161,
+                0.0010286167962476611,
+                0.0009672509040683508,
+                0.0007506157271564007,
+                0.00016556661284994334,
+                0.0001177210797322914,
+                0.001212098402902484,
+                0.00012625560339074582,
+                9.572925046086311e-05,
+                0.001203705440275371,
+                0.0011078349780291319,
+                0.0010532666929066181,
+                0.0003632042498793453,
+                0.00018465897301211953,
+                0.0012433864176273346,
+                0.00017819952336139977,
+                0.0019251047633588314,
+                0.0015772884944453835
+              ],
+              "kl": 0.9162757176419699,
+              "agreement": 0.3872673909055704,
+              "delta_nll": 0.995379846579671
+            },
+            "vs_original": {
+              "02": {
+                "kl": 0.9813077367722686,
+                "agreement": 0.377871308317877,
+                "delta_nll": 1.0377160194275912
+              },
+              "06": {
+                "kl": 1.24839168139847,
+                "agreement": 0.35025885086521413,
+                "delta_nll": 1.0457189185620588
+              },
+              "10": {
+                "kl": 1.251369827053116,
+                "agreement": 0.3497340154495241,
+                "delta_nll": 1.0558484082854118
+              }
+            },
+            "seconds": 3.375
+          },
+          "E06.1": {
+            "nll": 3.868071097704438,
+            "accuracy": 0.20946538124452235,
+            "ppl": 47.84999903369197,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E06.1.npz",
+            "original_id": "06",
+            "target_id": "47",
+            "target_error": {
+              "mse": 9.153517748927698e-05,
+              "normalized_mse": 0.0026341101620346308,
+              "cosine": 0.9987198114395142,
+              "tensor_mse": [
+                8.89078582986258e-05,
+                0.00035439422936178744,
+                0.0001233468356076628
+              ]
+            },
+            "decoder_error": {
+              "mse": 0.001198893296532333,
+              "normalized_mse": 0.0744502916932106,
+              "cosine": 0.9673611521720886,
+              "tensor_mse": [
+                0.0013410071842372417,
+                0.0002812377060763538,
+                0.0009105404024012387,
+                0.0010599330998957157,
+                0.0006904573529027402,
+                0.00015254769823513925,
+                0.0001524851395515725,
+                0.00120253162458539,
+                0.0001265432802028954,
+                5.0080787332262844e-05,
+                0.001062689465470612,
+                0.0012031642254441977,
+                0.0013510771095752716,
+                0.0003159942862112075,
+                0.00030736392363905907,
+                0.001441465923562646,
+                0.00018893230298999697,
+                0.0011524648871272802,
+                0.0016975565813481808
+              ]
+            },
+            "vs_one_stage": {
+              "mse": 0.0011227200739085674,
+              "normalized_mse": 0.07003294676542282,
+              "cosine": 0.9694086313247681,
+              "tensor_mse": [
+                0.0012610284611582756,
+                0.00024328411382157356,
+                0.000865138485096395,
+                0.0010136179625988007,
+                0.0006535357097163796,
+                0.00014552354696206748,
+                0.0001307659549638629,
+                0.0011326783569529653,
+                0.00011737689783331007,
+                4.2599196603987366e-05,
+                0.0010067669209092855,
+                0.0011532246135175228,
+                0.001303936936892569,
+                0.0003015049151144922,
+                0.00024595874128863215,
+                0.001347430981695652,
+                0.0001704356400296092,
+                0.000644880929030478,
+                0.001578013296239078
+              ],
+              "kl": 0.8381353863889763,
+              "agreement": 0.3775350060126776,
+              "delta_nll": 0.896537054619845
+            },
+            "vs_original": {
+              "02": {
+                "kl": 1.135720051479571,
+                "agreement": 0.3424576564824817,
+                "delta_nll": 0.9424369849390266
+              },
+              "06": {
+                "kl": 0.9066566588732217,
+                "agreement": 0.3687096182459287,
+                "delta_nll": 0.9504398840734942
+              },
+              "10": {
+                "kl": 1.1427534503927825,
+                "agreement": 0.3435328047612254,
+                "delta_nll": 0.9605693737968473
+              }
+            },
+            "seconds": 2.7810000000026776
+          },
+          "E06.2": {
+            "nll": 3.842228655763677,
+            "accuracy": 0.2132615209016978,
+            "ppl": 46.629279336281925,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E06.2.npz",
+            "original_id": "10",
+            "target_id": "48",
+            "target_error": {
+              "mse": 0.00010163053957512602,
+              "normalized_mse": 0.002944080624729395,
+              "cosine": 0.9985674023628235,
+              "tensor_mse": [
+                9.985362703446299e-05,
+                0.0002630168164614588,
+                0.00013953523011878133
+              ]
+            },
+            "decoder_error": {
+              "mse": 0.0010973750613629818,
+              "normalized_mse": 0.0675092414021492,
+              "cosine": 0.9701672792434692,
+              "tensor_mse": [
+                0.001186797278933227,
+                0.0005554074887186289,
+                0.0008146199397742748,
+                0.0008599388529546559,
+                0.0006436814437620342,
+                0.00011988120968453586,
+                7.666409510420635e-05,
+                0.0012253876775503159,
+                0.00011591630754992366,
+                9.345442231278867e-05,
+                0.0010297191329300404,
+                0.000979259260930121,
+                0.0010318720014765859,
+                0.00027287605917081237,
+                7.969583384692669e-05,
+                0.0012380173429846764,
+                0.0001745957852108404,
+                0.0007477797335013747,
+                0.0016098872292786837
+              ]
+            },
+            "vs_one_stage": {
+              "mse": 0.001026105135679245,
+              "normalized_mse": 0.06341121345758438,
+              "cosine": 0.9720864295959473,
+              "tensor_mse": [
+                0.0011172187514603138,
+                0.0004850488039664924,
+                0.0007729374920018017,
+                0.0008072354830801487,
+                0.0006117444718256593,
+                0.0001140075983130373,
+                7.378411828540266e-05,
+                0.0011615823023021221,
+                0.00010705625754781067,
+                6.110629328759387e-05,
+                0.0009712012251839042,
+                0.0009267398854717612,
+                0.0009641783544793725,
+                0.00025552476290613413,
+                5.953017534920946e-05,
+                0.0011626293417066336,
+                0.00015956308925524354,
+                0.0004069365677423775,
+                0.001491417409852147
+              ],
+              "kl": 0.8406515779039035,
+              "agreement": 0.36697715182520435,
+              "delta_nll": 0.888908385062614
+            },
+            "vs_original": {
+              "02": {
+                "kl": 1.1438477614937523,
+                "agreement": 0.33120681572671873,
+                "delta_nll": 0.9165945429982658
+              },
+              "06": {
+                "kl": 1.141052488676867,
+                "agreement": 0.3332704889631698,
+                "delta_nll": 0.9245974421327334
+              },
+              "10": {
+                "kl": 0.8913947597707603,
+                "agreement": 0.36187147137354014,
+                "delta_nll": 0.9347269318560865
+              }
+            },
+            "seconds": 2.702999999994063
+          }
+        },
+        "seconds": 27.92199999999866,
+        "hardware": {
+          "cpu_pct": 23.43571,
+          "ram_gib": 1.77337,
+          "vram_gib": 0.09078,
+          "reserved_gib": 0.14258,
+          "gpu_pct": 20.21429,
+          "device_gib": 1.95321,
+          "temp_c": 49,
+          "clock_mhz": 1762.64286,
+          "watts": 15.91193,
+          "board_kwh": 0.00012415277416668598
+        },
+        "finished": "2026-12-17T08:51:36+00:00"
       }
     },
     {

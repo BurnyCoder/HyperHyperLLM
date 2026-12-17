@@ -21,7 +21,17 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|49|HHN ← 46,47,48|0|trained|—|—|—|0.43|10.86|0.07|22.14|1.67|
+|49|HHN ← 46,47,48|0|evaluated|3.891|48.970|0.212|0.43|10.86|0.07|22.14|1.67|
+
+[Endpoint metrics](../../../results/49/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E06.0|Recreated hierarchy|02|196,252|3.96335|52.633|21.26%|3.38|
+|E06.1|Recreated hierarchy|06|196,252|3.86807|47.850|20.95%|2.78|
+|E06.2|Recreated hierarchy|10|196,252|3.84223|46.629|21.33%|2.70|
+
+Aggregate perplexity is the geometric mean across target identities.
 
 **prompt**
 
@@ -60,3 +70,27 @@ Timmy&#x27;s mom said sorry. He was sad &quot;It&#x27;s a big, but you can&#x27;
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>ard.
+
+One day, her mom said to do. She was playing outside her mom.
+
+Her little girl was playing outside her mom. It was playing outside. It was playing outside. It was playing outside.
+
+Her little girl was playing outside her mom. She was playing outside.
+
+Her little girl. She was playing outside her mom&#x27;s noticed a big tree. She was playing outside.
+
+Her little girl.</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
