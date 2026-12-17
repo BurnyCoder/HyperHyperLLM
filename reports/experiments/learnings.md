@@ -11,3 +11,4 @@
 - [15 · HN ← 02](15/experiment.md) — Regression objective from first logged 1.884810 to 0.000020. Weight error alone cannot establish functional preservation.
 - [16 · HN ← 06](16/experiment.md) — Regression objective from first logged 1.841378 to 0.004525. Weight error alone cannot establish functional preservation.
 - [17 · HN ← 10](17/experiment.md) — Regression objective from first logged 1.844569 to 0.004330. Weight error alone cannot establish functional preservation.
+- [18 · HHN ← 15,16,17](18/experiment.md) — Regression objective from first logged 1.553827 to 0.002437. Weight error alone cannot establish functional preservation.

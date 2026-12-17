@@ -2,9 +2,9 @@
 
 **Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**9/73 trained · 9 models evaluated · 31/187 scheduled evaluations completed.** 64 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 6.00 min and evaluation 3.56 min. Remaining training forecast 430–2342 min (7.17–39.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**10/73 trained · 9 models evaluated · 31/187 scheduled evaluations completed.** 63 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 6.45 min and evaluation 3.56 min. Remaining training forecast 429–2337 min (7.15–38.95 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.0038 kWh across 18 measured stages out of 18. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.0040 kWh across 19 measured stages out of 19. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
@@ -33,7 +33,7 @@ Negative differences favor the first model. Intervals describe variation across 
 |15|HN ← 02|0|evaluated|2.926|18.652|0.363|0.28|7.50|0.05|23.63|1.67|
 |16|HN ← 06|0|evaluated|2.969|19.467|0.353|0.40|10.62|0.05|22.95|1.67|
 |17|HN ← 10|0|evaluated|2.960|19.290|0.356|0.36|11.00|0.05|26.02|1.67|
-|18|HHN ← 15,16,17|0|planned|—|—|—|—|—|—|—|—|
+|18|HHN ← 15,16,17|0|trained|—|—|—|0.45|11.87|0.07|25.05|1.67|
 |19|HN ← 02 mse|0|planned|—|—|—|—|—|—|—|—|
 |20|HN ← 06 mse|0|planned|—|—|—|—|—|—|—|—|
 |21|HN ← 10 mse|0|planned|—|—|—|—|—|—|—|—|
