@@ -89,6 +89,16 @@ uv run hf download BurnyCoder/HyperHyperLLM --include "runs/01/*" --local-dir .p
 uv run hyperhyperllm generate --folder .private/export/runs/01 --prompt "Once upon a time"
 ```
 
+### Sampling for interactive use
+
+The registered examples choose the most likely token each time. For a different continuation, add the following flags to the generation command. The sample seed controls a separate random stream. It has no effect on initialization, training order or evaluation. Vary it to explore continuations.
+
+```powershell
+uv run hyperhyperllm generate --run 01 --prompt "One rainy morning a little frog" --temperature 0.8 --top-k 40 --sample-seed 7
+```
+
+With positive temperature the sampler scales the top k eligible logits, normalizes them and [samples one token](https://docs.pytorch.org/docs/stable/generated/torch.multinomial.html). The end-of-story marker remains eligible. Padding and the beginning marker are excluded. The model was trained on 32-token prompts. Shorter or longer prefixes shift this input distribution. Output is limited to 96 more tokens within 128 total. Samples from a selected prompt or random seed are illustrative only.
+
 ## Interpretation
 
 Negative log-likelihood (NLL) is the average cost in nats of predicting a true continuation token. Smaller is better. Perplexity is exp(NLL). Accuracy is the fraction of correct top-ranked next tokens. HN means one generator. HHN means two. RMS is the square root of the mean square. The [staged objective](../src/hyperhyperllm/model.py) divides each squared reconstruction error by the corresponding tensor's variance pooled over training identities, with a small stabilizer, then averages over weights and identities. KL divergence measures the expected extra log loss under the original model's predictions. Causal tests keep the decoder input fixed while changing its generated weights. See [the design](../reports/plan.md), [sources](../reports/literature-review.md) and [preregistration](../reports/preregistration.md).
