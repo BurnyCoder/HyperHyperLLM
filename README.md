@@ -18,9 +18,9 @@ The animation covers the first training seed and the initialization follow-up. U
 
 ## Live study record
 
-**49/82 trained · 49 models evaluated · 115/199 scheduled evaluations completed.** 33 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 168.38 min and evaluation 20.45 min. Remaining training forecast 316–1742 min (5.27–29.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**50/82 trained · 49 models evaluated · 115/199 scheduled evaluations completed.** 32 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 170.39 min and evaluation 20.45 min. Remaining training forecast 313–1727 min (5.22–28.78 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.1271 kWh across 98 measured stages out of 98. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.1281 kWh across 99 measured stages out of 99. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 ### Which model predicts the story best?
 
@@ -315,7 +315,7 @@ Run `uv run hyperhyperllm dashboard` in a second terminal. Reuse both paths to r
 |53|HyperLLM static|0|evaluated|3.024|20.566|0.345|0.87|13.74|0.15|23.16|1.95|
 |60|HyperHyperLLM token|0|evaluated|3.006|20.208|0.356|74.37|40.07|0.55|22.48|2.20|
 |61|HyperLLM token|0|evaluated|2.959|19.279|0.362|69.03|23.06|0.38|22.33|2.20|
-|68|HyperHyperLLM prompt dense|0|planned|—|—|—|—|—|—|—|—|
+|68|HyperHyperLLM prompt dense|0|trained|—|—|—|2.01|22.44|1.04|17.62|2.22|
 |69|HyperLLM prompt dense|0|planned|—|—|—|—|—|—|—|—|
 
 GPU and CPU are sampled means. GPU activity covers the device and CPU covers the system. VRAM is the peak tensor allocation tracked by PyTorch, and RAM is peak process-tree resident memory. Accuracy here is a fraction. The [restart record](reports/reviews/02-restart.md) explains the interruption in run 03 and partial hardware coverage. No paid GPU compute. Local logs and restart checkpoints are private.

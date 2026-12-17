@@ -2,7 +2,7 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
-**49/82 trained · 49 models evaluated · 115/199 scheduled evaluations completed.** 33 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 168.38 min and evaluation 20.45 min. Remaining training forecast 316–1742 min (5.27–29.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**50/82 trained · 49 models evaluated · 115/199 scheduled evaluations completed.** 32 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 170.39 min and evaluation 20.45 min. Remaining training forecast 313–1727 min (5.22–28.78 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -73,7 +73,7 @@
 |65|HyperLLM token|2|planned|—|—|—|—|—|—|—|—|
 |66|HyperHyperLLM token LR 0.0005|0|planned|—|—|—|—|—|—|—|—|
 |67|HyperHyperLLM token LR 0.002|0|planned|—|—|—|—|—|—|—|—|
-|68|HyperHyperLLM prompt dense|0|planned|—|—|—|—|—|—|—|—|
+|68|HyperHyperLLM prompt dense|0|trained|—|—|—|2.01|22.44|1.04|17.62|2.22|
 |69|HyperLLM prompt dense|0|planned|—|—|—|—|—|—|—|—|
 |70|HyperHyperLLM prompt dense|1|planned|—|—|—|—|—|—|—|—|
 |71|HyperLLM prompt dense|1|planned|—|—|—|—|—|—|—|—|
@@ -131,6 +131,7 @@
 - [53 · HyperLLM static](53/experiment.md) — Small development panel NLL from 7.420 to 3.041. Inspect held-out comparisons before interpreting this trajectory.
 - [60 · HyperHyperLLM token](60/experiment.md) — Small development panel NLL from 7.420 to 3.023. Inspect held-out comparisons before interpreting this trajectory.
 - [61 · HyperLLM token](61/experiment.md) — Small development panel NLL from 7.420 to 2.953. Inspect held-out comparisons before interpreting this trajectory.
+- [68 · HyperHyperLLM prompt dense](68/experiment.md) — Small development panel NLL from 7.439 to 2.411. Inspect held-out comparisons before interpreting this trajectory.
 - [74 · HN ← 02 code seed 1](74/experiment.md) — Regression objective from first logged 1.838480 to 0.004182. Weight error alone cannot establish functional preservation.
 - [75 · HN ← 06 code seed 1](75/experiment.md) — Regression objective from first logged 1.897858 to 0.000014. Weight error alone cannot establish functional preservation.
 - [76 · HN ← 10 code seed 1](76/experiment.md) — Regression objective from first logged 1.845989 to 0.004726. Weight error alone cannot establish functional preservation.
