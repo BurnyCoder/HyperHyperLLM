@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T02:52:53+00:00",
+  "updated": "2026-12-17T02:53:29+00:00",
   "runs": [
     {
       "id": "01",
@@ -42222,7 +42222,7 @@
         "16"
       ],
       "name": "HHN ← 16",
-      "status": "trained",
+      "status": "evaluated",
       "train": {
         "id": "40",
         "updates": 4096,
@@ -43327,6 +43327,165 @@
           "2048": "08339af688b54bec0f4869fcc2c4ac4f38a089bd56a4d27361ac08341326a07f",
           "4096": "1c8d47196f32fa06f6a933da563bb9758c5363b831d17c97a4843483f76c34a3"
         }
+      },
+      "eval": {
+        "id": "40",
+        "nll": 4.094141580482816,
+        "ppl": 59.98782233160689,
+        "accuracy": 0.18369239549151092,
+        "lineage": {
+          "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+          "model": "1c8d47196f32fa06f6a933da563bb9758c5363b831d17c97a4843483f76c34a3",
+          "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+          "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+          "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+        },
+        "scores": {
+          "E06.0.npz": "4da25b9017099f4cae26b8c4abeea5e14cece22a6aad66abbcd3094babc90ec3"
+        },
+        "examples": [
+          {
+            "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+            "output": " mom were pation of the she had a big fie.\n\n\" her mom were pat said she had a big box of the a big cacoie.\n\nâh the she had a big cabed. He had a big cabed of the a big bail.\n\n\" the bacoie said she had a big cacoa said she had a big cabed",
+            "eos": false,
+            "repeated_trigram_fraction": 0.3829787234042553,
+            "train_8gram_fraction": 0.0,
+            "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+            "output": " saw a big, he had a big bail. He had a big cacoa and it made it was.\n\n\" him! He liononon and it were bacoa said it was.\n\" him! He bacoa said it was.\nh the monste. He had a big bacoa said it was.\n\n\" him! He bacoa said",
+            "eos": false,
+            "repeated_trigram_fraction": 0.42553191489361697,
+            "train_8gram_fraction": 0.0,
+            "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+            "output": " of the a big of pat. But her mom were not.\n\n\"er!â€y said yoa said yoa were pat.\nh the monst of the she had a big box of the a big bacoie.\n\n\" rea and said it was.\nh the monst of the she had a big box of the a big bag of the a big bag of the a big",
+            "eos": false,
+            "repeated_trigram_fraction": 0.34042553191489366,
+            "train_8gram_fraction": 0.0,
+            "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+            "target_index": 0,
+            "length": 96
+          }
+        ],
+        "eos_rate": 0.0,
+        "weights": {},
+        "endpoints": {
+          "E06.0": {
+            "nll": 4.094141580482816,
+            "accuracy": 0.18369239549151092,
+            "ppl": 59.98782233160689,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E06.0.npz",
+            "original_id": "06",
+            "target_id": "16",
+            "target_error": {
+              "mse": 5.6139801017707214e-05,
+              "normalized_mse": 0.0015612319111824036,
+              "cosine": 0.9991936683654785,
+              "tensor_mse": [
+                5.189602597965859e-05,
+                0.0004440999182406813,
+                0.00014414537872653455
+              ]
+            },
+            "decoder_error": {
+              "mse": 0.001323847915045917,
+              "normalized_mse": 0.08225499838590622,
+              "cosine": 0.9639643430709839,
+              "tensor_mse": [
+                0.0014554162044078112,
+                0.000446984835434705,
+                0.0009992753621190786,
+                0.0011066971346735954,
+                0.0008245184435509145,
+                0.00017769505211617798,
+                0.0001023055228870362,
+                0.0014357420150190592,
+                0.00014388130512088537,
+                0.00015537884610239416,
+                0.001239971723407507,
+                0.0013579677324742079,
+                0.001299856579862535,
+                0.00038004430825822055,
+                0.0002679938916116953,
+                0.0015177270397543907,
+                0.00019799501751549542,
+                0.0016809133812785149,
+                0.0018964610062539577
+              ]
+            },
+            "vs_one_stage": {
+              "mse": 0.0012504159240052104,
+              "normalized_mse": 0.07809054851531982,
+              "cosine": 0.9659281373023987,
+              "tensor_mse": [
+                0.0013823331100866199,
+                0.00035233725793659687,
+                0.0009578649769537151,
+                0.0010642290581017733,
+                0.0007816152065061033,
+                0.00017062269034795463,
+                0.00010191387991653755,
+                0.0013645917642861605,
+                0.0001336470595560968,
+                0.0001525027910247445,
+                0.0011854778276756406,
+                0.0012866188772022724,
+                0.0012359170941635966,
+                0.00036062084836885333,
+                0.0002642245090100914,
+                0.0014358328189700842,
+                0.00018359597015660256,
+                0.0014468978624790907,
+                0.0017783616203814745
+              ],
+              "kl": 1.0504963902437936,
+              "agreement": 0.3419735849825734,
+              "delta_nll": 1.1254196305552355
+            },
+            "vs_original": {
+              "02": {
+                "kl": 1.3073532757289574,
+                "agreement": 0.31188981513564196,
+                "delta_nll": 1.1685074677174048
+              },
+              "06": {
+                "kl": 1.1199450169317542,
+                "agreement": 0.3320985263844445,
+                "delta_nll": 1.1765103668518724
+              },
+              "10": {
+                "kl": 1.3141317745229188,
+                "agreement": 0.31238917310396835,
+                "delta_nll": 1.1866398565752254
+              }
+            },
+            "seconds": 2.422000000002299
+          }
+        },
+        "seconds": 8.765999999999622,
+        "hardware": {
+          "cpu_pct": 19.95,
+          "ram_gib": 1.76924,
+          "vram_gib": 0.08837,
+          "reserved_gib": 0.14062,
+          "gpu_pct": 5.33333,
+          "device_gib": 2.6817,
+          "temp_c": 48,
+          "clock_mhz": 2054.83333,
+          "watts": 16.32667,
+          "board_kwh": 4.033024444444138e-05
+        },
+        "finished": "2026-12-17T02:53:19+00:00"
       }
     },
     {

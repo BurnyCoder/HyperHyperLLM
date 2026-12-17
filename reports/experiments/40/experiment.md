@@ -19,7 +19,15 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|40|HHN ← 16|0|trained|—|—|—|0.25|5.89|0.05|14.90|1.67|
+|40|HHN ← 16|0|evaluated|4.094|59.988|0.184|0.25|5.89|0.05|14.90|1.67|
+
+[Endpoint metrics](../../../results/40/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E06.0|Recreated hierarchy|06|196,252|4.09414|59.988|18.37%|2.42|
+
+Aggregate perplexity is the geometric mean across target identities.
 
 **prompt**
 
@@ -62,3 +70,23 @@ h the monste. He had a big bacoa said it was.
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre> of the a big of pat. But her mom were not.
+
+&quot;er!â€y said yoa said yoa were pat.
+h the monst of the she had a big box of the a big bacoie.
+
+&quot; rea and said it was.
+h the monst of the she had a big box of the a big bag of the a big bag of the a big</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
