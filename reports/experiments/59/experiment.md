@@ -16,7 +16,13 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|59|HyperHyperLLM static LR 0.002|0|trained|—|—|—|0.69|9.77|0.16|15.31|1.95|
+|59|HyperHyperLLM static LR 0.002|0|evaluated|2.780|16.125|0.387|0.69|9.77|0.16|15.31|1.95|
+
+[Endpoint metrics](../../../results/59/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E03.0|Static|—|196,252|2.78037|16.125|38.72%|0.53|
 
 **prompt**
 
@@ -57,3 +63,21 @@ Timmy was so excited to see the park, but he couldn&#x27;t find it. He was so ex
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>ients. One day, she was walking around her and saw a big, but she was too high up. She was so excited to see what was inside.
+
+The little girl was so excited to see the little girl. She was so excited! She was so excited! She was so excited! She was so excited!
+
+The little girl was so excited! She was so excited! She was so excited! She was so excited! She was so</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
