@@ -3058,10 +3058,10 @@
         "seed": 0,
         "lr": 0.064,
         "id": "160",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.848858443517872,
+        "test": 2.84267199137454,
+        "accuracy": 0.35804475877952835,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -3069,10 +3069,10 @@
         "seed": 1,
         "lr": 0.064,
         "id": "163",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 3.034819383151941,
+        "test": 3.029114507195605,
+        "accuracy": 0.31809102582394067,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -3080,10 +3080,10 @@
         "seed": 2,
         "lr": 0.064,
         "id": "166",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 3.033343474156372,
+        "test": 3.0184858515035593,
+        "accuracy": 0.3264883924749811,
+        "status": "complete"
       },
       {
         "family": "dense",
@@ -3091,10 +3091,10 @@
         "seed": 0,
         "lr": 0.016,
         "id": "169",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.4159900396553042,
+        "test": 2.40279670534664,
+        "accuracy": 0.4514807492407721,
+        "status": "complete"
       },
       {
         "family": "dense",
@@ -3102,19 +3102,58 @@
         "seed": 0,
         "lr": 0.016,
         "id": "170",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.4051703887191316,
+        "test": 2.3993405726883736,
+        "accuracy": 0.45365142775615025,
+        "status": "complete"
       }
     ],
     "selection": {
       "dense": {
-        "one": null,
-        "two": null
+        "one": {
+          "lr": 0.008,
+          "dev": 2.3361566604805257,
+          "means": {
+            "0.00025": 2.8500020476915036,
+            "0.0005": 2.591746788886605,
+            "0.001": 2.452939754268356,
+            "0.002": 2.395902563459285,
+            "0.004": 2.3484209968312078,
+            "0.008": 2.3361566604805257,
+            "0.016": 2.4051703887191316
+          },
+          "edge": false
+        },
+        "two": {
+          "lr": 0.008,
+          "dev": 2.3534683185483636,
+          "means": {
+            "0.00025": 2.902805395230555,
+            "0.0005": 2.5997791926205878,
+            "0.001": 2.4530230151908623,
+            "0.002": 2.3916411938808904,
+            "0.004": 2.367707746392813,
+            "0.008": 2.3534683185483636,
+            "0.016": 2.4159900396553042
+          },
+          "edge": false
+        }
       },
       "primary": {
-        "direct": null,
+        "direct": {
+          "lr": 0.032,
+          "dev": 2.3723930536538504,
+          "means": {
+            "0.001": 2.928867755666969,
+            "0.002": 2.6756386986979326,
+            "0.004": 2.4918249976767997,
+            "0.008": 2.403055817861057,
+            "0.016": 2.3725340401854265,
+            "0.032": 2.3723930536538504,
+            "0.064": 2.9723404336087285
+          },
+          "edge": false
+        },
         "matched": {
           "lr": 0.016,
           "dev": 2.3761615687726496,
@@ -3183,7 +3222,52 @@
       }
     },
     "arms": {
+      "dense": {
+        "one": {
+          "label": "HyperLLM · one generator",
+          "lr": 0.008,
+          "ids": [
+            "158"
+          ],
+          "test": 2.3284569588076316,
+          "accuracy": 0.4673430079693455,
+          "registered_ids": [
+            "69"
+          ],
+          "registered_test": 2.439472977758533
+        },
+        "two": {
+          "label": "HyperHyperLLM · two generators",
+          "lr": 0.008,
+          "ids": [
+            "157"
+          ],
+          "test": 2.3446161265793855,
+          "accuracy": 0.46511627906976744,
+          "registered_ids": [
+            "68"
+          ],
+          "registered_test": 2.4446165026792026
+        }
+      },
       "primary": {
+        "direct": {
+          "label": "Direct Transformer",
+          "lr": 0.032,
+          "ids": [
+            "148",
+            "151",
+            "154"
+          ],
+          "test": 2.3654394096305524,
+          "accuracy": 0.4592258932393046,
+          "registered_ids": [
+            "02",
+            "06",
+            "10"
+          ],
+          "registered_test": 2.9169223487570988
+        },
         "matched": {
           "label": "Direct · matched start",
           "lr": 0.016,
@@ -3265,9 +3349,126 @@
         }
       }
     },
-    "contrasts": [],
-    "hypotheses": {},
+    "contrasts": [
+      {
+        "name": "Tuned prompt",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "verdict": "contradicts lower NLL",
+        "delta": 0.08520552118241392,
+        "low": 0.08279602907549698,
+        "high": 0.08761442971001505,
+        "values": [
+          0.08292832213587596,
+          0.0927023550035423,
+          0.07998588640782349
+        ],
+        "lr": [
+          0.008,
+          0.016
+        ],
+        "seed_interval": {
+          "mean": 0.08520552118241392,
+          "sd": 0.006657054154026445,
+          "low": 0.06866848190861072,
+          "high": 0.10174256045621713,
+          "df": 2
+        }
+      },
+      {
+        "name": "Tuned prompt vs direct",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "verdict": "contradicts lower NLL",
+        "delta": 0.10580925168910382,
+        "low": 0.10317553433700878,
+        "high": 0.10834840242531286,
+        "values": [
+          0.10478535973075724,
+          0.11402888633721613,
+          0.09861350899933811
+        ],
+        "lr": [
+          0.008,
+          0.032
+        ],
+        "seed_interval": {
+          "mean": 0.10580925168910382,
+          "sd": 0.007758526321026812,
+          "low": 0.08653600386670875,
+          "high": 0.1250824995114989,
+          "df": 2
+        }
+      },
+      {
+        "name": "Tuned prompt vs matched",
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "verdict": "contradicts lower NLL",
+        "delta": 0.10218543941038633,
+        "low": 0.09951847540435167,
+        "high": 0.10487485563532656,
+        "values": [
+          0.11504358750796055,
+          0.09547371575789898,
+          0.09603901496529944
+        ],
+        "lr": [
+          0.008,
+          0.016
+        ],
+        "seed_interval": {
+          "mean": 0.10218543941038633,
+          "sd": 0.011139069538019577,
+          "low": 0.07451445669614193,
+          "high": 0.12985642212463072,
+          "df": 2
+        }
+      }
+    ],
+    "hypotheses": {
+      "P1": {
+        "claim": "All three extended contrasts still contradict lower NLL with two generators",
+        "verdicts": {
+          "Tuned prompt": "contradicts lower NLL",
+          "Tuned prompt vs direct": "contradicts lower NLL",
+          "Tuned prompt vs matched": "contradicts lower NLL"
+        },
+        "holds": true
+      },
+      "P2": {
+        "claim": "No primary arm selects 0.064",
+        "selected": {
+          "direct": 0.032,
+          "matched": 0.016,
+          "one": 0.016,
+          "two": 0.008
+        },
+        "holds": true
+      },
+      "P3": {
+        "claim": "Both dense arms select a rate of at least 0.008",
+        "selected": {
+          "one": 0.008,
+          "two": 0.008
+        },
+        "holds": true
+      }
+    },
     "checks": [],
+    "agreement": {
+      "cells": 72,
+      "spearman": 0.9983921795613868
+    },
     "swaps": {
       "01-E11.0": {
         "delta": 0.0014950444101696223,
@@ -3456,6 +3657,15 @@
         "raised": 805,
         "units": 1024,
         "lr": 0.008,
+        "seed": 0
+      },
+      "169-E23.0": {
+        "delta": 0.0999362259482367,
+        "low": 0.09371288523087926,
+        "high": 0.10621155887486487,
+        "raised": 936,
+        "units": 1024,
+        "lr": 0.016,
         "seed": 0
       }
     },

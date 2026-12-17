@@ -1,0 +1,166 @@
+{
+  "id": "169",
+  "nll": 2.40279670534664,
+  "ppl": 11.054048106400456,
+  "accuracy": 0.4514807492407721,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "14ebd791727e11a8b2291c74ff19aa4f2244cdb4b863a0b5be83c9c861acbb95",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E21.0.npz": "204351ea65d2ff51b99a75ef958b2fb7fd8ab07d01e9ea0819669ac933885001",
+    "E23.0.npz": "187beb61b1cf6eed61aca4d30c0611039224913b54d334395a4877d0482bc1d9"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom came to her. She was very excited and said, \"I'm going to be careful and I will help you.\"\n\nLucy was so excited. She asked her mom if she could go. Her mom said, \"I want to go to the park.\"\n\nThe little girl was so excited to play with her mom. She said, \"I want to go to the park.\"\n\nThe little girl was so excited to play with her mom. She",
+      "eos": false,
+      "repeated_trigram_fraction": 0.2978723404255319,
+      "train_8gram_fraction": 0.39325842696629215,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, shiny toy car in the park. He wanted to play with it, but he was too high.\n\nTimmy's mom came to help him. He asked his mom if he could go to the park. Timmy said, \"I want to play with me?\"\n\nTimmy said, \"Yes, I can't find it.\" Timmy was sad and didn't know what to do. He tried to catch the ball and held it",
+      "eos": false,
+      "repeated_trigram_fraction": 0.05319148936170215,
+      "train_8gram_fraction": 0.47191011235955055,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "ients.\n\nOne day, she was walking in the garden when she saw a big, blue blue blue blue. She was so excited! She ran to the kitchen and started to cry.\n\nThen, she saw a big, green path. She was so excited! She ran to the kitchen and started to cry. She was so excited and she ran to the kitchen.",
+      "eos": false,
+      "repeated_trigram_fraction": 0.35106382978723405,
+      "train_8gram_fraction": 0.48314606741573035,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_2": {
+      "mean": -0.00207142299041152,
+      "std": 0.8029099702835083,
+      "prompt_difference_rms": 0.035778600722551346,
+      "singular_values": [
+        155.18820751595484,
+        132.69522158257843,
+        72.15661025277578,
+        16.06788671067927,
+        5.460578557611585,
+        5.07127922986509,
+        0.9393312299877314,
+        0.7339425149462199,
+        7.030543532593525e-05,
+        6.998355353199015e-05,
+        6.969045670415326e-05,
+        6.890132594149378e-05,
+        6.86687879042892e-05,
+        6.828066921241567e-05,
+        6.800863012973087e-05,
+        6.782017219785032e-05,
+        6.763022907972065e-05,
+        6.740792727978396e-05,
+        6.731954095231025e-05,
+        6.722029806423799e-05,
+        6.67766881556017e-05,
+        6.667220503436496e-05,
+        6.656604736324765e-05,
+        6.640913025599572e-05,
+        6.629167732633195e-05,
+        6.603018987456176e-05,
+        6.59646695613718e-05,
+        6.573487128045682e-05,
+        6.548861017022201e-05,
+        6.521081367426578e-05,
+        6.5093938622603e-05,
+        5.870117057597094e-05
+      ],
+      "participation_ratio": 2.4302325014809147
+    },
+    "level_3": {
+      "mean": -0.006421818397939205,
+      "std": 0.5343440771102905,
+      "prompt_difference_rms": 0.02185986563563347,
+      "singular_values": [
+        36.03254679801766,
+        28.55917490439819,
+        12.153002143354579,
+        2.36992150301207,
+        1.3635541395069464,
+        0.6664835422827716,
+        0.21963532005732966,
+        0.11584074636453365,
+        0.11139971908010515,
+        0.08663950781704632,
+        0.06481591870060696,
+        0.06042977467417763,
+        0.04251251789814156,
+        0.018077531101735215,
+        0.015076368262322946,
+        0.010720961917003207,
+        0.007339564775990092,
+        0.005077285360460545,
+        0.003010491686332623,
+        0.00201027449094457,
+        0.0016000088318500875,
+        0.0013066035688286907,
+        0.0007863330123247818,
+        0.0007719979794790426,
+        0.0005674420737438492,
+        0.00039423215361857153,
+        0.0003286456345515199,
+        0.0002731581308949179,
+        0.0001682110095352677,
+        9.961810964378927e-05,
+        4.3955551183600316e-05,
+        1.0896769740311072e-05
+      ],
+      "participation_ratio": 2.17104393698004
+    }
+  },
+  "endpoints": {
+    "E21.0": {
+      "nll": 2.40279670534664,
+      "accuracy": 0.4514807492407721,
+      "ppl": 11.054048106400456,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E21.0.npz",
+      "seconds": 0.6560000000026776
+    },
+    "E23.0": {
+      "nll": 2.502732931294877,
+      "accuracy": 0.43158795833927804,
+      "ppl": 12.21583341616814,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E23.0.npz",
+      "seconds": 0.375
+    }
+  },
+  "seconds": 7.312999999994645,
+  "hardware": {
+    "cpu_pct": 13.62,
+    "ram_gib": 2.69783,
+    "vram_gib": 0.37465,
+    "reserved_gib": 0.43945,
+    "gpu_pct": 9.0,
+    "device_gib": 2.95657,
+    "temp_c": 53,
+    "clock_mhz": 1610.8,
+    "watts": 10.5,
+    "board_kwh": 2.072005222226656e-05
+  },
+  "finished": "2026-12-17T19:32:44+00:00"
+}
