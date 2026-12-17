@@ -12,6 +12,8 @@ HyperHyperLLM pulled ahead in one trial when we [let it make larger changes as i
 
 We also tried [copying storytellers we had already trained](#what-survives-reconstruction). One copy came unusually close, partly because it shared some starting values with the original. When we taught another AI to recreate the copiers, every rebuilt storyteller made worse predictions than the original.
 
+[![One-image summary for X showing the generated networks and prompt comparison](docs/social.png)](docs/social.png)
+
 ---
 
 {{opening}}
@@ -30,7 +32,23 @@ We also tried [copying storytellers we had already trained](#what-survives-recon
 
 [Interactive explorer](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/) · [Paper](reports/paper.pdf) · [Current comparisons](#live-study-record) · [Try a checkpoint](#getting-started) · [Released checkpoints](https://huggingface.co/BurnyCoder/HyperHyperLLM) · [Collection](https://huggingface.co/collections/BurnyCoder/hyperhyperllm-6b2335577d950870b34590e2)
 
+### Project overview and conference poster
+
 ![A prompt generates a hypernetwork that generates the full Transformer](docs/architecture.svg)
+
+![Training from text and reconstruction from frozen weights, followed by matched evaluation](docs/study-pipeline.svg)
+
+[![Conference poster with the architecture, score table and development curves](docs/poster.png)](docs/poster.png)
+
+### Explore the experiments
+
+[![The main prompt comparison with controls for the three-seed mean and each individual seed](docs/overview.png)](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/)
+
+The earlier snapshot below shows the first four scores and how to read a paired comparison.
+
+[![Explorer screenshot with the first four held-out scores and signed paired effects](docs/screenshot.png)](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/)
+
+Select an experiment in the explorer to inspect its loss curve, settings, metrics and examples. The public site shows released results. The [local dashboard](http://127.0.0.1:8765/) shows the current step, recent prompts, uncut outputs and sampled hardware activity while a job runs.
 
 ## Live study record
 
@@ -52,6 +70,10 @@ We also tried [copying storytellers we had already trained](#what-survives-recon
 
 Read the first-seed reviews for [reconstruction ablations](reports/reviews/06-staged-ablations.md), [static generation](reports/reviews/07-static.md), [per-token generation](reports/reviews/08-per-token.md), [dense generation and scaling](reports/reviews/09-dense-and-scaling.md) and [learning rate and training duration](reports/reviews/10-sensitivity.md).
 
+## Visual evidence
+
+{{plots}}
+
 ### One opening, different continuations
 
 {{examples}}
@@ -68,8 +90,6 @@ A **weight** is a number that affects what a network does. A **hypernetwork** pr
 
 During **separate training**, we reverse the order. We train storytellers first, save their weights, then teach a different hypernetwork to reproduce each saved model. Finally, one outer generator learns to reproduce those hypernetworks using a model ID. A close match between numbers can still produce different sentences. We therefore check the predictions as well as the weights.
 
-![Training from text and reconstruction from frozen weights, followed by matched evaluation](docs/study-pipeline.svg)
-
 ### Technical specification
 
 - **Generation.** A gated recurrent unit (GRU) encodes the visible prompt. A nonlinear generator uses this representation to emit the inner generator’s complete parameter vector in parallel chunks. The inner generator maps its learned chunk codes to all the weights of a causal Transformer, including its token representations and output layer. Causal attention restricts each prediction to the preceding text. A chunk is a group of adjacent weights computed together. The [implementation](src/hyperhyperllm/model.py) binds every tensor through differentiable [functional calls](https://docs.pytorch.org/docs/stable/generated/torch.func.functional_call.html).
@@ -83,26 +103,6 @@ During **separate training**, we reverse the order. We train storytellers first,
 {{preservation}}
 
 {{assignment}}
-
-## Visual evidence
-
-{{plots}}
-
-### Project overview and conference poster
-
-[![One-image summary for X showing the generated networks and prompt comparison](docs/social.png)](docs/social.png)
-
-[![Conference poster with the architecture, score table and development curves](docs/poster.png)](docs/poster.png)
-
-### Explore the experiments
-
-[![The main prompt comparison with controls for the three-seed mean and each individual seed](docs/overview.png)](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/)
-
-The earlier snapshot below shows the first four scores and how to read a paired comparison.
-
-[![Explorer screenshot with the first four held-out scores and signed paired effects](docs/screenshot.png)](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/)
-
-Select an experiment in the explorer to inspect its loss curve, settings, metrics and examples. The public site shows released results. The [local dashboard](http://127.0.0.1:8765/) shows the current step, recent prompts, uncut outputs and sampled hardware activity while a job runs.
 
 ## Getting started
 
