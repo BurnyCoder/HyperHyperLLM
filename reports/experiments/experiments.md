@@ -2,11 +2,11 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
-**0/73 trained · 0 models evaluated · 0/187 scheduled evaluations completed.** 73 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 0.00 min and evaluation 0.00 min. Remaining training forecast 442–2382 min (7.37–39.70 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**1/73 trained · 0 models evaluated · 0/187 scheduled evaluations completed.** 72 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 1.06 min and evaluation 0.00 min. Remaining training forecast 439–2373 min (7.32–39.55 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|01|HyperHyperLLM prompt|0|planned|—|—|—|—|—|—|—|—|
+|01|HyperHyperLLM prompt|0|trained|—|—|—|1.06|28.30|0.53|17.09|2.19|
 |02|Direct Transformer|0|planned|—|—|—|—|—|—|—|—|
 |03|Direct · matched|0|planned|—|—|—|—|—|—|—|—|
 |04|HyperLLM prompt|0|planned|—|—|—|—|—|—|—|—|
@@ -83,4 +83,4 @@
 |L02|HyperHyperLLM static large|0|planned|—|—|—|—|—|—|—|—|
 |L03|HyperHyperLLM token large|0|planned|—|—|—|—|—|—|—|—|
 
-
+- [01 · HyperHyperLLM prompt](01/experiment.md) — Small development panel NLL from 7.420 to 3.071. Inspect held-out comparisons before interpreting this trajectory.
