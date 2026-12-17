@@ -2,9 +2,9 @@
 
 **Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**50/82 trained · 49 models evaluated · 115/199 scheduled evaluations completed.** 32 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 170.39 min and evaluation 20.45 min. Remaining training forecast 313–1727 min (5.22–28.78 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**50/82 trained · 50 models evaluated · 118/199 scheduled evaluations completed.** 32 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 170.39 min and evaluation 20.84 min. Remaining training forecast 313–1727 min (5.22–28.78 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.1281 kWh across 99 measured stages out of 99. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.1283 kWh across 100 measured stages out of 100. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
@@ -118,3 +118,13 @@ One day, she saw a big, and she was a big, but she was too high. She was so exci
 The little girl was so excited to the mouse. She was so excited to see what it was. She was so excited to go to the mouse and she was so excited. She was so excited to go to the mouse and she was so excited.
 
 The little girl was so excited to the mouse. She was so excited to help her. She</pre>
+
+### 68 · HyperHyperLLM prompt dense
+
+<pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her →  mom said, &quot;Mommy, I want to play with it.&quot;
+
+Lucy was so excited to see the party. She was so excited to see the party. She was so excited to see the party.
+
+When she got to the party, she saw a big party. She was so excited! She asked her mom, &quot;Mommy, what is that?&quot;
+
+Her mom said, &quot;Yes</pre>

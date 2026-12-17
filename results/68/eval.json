@@ -1,0 +1,313 @@
+{
+  "id": "68",
+  "nll": 2.4446165026792026,
+  "ppl": 11.526128511752086,
+  "accuracy": 0.44772537349937835,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "07bd330da0b4f93992e1dddfb00c3a79742530d98e2fc542e1044c5736bc297e",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E21.0.npz": "ffb21e1ff1f89a2a2af7b9f856e083f6867900303151e871f240e89697bf46bc",
+    "E23.0.npz": "c4dc5c12370ca4cfb241f9229fef391feb223f4f406ed5cd807cf1a2f1b357a9"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom said, \"Mommy, I want to play with it.\"\n\nLucy was so excited to see the party. She was so excited to see the party. She was so excited to see the party.\n\nWhen she got to the party, she saw a big party. She was so excited! She asked her mom, \"Mommy, what is that?\"\n\nHer mom said, \"Yes",
+      "eos": false,
+      "repeated_trigram_fraction": 0.34042553191489366,
+      "train_8gram_fraction": 0.550561797752809,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, shiny toy car. He wanted to play with it, but he was too hot.\n\nTimmy's friend, Timmy, said, \"I want to play with you?\"\n\nTimmy said, \"I want to play with you.\"\n\nTimmy said, \"I want to play with me.\"\n\nTimmy said, \"I want to play with me.\"\n\nTimmy said, \"I want to play with me",
+      "eos": false,
+      "repeated_trigram_fraction": 0.4893617021276596,
+      "train_8gram_fraction": 0.5056179775280899,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "ients and a big bowl. She was so excited to see the bowl.\n\nOne day, she saw a big, shiny power. She was so excited to see the bowl. She was so excited and she started to cry. She was so excited to see the bowl.\n\nThen she was so excited! She ran to the bowl and saw a big, apple. She was so",
+      "eos": false,
+      "repeated_trigram_fraction": 0.37234042553191493,
+      "train_8gram_fraction": 0.1797752808988764,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_2": {
+      "mean": 3.678556458908133e-05,
+      "std": 0.3991352915763855,
+      "prompt_difference_rms": 0.004995514638721943,
+      "singular_values": [
+        22.72340470128207,
+        18.122835902212145,
+        13.452849794595668,
+        9.598997137174594,
+        6.207677763275792,
+        1.2647556065470782,
+        0.8707760550091664,
+        0.1713299734125773,
+        3.212683617999967e-05,
+        3.1484019038001995e-05,
+        3.137120023870085e-05,
+        3.126034497187333e-05,
+        3.110796802026176e-05,
+        3.1049443217527106e-05,
+        3.098453933816743e-05,
+        3.094950014937779e-05,
+        3.0899349508392866e-05,
+        3.0868709011794164e-05,
+        3.080681034556719e-05,
+        3.078434012135486e-05,
+        3.073529636373885e-05,
+        3.068762538635406e-05,
+        3.0664244925406863e-05,
+        3.065145270642268e-05,
+        3.059155378576612e-05,
+        3.055763500407782e-05,
+        3.0466325547798333e-05,
+        3.0455159140215263e-05,
+        3.0327584694545384e-05,
+        3.0305644418706946e-05,
+        3.0188967200051853e-05,
+        2.1630293397450508e-05
+      ],
+      "participation_ratio": 3.2186461181880786
+    },
+    "level_3": {
+      "mean": 0.0020798121113330126,
+      "std": 0.20264112949371338,
+      "prompt_difference_rms": 0.0020509513560682535,
+      "singular_values": [
+        3.112677142920201,
+        2.4120654236204726,
+        1.8213672195120252,
+        1.5038054913377783,
+        1.4543693188019995,
+        0.2256255854359999,
+        0.11981421859555973,
+        0.03374706964367003,
+        0.014474714358738672,
+        0.012112855841704129,
+        0.009197263881224091,
+        0.008568990846926243,
+        0.00670234026867827,
+        0.005964480362708281,
+        0.005134911427153241,
+        0.004427822316049649,
+        0.003683819106757008,
+        0.0032309767227195647,
+        0.0021366198441011893,
+        0.0019406533688139226,
+        0.0012516399348122566,
+        0.0010321387414041303,
+        0.0005553223963620751,
+        0.0003680534693565848,
+        0.0002959783903320761,
+        0.00022493319687579008,
+        0.00019292914598897392,
+        0.00012484155413771187,
+        0.0001060981122431587,
+        3.030136037378951e-05,
+        2.3427733089930396e-05,
+        1.4688449755954693e-06
+      ],
+      "participation_ratio": 3.6502368188850043
+    }
+  },
+  "endpoints": {
+    "E21.0": {
+      "nll": 2.4446165026792026,
+      "accuracy": 0.44772537349937835,
+      "ppl": 11.526128511752086,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E21.0.npz",
+      "seconds": 0.7030000000013388
+    },
+    "E23.0": {
+      "nll": 2.4450858847151,
+      "accuracy": 0.4481177261887777,
+      "ppl": 11.53153993933304,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E23.0.npz",
+      "seconds": 0.39099999999962165
+    },
+    "E24.0": {
+      "traces": [
+        [
+          0.0015348999986599665,
+          0.5304901000017708
+        ],
+        [
+          0.0011082999990321696,
+          0.4306180999992648
+        ],
+        [
+          0.0011271000003034715,
+          0.43371400000251015
+        ],
+        [
+          0.0019683999998960644,
+          0.47857740000108606
+        ],
+        [
+          0.0009724000010464806,
+          0.5538463000011689
+        ],
+        [
+          0.0017001000014715828,
+          0.4676866000008886
+        ],
+        [
+          0.0010400000028312206,
+          0.408626299999014
+        ],
+        [
+          0.0009688999998616055,
+          0.44240720000016154
+        ],
+        [
+          0.0011113000000477768,
+          0.3920819999984815
+        ],
+        [
+          0.0011201999986951705,
+          0.40686400000049616
+        ],
+        [
+          0.0011355999995430466,
+          0.417745400001877
+        ],
+        [
+          0.000957899999775691,
+          0.3992370000014489
+        ],
+        [
+          0.0010752000016509555,
+          0.4386579999991227
+        ],
+        [
+          0.0009468999996897765,
+          0.43846080000002985
+        ],
+        [
+          0.0009539999991829973,
+          0.4218055000019376
+        ],
+        [
+          0.0009307999971497338,
+          0.42018760000064503
+        ],
+        [
+          0.0009831999996094964,
+          0.42673890000151005
+        ],
+        [
+          0.0009975000029953662,
+          0.41312610000022687
+        ],
+        [
+          0.0009334999995189719,
+          0.38683769999988726
+        ],
+        [
+          0.0012206000028527342,
+          0.4379298999992898
+        ],
+        [
+          0.0009780999971553683,
+          0.4251308000020799
+        ],
+        [
+          0.0012941000022692606,
+          0.4214295999991009
+        ],
+        [
+          0.0016982999986794312,
+          0.4020657000000938
+        ],
+        [
+          0.0009667999984230846,
+          0.4065975999983493
+        ],
+        [
+          0.0010599000015645288,
+          0.40515619999860064
+        ],
+        [
+          0.0011488000018289313,
+          0.47796440000092844
+        ],
+        [
+          0.0012615000014193356,
+          0.4594314999994822
+        ],
+        [
+          0.0012951999997312669,
+          0.40221329999985755
+        ],
+        [
+          0.0009620000018912833,
+          0.46310150000135764
+        ],
+        [
+          0.0014405000001715962,
+          0.47783809999964433
+        ],
+        [
+          0.0010868999997910578,
+          0.4286011000003782
+        ],
+        [
+          0.0011002999999618623,
+          0.4273697999997239
+        ]
+      ],
+      "units": "seconds",
+      "columns": [
+        "materialization",
+        "96 forced tokens"
+      ],
+      "median": [
+        0.00109359999987646,
+        0.427054350000617
+      ],
+      "p95": [
+        0.0016991099999358994,
+        0.5019381150013942
+      ],
+      "tokens_per_second": 224.79574321128285,
+      "seconds": 15.453000000001339
+    }
+  },
+  "seconds": 23.312999999998283,
+  "hardware": {
+    "cpu_pct": 15.93846,
+    "ram_gib": 2.71264,
+    "vram_gib": 0.37465,
+    "reserved_gib": 0.43945,
+    "gpu_pct": 4.0,
+    "device_gib": 2.76711,
+    "temp_c": 53,
+    "clock_mhz": 2349.07692,
+    "watts": 18.80377,
+    "board_kwh": 0.00012879499027777794
+  },
+  "finished": "2026-12-17T05:58:14+00:00"
+}
