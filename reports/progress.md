@@ -2,7 +2,7 @@
 
 **Main prompt test. At the registered learning rate, all three neural baselines beat HyperHyperLLM on every seed.** The comparison includes one generator, a direct Transformer and a direct Transformer with matched starting weights. [Protocol](preregistration.md)
 
-On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.002 lowered its loss from 3.0743 to 2.7722. That beat all three baselines at their original settings. The baselines did not receive the same sweep. [Learning-rate comparison](reviews/10-sensitivity.md)
+On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.002 lowered its loss from 3.0743 to 2.7722. That beat all three baselines at their original settings. The baselines did not receive the same sweep, and these rates were compared on the test stories, so this is exploratory. [Learning-rate comparison](reviews/10-sensitivity.md)
 
 **Prompt conditioning** — Across 3 matched training seeds, the loss with two generators was 0.0455 nats per token higher compared with one generator (95% paired story interval +0.0435 to +0.0475). The result favors one generator. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
@@ -29,19 +29,66 @@ Each row averages three fits with equal weight. Lower negative log likelihood (N
 |Dense · two generators|[68](../results/68/eval.json), [70](../results/70/eval.json), [72](../results/72/eval.json)|2.4502|44.69%|14,739,968|1.86|
 |Dense · one generator|[69](../results/69/eval.json), [71](../results/71/eval.json), [73](../results/73/eval.json)|2.4316|45.08%|14,741,696|1.63|
 
-|Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
-|---|---|---:|---|---|
-|Prompt|[0, 1, 2]|+0.04551|[+0.04350, +0.04753]|Favors one generator|
-|Static|[0, 1, 2]|+0.06703|[+0.06504, +0.06907]|Favors one generator|
-|Token|[0, 1, 2]|+0.04050|[+0.03826, +0.04280]|Favors one generator|
-|Dense|[0, 1, 2]|+0.01863|[+0.01622, +0.02096]|Favors one generator|
-|Prompt vs direct|[0, 1, 2]|+0.14186|[+0.13925, +0.14452]|Favors direct|
-|Prompt vs matched|[0, 1, 2]|+0.17521|[+0.17245, +0.17796]|Favors matched direct|
-|Mean across schedules|[0, 1, 2]|+0.05101|[+0.04941, +0.05261]|Favors one generator|
+|Comparison|Seeds|Δ NLL|95% paired story interval|95% seed interval (t, df=2)|Verdict|
+|---|---|---:|---|---|---|
+|Prompt|[0, 1, 2]|+0.04551|[+0.04350, +0.04753]|[+0.0235, +0.0675]|Favors one generator|
+|Static|[0, 1, 2]|+0.06703|[+0.06504, +0.06907]|[+0.0424, +0.0916]|Favors one generator|
+|Token|[0, 1, 2]|+0.04050|[+0.03826, +0.04280]|[+0.0198, +0.0612]|Favors one generator|
+|Dense|[0, 1, 2]|+0.01863|[+0.01622, +0.02096]|[-0.0205, +0.0578]|Favors one generator across stories; seed interval includes 0|
+|Prompt vs direct|[0, 1, 2]|+0.14186|[+0.13925, +0.14452]|[+0.0826, +0.2011]|Favors direct|
+|Prompt vs matched|[0, 1, 2]|+0.17521|[+0.17245, +0.17796]|[+0.1577, +0.1927]|Favors matched direct|
+|Mean across schedules|[0, 1, 2]|+0.05101|[+0.04941, +0.05261]|[+0.0348, +0.0673]|Favors one generator|
 
 Functional preservation across known checkpoints — contradicted. See the [paired estimates](../results/analysis.json).
 
 Negative differences favor the first model. Intervals describe variation across stories conditional on the trained checkpoints. Single-seed results are preliminary. Accuracy is a fraction. GPU and CPU are sampled means. Memory is the measured peak, with VRAM from the PyTorch allocator.
+
+### Does the ranking survive equal learning-rate tuning?
+
+The [registered amendment](amendment-tuning.md) gives every arm the same search: peak learning rates 0.001, 0.002, 0.004, 0.008, 0.016 on seeds 0–2. Each arm's rate was chosen by mean NLL on 512 development stories. The test stories were scored once, after the choice. **All 80 grid cells were scored; none failed.**
+
+|Arm|Selected rate|Dev NLL (mean)|Test NLL tuned|Test NLL at 0.001|Runs|
+|---|---:|---:|---:|---:|---|
+|HyperHyperLLM · two generators|0.008|2.4812|**2.4712**|3.0588|[106](../results/106/eval.json), [110](../results/110/eval.json), [114](../results/114/eval.json)|
+|HyperLLM · one generator|0.016 (grid edge)|2.3936|**2.3860**|3.0133|[119](../results/119/eval.json), [123](../results/123/eval.json), [127](../results/127/eval.json)|
+|Direct Transformer|0.016 (grid edge)|2.3725|**2.3637**|2.9169|[120](../results/120/eval.json), [124](../results/124/eval.json), [128](../results/128/eval.json)|
+|Direct · matched start|0.016 (grid edge)|2.3762|**2.3691**|2.8836|[121](../results/121/eval.json), [125](../results/125/eval.json), [129](../results/129/eval.json)|
+
+|Tuned comparison|Rates|Δ NLL|95% story interval|95% seed interval (t, df=2)|Verdict|
+|---|---|---:|---|---|---|
+|Tuned prompt|0.008 vs 0.016|+0.08521|[+0.08280, +0.08761]|[+0.0687, +0.1017]|Favors one generator|
+|Tuned prompt vs direct|0.008 vs 0.016|+0.10754|[+0.10490, +0.11014]|[+0.0708, +0.1443]|Favors direct|
+|Tuned prompt vs matched|0.008 vs 0.016|+0.10219|[+0.09952, +0.10487]|[+0.0745, +0.1299]|Favors matched direct|
+
+Positive differences favor the comparator, as in the registered table. Selection used development stories only. The one-generator, direct and matched direct arms selected an edge of the grid. As registered, no runs were added, so those arms might improve further at other rates.
+
+**Prespecified predictions.** H1, every arm selects a rate above 0.001: **holds** (direct 0.016, matched 0.016, one 0.016, two 0.008). H2, the spread of arm test NLL shrinks: **holds** (0.1752 at 0.001 → 0.1075 tuned). H3, tuned direct reaches ≤ 2.6742, half-way to the dense one-generator mean 2.4316: **holds** (tuned direct 2.3637).
+
+**Checks.** Repeated configurations: run 82 vs 14 identical test NLL; run 146 vs 02 identical test NLL. Development and test NLL rank the 60 primary cells with Spearman ρ = 0.998.
+
+Static and dense arms were tuned on seed 0 only and are descriptive.
+
+|Arm (seed 0)|Selected rate|Test NLL tuned|Test NLL at 0.001|Run|
+|---|---:|---:|---:|---|
+|Static · two generators|0.008|2.4772|3.0816|134|
+|Static · one generator|0.016 (grid edge)|2.3737|3.0237|137|
+|Dense · two generators|0.004 (grid edge)|2.3534|2.4446|144|
+|Dense · one generator|0.004 (grid edge)|2.3377|2.4395|145|
+
+**Does prompt use depend on the learning rate?** Exploratory: the swap endpoint was scheduled for every two-generator prompt fit, but the amendment registered no prediction for it. Positive values mean loss rose when each story received another story’s opening.
+
+|Peak rate|Swap Δ NLL by seed|Swap pairs with higher loss, by seed|
+|---:|---|---|
+|0.001|+0.0015, +0.0016, +0.0025|596/1024, 626/1024, 634/1024|
+|0.002|+0.0024, +0.0025, +0.0048|628/1024, 643/1024, 701/1024|
+|0.004|+0.0040, +0.0042, +0.0071|689/1024, 673/1024, 719/1024|
+|0.008|+0.0098, +0.0101, +0.0169|764/1024, 772/1024, 807/1024|
+|0.016|+0.0564, +0.0325, +0.0589|913/1024, 845/1024, 882/1024|
+
+![Development loss against peak learning rate for every tuned arm](../docs/tuning.png)
+
+[Adversarial review of the tuning](reviews/14-tuning-review.md): registration timing, selection leakage, grid edges, the run 98 retry and every number traced.
+
 
 [Final review and limitations](reviews/11-final.md)
 

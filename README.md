@@ -6,11 +6,11 @@ HyperHyperLLM uses three neural networks. The first generates all the weights fo
 
 Take [Lucy’s story](#one-opening-different-continuations). She wants to watch a movie, but there’s no TV at home. The first AI reads that opening and generates the second AI’s **weights**, the numbers that control how it responds. The second does the same for the storyteller. The storyteller writes “mom told her to play with her mom” and soon starts repeating itself.
 
-We trained the models on short English stories and tested them on stories they hadn’t seen. Training the storyteller directly worked best in the main test. A single AI that generates weights for the storyteller also beat HyperHyperLLM. That advantage held even when we [regenerated the storyteller’s weights at every prediction](#alternative-methods-across-three-training-seeds), which took much longer.
+We trained the models on short English stories and tested them on stories they hadn’t seen. Training the storyteller directly worked best in the main test. A single AI that generates weights for the storyteller also beat HyperHyperLLM. That advantage held even when we [regenerated the storyteller’s weights at every prediction](#alternative-methods-across-three-training-seeds), which took much longer. When the generators read only the opening, the weights they produced barely depended on which story it was: [swapping openings between stories](#live-study-record) hardly changed the predictions.
 
-HyperHyperLLM pulled ahead in one trial when we [let it make larger changes as it learned](reports/reviews/10-sensitivity.md). We don’t yet know which model would win if we gave the simpler models the same chance to improve.
+HyperHyperLLM pulled ahead in one trial when we [let it make larger changes as it learned](reports/reviews/10-sensitivity.md). So we [gave every model the same chance](#does-the-ranking-survive-equal-learning-rate-tuning): each tried the same learning rates, and we picked each model’s best setting on separate practice stories before testing. After this tuning, from best to worst, the order was the directly trained storyteller, then the directly trained storyteller that started from HyperHyperLLM’s weights, then the single generator, then HyperHyperLLM. The single generator still beat HyperHyperLLM.
 
-We also tried [copying storytellers we had already trained](#what-survives-reconstruction). One copy came unusually close, partly because it shared some starting values with the original. When we taught another AI to recreate the copiers, every rebuilt storyteller made worse predictions than the original.
+We also tried [copying storytellers we had already trained](#what-survives-reconstruction). One copy came unusually close, mostly because it shared some starting values with the original, as a later check showed. When we taught another AI to recreate the copiers, every rebuilt storyteller made worse predictions than the original.
 
 [![One-image summary for X showing the generated networks and prompt comparison](docs/social.png)](docs/social.png)
 
@@ -33,13 +33,61 @@ HyperHyperLLM reads a story opening and writes every weight of a second network.
 
 **The main comparison** was two generators against one. Adding the second changed loss by **+0.0455 nats per token** (95% paired story interval +0.0435 to +0.0475). Geometric mean perplexity was **4.66% higher**. The interval describes variation across test stories for these fitted models. [Paired analysis](results/analysis.json)
 
-**Did tuning change the ranking?** On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.002 lowered its loss from 3.0743 to 2.7722. That beat all three baselines at their original settings. The baselines did not receive the same sweep. [Learning-rate comparison](reports/reviews/10-sensitivity.md) · [Run 14](results/14/eval.json)
+**Starting values alone moved loss by a similar amount.** The two direct models differ only in their starting weights, which have the same per-tensor scale. Starting from HyperHyperLLM’s initial decoder lowered loss on all three seeds, by 0.0202 to 0.0524 nats per token. Effects of the main comparison’s size can therefore arise from initialization alone. [Independent audit](reports/reviews/13-independent-audit.md)
+
+**Did tuning change the ranking?** On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.002 lowered its loss from 3.0743 to 2.7722. That beat all three baselines at their original settings. The baselines did not receive the same sweep, and these rates were compared on the test stories, so this is exploratory. When every model received the same learning-rate search on development stories, all three baselines again beat HyperHyperLLM ([equal tuning](#does-the-ranking-survive-equal-learning-rate-tuning)). [Learning-rate comparison](reports/reviews/10-sensitivity.md) · [Run 14](results/14/eval.json)
 
 **What worked?** On the first seed, HyperHyperLLM beat the [bigram baseline](results/02/eval.json), which uses only the previous token (33.81% versus 22.80% accuracy). The generated stories still repeated phrases.
 
-**Did the generated weights use context?** When the generators rebuilt weights for every token, [swapping their input between stories](reports/progress.md#token-conditioning-swaps) increased loss on every tested story pair. The decoder still saw the original text.
+**Did the generated weights use context?** Only weakly, unless the generators rebuilt weights at every token. There, [swapping their input between stories](results/analysis.json) raised loss by +1.43 to +1.73 nats per token, on all 1,024 story pairs. Swapping the opening given to the prompt-conditioned two-generator models changed loss by only +0.0015 to +0.0025 nats per token, raising it on 58%–62% of pairs (dense generators: at most +0.0008). So at the registered learning rate the prompt-conditioned decoders were nearly the same for every story, and the main comparison is between differently parameterized, almost static decoders. The decoder still saw the original text in every swap. Prompt use grew with the learning rate: at the two-generator model’s tuned rate (0.008) the swap raised loss by +0.0098 to +0.0169. [By rate](#does-the-ranking-survive-equal-learning-rate-tuning)
 
-**Could we rebuild trained models instead?** After two rounds of [weight reconstruction](#what-survives-reconstruction), the models failed the prespecified test for preserving prediction quality. Shared starting values helped explain some unusually close first-round fits.
+**Could we rebuild trained models instead?** After two rounds of [weight reconstruction](#what-survives-reconstruction), the models failed the prespecified test for preserving prediction quality. In a post hoc follow-up, shared starting values explained most of the unusually close first-round fits.
+
+### Does the ranking survive equal learning-rate tuning?
+
+The [registered amendment](reports/amendment-tuning.md) gives every arm the same search: peak learning rates 0.001, 0.002, 0.004, 0.008, 0.016 on seeds 0–2. Each arm's rate was chosen by mean NLL on 512 development stories. The test stories were scored once, after the choice. **All 80 grid cells were scored; none failed.**
+
+|Arm|Selected rate|Dev NLL (mean)|Test NLL tuned|Test NLL at 0.001|Runs|
+|---|---:|---:|---:|---:|---|
+|HyperHyperLLM · two generators|0.008|2.4812|**2.4712**|3.0588|[106](results/106/eval.json), [110](results/110/eval.json), [114](results/114/eval.json)|
+|HyperLLM · one generator|0.016 (grid edge)|2.3936|**2.3860**|3.0133|[119](results/119/eval.json), [123](results/123/eval.json), [127](results/127/eval.json)|
+|Direct Transformer|0.016 (grid edge)|2.3725|**2.3637**|2.9169|[120](results/120/eval.json), [124](results/124/eval.json), [128](results/128/eval.json)|
+|Direct · matched start|0.016 (grid edge)|2.3762|**2.3691**|2.8836|[121](results/121/eval.json), [125](results/125/eval.json), [129](results/129/eval.json)|
+
+|Tuned comparison|Rates|Δ NLL|95% story interval|95% seed interval (t, df=2)|Verdict|
+|---|---|---:|---|---|---|
+|Tuned prompt|0.008 vs 0.016|+0.08521|[+0.08280, +0.08761]|[+0.0687, +0.1017]|Favors one generator|
+|Tuned prompt vs direct|0.008 vs 0.016|+0.10754|[+0.10490, +0.11014]|[+0.0708, +0.1443]|Favors direct|
+|Tuned prompt vs matched|0.008 vs 0.016|+0.10219|[+0.09952, +0.10487]|[+0.0745, +0.1299]|Favors matched direct|
+
+Positive differences favor the comparator, as in the registered table. Selection used development stories only. The one-generator, direct and matched direct arms selected an edge of the grid. As registered, no runs were added, so those arms might improve further at other rates.
+
+**Prespecified predictions.** H1, every arm selects a rate above 0.001: **holds** (direct 0.016, matched 0.016, one 0.016, two 0.008). H2, the spread of arm test NLL shrinks: **holds** (0.1752 at 0.001 → 0.1075 tuned). H3, tuned direct reaches ≤ 2.6742, half-way to the dense one-generator mean 2.4316: **holds** (tuned direct 2.3637).
+
+**Checks.** Repeated configurations: run 82 vs 14 identical test NLL; run 146 vs 02 identical test NLL. Development and test NLL rank the 60 primary cells with Spearman ρ = 0.998.
+
+Static and dense arms were tuned on seed 0 only and are descriptive.
+
+|Arm (seed 0)|Selected rate|Test NLL tuned|Test NLL at 0.001|Run|
+|---|---:|---:|---:|---|
+|Static · two generators|0.008|2.4772|3.0816|134|
+|Static · one generator|0.016 (grid edge)|2.3737|3.0237|137|
+|Dense · two generators|0.004 (grid edge)|2.3534|2.4446|144|
+|Dense · one generator|0.004 (grid edge)|2.3377|2.4395|145|
+
+**Does prompt use depend on the learning rate?** Exploratory: the swap endpoint was scheduled for every two-generator prompt fit, but the amendment registered no prediction for it. Positive values mean loss rose when each story received another story’s opening.
+
+|Peak rate|Swap Δ NLL by seed|Swap pairs with higher loss, by seed|
+|---:|---|---|
+|0.001|+0.0015, +0.0016, +0.0025|596/1024, 626/1024, 634/1024|
+|0.002|+0.0024, +0.0025, +0.0048|628/1024, 643/1024, 701/1024|
+|0.004|+0.0040, +0.0042, +0.0071|689/1024, 673/1024, 719/1024|
+|0.008|+0.0098, +0.0101, +0.0169|764/1024, 772/1024, 807/1024|
+|0.016|+0.0564, +0.0325, +0.0589|913/1024, 845/1024, 882/1024|
+
+![Development loss against peak learning rate for every tuned arm](docs/tuning.png)
+
+[Adversarial review of the tuning](reports/reviews/14-tuning-review.md): registration timing, selection leakage, grid edges, the run 98 retry and every number traced.
 
 [Compare each seed](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/) · [Read the paper](reports/paper.pdf) · [See the same story continued by different models](#one-opening-different-continuations)
 
@@ -51,9 +99,9 @@ The animation covers the first training seed and the initialization follow-up. U
 
 **Research behind the experiments**
 
-- **Why short stories?** We train from scratch in [PyTorch](https://pytorch.org/) on [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories), which [Eldan and Li](https://arxiv.org/abs/2305.07759) created to study how small language models learn to tell stories.
-- **Can one network generate the weights of another generator?** [HyperNetworks](https://arxiv.org/abs/1609.09106) showed how one network can write another’s weights. [Lutati and Wolf](https://proceedings.mlr.press/v139/lutati21a.html) used nested generators to design antenna arrays. [Liao, Liu and Tegmark](https://arxiv.org/abs/2312.03051) used them to build interpretable networks.
-- **When should the weights change?** In [Learning to Control Fast-Weight Memories](https://people.idsia.ch/~juergen/fastweights/) (1992), Jürgen Schmidhuber trained one network to update another’s weights as a sequence unfolds. [Irie, Schlag, Csordás and Schmidhuber](https://arxiv.org/abs/2106.06295) later tested hierarchical weight updates in language modeling. We compare fixed weights, weights generated from the opening, and weights regenerated before each new token.
+- **Why short stories?** We train from scratch in [PyTorch](https://pytorch.org/) on [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories), which [Eldan and Li](https://arxiv.org/abs/2305.07759) created to test how small language models can be while still writing coherent English.
+- **Can one network generate the weights of another generator?** [HyperNetworks](https://arxiv.org/abs/1609.09106) showed how one network can write another’s weights. [Lutati and Wolf](https://proceedings.mlr.press/v139/lutati21a.html) used nested generators to design antenna arrays. [Liao, Liu and Tegmark](https://arxiv.org/abs/2312.03051) used a hyperhypernetwork (their Appendix B.2.2) to generate a hypernetwork’s weights while trading accuracy against network complexity.
+- **When should the weights change?** In [Learning to Control Fast-Weight Memories](https://people.idsia.ch/~juergen/fastweights/) (1992), Jürgen Schmidhuber trained one network to update another’s weights as a sequence unfolds. [Irie, Schlag, Csordás and Schmidhuber](https://arxiv.org/abs/2106.06295) later reported preliminary language-modeling results for a hierarchical fast-weight model, the Delta Delta Net, which performed about the same as the ordinary Delta Net on WikiText-103. We compare fixed weights, weights generated from the opening, and weights regenerated before each new token.
 - **All at once or in chunks?** [Von Oswald et al.](https://arxiv.org/abs/1906.00695) describe both ways to produce a network’s weights. We compare their prediction quality and count how many parameters each generator needs.
 - **Does a reconstructed model still behave the same way?** [Schürholt et al.](https://arxiv.org/abs/2209.14733) show how a small average error can hide a poorly reconstructed layer. In [Theta: A Foundation Model of Neural Networks](https://arxiv.org/abs/2612.25075), Knyazev and colleagues train Transformers to encode and reconstruct neural network weights. The [Weight Space Labs examples](https://weightspacelabs.ai/theta/) illustrate why we check predictions alongside weight errors.
 
@@ -87,7 +135,7 @@ Sampled GPU board energy was 0.5036 kWh across 294 measured stages out of 294. T
 
 **The model learned to continue stories.** In the main prompt comparison on the [first training seed](reports/reviews/03-comparisons.md), the two-generator model guessed 33.81% of the next tokens correctly. Its perplexity, a measure of prediction error, was 3.79% higher than with one generator. Both directly trained models scored better. The greedy examples contain repetition and incoherent phrases.
 
-**What changed when we generated all weights in one pass?** On the first seed, the two-generator model reached 44.77% accuracy and the one-generator model reached 44.97%. The two-generator model trained 13.4 times as many parameters as the larger chunked model, which reached 43.83%. The [comparison](reports/reviews/09-dense-and-scaling.md) explains why capacity matters here.
+**What changed when we generated all weights in one pass?** On the first seed, the two-generator model reached 44.77% accuracy and the one-generator model reached 44.97%. The two-generator model trained 13.4 times as many parameters as the larger chunked model, which reached 43.83%. The dense generators trained 64 times as many parameters as the direct model, but they still emitted a 229,696-weight decoder of the same shape. Swapping their prompts changed loss by at most +0.0008 nats per token, so the extra parameters did not produce a prompt-dependent decoder. Larger capacity therefore does not explain the gain by itself. [Equal learning-rate tuning](#does-the-ranking-survive-equal-learning-rate-tuning) showed that most of the gap came from the shared learning rate. The tuned direct model averaged 2.3637, below the dense one-generator model’s 2.4316 at the registered rate (prediction H3 held). The dense generators also preferred a higher rate. Tuned on the first seed, the one-generator dense model reached 2.3377 at 0.004, against 2.3628 for the direct model on that seed, both at the edge of their grids. [Dense comparison](reports/reviews/09-dense-and-scaling.md) · [Independent audit](reports/reviews/13-independent-audit.md)
 
 **Starting weights mattered.** The [separate reconstruction experiment](reports/reviews/04-reconstruction.md) failed its test of preserving language quality. In a [follow-up](reports/reviews/05-initialization.md), each individual generator did best when it started with the same random numbers as its target. Moving the outer generator’s first block of starting values helped two targets and hurt the third.
 
@@ -106,17 +154,17 @@ Each row averages three fits with equal weight. Lower negative log likelihood (N
 
 **Prompt conditioning** — Across 3 matched training seeds, the loss with two generators was 0.0455 nats per token higher compared with one generator (95% paired story interval +0.0435 to +0.0475). The result favors one generator. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-|Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
-|---|---|---:|---|---|
-|Prompt|[0, 1, 2]|+0.04551|[+0.04350, +0.04753]|Favors one generator|
-|Static|[0, 1, 2]|+0.06703|[+0.06504, +0.06907]|Favors one generator|
-|Token|[0, 1, 2]|+0.04050|[+0.03826, +0.04280]|Favors one generator|
-|Dense|[0, 1, 2]|+0.01863|[+0.01622, +0.02096]|Favors one generator|
-|Prompt vs direct|[0, 1, 2]|+0.14186|[+0.13925, +0.14452]|Favors direct|
-|Prompt vs matched|[0, 1, 2]|+0.17521|[+0.17245, +0.17796]|Favors matched direct|
-|Mean across schedules|[0, 1, 2]|+0.05101|[+0.04941, +0.05261]|Favors one generator|
+|Comparison|Seeds|Δ NLL|95% paired story interval|95% seed interval (t, df=2)|Verdict|
+|---|---|---:|---|---|---|
+|Prompt|[0, 1, 2]|+0.04551|[+0.04350, +0.04753]|[+0.0235, +0.0675]|Favors one generator|
+|Static|[0, 1, 2]|+0.06703|[+0.06504, +0.06907]|[+0.0424, +0.0916]|Favors one generator|
+|Token|[0, 1, 2]|+0.04050|[+0.03826, +0.04280]|[+0.0198, +0.0612]|Favors one generator|
+|Dense|[0, 1, 2]|+0.01863|[+0.01622, +0.02096]|[-0.0205, +0.0578]|Favors one generator across stories; seed interval includes 0|
+|Prompt vs direct|[0, 1, 2]|+0.14186|[+0.13925, +0.14452]|[+0.0826, +0.2011]|Favors direct|
+|Prompt vs matched|[0, 1, 2]|+0.17521|[+0.17245, +0.17796]|[+0.1577, +0.1927]|Favors matched direct|
+|Mean across schedules|[0, 1, 2]|+0.05101|[+0.04941, +0.05261]|[+0.0348, +0.0673]|Favors one generator|
 
-Each difference subtracts the named baseline’s loss from the two-generator loss. Positive values favor the baseline. Unless a direct model is named, the baseline has one generator. The intervals measure uncertainty across stories conditional on the fitted models.
+Each difference subtracts the named baseline’s loss from the two-generator loss. Positive values favor the baseline. Unless a direct model is named, the baseline has one generator. The story intervals measure uncertainty across stories conditional on the fitted models. The seed interval is a paired t-interval over the three per-seed differences, mean ± 4.303·SD/√3, so it includes variation from training [(NIST t-table)](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm). The registered verdict uses the story interval only.
 
 [Final review](reports/reviews/11-final.md) · [Publication checks](reports/reviews/12-publication.md) · [All runs](reports/progress.md) · [Held-out analysis](results/analysis.json) · [First comparison audit](reports/reviews/03-comparisons.md) · [Experiment notes](reports/experiments/experiments.md)
 
@@ -149,6 +197,8 @@ Read the first-seed reviews for [reconstruction ablations](reports/reviews/06-st
 ## Visual evidence
 
 ![Loss difference by seed · positive values favor one generator](docs/seed-effects.png)
+
+![Development loss by peak learning rate · selected rate circled](docs/tuning.png)
 
 ![Development loss on the same small panel](docs/training.png)
 
