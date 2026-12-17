@@ -12,7 +12,7 @@ Negative differences favor the first model. Intervals describe variation across 
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 |01|HyperHyperLLM prompt|0|evaluated|3.074|21.635|0.338|1.06|28.30|0.53|17.09|2.19|
 |02|Direct Transformer|0|evaluated|2.926|18.646|0.363|0.81|10.23|0.15|20.14|1.78|
-|03|Direct · matched|0|planned|—|—|—|—|—|—|—|—|
+|03|Direct · matched|0|failed|—|—|—|—|—|—|—|—|
 |04|HyperLLM prompt|0|planned|—|—|—|—|—|—|—|—|
 |05|HyperHyperLLM prompt|1|planned|—|—|—|—|—|—|—|—|
 |06|Direct Transformer|1|planned|—|—|—|—|—|—|—|—|
