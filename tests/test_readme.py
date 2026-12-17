@@ -9,6 +9,16 @@ def test_incomplete_assignment_is_never_an_outcome():
     assert "beat" not in overview({}, [], {"inner":{}, "outer":{}}, {}).lower()
 
 
+def test_full_primary_finding_precedes_first_seed_example():
+    import math
+    rows = {rid: {"eval": {"nll": 3, "ppl": 20, "accuracy": .35}} for rid in ("01","02","03","04")}
+    pair = {"name": "Prompt", "seeds": [0, 1, 2], "delta": math.log(1.05),
+            "values": [.04, .05, .05637]}
+    intro = overview(rows, [pair], {}, {})
+    assert intro.index("5.00% higher") < intro.index("first training seed")
+    assert "3 of the three" not in intro
+
+
 def test_full_reference_and_outputs_are_escaped():
     rows={key:{"id":key,"name":"arm","eval":{"examples":[
         {"prompt":"Let's start", "reference":"<x>", "output":"abc & end"+key}]}}

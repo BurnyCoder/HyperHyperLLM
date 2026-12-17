@@ -45,7 +45,8 @@ def checkpoint_digests(row):
     """Release final roots and only the extra tensor exports used in the two audits."""
     i, train = row["id"], row["train"]
     exports = {"model.safetensors": train["sha256"]}
-    if i in {"02", "06", "10", "15", "16", "17", "18"} or "code_seed" in row or "code_roll" in row:
+    if (i in {"02", "06", "10", "15", "16", "17", "18"} or "46" <= i <= "51"
+            or "code_seed" in row or "code_roll" in row):
         exports["step-0.safetensors"] = train["checkpoints"]["0"]
     # Run 45 targets early 15–17 and also evaluates the early outer model from 18.
     if i in {"15", "16", "17", "18"}:
@@ -75,6 +76,9 @@ def upload(rid=None):
           f"Source revision [{git('rev-parse','--short','HEAD')}]({BASE}/tree/{git('rev-parse','HEAD')}).",""]
     if not rows:
         card.append("Registered design, no trained weights yet.")
+    if release.get("comparisons"):
+        from .reporting import headline
+        card.extend([headline(release["comparisons"]), f"[Seed comparisons and limitations]({BASE}/blob/main/reports/reviews/11-final.md)", ""])
     if release.get("initialization"):
         card.extend(["**Reconstruction caveat.** Direct model A and the first code tables at both "
                      "generator levels share initial random draws. Per-target results confound "
@@ -109,7 +113,7 @@ def upload(rid=None):
             include(src,dst)
             if file in exports and current[dst]!=exports[file]:
                 raise RuntimeError(f"Checkpoint digest mismatch for {dst}")
-    ref=api.create_commit(repo_id=REPO,operations=ops,commit_message=f"Publish {rid or 'initial'} study evidence and reproducibility files")
+    ref=api.create_commit(repo_id=REPO,operations=ops,commit_message=f"Publish {rid or 'updated'} study evidence and reproducibility files")
     info=api.model_info(REPO,revision=ref.oid)
     if info.private or info.sha!=ref.oid:
         raise RuntimeError("Hub publication not verified")

@@ -6,13 +6,13 @@ import numpy as np
 from .study import ROOT, DESIGN, RUNS, ORDER, RESULTS, name, read, save, now, groups, unresolved
 from .analysis import analyze
 from . import crossover, evidence_motion, readme
-from .reporting import headline, endpoint_table, costs, resource_ranges
+from .reporting import completion, headline, endpoint_table, costs, resource_ranges, seed_table
 
 DOC=ROOT/"docs"
 REPORTS=ROOT/"reports"
 
 
-def figures(runs):
+def figures(runs, comparisons):
     """Use only dated measurement records. Intentionally omit pending charts."""
     import matplotlib
     matplotlib.use("Agg")
@@ -26,6 +26,25 @@ def figures(runs):
     trained=[r for r in runs if "train" in r]
     if not trained:
         return charts
+    depth = [r for r in comparisons if r["name"] in ("Prompt", "Static", "Token", "Dense")]
+    if depth and all(r["seeds"] == [0, 1, 2] for r in depth):
+        # Plot seed variation separately from the story interval around the average.
+        fig, ax = plt.subplots(figsize=(9, 3.8))
+        y = np.arange(len(depth))
+        ax.axvline(0, color="#475d70", lw=1.2)
+        ax.grid(axis="x", alpha=.2)
+        for seed, color in enumerate(("#00766f", "#6842a5", "#b5430a")):
+            ax.scatter([r["values"][seed] for r in depth], y + .14 * (seed - 2),
+                       label=f"Seed {seed}", color=color, s=36, zorder=3)
+        ax.hlines(y + .19, [r["low"] for r in depth], [r["high"] for r in depth],
+                  lw=2.5, color="#10253a")
+        ax.scatter([r["delta"] for r in depth], y + .19, color="#10253a", marker="D",
+                   label="Mean and 95% paired story interval", zorder=3)
+        ax.set_yticks(y, [r["name"] for r in depth])
+        ax.set_ylim(len(depth) - .55, -.65)
+        ax.set_xlabel("Loss with two generators minus loss with one (nats per token)")
+        ax.legend(loc="lower center", bbox_to_anchor=(.5, 1), frameon=False, ncol=4, fontsize=9)
+        finish(fig, "seed-effects.png", "Loss difference by seed · positive values favor one generator")
     for stage,path in ((False,"training.png"),(True,"reconstruction.png")):
         selected=[r for r in trained if (r["mode"]=="staged")==stage and
                   (r["id"] in ("15","16","17","18") if stage else r["seed"]==0 and r["lr"]==.001)]
@@ -73,8 +92,10 @@ def fmt(x,places=3):
 
 
 def raw_rows():
+    selected = any(r.get("large") and (RESULTS/rid/"train.json").exists() for rid,r in RUNS.items())
     for rid,r in RUNS.items():
-        row={**r,"name":name(r),"status":"planned"}
+        status = "not selected" if selected and r.get("large") else "planned"
+        row={**r,"name":name(r),"status":status}
         for k,status in (("train","trained"),("eval","evaluated")):
             value=read(RESULTS/rid/(k+".json"))
             if value:
@@ -83,6 +104,47 @@ def raw_rows():
         if unresolved(RESULTS/rid):
             row["status"]="failed"
         yield row
+
+
+def seed_details(rows, comparisons):
+    """Keep variability between fitted models separate from variation over test stories."""
+    lines = ["## Seed sensitivity", "",
+             "Signed NLL differences in nats per token. SD is the sample standard deviation "
+             "of the three differences. Only the prompt depth comparison is confirmatory.", "",
+             "|Comparison|Seed 0|Seed 1|Seed 2|SD|Range|", "|---|---:|---:|---:|---:|---:|"]
+    for r in comparisons:
+        values = "|".join(f"{n:+.5f}" for n in r["values"])
+        lines.append(f"|{r['name']}|{values}|{r['sd']:.5f}|{r['minimum']:+.5f} to {r['maximum']:+.5f}|")
+    lines.extend(["", "![Individual fits and paired story intervals](../docs/seed-effects.png)", "",
+                  "### Reconstruction repeats", "",
+                  "Read each column down for the same original. The last column gives the geometric "
+                  "mean perplexity change relative to the three direct models. The registered "
+                  "preservation test evaluates each target separately in run 18.", "",
+                  "|Fits|Stage|A NLL|B NLL|C NLL|Mean PPL change|", "|---|---|---:|---:|---:|---:|"])
+    direct = [rows[i]["eval"]["nll"] for i in ("02","06","10")]
+    for ids, stage in [(("02","06","10"), "Original"), (("15","16","17"), "Inner · shared start"),
+                       (("46","47","48"), "Inner · distinct starts"), (("18",), "Outer · original"),
+                       (("49",), "Outer · new inner fits"), (("50",), "Outer · seed 1"), (("51",), "Outer · seed 2")]:
+        if len(ids) == 1:
+            ep = rows[ids[0]]["eval"]["endpoints"]
+            values = [ep[f"E06.{j}"]["nll"] for j in range(3)]
+        else:
+            values = [rows[i]["eval"]["nll"] for i in ids]
+        links = ", ".join(f"[{i}](../results/{i}/eval.json)" for i in ids)
+        change = np.expm1(np.mean(np.subtract(values, direct)))
+        lines.append(f"|{links}|{stage}|" + "|".join(f"{v:.5f}" for v in values) + f"|{change:+.2%}|")
+    lines.extend(["", "### Token conditioning swaps", "",
+                  "Each story uses its partner’s prefix in the generator. Decoder input stays unchanged. "
+                  "Both accuracies use only positions valid for both stories. Loss is summed within each pair.", "",
+                  "|Run|Common targets|Original accuracy|Swapped accuracy|Pairs with higher loss|",
+                  "|---|---:|---:|---:|---:|"])
+    for rid in ("60","62","64"):
+        with np.load(RESULTS/rid/"E18.0.npz") as scores:
+            n = scores["count"].sum()
+            delta = (scores["loss"] - scores["reference_loss"]).reshape(-1, 2).sum(axis=1)
+            lines.append(f"|[{rid}](../results/{rid}/E18.0.npz)|{n:,}|{scores['reference_correct'].sum()/n:.2%}|"
+                         f"{scores['correct'].sum()/n:.2%}|{(delta>0).sum():,} / {len(delta):,}|")
+    return "\n".join(lines)+"\n\n"
 
 
 def documentation(runs,comparisons,preservation,plots,assignments):
@@ -95,11 +157,8 @@ def documentation(runs,comparisons,preservation,plots,assignments):
     t=sum(r["train"]["seconds"] for r in train)
     e=sum(r["eval"]["seconds"] for r in done)
     pending=[DESIGN["profiles"][r["profile"]] for r in chosen if "train" not in r]
-    remaining=[sum(p[i] for p in pending) for i in [0,1]]
-    summary=(f"**{len(train)}/{len(chosen)} trained · {len(done)} models evaluated · {num}/{planned} scheduled evaluations completed.** "
-            f"{len(pending)} mandatory training runs remain. The optional scaling slot is counted once selected. "
-            f"Recorded training {t/60:.2f} min and evaluation {e/60:.2f} min. Remaining training forecast "
-            f"{remaining[0]}–{remaining[1]} min ({remaining[0]/60:.2f}–{remaining[1]/60:.2f} h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.\n\n")
+    summary=completion(len(train),len(chosen),len(done),num,planned,
+                       any(r.get("large") for r in done),t,e,pending)
     table=["|Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|",
            "|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     examples=[]
@@ -150,7 +209,11 @@ def documentation(runs,comparisons,preservation,plots,assignments):
     if preservation:
         inference+="\n\nFunctional preservation across known checkpoints — "+preservation["verdict"]+". See the [paired estimates](../results/analysis.json)."
     warning="\n\nNegative differences favor the first model. Intervals describe variation across stories conditional on the trained checkpoints. Single-seed results are preliminary. Accuracy is a fraction. GPU and CPU are sampled means. Memory is the measured peak, with VRAM from the PyTorch allocator.\n\n"
-    body=headline(comparisons)+summary+costs(runs)+inference+warning
+    by_id={r["id"]:r for r in runs}
+    body=headline(comparisons)+summary+costs(runs)+seed_table(by_id, comparisons, "../results")+inference+warning
+    if len(done)==len(chosen) and len(comparisons)==7 and all(r["seeds"]==[0,1,2] for r in comparisons):
+        body+="[Final review and limitations](reviews/11-final.md)\n\n"
+        body+=seed_details(by_id, comparisons)
     body+=crossover.markdown(assignments)+"\n"
     if (RESULTS/"initialization.json").exists():
         body+=("**Reconstruction caveat** — A post hoc [initialization audit](../results/initialization.json) "
@@ -172,7 +235,7 @@ def documentation(runs,comparisons,preservation,plots,assignments):
     contrast=("\n".join(contrasts) if comparisons else "Waiting for matched held-out scores.")
     contrast+="\n\nNegative differences favor the first model. Prompt compares two generators with one. "
     contrast+="The intervals measure uncertainty across stories conditional on the fitted models."
-    page=readme.render({r["id"]:r for r in runs}, comparisons, assignments, preservation,
+    page=readme.render(by_id, comparisons, assignments, preservation,
                        plots,summary+costs(runs),contrast,panel)
     (ROOT/"README.md").write_text(page,encoding="utf-8")
 
@@ -184,7 +247,7 @@ def report():
     assignments=crossover.analyze()
     save(RESULTS/"analysis.json",dict(comparisons=comparisons,interventions=interventions,preservation=preservation,
                                     assignments=assignments))
-    plots=figures(runs)
+    plots=figures(runs, comparisons)
     study=dict(updated=now(),runs=runs,order=ORDER,profiles=DESIGN["profiles"],comparisons=comparisons,
                preservation=preservation,interventions=interventions,figures=plots,
                initialization=read(RESULTS/"initialization.json"),assignments=assignments)

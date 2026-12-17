@@ -139,6 +139,13 @@ uv run python scripts/initialization.py --checkpoints .private/export/runs --res
 
 The output replaces the tracked [diagnostic JSON](../results/initialization.json) using the same evidence. The association cannot identify the effect of initialization without a controlled intervention.
 
+The [final seed review](../reports/reviews/11-final.md) checks which direct decoder shares starting draws with the first block in each repeat. After the preceding download, fetch the extra starting weights. This check compares arrays without running a model or writing any results.
+
+```powershell
+uv run hf download BurnyCoder/HyperHyperLLM --include "runs/4[6-9]/step-0.safetensors" --include "runs/5[01]/step-0.safetensors" --local-dir .private/export
+uv run python scripts/initialization.py --repeats --checkpoints .private/export/runs
+```
+
 To reproduce the [independent assignment review](../reports/reviews/05-initialization.md), download the additional controls after the preceding seven models. The audit checks digests, code values, projections and the two independent calculations of the paired intervals.
 
 ```powershell

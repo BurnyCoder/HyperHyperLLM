@@ -1,10 +1,27 @@
 # Findings
 
-**Prompt conditioning** — Across 3 matched training seeds, the loss with two generators was 0.0455 nats per token higher compared with one generator. The paired difference was +0.0455 (95% story interval +0.0435 to +0.0475). The result contradicts lower NLL with two generators. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
+**Prompt conditioning** — Across 3 matched training seeds, the loss with two generators was 0.0455 nats per token higher compared with one generator (95% paired story interval +0.0435 to +0.0475). The result contradicts lower NLL with two generators. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**82/82 trained · 82 models evaluated · 199/199 scheduled evaluations completed.** 0 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 593.03 min and evaluation 38.25 min. Remaining training forecast 0–0 min (0.00–0.00 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**82/82 trained · 82 models evaluated · 199/199 scheduled evaluations completed.** We also evaluated one additional model at a larger scale. Recorded training 593.03 min and evaluation 38.25 min. All runs used local hardware with no GPU rental fees.
 
 Sampled GPU board energy was 0.4699 kWh across 164 measured stages out of 164. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+
+### Results across three training seeds
+
+Each row averages three fits with equal weight. Lower negative log likelihood (NLL) means the model assigned more probability to the actual next tokens. Accuracy counts correct top guesses. Parameter counts cover the weights updated by the optimizer. Training time is the mean per fit on this machine.
+
+|Model|Runs|Mean NLL ↓|Accuracy ↑|Optimized parameters|Training min|
+|---|---|---:|---:|---:|---:|
+|Prompt · two generators|[01](../results/01/eval.json), [05](../results/05/eval.json), [09](../results/09/eval.json)|3.0588|34.15%|279,040|1.02|
+|Prompt · one generator|[04](../results/04/eval.json), [08](../results/08/eval.json), [12](../results/12/eval.json)|3.0133|34.94%|274,944|0.87|
+|Direct|[02](../results/02/eval.json), [06](../results/06/eval.json), [10](../results/10/eval.json)|2.9169|36.47%|229,696|0.77|
+|Direct · matched|[03](../results/03/eval.json), [07](../results/07/eval.json), [11](../results/11/eval.json)|2.8836|37.23%|229,696|0.82|
+|Static · two generators|[52](../results/52/eval.json), [54](../results/54/eval.json), [56](../results/56/eval.json)|3.0631|34.13%|237,888|0.87|
+|Static · one generator|[53](../results/53/eval.json), [55](../results/55/eval.json), [57](../results/57/eval.json)|2.9960|35.19%|233,792|0.84|
+|Token · two generators|[60](../results/60/eval.json), [62](../results/62/eval.json), [64](../results/64/eval.json)|2.9914|35.86%|279,040|75.09|
+|Token · one generator|[61](../results/61/eval.json), [63](../results/63/eval.json), [65](../results/65/eval.json)|2.9509|36.41%|274,944|63.48|
+|Dense · two generators|[68](../results/68/eval.json), [70](../results/70/eval.json), [72](../results/72/eval.json)|2.4502|44.69%|14,739,968|1.86|
+|Dense · one generator|[69](../results/69/eval.json), [71](../results/71/eval.json), [73](../results/73/eval.json)|2.4316|45.08%|14,741,696|1.63|
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
@@ -19,6 +36,48 @@ Sampled GPU board energy was 0.4699 kWh across 164 measured stages out of 164. T
 Functional preservation across known checkpoints — contradicted. See the [paired estimates](../results/analysis.json).
 
 Negative differences favor the first model. Intervals describe variation across stories conditional on the trained checkpoints. Single-seed results are preliminary. Accuracy is a fraction. GPU and CPU are sampled means. Memory is the measured peak, with VRAM from the PyTorch allocator.
+
+[Final review and limitations](reviews/11-final.md)
+
+## Seed sensitivity
+
+Signed NLL differences in nats per token. SD is the sample standard deviation of the three differences. Only the prompt depth comparison is confirmatory.
+
+|Comparison|Seed 0|Seed 1|Seed 2|SD|Range|
+|---|---:|---:|---:|---:|---:|
+|Prompt|+0.03718|+0.05484|+0.04450|0.00887|+0.03718 to +0.05484|
+|Static|+0.05793|+0.07757|+0.06560|0.00990|+0.05793 to +0.07757|
+|Token|+0.04710|+0.04329|+0.03112|0.00835|+0.03112 to +0.04710|
+|Dense|+0.00514|+0.03596|+0.01478|0.01577|+0.00514 to +0.03596|
+|Prompt vs direct|+0.14867|+0.11535|+0.16155|0.02384|+0.11535 to +0.16155|
+|Prompt vs matched|+0.17616|+0.16774|+0.18172|0.00704|+0.16774 to +0.18172|
+|Mean across schedules|+0.04740|+0.05857|+0.04707|0.00654|+0.04707 to +0.05857|
+
+![Individual fits and paired story intervals](../docs/seed-effects.png)
+
+### Reconstruction repeats
+
+Read each column down for the same original. The last column gives the geometric mean perplexity change relative to the three direct models. The registered preservation test evaluates each target separately in run 18.
+
+|Fits|Stage|A NLL|B NLL|C NLL|Mean PPL change|
+|---|---|---:|---:|---:|---:|
+|[02](../results/02/eval.json), [06](../results/06/eval.json), [10](../results/10/eval.json)|Original|2.92563|2.91763|2.90750|+0.00%|
+|[15](../results/15/eval.json), [16](../results/16/eval.json), [17](../results/17/eval.json)|Inner · shared start|2.92593|2.96872|2.95957|+3.51%|
+|[46](../results/46/eval.json), [47](../results/47/eval.json), [48](../results/48/eval.json)|Inner · distinct starts|2.96797|2.97153|2.95332|+4.85%|
+|[18](../results/18/eval.json)|Outer · original|3.05735|4.59209|3.89524|+153.78%|
+|[49](../results/49/eval.json)|Outer · new inner fits|3.96335|3.86807|3.84223|+164.93%|
+|[50](../results/50/eval.json)|Outer · seed 1|3.14435|4.60601|4.34764|+205.18%|
+|[51](../results/51/eval.json)|Outer · seed 2|3.18819|4.95293|4.13906|+224.29%|
+
+### Token conditioning swaps
+
+Each story uses its partner’s prefix in the generator. Decoder input stays unchanged. Both accuracies use only positions valid for both stories. Loss is summed within each pair.
+
+|Run|Common targets|Original accuracy|Swapped accuracy|Pairs with higher loss|
+|---|---:|---:|---:|---:|
+|[60](../results/60/E18.0.npz)|195,926|35.63%|14.99%|1,024 / 1,024|
+|[62](../results/62/E18.0.npz)|195,926|36.27%|18.15%|1,024 / 1,024|
+|[64](../results/64/E18.0.npz)|195,926|35.68%|18.35%|1,024 / 1,024|
 
 ## Code assignment crossover · descriptive post hoc analysis
 

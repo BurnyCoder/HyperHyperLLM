@@ -1,9 +1,10 @@
 """Assemble the public guide from a stable template and the measured study records."""
 import html
+import math
 import re
 
 from . import crossover
-from .reporting import headline
+from .reporting import headline, seed_table
 from .study import ROOT
 
 SITE = "https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/"
@@ -15,6 +16,16 @@ def overview(rows, comparisons, assignments, preservation):
     if not pair:
         return "The paired prompt comparison is pending. The study tracks both prediction quality and training cost."
     lines = []
+    complete = pair["seeds"] == [0, 1, 2]
+    if complete:
+        ratio = math.expm1(pair["delta"])
+        change = f"{abs(ratio):.2%} {'higher' if ratio > 0 else 'lower'}" if ratio else "unchanged"
+        same = all(v > 0 for v in pair["values"])
+        title = "One generator predicted the next token better on all three seeds." if same else "Three seeds tested."
+        lines.append(f"**{title}** In the main prompt experiment, the geometric mean perplexity "
+                     f"across seeds was {change} with two generators. Lower perplexity means the model "
+                     "assigned more probability to the actual story. The [paired analysis](results/analysis.json) "
+                     "tests next-token prediction. Story quality also depends on coherence over many sentences.")
     if all(rows.get(i, {}).get("eval") for i in ("01", "02", "03", "04")):
         scores = {i: rows[i]["eval"] for i in ("01", "02", "03", "04")}
         ratio = scores["01"]["ppl"] / scores["04"]["ppl"] - 1
@@ -24,8 +35,9 @@ def overview(rows, comparisons, assignments, preservation):
         lines.append(f"**The model learned to continue stories.** In the main prompt comparison on the [first training seed](reports/reviews/03-comparisons.md), "
                      f"the two-generator model guessed {scores['01']['accuracy']:.2%} of the next tokens correctly. "
                      f"Its perplexity, a measure of prediction error, was {abs(ratio):.2%} {direction} than with one generator."
-                     f"{finding} The greedy examples contain repetition and incoherent phrases. The [paired analysis](results/analysis.json) "
-                     f"covers {len(pair['seeds'])} of the three planned training seeds.")
+                     f"{finding} The greedy examples contain repetition and incoherent phrases.")
+        if not complete:
+            lines[-1] += f" The [paired analysis](results/analysis.json) covers {len(pair['seeds'])} of the three planned training seeds."
     if all(rows.get(i, {}).get("eval") for i in ("68", "69", "L01")):
         dense = rows["68"]
         large = rows["L01"]
@@ -154,7 +166,7 @@ def render(rows,comparisons,assignments,preservation,plots,progress,contrast,res
                  "[Audit script](scripts/audit_assignment.py)\n")
     figures="\n\n".join(f"![{p['title']}](docs/{p['url']})" for p in plots)
     slots=dict(overview=overview(rows,comparisons,assignments,preservation), motion=media,
-               progress=progress.strip(), scorecard=scorecard(rows),
+               progress=progress.strip(), seeds=seed_table(rows, comparisons).strip(), scorecard=scorecard(rows),
                contrast=(headline(comparisons)+contrast).strip(),
                examples=examples(rows), preservation=stage_results(rows,preservation),
                assignment=detail.strip(),plots=figures or "Charts pending.",resources=resources)

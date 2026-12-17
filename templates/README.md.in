@@ -21,15 +21,17 @@ We train the same small language model three ways in [PyTorch](https://pytorch.o
 
 {{progress}}
 
-### Which model predicts the story best?
+{{seeds}}
+
+{{contrast}}
+
+[Final review](reports/reviews/11-final.md) · [All runs](reports/progress.md) · [Held-out analysis](results/analysis.json) · [First comparison audit](reports/reviews/03-comparisons.md) · [Experiment notes](reports/experiments/experiments.md)
+
+### How do the models compare with controls on the first seed?
 
 **Accuracy** measures how often the top guess is right. **Negative log likelihood (NLL)** averages the negative log probability assigned to each actual next token, a word or part of a word. **Perplexity (PPL)** is the exponential of NLL. Lower loss and perplexity are better. These scores come from the first training seed. The seed determines the initial random weights and story order. Repeating training with another seed can change the ranking.
 
 {{scorecard}}
-
-{{contrast}}
-
-[All runs](reports/progress.md) · [Held-out analysis](results/analysis.json) · [First comparison audit](reports/reviews/03-comparisons.md) · [Experiment notes](reports/experiments/experiments.md)
 
 Read the first-seed reviews for [reconstruction ablations](reports/reviews/06-staged-ablations.md), [static generation](reports/reviews/07-static.md), [per-token generation](reports/reviews/08-per-token.md), [dense generation and scaling](reports/reviews/09-dense-and-scaling.md) and [learning rate and training duration](reports/reviews/10-sensitivity.md).
 

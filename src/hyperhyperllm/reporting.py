@@ -1,4 +1,7 @@
 """Short interpretations and detailed tables generated only from observed outcomes."""
+from statistics import mean
+
+from .analysis import PAIRS
 
 LABELS={
     "E01":"Add-one bigram", "E02":"Direct", "E03":"Static", "E04":"Untrained",
@@ -10,6 +13,48 @@ LABELS={
     "E18":"Swapped prefix", "E19":"Token noise", "E21":"Dense, two generators",
     "E22":"Dense, one generator", "E23":"Swapped prompt", "scale":"Larger decoder",
 }
+
+
+def completion(trained, total, evaluated, num, planned, scale, train_s, eval_s, pending):
+    """Count optional models separately from the mandatory endpoint denominator."""
+    text = (f"**{trained}/{total} trained · {evaluated} models evaluated · "
+            f"{num}/{planned} scheduled evaluations completed.** ")
+    if scale:
+        text += "We also evaluated one additional model at a larger scale. "
+    if pending:
+        lo, hi = (sum(p[i] for p in pending) for i in (0, 1))
+        text += (f"Remaining training forecast {lo}–{hi} min ({lo/60:.2f}–{hi/60:.2f} h) "
+                 "from the original estimates, excluding reviews, uploads and debugging. ")
+    return (text + f"Recorded training {train_s/60:.2f} min and evaluation {eval_s/60:.2f} min. "
+            "All runs used local hardware with no GPU rental fees.\n\n")
+
+
+def seed_table(rows, comparisons, base="results"):
+    """Show each arm once and give each of the three matched fits equal weight."""
+    complete = {r["name"] for r in comparisons if r["seeds"] == [0, 1, 2]}
+    lines = []
+    for name in ("Prompt", "Prompt vs direct", "Prompt vs matched", "Static", "Token", "Dense"):
+        if name not in complete:
+            continue
+        labels = {"Prompt vs direct": "Direct", "Prompt vs matched": "Direct · matched"}
+        for side in ([1] if name in labels else [0, 1]):
+            label = labels.get(name, name + (" · one generator" if side else " · two generators"))
+            ids = [f"{pair[side]:02}" for pair in PAIRS[name]]
+            fits = [rows[i] for i in ids]
+            links = ", ".join(f"[{i}]({base}/{i}/eval.json)" for i in ids)
+            nll = mean(r["eval"]["nll"] for r in fits)
+            acc = mean(r["eval"]["accuracy"] for r in fits)
+            minutes = mean(r["train"]["seconds"] for r in fits) / 60
+            lines.append(f"|{label}|{links}|{nll:.4f}|{acc:.2%}|{fits[0]['train']['params']:,}|{minutes:.2f}|")
+    if not lines:
+        return ""
+    return ("### Results across three training seeds\n\n"
+            "Each row averages three fits with equal weight. Lower negative log likelihood (NLL) "
+            "means the model assigned more probability to the actual next tokens. Accuracy counts "
+            "correct top guesses. Parameter counts cover the weights updated by the optimizer. "
+            "Training time is the mean per fit on this machine.\n\n"
+            "|Model|Runs|Mean NLL ↓|Accuracy ↑|Optimized parameters|Training min|\n"
+            "|---|---|---:|---:|---:|---:|\n" + "\n".join(lines) + "\n\n")
 
 
 def headline(comparisons):
@@ -25,8 +70,8 @@ def headline(comparisons):
         label="is preliminary" if count<3 else {"inconclusive":"is inconclusive"}.get(row["verdict"],row["verdict"]+" with two generators")
         return (f"**Prompt conditioning** — Across {count} matched training "
                 f"{'seed' if count==1 else 'seeds'}, the loss with two generators was "
-                f"{effect} compared with one generator. The paired difference was "
-                f"{delta:+.4f} (95% story interval {row['low']:+.4f} to {row['high']:+.4f}). "
+                f"{effect} compared with one generator (95% paired story interval "
+                f"{row['low']:+.4f} to {row['high']:+.4f}). "
                 f"The result {label}. Lower loss means the model assigned more probability "
                 "to the observed continuation on average. This does not measure story coherence.\n\n")
     return ""
