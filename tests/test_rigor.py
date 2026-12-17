@@ -17,7 +17,7 @@ import numpy as np
 import pymupdf
 import torch
 
-from hyperhyperllm import analysis, model, reporting
+from hyperhyperllm import analysis, model, release, reporting
 from hyperhyperllm.study import ROOT, RUNS, read, registered
 
 
@@ -115,3 +115,50 @@ def test_readme_no_stale_claims_and_no_antigravity_attribution():
     assert "The baselines did not receive the same sweep" not in text
     assert "Antigravity" not in text
     assert "reports/reviews/16-independent-audit.md" in text
+
+
+def test_rendered_paper_zero_bbox_overlaps_and_footer_collisions():
+    """Verify every page of reports/paper.pdf has zero line overlaps and zero footer collisions."""
+    pdf_path = ROOT / "reports" / "paper.pdf"
+    if not pdf_path.is_file():
+        return
+    overlaps = []
+    footer_hits = []
+    with pymupdf.open(pdf_path) as doc:
+        for pno, page in enumerate(doc, 1):
+            lines = []
+            for block in page.get_text("dict")["blocks"]:
+                if block["type"] != 0:
+                    continue
+                for ln in block["lines"]:
+                    txt = "".join(s["text"] for s in ln["spans"]).strip()
+                    if not txt:
+                        continue
+                    x0, y0, x1, y1 = ln["bbox"]
+                    if y1 > 736 and y0 < 746 and "81 of 81" not in txt:
+                        footer_hits.append((pno, round(y0, 1), round(y1, 1), txt[:40]))
+                    lines.append((x0, y0, x1, y1, txt))
+            for i, (x0, y0, x1, y1, t1) in enumerate(lines):
+                for ax0, ay0, ax1, ay1, t2 in lines[i + 1 :]:
+                    ox = min(x1, ax1) - max(x0, ax0)
+                    oy = min(y1, ay1) - max(y0, ay0)
+                    if ox > 2.5 and oy > 2.5:
+                        overlaps.append((pno, round(ox, 1), round(oy, 1), t1[:32], t2[:32]))
+    assert not overlaps, f"PDF text bounding-box overlaps found: {overlaps[:5]}"
+    assert not footer_hits, f"PDF footer collisions found: {footer_hits[:5]}"
+
+
+def test_guide_ui_and_release_card_no_stale_sweep_text():
+    """Verify docs/guide.md, docs/index.html, and release._context() contain no stale sweep claims."""
+    for rel in ("docs/guide.md", "docs/index.html"):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        assert "The baselines did not receive the same sweep" not in text, rel
+        assert "Baselines had no rate sweep" not in text, rel
+        assert "16-independent-audit.md" in text, rel
+    study = read(ROOT / "docs" / "study.json")
+    if study:
+        ctx = release._context(study.get("interventions", {}), study.get("tuning"))
+        assert "0.001" in ctx
+        assert "dense two-generator up to" in ctx
+        assert "The baselines did not receive the same sweep" not in ctx
+        assert "The baselines did not receive the same sweep" not in study.get("baseline", {}).get("reversal", "")

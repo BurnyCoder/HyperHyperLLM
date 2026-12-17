@@ -481,9 +481,9 @@ def latency_and_generation_summary(rows, audit=None):
     lines = [
         "### Latency and generation diagnostics (seed 0)",
         "",
-        "Preregistered latency endpoints (`E20`/`E24`) time 32 batch-1 repetitions of 96 forced next-token "
-        "steps without KV caching (so static and direct models also recompute the prefix at each step). "
-        "Text diagnostics summarize the 3 greedy development samples per model (9 across 3 targets for run 18).",
+        ("Preregistered latency endpoints (`E20`/`E24`) time 32 batch-1 repetitions of 96 forced next-token "
+         "steps without KV caching (so static and direct models also recompute the prefix at each step). "
+         "Text diagnostics summarize the 3 greedy development samples per model (9 across 3 targets for run 18)."),
         "",
         "|Run|Materialize ms|Uncached 96-tok ms|Uncached tok/s|EOS rate|Repeated 3-gram|Train 8-gram|",
         "|---|---:|---:|---:|---:|---:|---:|",
@@ -496,11 +496,11 @@ def latency_and_generation_summary(rows, audit=None):
         t_un = kv["token_60_uncached"]
         lines += [
             "",
-            f"With a verified exact KV cache (FP32 max logit diff `{kv['kv_vs_uncached_fp32_cpu_max_logit_diff']:.1e}`), "
-            f"batch-1 total latency is **{d_kv['total_median_ms']:.1f} ms** ({d_kv['tokens_per_second_total']:.0f} tok/s) "
-            f"for direct (`02`) and **{p_kv['total_median_ms']:.1f} ms** ({p_kv['tokens_per_second_total']:.0f} tok/s) "
-            f"for prompt two-generator (`01`), versus **{t_un['total_median_ms']:.1f} ms** "
-            f"({t_un['tokens_per_second_total']:.0f} tok/s) for per-token (`60`), which cannot reuse KV states.",
+            (f"With a verified exact KV cache (FP32 max logit diff `{kv['kv_vs_uncached_fp32_cpu_max_logit_diff']:.1e}`), "
+             f"batch-1 total latency is **{d_kv['total_median_ms']:.1f} ms** ({d_kv['tokens_per_second_total']:.0f} tok/s) "
+             f"for direct (`02`) and **{p_kv['total_median_ms']:.1f} ms** ({p_kv['tokens_per_second_total']:.0f} tok/s) "
+             f"for prompt two-generator (`01`), versus **{t_un['total_median_ms']:.1f} ms** "
+             f"({t_un['tokens_per_second_total']:.0f} tok/s) for per-token (`60`), which cannot reuse KV states."),
         ]
     return "\n".join(lines) + "\n"
 
@@ -534,10 +534,10 @@ def staged_ablation_summary(rows):
     return "\n".join([
         "### Registered reconstruction ablations (runs 19–45)",
         "",
-        "At the registered `0.001` learning rate, 2:1 chunk compression (`chunk=64`, runs `34–38`) collapsed "
-        "language predictions (`NLL 5.15` to `8.53`), while plain MSE (`23`) and wider hidden width (`33`, `w=128`) "
-        "outperformed variance-normalized MSE (`18`) at Stage 3 because variance normalization gave the shared "
-        "`first`/`second` projections only 1.7% of the loss weight despite multiplying every chunk.",
+        ("At the registered `0.001` learning rate, 2:1 chunk compression (`chunk=64`, runs `34–38`) collapsed "
+         "language predictions (`NLL 5.15` to `8.53`), while plain MSE (`23`) and wider hidden width (`33`, `w=128`) "
+         "outperformed variance-normalized MSE (`18`) at Stage 3 because variance normalization gave the shared "
+         "`first`/`second` projections only 1.7% of the loss weight despite multiplying every chunk."),
         "",
         "|Run|Variant|NLL ↓|PPL ↓|Accuracy ↑|",
         "|---|---|---:|---:|---:|",
@@ -552,10 +552,10 @@ def audit_verification_summary(audit, base="results", review_path="reports/revie
     lines = [
         "### Independent scientific audit and verification experiments",
         "",
-        f"An [independent NeurIPS-style audit]({review_path}) verified all 164 checkpoints, 98 dev records, "
-        f"preregistration git chronology, FP64 finite-difference gradients, and statistical contrasts from scratch "
-        f"([offline audit]({base}/audit/offline_audit.json)), then ran targeted GPU verification experiments "
-        f"({audit.get('gpu_minutes_used', 0):.1f} GPU-min total; [verification summary]({base}/audit/summary.json)):",
+        (f"An [independent NeurIPS-style audit]({review_path}) verified all 164 checkpoints, 98 dev records, "
+         f"preregistration git chronology, FP64 finite-difference gradients, and statistical contrasts from scratch "
+         f"([offline audit]({base}/audit/offline_audit.json)), then ran targeted GPU verification experiments "
+         f"({audit.get('gpu_minutes_used', 0):.1f} GPU-min total; [verification summary]({base}/audit/summary.json)):"),
         "",
     ]
     v3 = audit.get("v3_fresh_test_contrasts") or {}

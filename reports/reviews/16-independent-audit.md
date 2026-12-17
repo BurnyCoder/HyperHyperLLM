@@ -210,13 +210,33 @@ Every defect below was identified independently and fixed directly in code/templ
 
 ---
 
-## 7. External Citation and URL Verification Summary
+## 7. External Citation and URL Verification Table
 
-All `108` unique external HTTP(S) URLs across code, reports, templates, and docs were checked programmatically (`results/audit/offline_audit.json`), and key arXiv citations were cross-checked against live upstream records:
-- **Live & verified (`104` URLs, HTTP 2xx/3xx):** All arXiv links (`1609.09106`, `1906.00695`, `2104.09864`, `2106.06295`, `2108.02497`, `2112.15545`, `2209.04836`, `2209.14733`, `2305.07759`, `2312.03051`, `2312.08399`, `2406.09997`, `2602.06358`, `2604.02215`, `2609.18842`, `2610.00820`, `2612.18451`, `2612.25075`, etc.), PMLR (`lutati21a`), PyTorch docs, Hugging Face dataset/model pages, NIST tables, and GitHub permalinks resolved cleanly.
-- **Bot-blocked / rate-limited but valid (`2` URLs):** ACM DOI `10.1145/1367497.1367516` (HTTP 403 bot check; valid Xiao et al. WWW 2008 paper) and LessWrong (HTTP 429 rate limit; valid post).
-- **Code prefix string (`1` entry):** `https://arxiv.org/abs/` prefix used inside `paper.py`.
-- **Dead link fixed (`1` URL):** `https://www.kaggle.com/code/pitchet2/tiny-stories-with-nanogpt/notebook` returned HTTP 404; removed the dead hyperlink and documented its removal in [`reports/state-of-the-art-review.md`](../state-of-the-art-review.md).
+All `108` unique external HTTP(S) URLs across code, reports, templates, and docs were checked programmatically ([`results/audit/offline_audit.json`](../../results/audit/offline_audit.json)), and primary academic citations were verified against live upstream records (`104` HTTP 2xx/3xx, `2` bot-gated valid academic hosts, `1` URL prefix constant, `1` dead HTTP 404 Kaggle notebook URL annotated and removed):
+
+| Reference / Resource | Source URL | Role in Study | HTTP Check | Attribution & Fidelity |
+|---|---|---|---|---|
+| Ha et al. (2016) *HyperNetworks* | `https://arxiv.org/abs/1609.09106` | Foundational hypernetwork concept | `200 OK` | Accurate |
+| Lutati & Wolf (2021) *HyperHyperNetworks* (ICML) | `https://proceedings.mlr.press/v139/lutati21a.html` | Prior nested hypernetwork terminology | `200 OK` | Accurate |
+| Zhou (2026) *Universal Hypernetworks* | `https://arxiv.org/abs/2604.02215` | Per-level initialization statistics adaptation | `200 OK` | Adaptation explicitly disclosed |
+| Irie et al. (2021) *Recurrent Fast Weight Programmers* | `https://arxiv.org/abs/2106.06295` | Hierarchical fast-weight precedent | `200 OK` | Accurate |
+| Schmidhuber (1992) *Fast-Weight Memories* | `https://people.idsia.ch/~juergen/fastweights/` | Fast-weight origin | `200 OK` | Accurate |
+| Liao, Liu & Tegmark (2023) *Interpretable HNs* | `https://arxiv.org/abs/2312.03051` | Prior hyperhypernetwork work | `200 OK` | Accurate |
+| von Oswald et al. (2019) *Chunked HNs* | `https://arxiv.org/abs/1906.00695` | Chunked MLP hypernetwork design | `200 OK` | Matches `hypnettorch` docs |
+| Schürholt et al. (2022) *Hyper-Representations* | `https://arxiv.org/abs/2209.14733` | Layer-wise variance-normalized MSE (eq. 2) | `200 OK` | Accurate |
+| Knyazev et al. (2026) *Theta* + Weight Space Labs | `https://arxiv.org/abs/2612.25075` · `https://weightspacelabs.ai/theta/` | Weight-space reconstruction motivation | `200 OK` | Accurate |
+| Ainsworth et al. (2022) *Git Re-Basin* | `https://arxiv.org/abs/2209.04836` | Permutation invariance vs parameter MSE | `200 OK` | Accurate |
+| Eldan & Li (2023) *TinyStories* + pinned Parquet | `https://arxiv.org/abs/2305.07759` · HF `f54c09fd...` | Benchmark corpus & pinned revision | `200 OK` | Verified exact commit SHA |
+| Su et al. (2021) *RoFormer (RoPE)* | `https://arxiv.org/abs/2104.09864` | Rotary embeddings (`base=10000`) | `200 OK` | Added to `paper.pdf` refs [22] |
+| Zhang & Sennrich (2019) *RMSNorm* | `https://arxiv.org/abs/1910.07467` | Pre-RMSNorm (`eps=1e-5`) | `200 OK` | Added to `paper.pdf` refs [23] |
+| Hendrycks & Gimpel (2016) *GELU* | `https://arxiv.org/abs/1606.08415` | Decoder FFN nonlinearity | `200 OK` | Added to `paper.pdf` refs [24] |
+| Cho et al. (2014) *GRU* | `https://arxiv.org/abs/1406.1078` | Prompt/prefix recurrent encoder | `200 OK` | Added to `paper.pdf` refs [25] |
+| Elfwing, Uchibe & Doya (2018) *SiLU* | `https://arxiv.org/abs/1702.03118` | Generator MLP activation (`SiLU(u)-SiLU(-u)=u`) | `200 OK` | Added to `paper.pdf` refs [26] |
+| Kingma & Ba (2014) *Adam* & Loshchilov & Hutter (2019) *AdamW* | `https://arxiv.org/abs/1412.6980` · `https://arxiv.org/abs/1711.05101` | Optimizer & decoupled weight decay | `200 OK` | Added AdamW to `paper.pdf` refs [27] |
+| Melis et al. (2017) & Lones (2021) *ML Pitfalls* | `https://arxiv.org/abs/1707.05589` · `https://arxiv.org/abs/2108.02497` | Equal tuning & evaluation hygiene | `200 OK` | Accurate |
+| Xiao et al. (2008) *Near-Duplicate Detection* | `https://doi.org/10.1145/1367497.1367516` | Exact/5-word Jaccard deduplication | `403` (ACM bot gate) | Valid WWW 2008 paper |
+| LessWrong Research Process Post | `https://www.lesswrong.com/posts/...` | Methodology reference | `429` (rate limit) | Valid reference |
+| Kaggle TinyStories NanoGPT Notebook | `https://www.kaggle.com/code/pitchet2/tiny-stories-with-nanogpt/notebook` | SOTA review note | **`404`** | **Dead hyperlink removed & annotated** in [`reports/state-of-the-art-review.md`](../state-of-the-art-review.md) |
 
 ---
 

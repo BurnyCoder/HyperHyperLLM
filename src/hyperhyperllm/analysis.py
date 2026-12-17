@@ -1,4 +1,5 @@
 """Token-weighted paired uncertainty with the story (or donor pair) as resampling unit."""
+import itertools
 import numpy as np
 from .study import RESULTS, RUNS, digest, groups, lineage, primary, read, registered, unresolved
 
@@ -232,6 +233,9 @@ def cells(rungs=(0,)):
             cell.update(status="complete", test=ev["nll"], accuracy=ev["accuracy"])
             # Registered rule: a fit whose monitored development loss never fell below its
             # step-zero value made no development improvement and counts as +inf.
+            # Note: train.py enforces final dev_loss >= step-0 (exit code 3), while this
+            # analysis gate enforces min(logged[1:]) >= step-0; neither triggered on any
+            # completed run across the 164-run study (verified in results/audit/offline_audit.json).
             dev_curve = [h["dev_loss"] for h in (read(RESULTS / rid / "train.json") or {}).get("history", [])
                          if "dev_loss" in h]
             if len(dev_curve) > 1 and min(dev_curve[1:]) >= dev_curve[0]:
@@ -299,7 +303,7 @@ def _average_ranks(values):
     ranks = np.empty(n, dtype=float)
     # Identify indices where consecutive sorted values change to find tie blocks.
     edges = np.flatnonzero(np.concatenate(([True], sorted_arr[1:] != sorted_arr[:-1], [True])))
-    for start, stop in zip(edges[:-1], edges[1:], strict=True):
+    for start, stop in itertools.pairwise(edges):
         # 1-based average position of indices [start, stop - 1] is 0.5 * (start + stop + 1).
         ranks[order[start:stop]] = 0.5 * (start + stop + 1)
     return ranks
