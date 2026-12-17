@@ -20,7 +20,15 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|77|HN ← 02 code seed 2|0|trained|—|—|—|0.31|10.55|0.05|23.04|1.67|
+|77|HN ← 02 code seed 2|0|evaluated|2.968|19.454|0.354|0.31|10.55|0.05|23.04|1.67|
+
+[Endpoint metrics](../../../results/77/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E05.0|Recreated decoder|02|196,252|2.96804|19.454|35.43%|2.52|
+
+Aggregate perplexity is the geometric mean across target identities.
 
 **prompt**
 
@@ -61,3 +69,19 @@ Then, he saw a big, and saw a big tree. He was so happy. He</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre> her to her friends. One day, she saw a big busy man who was a big and scared. The little girl was very happy. The little girl was so excited to help her mom and dad.
+
+The little girl was so excited to help. She was so excited to help her mom and saw a big, so she saw a big, and saw a big, so she saw a big, and it was very happy. The little girl was so happy</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>

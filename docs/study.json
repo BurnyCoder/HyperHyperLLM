@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T02:04:34+00:00",
+  "updated": "2026-12-17T02:05:09+00:00",
   "runs": [
     {
       "id": "01",
@@ -17995,7 +17995,7 @@
       ],
       "code_seed": 2,
       "name": "HN ← 02 code seed 2",
-      "status": "trained",
+      "status": "evaluated",
       "train": {
         "id": "77",
         "updates": 4096,
@@ -19101,6 +19101,152 @@
           "2048": "d830d298f10f0a3c41928c4f257a1086f1d727112343c4a4e56f25d62d199f86",
           "4096": "cf933f4888b937e4d799d582807c8d014b7f730c61ffac9dda1f723233d8a84a"
         }
+      },
+      "eval": {
+        "id": "77",
+        "nll": 2.9680390081815764,
+        "ppl": 19.45373355467227,
+        "accuracy": 0.35434543342233454,
+        "lineage": {
+          "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+          "model": "cf933f4888b937e4d799d582807c8d014b7f730c61ffac9dda1f723233d8a84a",
+          "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+          "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+          "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+        },
+        "scores": {
+          "E05.0.npz": "aa377169d7d511c75626e1029f3fca06919499c548f30acc8ae3b492d92a31f4"
+        },
+        "examples": [
+          {
+            "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+            "output": " mom came to the park, she saw a big bowl. She was so happy to the park, and saw a big painting.\n\nThe little girl was very happy. She was so excited to help her mom and said, \"I'm sorry, I can you so much?\"\n\nThe little girl said, \"I'm sorry, I can you.\"\n\nThe little girl was so excited to help the little girl and said, \"I",
+            "eos": false,
+            "repeated_trigram_fraction": 0.276595744680851,
+            "train_8gram_fraction": 0.29213483146067415,
+            "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+            "output": " saw a big tree with a big tree. He wanted to play with his friends, but he could not find it.\n\nTimmy was very sad. He was so excited to play with his friends. He was so happy and he could not find it. He was so happy. He was so happy and he could not find it. He was so happy.\n\nThen, he saw a big, and saw a big tree. He was so happy. He",
+            "eos": false,
+            "repeated_trigram_fraction": 0.4148936170212766,
+            "train_8gram_fraction": 0.3146067415730337,
+            "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+            "output": " her to her friends. One day, she saw a big busy man who was a big and scared. The little girl was very happy. The little girl was so excited to help her mom and dad.\n\nThe little girl was so excited to help. She was so excited to help her mom and saw a big, so she saw a big, and saw a big, so she saw a big, and it was very happy. The little girl was so happy",
+            "eos": false,
+            "repeated_trigram_fraction": 0.37234042553191493,
+            "train_8gram_fraction": 0.15730337078651685,
+            "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+            "target_index": 0,
+            "length": 96
+          }
+        ],
+        "eos_rate": 0.0,
+        "weights": {},
+        "endpoints": {
+          "E05.0": {
+            "nll": 2.9680390081815764,
+            "accuracy": 0.35434543342233454,
+            "ppl": 19.45373355467227,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E05.0.npz",
+            "original_id": "02",
+            "target_id": "02",
+            "target_error": {
+              "mse": 7.11131579009816e-05,
+              "normalized_mse": 0.00456022284924984,
+              "cosine": 0.998021125793457,
+              "tensor_mse": [
+                7.294474926311523e-05,
+                8.336050086654723e-05,
+                5.115913518238813e-05,
+                5.598146526608616e-05,
+                4.275033643352799e-05,
+                5.682234586856794e-06,
+                1.3949136700830422e-05,
+                6.371452764142305e-05,
+                1.0279346497554798e-05,
+                1.3035190931987017e-05,
+                6.314611528068781e-05,
+                6.186342216096818e-05,
+                5.1238617743365467e-05,
+                1.759496080921963e-05,
+                1.2119293387513608e-05,
+                6.497504364233464e-05,
+                1.5573445125482976e-05,
+                0.000297772407066077,
+                0.00011541403364390135
+              ]
+            },
+            "decoder_error": {
+              "mse": 7.11131579009816e-05,
+              "normalized_mse": 0.00456022284924984,
+              "cosine": 0.998021125793457,
+              "tensor_mse": [
+                7.294474926311523e-05,
+                8.336050086654723e-05,
+                5.115913518238813e-05,
+                5.598146526608616e-05,
+                4.275033643352799e-05,
+                5.682234586856794e-06,
+                1.3949136700830422e-05,
+                6.371452764142305e-05,
+                1.0279346497554798e-05,
+                1.3035190931987017e-05,
+                6.314611528068781e-05,
+                6.186342216096818e-05,
+                5.1238617743365467e-05,
+                1.759496080921963e-05,
+                1.2119293387513608e-05,
+                6.497504364233464e-05,
+                1.5573445125482976e-05,
+                0.000297772407066077,
+                0.00011541403364390135
+              ]
+            },
+            "vs_original": {
+              "02": {
+                "kl": 0.0400447951977853,
+                "agreement": 0.8404704155881214,
+                "delta_nll": 0.0424048954161651
+              },
+              "06": {
+                "kl": 0.4419603819921262,
+                "agreement": 0.6296802070806922,
+                "delta_nll": 0.05040779455063271
+              },
+              "10": {
+                "kl": 0.4427083018182617,
+                "agreement": 0.6317591667855614,
+                "delta_nll": 0.06053728427398575
+              }
+            },
+            "seconds": 2.515000000001237
+          }
+        },
+        "seconds": 9.203999999999724,
+        "hardware": {
+          "cpu_pct": 17.06667,
+          "ram_gib": 1.76845,
+          "vram_gib": 0.08747,
+          "reserved_gib": 0.14062,
+          "gpu_pct": 15.66667,
+          "device_gib": 2.05097,
+          "temp_c": 49,
+          "clock_mhz": 2052.16667,
+          "watts": 17.3365,
+          "board_kwh": 4.33153802777838e-05
+        },
+        "finished": "2026-12-17T02:04:59+00:00"
       }
     },
     {
