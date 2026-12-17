@@ -42,8 +42,10 @@ def decoder_sizes(large: bool = False) -> list[int]:
 def _decoder_stats(large: bool) -> tuple[Tensor, Tensor]:
     """Fixed affine calibration on emission, never applied a second time at decode.
 
-    Adapt fan-in targets from https://arxiv.org/pdf/2312.08399 section 4.1 and
-    stage-specific targets from https://arxiv.org/pdf/2604.02215 appendix B.6.
+    Adapt fan-in targets from https://arxiv.org/pdf/2312.08399 section 4.1. The
+    idea of matching target statistics comes from https://arxiv.org/pdf/2604.02215
+    appendix B.6 ("Initialization target statistics", per-level matching in Alg. 3);
+    the 1/sqrt(fan_in) scales used here are our adaptation, not that paper's values.
     """
     means, scales = [], []
     for name, shape in decoder_layout(large).items():
@@ -80,7 +82,7 @@ def _chunks(codes: Tensor, first: Tensor, second: Tensor, condition: Tensor | No
     """Shared MLP for explicit target IDs, generated HNs and prompt-conditioned roots.
 
     Each row of the code table identifies one chunk. No Python loop over chunks.
-    See https://hypnettorch.readthedocs.io/en/latest/hnets.html#chunked-mlp.
+    See https://hypnettorch.readthedocs.io/en/latest/hnets.html#chunked-mlp-hypernetwork.
     """
     hidden = (codes / CODE_STD) @ first.mT
     if condition is not None:
