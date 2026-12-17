@@ -174,9 +174,9 @@ def _dense_caveat(rows, interventions):
         text += (f"Swapping their prompts changed loss by at most {swap['high']:+.4f} nats per token, "
                  "so the extra parameters did not produce a prompt-dependent decoder. ")
     return text + ("Larger capacity therefore does not explain the gain by itself. One untested explanation "
-                   "is optimization: with Adam, a weight emitted by the one-generator dense model can move "
-                   "up to eight times further per step than a directly trained weight at the same learning "
-                   "rate. The "
+                   "is optimization: with Adam, the output projection alone can move a weight emitted by the "
+                   "one-generator dense model up to eight times further per step than a directly trained "
+                   "weight at the same learning rate, before counting updates to the prompt encoder. The "
                    "[learning-rate amendment](reports/amendment-tuning.md) tests this by tuning every arm. "
                    "[Dense comparison](reports/reviews/09-dense-and-scaling.md) · "
                    "[Independent audit](reports/reviews/13-independent-audit.md)")
