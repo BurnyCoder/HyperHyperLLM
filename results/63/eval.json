@@ -1,0 +1,92 @@
+{
+  "id": "63",
+  "nll": 2.9266303749722935,
+  "ppl": 18.664631605171845,
+  "accuracy": 0.36855675356174716,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "bf36b68e36ebd4f64d135c69eaeb7b47618dea51999a602d9d9499b9c53d128e",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E14.0.npz": "3f4536cb75c12390df3d41f53db4382353e5f4cdb2a596f32b66e0875849788b",
+    "E15.0.npz": "42cfd45b5857f4940a3edc55e5ea82080d2461fb3f00a992887c1d48e7c35090"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom said, \"I'm going to be careful. You can't be fun, but it was too scared.\n\nSuddenly, she saw a big, she was very happy. She was so excited. She was so excited. She was so excited. She was so excited. She wanted to play with her. She was so excited. She was so excited.\n\nSuddenly, she heard a loud noise. She was so excited. She was so excited.",
+      "eos": false,
+      "repeated_trigram_fraction": 0.4042553191489362,
+      "train_8gram_fraction": 0.2808988764044944,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, but he was too high. He was so happy to play with his friends. He was so excited to help him and he was very happy.\n\nTimmy was so excited and he was very happy. He was so excited to help him and he was very happy. He was so happy to help him and he was very happy. He was so happy to help him and he was very sad. Timmy was so excited to help him and he was",
+      "eos": false,
+      "repeated_trigram_fraction": 0.5212765957446808,
+      "train_8gram_fraction": 0.11235955056179775,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "ients.\n\nOne day, the bug was playing in the park. She was so excited and she wanted to play with her mom. She was so excited and she was very happy.\n\nThe little girl was so excited. She was so excited. She was so excited and she was very happy. She was so excited. She wanted to help her mom, so she was so excited.\n\nThe little girl was so excited. She was so excited",
+      "eos": false,
+      "repeated_trigram_fraction": 0.42553191489361697,
+      "train_8gram_fraction": 0.4044943820224719,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_3": {
+      "mean": 0.00034646657877601683,
+      "std": 0.20737415552139282,
+      "prompt_difference_rms": 0.03110087290406227
+    },
+    "token_change_rms": 0.027875002473592758
+  },
+  "endpoints": {
+    "E14.0": {
+      "nll": 2.9266303749722935,
+      "accuracy": 0.36855675356174716,
+      "ppl": 18.664631605171845,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E14.0.npz",
+      "seconds": 32.45300000000134
+    },
+    "E15.0": {
+      "nll": 7.510733191519893,
+      "accuracy": 0.0006522226525079999,
+      "ppl": 1827.5529980783322,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E15.0.npz",
+      "seconds": 32.78199999999924
+    }
+  },
+  "seconds": 71.59399999999732,
+  "hardware": {
+    "cpu_pct": 15.4027,
+    "ram_gib": 1.73109,
+    "vram_gib": 0.20141,
+    "reserved_gib": 0.25391,
+    "gpu_pct": 27.05405,
+    "device_gib": 2.09756,
+    "temp_c": 64,
+    "clock_mhz": 2647.05405,
+    "watts": 40.17316,
+    "board_kwh": 0.000815420226666668
+  },
+  "finished": "2026-12-17T11:40:33+00:00"
+}

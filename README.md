@@ -27,9 +27,9 @@ The animation covers the first training seed and the initialization follow-up. U
 
 ## Live study record
 
-**76/82 trained · 75 models evaluated · 183/199 scheduled evaluations completed.** 6 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 461.37 min and evaluation 31.68 min. Remaining training forecast 95–526 min (1.58–8.77 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**76/82 trained · 76 models evaluated · 185/199 scheduled evaluations completed.** 6 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 461.37 min and evaluation 32.87 min. Remaining training forecast 95–526 min (1.58–8.77 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.3638 kWh across 151 measured stages out of 151. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.3646 kWh across 152 measured stages out of 152. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 ### Which model predicts the story best?
 
@@ -61,11 +61,11 @@ Sampled GPU board energy was 0.3638 kWh across 151 measured stages out of 151. T
 |---|---|---:|---|---|
 |Prompt|[0, 1, 2]|0.04551|[0.04350, 0.04753]|contradicts lower NLL|
 |Static|[0, 1, 2]|0.06703|[0.06504, 0.06907]|contradicts lower NLL|
-|Token|[0]|0.04710|[0.04324, 0.05089]|preliminary|
+|Token|[0, 1]|0.04519|[0.04245, 0.04793]|preliminary|
 |Dense|[0]|0.00514|[0.00101, 0.00928]|preliminary|
 |Prompt vs direct|[0, 1, 2]|0.14186|[0.13925, 0.14452]|contradicts lower NLL|
 |Prompt vs matched|[0, 1, 2]|0.17521|[0.17245, 0.17796]|contradicts lower NLL|
-|Mean across schedules|[0]|0.04740|[0.04468, 0.05015]|preliminary|
+|Mean across schedules|[0, 1]|0.05298|[0.05098, 0.05493]|preliminary|
 
 Negative differences favor the first model. Prompt compares two generators with one. The intervals measure uncertainty across stories conditional on the fitted models.
 
