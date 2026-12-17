@@ -84,6 +84,8 @@ uv run hyperhyperllm generate --generator dense --levels 2 --prompt "Once upon a
 
 For a published run, download its folder with [hf](https://huggingface.co/docs/huggingface_hub/guides/cli). A folder is available only after training. Each root checkpoint is a safetensors state dictionary, paired with a configuration and byte-level tokenizer. No remote model code is executed.
 
+The [duration comparison](../reports/reviews/10-sensitivity.md) uses `step-1024.safetensors` in [runs 15–18](https://huggingface.co/BurnyCoder/HyperHyperLLM/tree/main/runs). Check each file against the SHA-256 digest in the corresponding `results/<id>/train.json` under `checkpoints["1024"]`. The final export remains `model.safetensors`. The early files contain only model weights. Optimizer and restart state stay private.
+
 ```powershell
 uv run hf download BurnyCoder/HyperHyperLLM --include "runs/01/*" --local-dir .private/export
 uv run hyperhyperllm generate --folder .private/export/runs/01 --prompt "Once upon a time"
