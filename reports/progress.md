@@ -2,9 +2,9 @@
 
 **Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**17/81 trained · 17 models evaluated · 49/199 scheduled evaluations completed.** 64 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 8.89 min and evaluation 6.66 min. Remaining training forecast 430–2342 min (7.17–39.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**18/81 trained · 17 models evaluated · 49/199 scheduled evaluations completed.** 63 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 9.34 min and evaluation 6.66 min. Remaining training forecast 429–2337 min (7.15–38.95 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.0058 kWh across 34 measured stages out of 34. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.0060 kWh across 35 measured stages out of 35. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
@@ -123,7 +123,7 @@ Pending complete paired evidence.
 |78|HN ← 06 code seed 2|0|evaluated|2.965|19.401|0.354|0.32|10.45|0.05|23.99|1.67|
 |79|HN ← 10 code seed 2|0|evaluated|2.911|18.381|0.366|0.35|10.58|0.05|18.28|1.67|
 |80|HHN ← 15,16,17 code roll +1|0|evaluated|4.143|62.983|0.208|0.43|12.36|0.07|18.57|1.67|
-|81|HHN ← 15,16,17 code roll +2|0|planned|—|—|—|—|—|—|—|—|
+|81|HHN ← 15,16,17 code roll +2|0|trained|—|—|—|0.44|12.53|0.07|24.21|1.67|
 |L01|HyperHyperLLM prompt large|0|planned|—|—|—|—|—|—|—|—|
 |L02|HyperHyperLLM static large|0|planned|—|—|—|—|—|—|—|—|
 |L03|HyperHyperLLM token large|0|planned|—|—|—|—|—|—|—|—|
