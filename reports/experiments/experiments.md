@@ -2,7 +2,7 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
-**36/81 trained · 36 models evaluated · 82/199 scheduled evaluations completed.** 45 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 15.63 min and evaluation 11.58 min. Remaining training forecast 411–2271 min (6.85–37.85 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**37/81 trained · 36 models evaluated · 82/199 scheduled evaluations completed.** 44 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 15.92 min and evaluation 11.58 min. Remaining training forecast 410–2266 min (6.83–37.77 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -42,7 +42,7 @@
 |34|HN ← 02 chunk 64|0|evaluated|5.217|184.289|0.075|0.25|4.67|0.04|12.98|1.67|
 |35|HN ← 06 chunk 64|0|evaluated|5.152|172.727|0.073|0.29|4.00|0.04|17.95|1.67|
 |36|HN ← 10 chunk 64|0|evaluated|5.401|221.735|0.068|0.31|7.18|0.04|24.61|1.67|
-|37|HHN ← 34,35,36|0|planned|—|—|—|—|—|—|—|—|
+|37|HHN ← 34,35,36|0|trained|—|—|—|0.29|5.60|0.05|19.40|1.67|
 |38|HHN ← 15,16,17 chunk 64|0|planned|—|—|—|—|—|—|—|—|
 |39|HHN ← 15|0|planned|—|—|—|—|—|—|—|—|
 |40|HHN ← 16|0|planned|—|—|—|—|—|—|—|—|
@@ -119,6 +119,7 @@
 - [34 · HN ← 02 chunk 64](34/experiment.md) — Regression objective from first logged 1.841771 to 0.245102. Weight error alone cannot establish functional preservation.
 - [35 · HN ← 06 chunk 64](35/experiment.md) — Regression objective from first logged 1.849288 to 0.246261. Weight error alone cannot establish functional preservation.
 - [36 · HN ← 10 chunk 64](36/experiment.md) — Regression objective from first logged 1.847138 to 0.248505. Weight error alone cannot establish functional preservation.
+- [37 · HHN ← 34,35,36](37/experiment.md) — Regression objective from first logged 1.362639 to 0.003182. Weight error alone cannot establish functional preservation.
 - [74 · HN ← 02 code seed 1](74/experiment.md) — Regression objective from first logged 1.838480 to 0.004182. Weight error alone cannot establish functional preservation.
 - [75 · HN ← 06 code seed 1](75/experiment.md) — Regression objective from first logged 1.897858 to 0.000014. Weight error alone cannot establish functional preservation.
 - [76 · HN ← 10 code seed 1](76/experiment.md) — Regression objective from first logged 1.845989 to 0.004726. Weight error alone cannot establish functional preservation.
