@@ -59,15 +59,17 @@ See [all individual plans and resource estimates](reports/runs.md). No paid GPU 
 
 **Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**10/73 trained · 9 models evaluated · 31/187 scheduled evaluations completed.** 63 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 6.45 min and evaluation 3.56 min. Remaining training forecast 429–2337 min (7.15–38.95 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**10/73 trained · 10 models evaluated · 40/187 scheduled evaluations completed.** 63 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 6.45 min and evaluation 5.27 min. Remaining training forecast 429–2337 min (7.15–38.95 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.0040 kWh across 19 measured stages out of 19. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.0046 kWh across 20 measured stages out of 20. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
 |Prompt|[0]|0.03718|[0.03359, 0.04084]|preliminary|
 |Prompt vs direct|[0]|0.14867|[0.14432, 0.15298]|preliminary|
 |Prompt vs matched|[0]|0.17616|[0.17185, 0.18039]|preliminary|
+
+Functional preservation across known checkpoints — contradicted. See the [paired estimates](results/analysis.json).
 
 Negative differences favor the first model. Intervals describe variation across stories conditional on the trained checkpoints. Single-seed results are preliminary. Accuracy is a fraction. GPU and CPU are sampled means. Memory is the measured peak, with VRAM from the PyTorch allocator.
 
@@ -78,7 +80,7 @@ Negative differences favor the first model. Intervals describe variation across 
 |03|Direct · matched|0|evaluated|2.898|18.140|0.369|0.82|11.17|0.15|18.59|1.78|
 |04|HyperLLM prompt|0|evaluated|3.037|20.845|0.343|0.78|23.04|0.36|20.28|2.18|
 |15|HN ← 02|0|evaluated|2.926|18.652|0.363|0.28|7.50|0.05|23.63|1.67|
-|18|HHN ← 15,16,17|0|trained|—|—|—|0.45|11.87|0.07|25.05|1.67|
+|18|HHN ← 15,16,17|0|evaluated|3.848|46.910|0.231|0.45|11.87|0.07|25.05|1.67|
 |52|HyperHyperLLM static|0|planned|—|—|—|—|—|—|—|—|
 |53|HyperLLM static|0|planned|—|—|—|—|—|—|—|—|
 |60|HyperHyperLLM token|0|planned|—|—|—|—|—|—|—|—|
@@ -95,6 +97,8 @@ Negative differences favor the first model. Intervals describe variation across 
 ![First-seed held-out scores · descriptive](docs/comparison.png)
 
 ![Run 01 · weight samples](docs/maps-01.png)
+
+![Run 18 · weight samples](docs/maps-18.png)
 
 ### 01 · HyperHyperLLM prompt
 
@@ -139,6 +143,14 @@ Then, the pull of the pull and said, &quot;I want</pre>
 Suddenly, Lily&#x27;s mom came to the park. She was so excited to see the pet and she was very happy. She was so excited to see the patch and she was very happy. She was so excited to see the patch and she was very happy.
 
 </pre>
+
+### 18 · HHN ← 15,16,17
+
+<pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her →  mom said, &quot;I can I have to belong, you can&#x27;t being.&quot;
+
+John was very excited. He was so excited. He was so excited. He was so excited. He was so excited to belong. He was so excited. He was so excited. He was so excited.
+
+John was so excited. He was so excited. He was so excited. He was so excited. He was so excited.</pre>
 
 ## Visual guide
 

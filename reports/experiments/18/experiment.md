@@ -21,7 +21,20 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|18|HHN ← 15,16,17|0|trained|—|—|—|0.45|11.87|0.07|25.05|1.67|
+|18|HHN ← 15,16,17|0|evaluated|3.848|46.910|0.231|0.45|11.87|0.07|25.05|1.67|
+
+[Endpoint metrics](../../../results/18/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E06.0|Recreated hierarchy|02|196,252|3.05735|21.271|33.67%|3.26|
+|E06.1|Recreated hierarchy|06|196,252|4.59209|98.700|15.02%|2.72|
+|E06.2|Recreated hierarchy|10|196,252|3.89524|49.168|20.50%|2.61|
+|E07.0|Untrained generator|02|196,252|7.25282|1412.086|0.06%|2.52|
+|E07.1|Untrained generator|06|196,252|7.25315|1412.550|0.03%|3.00|
+|E07.2|Untrained generator|10|196,252|7.35774|1568.295|0.26%|2.72|
+
+Aggregate perplexity is the geometric mean across target identities.
 
 **prompt**
 
@@ -60,3 +73,27 @@ John was so excited. He was so excited to help the</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre> her to her. One day, the little girl was playing with her. There were so excited.
+
+The little girl was so excited. There were so excited.
+
+The little girl was so excited. The girl was so excited. The girl was so excited.
+
+The little girl was so excited. The girl was so excited. The girl was so excited.
+
+The little girl was so excited. There were so excited.
+
+The</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>

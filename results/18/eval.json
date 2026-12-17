@@ -1,0 +1,1130 @@
+{
+  "id": "18",
+  "nll": 3.8482251787407704,
+  "ppl": 46.90973291400328,
+  "accuracy": 0.23066601444401416,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "3f0cabae5f4fe0e2496c2c6cabb26c749e393108cdc9f2699ab7861bdaa966e1",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E06.0.npz": "da271ef68fa534d695abe1c587b9a2387eed472448bbff4d9be0c8fd26c3ffd1",
+    "E06.1.npz": "34e3af36dd035006afb5e8138cd3e0bca2ababa64696245726790a3649aec12f",
+    "E06.2.npz": "9b81805dcf283503bdba17dba0cb6b551b66cd67935447aaad10d8135daabb57",
+    "E07.0.npz": "bd2ce721da28d9c59c88a797a6cc94227463db35abd0c757202d79713b90f4eb",
+    "E07.1.npz": "0419dacdbb5ac14fb8ab4b628ba7764e6d8170bd978469e1d6fcaf9f85304da1",
+    "E07.2.npz": "531a1caa4d29bffe90e1f7c23aecadc9106a85c50fc013a0968066848e3f0891"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom said, \"I can I have to belong, you can't being.\"\n\nJohn was very excited. He was so excited. He was so excited. He was so excited. He was so excited to belong. He was so excited. He was so excited. He was so excited.\n\nJohn was so excited. He was so excited. He was so excited. He was so excited. He was so excited.",
+      "eos": false,
+      "repeated_trigram_fraction": 0.5957446808510638,
+      "train_8gram_fraction": 0.16853932584269662,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, he saw a big, butterfly. He was very happy.\n\nTim was very sad. He was so excited to help the patch, but he was nothing. He was so excited to help the patch, but he was too. He was so excited to help the patch, but he was too. He was so happy.\n\nJohn was so excited. He was so excited to help the",
+      "eos": false,
+      "repeated_trigram_fraction": 0.45744680851063835,
+      "train_8gram_fraction": 0.10112359550561797,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": " her to her. One day, the little girl was playing with her. There were so excited.\n\nThe little girl was so excited. There were so excited.\n\nThe little girl was so excited. The girl was so excited. The girl was so excited.\n\nThe little girl was so excited. The girl was so excited. The girl was so excited.\n\nThe little girl was so excited. There were so excited.\n\nThe",
+      "eos": false,
+      "repeated_trigram_fraction": 0.6914893617021276,
+      "train_8gram_fraction": 0.29213483146067415,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " to play. \n\n\n\nWhen she saw that playing, Snisesices. \n\n\n\nâ idea,,,, M,,,,, Maseceesices. So Lilymy's playing. \n\n\n\nâone went to Snises. \n\n\n\n\n\n\n\n\n\nâone cameaged to S sew at S messed to play. \n\n\n\n\n\n\n",
+      "eos": false,
+      "repeated_trigram_fraction": 0.3829787234042553,
+      "train_8gram_fraction": 0.0,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 1,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " sees. \n\n\n\nâ idea,,, Timmy's mom said,icality. \n\n\n\nâ idea,isisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisisis",
+      "eos": false,
+      "repeated_trigram_fraction": 0.7446808510638299,
+      "train_8gram_fraction": 0.0,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 1,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": " to running. Everyescepped to running around. Everyouted to take a noise. Everyouted to running around. Everyouted to take a noise. Everyouted to take a noise. Everyouted to take a noise. Everyouted to take a noise. Everyouted to running. Everyouted to take a noise. Everyouted to runes. Everyouted to runes. Everyouted to runes",
+      "eos": false,
+      "repeated_trigram_fraction": 0.7553191489361702,
+      "train_8gram_fraction": 0.0,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 1,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom, she not so he could have any special to play.\n\nTommy, they were not like to have fun to play. But when it was not to have fun to play.\n\nTommy, they were not have fun to play. But when it was not see, they were not so special to have fun.\n\nTommy, they were not have fun to get a little boy. But when it was not see what was not belong",
+      "eos": false,
+      "repeated_trigram_fraction": 0.4148936170212766,
+      "train_8gram_fraction": 0.0,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 2,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " wanted to play with people.\n\nTommy, he heard a little boy came to get to get to play. He wanted to play with him.\n\nTommy, he heard a little boy came to get to get to play. He wanted to play with him. His mommy and he wanted to play with.\n\nTommy, he heard a little boy came to get to get to play. His mommy, he heard a little boy came to get in the",
+      "eos": false,
+      "repeated_trigram_fraction": 0.574468085106383,
+      "train_8gram_fraction": 0.011235955056179775,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 2,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "ds were so fun to play.\n\nJust the park, the little boy's friends, so he not so he could get to get to get to play.\n\nTommy, the little boy's a little boy came to get to play.\n\nTommy, the little boy's a little boy came to get to play. But then were so he wanted to play with people.\n\nTommy, the little boy came to get to get to",
+      "eos": false,
+      "repeated_trigram_fraction": 0.44680851063829785,
+      "train_8gram_fraction": 0.0,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 2,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {},
+  "endpoints": {
+    "E06.0": {
+      "nll": 3.057346959982677,
+      "accuracy": 0.3367150398467277,
+      "ppl": 21.271049291370158,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E06.0.npz",
+      "original_id": "02",
+      "target_id": "15",
+      "target_error": {
+        "mse": 2.1640282284351997e-05,
+        "normalized_mse": 0.0007074508466757834,
+        "cosine": 0.9993671178817749,
+        "tensor_mse": [
+          1.8908142010332085e-05,
+          0.00018733888282440603,
+          0.0001623684511287138
+        ]
+      },
+      "decoder_error": {
+        "mse": 0.0001703868474578485,
+        "normalized_mse": 0.010788654908537865,
+        "cosine": 0.995253324508667,
+        "tensor_mse": [
+          0.00017563113942742348,
+          0.0001238342811120674,
+          0.00011145820462843403,
+          0.000135766837047413,
+          8.276900189230219e-05,
+          1.5899537174846046e-05,
+          9.47053194977343e-06,
+          0.0001599134411662817,
+          2.154377034457866e-05,
+          1.6308251360896975e-05,
+          0.00013915137969888747,
+          0.0001717927516438067,
+          0.00015272315067704767,
+          4.5119064452592283e-05,
+          5.5302120017586276e-05,
+          0.0001842225028667599,
+          3.4997123293578625e-05,
+          0.0005633967812173069,
+          0.0002672177506610751
+        ]
+      },
+      "vs_one_stage": {
+        "mse": 0.00017025458510033786,
+        "normalized_mse": 0.010772224515676498,
+        "cosine": 0.9952570199966431,
+        "tensor_mse": [
+          0.0001756291021592915,
+          0.00011040271783713251,
+          0.00011144069139845669,
+          0.0001357627334073186,
+          8.277611050289124e-05,
+          1.590005194884725e-05,
+          9.468063581152819e-06,
+          0.00015991838881745934,
+          2.1493931853910908e-05,
+          1.6238260286627337e-05,
+          0.00013917047181166708,
+          0.0001718070125207305,
+          0.00015274033648893237,
+          4.511724182520993e-05,
+          5.599518772214651e-05,
+          0.0001842346100602299,
+          3.481164458207786e-05,
+          0.000463643460534513,
+          0.0002669185632839799
+        ],
+        "kl": 0.12169442109661423,
+        "agreement": 0.7354319955974971,
+        "delta_nll": 0.1314149551496051
+      },
+      "vs_original": {
+        "02": {
+          "kl": 0.12218487486502924,
+          "agreement": 0.7343415608503353,
+          "delta_nll": 0.1317128472172655
+        },
+        "06": {
+          "kl": 0.49349409869668526,
+          "agreement": 0.5932780302875894,
+          "delta_nll": 0.13971574635173312
+        },
+        "10": {
+          "kl": 0.49545443525734767,
+          "agreement": 0.5960499765607484,
+          "delta_nll": 0.14984523607508615
+        }
+      },
+      "seconds": 3.264999999999418
+    },
+    "E06.1": {
+      "nll": 4.592088726031635,
+      "accuracy": 0.15024050710311232,
+      "ppl": 98.70037304645506,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E06.1.npz",
+      "original_id": "06",
+      "target_id": "16",
+      "target_error": {
+        "mse": 0.00010066181130241603,
+        "normalized_mse": 0.003398965112864971,
+        "cosine": 0.9985539317131042,
+        "tensor_mse": [
+          9.406873869011179e-05,
+          0.0007930019637569785,
+          0.00014777692558709532
+        ]
+      },
+      "decoder_error": {
+        "mse": 0.0020462695974856615,
+        "normalized_mse": 0.12624318897724152,
+        "cosine": 0.9449261426925659,
+        "tensor_mse": [
+          0.002225057687610388,
+          0.0012907799100503325,
+          0.0015228372067213058,
+          0.001771979732438922,
+          0.0012414874508976936,
+          0.0002917846431955695,
+          0.0002582761808298528,
+          0.0023169098421931267,
+          0.00021107563225086778,
+          0.00013252126518636942,
+          0.0020836791954934597,
+          0.002012623706832528,
+          0.0019099742639809847,
+          0.0005026727449148893,
+          0.0001711278164293617,
+          0.0023411153815686703,
+          0.00029282941250130534,
+          0.001205736887641251,
+          0.0029448429122567177
+        ]
+      },
+      "vs_one_stage": {
+        "mse": 0.0019709221087396145,
+        "normalized_mse": 0.1222814992070198,
+        "cosine": 0.9468966722488403,
+        "tensor_mse": [
+          0.002152083208784461,
+          0.001241897465661168,
+          0.0014905104180797935,
+          0.0017322691855952144,
+          0.0011909110471606255,
+          0.00028473191196098924,
+          0.0002540864225011319,
+          0.0022448082454502583,
+          0.00020099800894968212,
+          0.00012531463289633393,
+          0.0020332052372395992,
+          0.0019217930966988206,
+          0.0018487143097445369,
+          0.0004861789057031274,
+          0.00015979052113834769,
+          0.0022593725007027388,
+          0.00027757580392062664,
+          0.00103328051045537,
+          0.0028205604758113623
+        ],
+        "kl": 1.5412394906524838,
+        "agreement": 0.24661659499011476,
+        "delta_nll": 1.6233667761040547
+      },
+      "vs_original": {
+        "02": {
+          "kl": 1.7505547291197987,
+          "agreement": 0.23301673358742842,
+          "delta_nll": 1.666454613266224
+        },
+        "06": {
+          "kl": 1.5990661978126337,
+          "agreement": 0.24246886655932168,
+          "delta_nll": 1.6744575124006915
+        },
+        "10": {
+          "kl": 1.7614692178097229,
+          "agreement": 0.23534027678698816,
+          "delta_nll": 1.6845870021240446
+        }
+      },
+      "seconds": 2.7190000000009604
+    },
+    "E06.2": {
+      "nll": 3.895239850207998,
+      "accuracy": 0.20504249638220248,
+      "ppl": 49.16784486634806,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E06.2.npz",
+      "original_id": "10",
+      "target_id": "17",
+      "target_error": {
+        "mse": 9.31885588215664e-05,
+        "normalized_mse": 0.0032035300973802805,
+        "cosine": 0.9986512660980225,
+        "tensor_mse": [
+          8.994901145342737e-05,
+          0.0004400548350531608,
+          0.00010965927504003048
+        ]
+      },
+      "decoder_error": {
+        "mse": 0.001178916310891509,
+        "normalized_mse": 0.07256849110126495,
+        "cosine": 0.9679117202758789,
+        "tensor_mse": [
+          0.0012823024298995733,
+          0.0001323105243500322,
+          0.0009135345462709665,
+          0.0008610321092419326,
+          0.0006601129425689578,
+          0.00012387233437038958,
+          8.10175552032888e-05,
+          0.0012109784875065088,
+          0.00013023402425460517,
+          0.00013103526725899428,
+          0.0012347286101430655,
+          0.000913506664801389,
+          0.0012766160070896149,
+          0.00035671977093443274,
+          0.00017166089673992246,
+          0.001394082442857325,
+          0.00017791859863791615,
+          0.001499686622992158,
+          0.0017231316305696964
+        ]
+      },
+      "vs_one_stage": {
+        "mse": 0.0011076166993007064,
+        "normalized_mse": 0.06850197911262512,
+        "cosine": 0.9698259234428406,
+        "tensor_mse": [
+          0.0012078916188329458,
+          0.00010533797467360273,
+          0.0008651444222778082,
+          0.0008128952467814088,
+          0.0006395872333087027,
+          0.00011735852604033425,
+          7.697798719163984e-05,
+          0.0011465047718957067,
+          0.00012166101805632934,
+          0.00012206545216031373,
+          0.0011711580445989966,
+          0.0008474794449284673,
+          0.0012328480370342731,
+          0.0003369034093338996,
+          0.00015953386900946498,
+          0.00131736951880157,
+          0.00016236770898103714,
+          0.0013527193805202842,
+          0.001608964055776596
+        ],
+        "kl": 0.9093007800159362,
+        "agreement": 0.35227156920693803,
+        "delta_nll": 0.935671763003791
+      },
+      "vs_original": {
+        "02": {
+          "kl": 1.1857896733317528,
+          "agreement": 0.31544646678759963,
+          "delta_nll": 0.9696057374425866
+        },
+        "06": {
+          "kl": 1.180568639009889,
+          "agreement": 0.31994068850253754,
+          "delta_nll": 0.9776086365770542
+        },
+        "10": {
+          "kl": 0.9377392541302126,
+          "agreement": 0.3453366080345678,
+          "delta_nll": 0.9877381263004072
+        }
+      },
+      "seconds": 2.6089999999985594
+    },
+    "E07.0": {
+      "nll": 7.252823465186997,
+      "accuracy": 0.0006369361840898437,
+      "ppl": 1412.0862011840795,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E07.0.npz",
+      "original_id": "02",
+      "target_id": "15",
+      "target_error": {
+        "mse": 0.03326130658388138,
+        "normalized_mse": 1.1522889137268066,
+        "cosine": -0.007374436128884554,
+        "tensor_mse": [
+          0.03250081464648247,
+          0.0749673917889595,
+          0.07684953510761261
+        ]
+      },
+      "decoder_error": {
+        "mse": 0.025003816932439804,
+        "normalized_mse": 1.5572257041931152,
+        "cosine": 0.10454747080802917,
+        "tensor_mse": [
+          0.02744683437049389,
+          0.03568429872393608,
+          0.024236448109149933,
+          0.024941349402070045,
+          0.02037797123193741,
+          0.00460477452725172,
+          0.0016619518864899874,
+          0.027331000193953514,
+          0.002390526235103607,
+          0.003405959578230977,
+          0.025050237774848938,
+          0.02564345858991146,
+          0.025789063423871994,
+          0.006638045888394117,
+          0.0052591110579669476,
+          0.02759835124015808,
+          0.003003991674631834,
+          0.24165712296962738,
+          0.0349966324865818
+        ]
+      },
+      "vs_one_stage": {
+        "mse": 0.025003857910633087,
+        "normalized_mse": 1.5584651231765747,
+        "cosine": 0.10454457998275757,
+        "tensor_mse": [
+          0.02744705229997635,
+          0.03565143048763275,
+          0.02423645742237568,
+          0.02494170144200325,
+          0.020377863198518753,
+          0.004604800138622522,
+          0.0016621560789644718,
+          0.027331119403243065,
+          0.0023905099369585514,
+          0.003404997754842043,
+          0.025050342082977295,
+          0.0256436076015234,
+          0.02578936330974102,
+          0.006638125982135534,
+          0.0052539752796292305,
+          0.02759837545454502,
+          0.0030038796830922365,
+          0.24123947322368622,
+          0.034996941685676575
+        ],
+        "kl": 4.16559848156006,
+        "agreement": 0.00015796017365428123,
+        "delta_nll": 4.3268914603539255
+      },
+      "vs_original": {
+        "02": {
+          "kl": 4.165084270040879,
+          "agreement": 0.00015796017365428123,
+          "delta_nll": 4.327189352421586
+        },
+        "06": {
+          "kl": 4.180573513064517,
+          "agreement": 0.00022929702627234373,
+          "delta_nll": 4.3351922515560535
+        },
+        "10": {
+          "kl": 4.1856839605854335,
+          "agreement": 0.00021910604732690623,
+          "delta_nll": 4.345321741279406
+        }
+      },
+      "seconds": 2.5160000000014406
+    },
+    "E07.1": {
+      "nll": 7.253152068019718,
+      "accuracy": 0.0003108248578358437,
+      "ppl": 1412.5502929565946,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E07.1.npz",
+      "original_id": "06",
+      "target_id": "16",
+      "target_error": {
+        "mse": 0.05067885294556618,
+        "normalized_mse": 1.7602880001068115,
+        "cosine": 0.0016012077685445547,
+        "tensor_mse": [
+          0.049779392778873444,
+          0.11060529947280884,
+          0.09163302183151245
+        ]
+      },
+      "decoder_error": {
+        "mse": 0.02543896995484829,
+        "normalized_mse": 1.5832982063293457,
+        "cosine": 0.10622044652700424,
+        "tensor_mse": [
+          0.02795000933110714,
+          0.04177461564540863,
+          0.023359404876828194,
+          0.024071529507637024,
+          0.019879179075360298,
+          0.00453779473900795,
+          0.0019139531068503857,
+          0.027186453342437744,
+          0.002355476375669241,
+          0.0034710026811808348,
+          0.026293205097317696,
+          0.02587956003844738,
+          0.02508189156651497,
+          0.007084346376359463,
+          0.007071584463119507,
+          0.029066355898976326,
+          0.0031116013415157795,
+          0.24967609345912933,
+          0.03572215884923935
+        ]
+      },
+      "vs_one_stage": {
+        "mse": 0.02533916011452675,
+        "normalized_mse": 1.5890281200408936,
+        "cosine": 0.1066611260175705,
+        "tensor_mse": [
+          0.027851328253746033,
+          0.04165332764387131,
+          0.023299086838960648,
+          0.02402368001639843,
+          0.019840510562062263,
+          0.004524601623415947,
+          0.0019191572209820151,
+          0.027078721672296524,
+          0.0023437729105353355,
+          0.0034569327253848314,
+          0.026224663481116295,
+          0.025770321488380432,
+          0.02496766671538353,
+          0.007048516534268856,
+          0.00708893733099103,
+          0.02895083650946617,
+          0.003093899693340063,
+          0.24886828660964966,
+          0.0355655699968338
+        ],
+        "kl": 4.128645310183145,
+        "agreement": 1.0190978945437499e-05,
+        "delta_nll": 4.284430118092137
+      },
+      "vs_original": {
+        "02": {
+          "kl": 4.1729281540761365,
+          "agreement": 2.5477447363593747e-05,
+          "delta_nll": 4.327517955254306
+        },
+        "06": {
+          "kl": 4.186371682478077,
+          "agreement": 5.0954894727187495e-06,
+          "delta_nll": 4.335520854388774
+        },
+        "10": {
+          "kl": 4.192603411366508,
+          "agreement": 1.0190978945437499e-05,
+          "delta_nll": 4.345650344112127
+        }
+      },
+      "seconds": 3.0
+    },
+    "E07.2": {
+      "nll": 7.357744441488128,
+      "accuracy": 0.0025732221837229683,
+      "ppl": 1568.2951890083543,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E07.2.npz",
+      "original_id": "10",
+      "target_id": "17",
+      "target_error": {
+        "mse": 0.05036646127700806,
+        "normalized_mse": 1.7489055395126343,
+        "cosine": 0.001051638275384903,
+        "tensor_mse": [
+          0.04944365844130516,
+          0.11115139722824097,
+          0.09307947754859924
+        ]
+      },
+      "decoder_error": {
+        "mse": 0.025979558005928993,
+        "normalized_mse": 1.6158599853515625,
+        "cosine": 0.1034407839179039,
+        "tensor_mse": [
+          0.028409508988261223,
+          0.045560017228126526,
+          0.024128833785653114,
+          0.023744728416204453,
+          0.021205393597483635,
+          0.004733518231660128,
+          0.0019809782970696688,
+          0.0280727818608284,
+          0.0024122619070112705,
+          0.002523325150832534,
+          0.027514657005667686,
+          0.02688894420862198,
+          0.026996543630957603,
+          0.007336311042308807,
+          0.005238990765064955,
+          0.02897099032998085,
+          0.003145639318972826,
+          0.2505839467048645,
+          0.03653734549880028
+        ]
+      },
+      "vs_one_stage": {
+        "mse": 0.02589515410363674,
+        "normalized_mse": 1.621322751045227,
+        "cosine": 0.10346180200576782,
+        "tensor_mse": [
+          0.028329528868198395,
+          0.045526739209890366,
+          0.0240524522960186,
+          0.023690715432167053,
+          0.021174360066652298,
+          0.004722883924841881,
+          0.0019659085664898157,
+          0.02799213118851185,
+          0.002402510493993759,
+          0.002509143901988864,
+          0.0274339746683836,
+          0.026785938069224358,
+          0.026963336393237114,
+          0.007315772585570812,
+          0.005228854715824127,
+          0.02887956239283085,
+          0.0031266838777810335,
+          0.24971747398376465,
+          0.03639821335673332
+        ],
+        "kl": 4.276263570920615,
+        "agreement": 0.0022929702627234373,
+        "delta_nll": 4.398176354283921
+      },
+      "vs_original": {
+        "02": {
+          "kl": 4.275686387312295,
+          "agreement": 0.003556651651957687,
+          "delta_nll": 4.432110328722716
+        },
+        "06": {
+          "kl": 4.288871483833605,
+          "agreement": 0.0035209832256486557,
+          "delta_nll": 4.440113227857184
+        },
+        "10": {
+          "kl": 4.294523182805143,
+          "agreement": 0.0033783095204125307,
+          "delta_nll": 4.4502427175805375
+        }
+      },
+      "seconds": 2.7189999999991414
+    },
+    "E20.0": {
+      "traces": [
+        [
+          0.008343800000147894,
+          0.540624299999763
+        ],
+        [
+          0.006180399999720976,
+          0.6087891999995918
+        ],
+        [
+          0.007128399998691748,
+          0.657204000001002
+        ],
+        [
+          0.008623699999589007,
+          0.6357477000001381
+        ],
+        [
+          0.008767799999986892,
+          0.5207982000010816
+        ],
+        [
+          0.007950900000651018,
+          0.553985599999578
+        ],
+        [
+          0.008351099999345024,
+          0.5403136000004451
+        ],
+        [
+          0.008009099999981117,
+          0.5886817999999039
+        ],
+        [
+          0.006441800000175135,
+          0.5555749000013748
+        ],
+        [
+          0.00668250000126136,
+          0.5716713999991043
+        ],
+        [
+          0.006554600000526989,
+          0.5306774000000587
+        ],
+        [
+          0.00619619999997667,
+          0.6699303999994299
+        ],
+        [
+          0.005898200000956422,
+          0.6923245999987557
+        ],
+        [
+          0.007135699999707867,
+          0.641395000000557
+        ],
+        [
+          0.006884599999466445,
+          0.6263458000012179
+        ],
+        [
+          0.008301699999719858,
+          0.672375899999679
+        ],
+        [
+          0.009191199998895172,
+          0.5846770000007382
+        ],
+        [
+          0.005929599999944912,
+          0.6293876999989152
+        ],
+        [
+          0.007410500000332831,
+          0.5945499000008567
+        ],
+        [
+          0.009632499999497668,
+          0.616616499999509
+        ],
+        [
+          0.0066907000000355765,
+          0.5641276999995171
+        ],
+        [
+          0.006154700000479352,
+          0.6605743000000075
+        ],
+        [
+          0.007902800000010757,
+          0.5975887999993574
+        ],
+        [
+          0.0077961999995750375,
+          0.5891232000012678
+        ],
+        [
+          0.009657399999923655,
+          0.6404456000000209
+        ],
+        [
+          0.0058613999990484444,
+          0.5763482000002114
+        ],
+        [
+          0.006374500000674743,
+          0.6126249999997526
+        ],
+        [
+          0.009166699999695993,
+          0.6223398000001907
+        ],
+        [
+          0.006803999998737709,
+          0.5706315000006725
+        ],
+        [
+          0.006257200000618468,
+          0.6180973999998969
+        ],
+        [
+          0.00771820000045409,
+          0.559010599999965
+        ],
+        [
+          0.007277200000316952,
+          0.6334673000001203
+        ]
+      ],
+      "units": "seconds",
+      "columns": [
+        "materialization",
+        "96 forced tokens"
+      ],
+      "median": [
+        0.00720645000001241,
+        0.6031889999994746
+      ],
+      "p95": [
+        0.009389784999166295,
+        0.671030874999542
+      ],
+      "tokens_per_second": 159.15409598000562,
+      "seconds": 21.375
+    },
+    "E20.1": {
+      "traces": [
+        [
+          0.00928600000042934,
+          0.6562874999999622
+        ],
+        [
+          0.00862770000094315,
+          0.6873120999989624
+        ],
+        [
+          0.007987200000570738,
+          0.6651363000000856
+        ],
+        [
+          0.00810530000126164,
+          0.5968415999996068
+        ],
+        [
+          0.00716649999958463,
+          0.6597189000003709
+        ],
+        [
+          0.0072881999985838775,
+          0.5374857000006159
+        ],
+        [
+          0.00533749999885913,
+          0.5626324000004388
+        ],
+        [
+          0.0061385999997582985,
+          0.5238468999996257
+        ],
+        [
+          0.006524200000058045,
+          0.5396815000003699
+        ],
+        [
+          0.008982900000773952,
+          0.5322251999987202
+        ],
+        [
+          0.0073154999990947545,
+          0.5769713999998203
+        ],
+        [
+          0.006289200000537676,
+          0.5632468000003428
+        ],
+        [
+          0.00646729999971285,
+          0.5889061999987462
+        ],
+        [
+          0.006191700000272249,
+          0.5916082999992796
+        ],
+        [
+          0.010208899999270216,
+          0.5926835000009305
+        ],
+        [
+          0.006226900000910973,
+          0.5774712000002182
+        ],
+        [
+          0.008503600000040024,
+          0.5113746999995783
+        ],
+        [
+          0.006414800000129617,
+          0.5776039000011224
+        ],
+        [
+          0.007807800000591669,
+          0.56742469999881
+        ],
+        [
+          0.008398399999350659,
+          0.7072783000003255
+        ],
+        [
+          0.007970100001330138,
+          0.7226806999988185
+        ],
+        [
+          0.007662300000447431,
+          0.5622809999986202
+        ],
+        [
+          0.01066750000063621,
+          0.5813389999984793
+        ],
+        [
+          0.0074540000005072216,
+          0.6257643999997526
+        ],
+        [
+          0.006682199998977012,
+          0.5981408000006923
+        ],
+        [
+          0.006129800000053365,
+          0.5776290000012523
+        ],
+        [
+          0.00658570000086911,
+          0.579480300000796
+        ],
+        [
+          0.008373099999516853,
+          0.5832521000011184
+        ],
+        [
+          0.0074495000008028,
+          0.5586351999991166
+        ],
+        [
+          0.00750760000119044,
+          0.5901773999994475
+        ],
+        [
+          0.006802199999583536,
+          0.6388289000005898
+        ],
+        [
+          0.006174199999804841,
+          0.6149597999992693
+        ]
+      ],
+      "units": "seconds",
+      "columns": [
+        "materialization",
+        "96 forced tokens"
+      ],
+      "median": [
+        0.007382499999948777,
+        0.5822955499997988
+      ],
+      "p95": [
+        0.009701304999907734,
+        0.6962968899995757
+      ],
+      "tokens_per_second": 164.86473235118004,
+      "seconds": 21.10899999999856
+    },
+    "E20.2": {
+      "traces": [
+        [
+          0.007465400000000955,
+          0.6244939000007435
+        ],
+        [
+          0.008783299999777228,
+          0.6253090999998676
+        ],
+        [
+          0.011883900000611902,
+          0.6673097999992024
+        ],
+        [
+          0.009133800000199699,
+          0.6699413999995159
+        ],
+        [
+          0.008486400000037975,
+          0.6156160999998974
+        ],
+        [
+          0.009718499999507912,
+          0.6775260000013077
+        ],
+        [
+          0.008135300000503776,
+          0.6633879000000888
+        ],
+        [
+          0.006196500000442029,
+          0.5546443999992334
+        ],
+        [
+          0.007325700000365032,
+          0.6469976999997016
+        ],
+        [
+          0.010650899999745889,
+          0.6258201000000554
+        ],
+        [
+          0.0067335999992792495,
+          0.6670457999989594
+        ],
+        [
+          0.007436699999743723,
+          0.6230469000001904
+        ],
+        [
+          0.009100900000703405,
+          0.723191199998837
+        ],
+        [
+          0.00649159999920812,
+          0.6826720000008208
+        ],
+        [
+          0.008353700000952813,
+          0.6191519999993034
+        ],
+        [
+          0.006490499999927124,
+          0.6021201999992627
+        ],
+        [
+          0.008015000001250883,
+          0.5624305999990611
+        ],
+        [
+          0.007666800000151852,
+          0.6189869999998336
+        ],
+        [
+          0.00782239999898593,
+          0.6534889000013209
+        ],
+        [
+          0.00793330000124115,
+          0.6728259999999864
+        ],
+        [
+          0.009801700000025448,
+          0.6234364000010828
+        ],
+        [
+          0.009616700001060963,
+          0.643514100000175
+        ],
+        [
+          0.007464399999662419,
+          0.6866284000006999
+        ],
+        [
+          0.006921399999555433,
+          0.7472490000000107
+        ],
+        [
+          0.007180500000686152,
+          0.7085246000006009
+        ],
+        [
+          0.005800400000225636,
+          0.535868599999958
+        ],
+        [
+          0.008871300000464544,
+          0.603747299999668
+        ],
+        [
+          0.006677399998807232,
+          0.629500500001086
+        ],
+        [
+          0.006266200000027311,
+          0.66941979999865
+        ],
+        [
+          0.0077651999999943655,
+          0.5879917000002024
+        ],
+        [
+          0.00633410000045842,
+          0.5815104999983305
+        ],
+        [
+          0.009079800000108662,
+          0.5686431000012817
+        ]
+      ],
+      "units": "seconds",
+      "columns": [
+        "materialization",
+        "96 forced tokens"
+      ],
+      "median": [
+        0.0077937999994901475,
+        0.6276603000005707
+      ],
+      "p95": [
+        0.010183839999899646,
+        0.7151245699998071
+      ],
+      "tokens_per_second": 152.94897574358728,
+      "seconds": 22.45299999999952
+    }
+  },
+  "seconds": 103.0619999999999,
+  "hardware": {
+    "cpu_pct": 28.9549,
+    "ram_gib": 1.79714,
+    "vram_gib": 0.09515,
+    "reserved_gib": 0.14258,
+    "gpu_pct": 12.58824,
+    "device_gib": 2.32713,
+    "temp_c": 53,
+    "clock_mhz": 2398.7451,
+    "watts": 21.39255,
+    "board_kwh": 0.0006124267683333354
+  },
+  "finished": "2026-12-17T01:53:03+00:00"
+}
