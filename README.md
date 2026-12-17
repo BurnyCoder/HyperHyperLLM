@@ -57,9 +57,9 @@ See [all individual plans and resource estimates](reports/runs.md). No paid GPU 
 <!-- live-report -->
 ## Live study record
 
-**3/73 trained · 3 models evaluated · 13/187 scheduled evaluations completed.** 70 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 2.70 min and evaluation 1.36 min. Remaining training forecast 437–2365 min (7.28–39.42 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**4/73 trained · 3 models evaluated · 13/187 scheduled evaluations completed.** 69 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 3.48 min and evaluation 1.36 min. Remaining training forecast 435–2359 min (7.25–39.32 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.0016 kWh across 6 measured stages out of 6. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.0021 kWh across 7 measured stages out of 7. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
@@ -73,7 +73,7 @@ Negative differences favor the first model. Intervals describe variation across 
 |01|HyperHyperLLM prompt|0|evaluated|3.074|21.635|0.338|1.06|28.30|0.53|17.09|2.19|
 |02|Direct Transformer|0|evaluated|2.926|18.646|0.363|0.81|10.23|0.15|20.14|1.78|
 |03|Direct · matched|0|evaluated|2.898|18.140|0.369|0.82|11.17|0.15|18.59|1.78|
-|04|HyperLLM prompt|0|planned|—|—|—|—|—|—|—|—|
+|04|HyperLLM prompt|0|trained|—|—|—|0.78|23.04|0.36|20.28|2.18|
 |15|HN ← 02|0|planned|—|—|—|—|—|—|—|—|
 |18|HHN ← 15,16,17|0|planned|—|—|—|—|—|—|—|—|
 |52|HyperHyperLLM static|0|planned|—|—|—|—|—|—|—|—|
