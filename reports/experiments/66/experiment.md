@@ -16,7 +16,13 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|66|HyperHyperLLM token LR 0.0005|0|trained|—|—|—|63.65|42.02|0.55|17.13|2.20|
+|66|HyperHyperLLM token LR 0.0005|0|evaluated|3.343|28.305|0.306|63.65|42.02|0.55|17.13|2.20|
+
+[Endpoint metrics](../../../results/66/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E16.0|Token, two generators|—|196,252|3.34304|28.305|30.60%|47.39|
 
 **prompt**
 
@@ -57,3 +63,19 @@ The</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>. One day, she saw a big, but she was so excited and said, &quot;I&#x27;m going to play with it. Inside, the little girl was so excited and said, &quot;I&#x27;m going to play with it.
+
+She said, &quot;I&#x27;m going to play with it. I&#x27;m going to play with it. She said, &quot;I&#x27;m going to play with the piver. I&#x27;m a big, but it is a big</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
