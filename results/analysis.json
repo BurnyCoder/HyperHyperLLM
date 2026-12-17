@@ -1,5 +1,23 @@
 {
-  "comparisons": [],
+  "comparisons": [
+    {
+      "name": "Prompt vs direct",
+      "seeds": [
+        0
+      ],
+      "verdict": "preliminary",
+      "delta": 0.14867002982677502,
+      "low": 0.14431691003523242,
+      "high": 0.15298113098936011,
+      "values": [
+        0.14867002982677502
+      ],
+      "sd": null,
+      "minimum": 0.14867002982677502,
+      "maximum": 0.14867002982677502,
+      "negative": 0
+    }
+  ],
   "interventions": {
     "01-E11.0": {
       "delta": 0.0014950444101696223,
