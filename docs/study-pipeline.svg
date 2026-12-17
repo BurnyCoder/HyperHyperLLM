@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="944" viewBox="0 0 900 944" role="img" aria-labelledby="title description">
+  <title id="title">HyperHyperLLM training and evaluation</title>
+  <desc id="description">TinyStories is deduplicated and split before training. Each 128-position window has a 32-position prompt and up to 96 continuation targets. In the primary experiment G generates the complete H, H generates the full Transformer F, and story loss propagates back to G. The separate reconstruction experiment trains three decoders, fits three hypernetworks to their frozen weights, then fits one outer generator to those frozen hypernetworks. Paired held-out evaluations test generation depth and preservation of each known checkpoint.</desc>
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#19284b"/>
+      <stop offset="1" stop-color="#0e1731"/>
+    </linearGradient>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".9" fill="#8093b9" opacity=".17"/>
+    </pattern>
+    <!-- Each of the 128 slots spans 6.5 drawing units. The divider is at slot 32. -->
+    <pattern id="slots" width="6.5" height="20" patternUnits="userSpaceOnUse" x="32" y="142">
+      <path d="M0 0V20" stroke="#101c37" stroke-width="2.5"/>
+    </pattern>
+    <g id="lock" stroke="#b3c2e0" stroke-width="1.7" fill="none">
+      <rect x="-6" y="-1" width="12" height="10" rx="2"/>
+      <path d="M-4-1V-4a4 4 0 0 1 8 0V-1M0 2v3"/>
+    </g>
+    <g id="down" fill="none" stroke="#9eabc8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+      <path d="M0 0V28M-5 23L0 28L5 23"/>
+    </g>
+    <g id="up" fill="none" stroke="#ffaf88" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+      <path d="M0 28V0" stroke-dasharray="4 4"/>
+      <path d="M-5 5L0 0L5 5"/>
+    </g>
+    <style>
+      text {font-family:"Segoe UI", Arial, sans-serif; fill:#f9faff; font-size:16px}
+      .tag {font-family:Consolas, "Liberation Mono", monospace; font-size:15px; font-weight:bold; letter-spacing:1px}
+      .head {font-size:21px; font-weight:650; letter-spacing:-.3px}
+      .name {font-size:18px; font-weight:650}
+      .sub {fill:#c6d1ed}
+      .aqua {fill:#8fe9db}
+      .violet {fill:#c0b9ff}
+      .peach {fill:#ffaf88}
+      .mid {text-anchor:middle}
+      .end {text-anchor:end}
+      .out {fill:#352c40; stroke:#88544d}
+      .hn {fill:#143446; stroke:#347977}
+      .lm {fill:#282d55; stroke:#625e9b}
+      .border {stroke:#425477; stroke-width:1}
+      .symbol {text-anchor:middle; font-size:25px; font-weight:700}
+    </style>
+  </defs>
+  <rect width="900" height="944" fill="url(#navy)"/>
+  <rect width="900" height="944" fill="url(#grid)"/>
+
+  <!-- The tokenizer is fitted on training stories only. Dev examples never enter the test score. -->
+  <text x="32" y="36" class="tag aqua">01  /  TINYSTORIES</text>
+  <text x="868" y="36" class="sub end">Screen for exact and near duplicates across splits</text>
+  <rect x="32" y="54" width="836" height="72" rx="9" fill="#101c37" class="border"/>
+  <path d="M314 68V112M590 68V112" class="border"/>
+  <text x="50" y="83" class="name aqua">65,536 training stories</text>
+  <text x="50" y="107" class="sub">Fit byte BPE on this split only</text>
+  <text x="333" y="83" class="name">512 development stories</text>
+  <text x="333" y="107" class="sub">Monitor loss and samples</text>
+  <text x="609" y="83" class="name violet">2,048 test stories</text>
+  <text x="609" y="107" class="sub">Reserve for evaluation</text>
+  <rect x="32" y="142" width="208" height="20" fill="#8fe9db"/>
+  <rect x="240" y="142" width="624" height="20" fill="#a89bff"/>
+  <rect x="32" y="142" width="832" height="20" fill="url(#slots)"/>
+  <path d="M240 138V166" stroke="#f9faff" stroke-width="2"/>
+  <text x="32" y="187" class="aqua" font-weight="600">32 prompt positions</text>
+  <text x="253" y="187" class="violet" font-weight="600">Up to 96 continuation targets</text>
+  <text x="868" y="187" class="sub end">Score true end markers and skip padding</text>
+
+  <!-- The two training procedures operate in opposite directions through the same hierarchy. -->
+  <path d="M32 208H868" class="border"/>
+  <text x="32" y="238" class="tag aqua">02  /  TRAINING</text>
+  <text x="868" y="238" class="sub end">Both paths generate every Transformer parameter</text>
+  <rect x="32" y="258" width="404" height="407" rx="12" fill="#101c37" class="border"/>
+  <rect x="464" y="258" width="404" height="407" rx="12" fill="#101c37" class="border"/>
+
+  <!-- In path A only G owns independent optimizer parameters. -->
+  <text x="52" y="291" class="head">End-to-end generation</text>
+  <text x="52" y="315" class="sub">Generate once per prompt.</text>
+  <g transform="translate(52 336)">
+    <rect width="364" height="60" rx="8" class="out"/>
+    <text x="30" y="39" class="symbol peach">G</text>
+    <text x="60" y="25" class="name">Outer generator</text>
+    <text x="60" y="46" class="sub">A GRU reads the prompt.</text>
+    <use href="#down" x="30" y="65"/>
+    <text x="60" y="84" class="aqua">All weights of H</text>
+    <text x="320" y="84" class="peach end">Gradient</text>
+    <use href="#up" x="338" y="65"/>
+  </g>
+  <g transform="translate(52 434)">
+    <rect width="364" height="60" rx="8" class="hn"/>
+    <text x="30" y="39" class="symbol aqua">H</text>
+    <text x="60" y="25" class="name">Generated hypernetwork</text>
+    <text x="60" y="46" class="sub">Map chunk IDs to decoder weights.</text>
+    <use href="#down" x="30" y="65"/>
+    <text x="60" y="84" class="violet">All weights of F</text>
+    <text x="320" y="84" class="peach end">Gradient</text>
+    <use href="#up" x="338" y="65"/>
+  </g>
+  <g transform="translate(52 532)">
+    <rect width="364" height="60" rx="8" class="lm"/>
+    <text x="30" y="39" class="symbol violet">F</text>
+    <text x="60" y="25" class="name">Generated Transformer</text>
+    <text x="60" y="46" class="sub">Predict the next token from its prefix.</text>
+  </g>
+  <text x="52" y="621">Backpropagate continuation loss through</text>
+  <text x="52" y="644">F and H. <tspan class="peach" font-weight="650">Only G receives optimizer updates.</tspan></text>
+
+  <!-- Frozen parents supervise the next stage. No language-model gradients cross these boundaries. -->
+  <text x="484" y="291" class="head">Staged reconstruction</text>
+  <text x="484" y="315" class="sub">Freeze each stage before training the next.</text>
+  <g transform="translate(484 336)">
+    <rect width="364" height="60" rx="8" class="lm"/>
+    <text x="30" y="39" class="symbol violet">F</text>
+    <text x="60" y="25" class="name">Train three decoders</text>
+    <text x="60" y="46" class="sub">Fit A, B and C to story continuations.</text>
+    <use href="#down" x="30" y="65"/>
+    <text x="60" y="84" class="violet">Freeze each decoder’s weights</text>
+    <use href="#lock" x="338" y="78"/>
+  </g>
+  <g transform="translate(484 434)">
+    <rect width="364" height="60" rx="8" class="hn"/>
+    <text x="30" y="39" class="symbol aqua">H</text>
+    <text x="60" y="25" class="name">Train three hypernetworks</text>
+    <text x="60" y="46" class="sub">Fit one to each decoder’s weights.</text>
+    <use href="#down" x="30" y="65"/>
+    <text x="60" y="84" class="aqua">Freeze each hypernetwork</text>
+    <use href="#lock" x="338" y="78"/>
+  </g>
+  <g transform="translate(484 532)">
+    <rect width="364" height="60" rx="8" class="out"/>
+    <text x="30" y="39" class="symbol peach">G</text>
+    <text x="60" y="25" class="name">Train one outer generator</text>
+    <text x="60" y="46" class="sub">Map each ID to its full hypernetwork.</text>
+  </g>
+  <text x="484" y="621">Fit H and G with normalized squared error.</text>
+  <text x="484" y="644" class="peach" font-weight="650">At inference, use ID → G → H → F.</text>
+
+  <!-- The common test harness scores valid continuation positions on the same stories. -->
+  <path d="M234 665V681H666V665M450 681V693" fill="none" stroke="#9eabc8" stroke-width="1.6"/>
+  <path d="M445 688L450 693L455 688" fill="none" stroke="#9eabc8" stroke-width="1.6"/>
+  <text x="32" y="720" class="tag aqua">03  /  HELD-OUT EVALUATION</text>
+  <text x="868" y="720" class="sub end">Score the same targets given the true prefix</text>
+  <text x="32" y="750">Mean negative log likelihood (NLL) = total prediction loss ÷ valid target count. Lower is better.</text>
+  <path d="M32 770H868M450 785V871M32 888H868" class="border"/>
+  <text x="32" y="802" class="name aqua">Does a second generator help?</text>
+  <text x="32" y="826">Subtract one-generator NLL from</text>
+  <text x="32" y="847">two-generator NLL. Average across seeds.</text>
+  <text x="32" y="870" class="sub">Compare direct decoders as controls.</text>
+  <text x="474" y="802" class="name violet">Does each decoder retain its behavior?</text>
+  <text x="474" y="826">For each ID, the upper 95% bound on the</text>
+  <text x="474" y="847">perplexity increase must be ≤ +5%.</text>
+  <text x="474" y="870" class="sub">Check prediction agreement for each ID.</text>
+  <text x="450" y="920" class="mid sub">10,000 paired story bootstrap draws  ·  95% intervals conditional on the trained models</text>
+</svg>

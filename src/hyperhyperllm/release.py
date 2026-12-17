@@ -10,7 +10,7 @@ from .study import ROOT, HOME, LOGS, RESULTS, DATA, ORDER, RUNS, DESIGN, read, s
 
 REPO="BurnyCoder/HyperHyperLLM"
 BASE="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation"
-ALLOWED={".md",".svg",".html",".png",".jpg",".css",".js",".json",".npz",".pdf",".py",".toml",".lock"}
+ALLOWED={".md",".svg",".html",".png",".jpg",".css",".js",".json",".npz",".pdf",".py",".toml",".lock",".gif",".mp4"}
 
 
 def git(*args):
@@ -23,7 +23,7 @@ def owner():
     remote=git("remote","get-url","--push","origin").removesuffix(".git")
     if remote!=BASE or git("branch","--show-current")!="main":
         raise RuntimeError("Publication requires the registered GitHub repository on main")
-    if git("status","--porcelain","--","src","tests","scripts","pyproject.toml","uv.lock","design.json"):
+    if git("status","--porcelain","--","src","tests","scripts","templates","pyproject.toml","uv.lock","design.json"):
         raise RuntimeError("Commit implementation changes before releasing")
     if git("diff","--cached","--name-only"):
         raise RuntimeError("Unrelated staged changes present")
@@ -37,7 +37,7 @@ def paths():
                 not any(p.startswith((".","__")) for p in path.parts) and
                 path.resolve().is_relative_to(ROOT/directory)):
                 yield path
-    for filename in ["pyproject.toml","uv.lock","design.json","README.md"]:
+    for filename in ["pyproject.toml","uv.lock","design.json","README.md","templates/README.md.in"]:
         yield Path(filename)
 
 

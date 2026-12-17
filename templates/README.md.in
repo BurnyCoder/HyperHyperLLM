@@ -1,0 +1,141 @@
+# HyperHyperLLM
+
+**Can a neural network learn to build a second network that builds a better storyteller?** Give HyperHyperLLM the opening of a short story. The first network writes every weight of a second network. That network writes every weight of a small Transformer, including the parts that read words and predict the next piece of text. The Transformer then continues the story.
+
+We want to know whether the extra generation step helps. Using [PyTorch](https://pytorch.org/) and [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories), we train the same small language model three ways — directly, with one generator and with two. A second experiment starts with trained storytellers and asks how faithfully two rounds of weight reconstruction can recover them. The work builds on [HyperNetworks](https://arxiv.org/abs/1609.09106) and [HyperHyperNetworks](https://proceedings.mlr.press/v139/lutati21a.html).
+
+{{overview}}
+
+[Interactive explorer](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/) · [Paper](reports/paper.pdf) · [Current comparisons](#live-study-record) · [Try a checkpoint](#getting-started) · [Released checkpoints](https://huggingface.co/BurnyCoder/HyperHyperLLM) · [Collection](https://huggingface.co/collections/BurnyCoder/hyperhyperllm-6b2335577d950870b34590e2)
+
+{{motion}}
+
+## Live study record
+
+{{progress}}
+
+### Which model predicts the story best?
+
+**Accuracy** measures how often the top guess is right. **Negative log likelihood (NLL)** averages the negative log probability assigned to each actual next token, a word or part of a word. **Perplexity (PPL)** is the exponential of NLL. Lower loss and perplexity are better. These scores come from the first training seed. The seed determines the initial random weights and story order. Repeating training with another seed can change the ranking.
+
+{{scorecard}}
+
+{{contrast}}
+
+[All runs](reports/progress.md) · [Held-out analysis](results/analysis.json) · [First comparison audit](reports/reviews/03-comparisons.md) · [Experiment notes](reports/experiments/experiments.md)
+
+### One opening, different continuations
+
+{{examples}}
+
+## How the story model works
+
+### In everyday language
+
+Imagine giving each model the same unfinished story. One model uses the same storyteller every time. Another reads the opening and builds a storyteller for it. HyperHyperLLM takes an extra step. It first builds the network that will build the storyteller. We compare how well each predicts the same unseen words. There are many plausible endings, so we also show the text each one writes on its own.
+
+![A prompt generates a hypernetwork that generates the full Transformer](docs/architecture.svg)
+
+### What changes during learning?
+
+A **weight** is a number that affects what a network does. A **hypernetwork** produces another network’s weights. During the main experiment, the first network reads the opening once. The storyteller uses its generated weights for the rest of that story. Prediction mistakes tell the first network how to change the weights it produces next time.
+
+During **separate training**, we reverse the order. We train storytellers first, save their weights, then teach a different hypernetwork to reproduce each saved model. Finally, one outer generator learns to reproduce those hypernetworks using a model ID. A close match between numbers can still produce different sentences. We therefore check the predictions as well as the weights.
+
+![Training from text and reconstruction from frozen weights, followed by matched evaluation](docs/study-pipeline.svg)
+
+### Technical specification
+
+- **Generation.** A gated recurrent unit (GRU) encodes the visible prompt. A nonlinear generator uses this representation to emit the inner generator’s complete parameter vector in parallel chunks. The inner generator maps its learned chunk codes to all the weights of a causal Transformer, including its token representations and output layer. Causal attention restricts each prediction to the preceding text. A chunk is a group of adjacent weights computed together. The [implementation](src/hyperhyperllm/model.py) binds every tensor through differentiable [functional calls](https://docs.pytorch.org/docs/stable/generated/torch.func.functional_call.html).
+- **Optimization.** In the main two-generator experiment, only Network 1 owns independently optimized parameters. The language loss propagates through the decoder and both generators by end-to-end backpropagation. AdamW updates the outer parameters. The intermediate vectors receive gradients and are regenerated on the next pass. The [separate training procedure](src/hyperhyperllm/train.py) instead freezes each target and minimizes weight reconstruction error normalized by tensor variance.
+- **Data.** The [loader](src/hyperhyperllm/data.py) checks the source hashes, screens for exact and near duplicates, fits byte-pair encoding on training text and creates disjoint training, development and test windows. The prompt precedes every scored target. We ignore padding, include real end markers and exclude synthetic endings at truncation. [Split commitments](results/data.json) document the exact windows.
+- **Evaluation.** The [harness](src/hyperhyperllm/evaluate.py) uses the true preceding text for next-token scores and each model's own preceding predictions for the displayed greedy examples. It checks swapped prompts, frozen initializations, noise, output distributions, memory and latency. A **paired story interval** measures uncertainty from which stories are sampled with the same trained models. It excludes variation from retraining. [Statistical protocol](reports/preregistration.md) · [Analysis code](src/hyperhyperllm/analysis.py)
+- **Scope.** We hold decoder size and story exposure fixed in the main comparison. Total optimized parameters, training work and the prompt pathway differ. The comparison tests this implementation of generator depth. It cannot establish that depth alone explains a difference. The [plan](reports/plan.md) gives tensor shapes, counts, objectives and stopping rules.
+
+## What survives reconstruction?
+
+{{preservation}}
+
+{{assignment}}
+
+## Visual evidence
+
+{{plots}}
+
+### Project overview and conference poster
+
+[![One-image summary for X showing the generated networks and prompt comparison](docs/social.png)](docs/social.png)
+
+[![Conference poster with the architecture, score table and development curves](docs/poster.png)](docs/poster.png)
+
+### Explore the experiments
+
+[![Explorer screenshot with the first four held-out scores and signed paired effects](docs/screenshot.png)](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/)
+
+Select an experiment in the explorer to inspect its loss curve, settings, metrics and examples. The public site shows released results. The [local dashboard](http://127.0.0.1:8765/) shows the current step, recent prompts, uncut outputs and sampled hardware activity while a job runs.
+
+## Getting started
+
+Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/). Use Python 3.12 and a CUDA 13.2-compatible NVIDIA driver for the registered GPU setup. Small checks can run on CPU. The commands below use PowerShell. The [locked environment](uv.lock) includes PyTorch, NumPy, PyArrow, Hugging Face Tokenizers, safetensors, Matplotlib, ReportLab and pytest.
+
+```powershell
+git clone https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation.git
+Set-Location HyperHyperLLM-hyperhypernetwork-for-language-generation
+uv sync --frozen
+```
+
+**Generate from a released checkpoint.** Download the root, configuration and tokenizer. The root synthesizes the other networks when you run it. The default chooses the highest-probability token. For sampling, add `--temperature 0.8 --top-k 40 --sample-seed 7`.
+
+```powershell
+uv run hf download BurnyCoder/HyperHyperLLM --include "runs/01/*" --local-dir .private/export
+uv run hyperhyperllm generate --folder .private/export/runs/01 --prompt "Once upon a time"
+```
+
+**Train from scratch.** From the repository root, keep these two private paths in the same session. They isolate your model and scores from the published [results](results/) in a new clone. Preparation downloads the pinned source shards and builds the tokenizer and windows. Training saves restart state. Evaluation scores held-out continuations. Generation prints the story and saves the full text in a private timestamped log.
+
+```powershell
+$env:HH_HOME = '.private/reproduction-state'
+$env:HH_RESULTS = '.private/reproduction'
+uv run pytest -q
+uv run hyperhyperllm prepare
+uv run hyperhyperllm train --run 01
+uv run hyperhyperllm evaluate --run 01
+uv run hyperhyperllm generate --run 01 --prompt "Once upon a time"
+uv run hyperhyperllm status
+```
+
+Run `uv run hyperhyperllm dashboard` in a second terminal. Reuse both paths to resume, or choose two unused directories to start fresh. The [installation and reproduction guide](docs/guide.md) covers the optional `.env`, shared caches, staged training, dense and per-token variants, microbatching, data license and offline evidence checks.
+
+**Rebuild the study.** In a separate clean checkout, leave the two overrides unset to read published measurements. Run `uv run hyperhyperllm report` to regenerate the README, reports, paper, charts and explorer data. This changes tracked files. The [README template](templates/README.md.in) and [rendering code](src/hyperhyperllm/readme.py) keep future releases in the same format.
+
+## Run matrix and resources
+
+|Order|Run IDs|What changes|
+|---|---|---|
+|Primary|01–04|Two generators, direct, matched direct and one generator. The matched direct model starts from the initial generated decoder.|
+|Reconstruction|06, 10, 15–18|Two more trained originals, then three separate generators and a shared generator trained on their weights.|
+|[Post hoc initialization checks](reports/amendment-initialization.md)|74–81|Change only the starting codes or their assignment to targets.|
+|Reconstruction ablations|19–44|Change one design choice at a time, including the objective, generator width, chunk size and number of targets.|
+|Alternatives|52–53, 60–61, optional L, 68–69|Static weights, per-token regeneration of both networks, an optional larger decoder and dense emission of each vector in one pass without chunk indices.|
+|Delayed checks|13–14, 45, 58–59, 66–67|Vary learning rate and compare training durations.|
+|Final seeds|05, 07–09, 11–12, 46–51, 54–57, 62–65, 70–73|Repeat with different starts to measure training variation.|
+
+{{resources}}
+
+GPU and CPU are sampled means. GPU activity covers the device and CPU covers the system. VRAM is the peak tensor allocation tracked by PyTorch, and RAM is peak process-tree resident memory. Accuracy here is a fraction. The [restart record](reports/reviews/02-restart.md) explains the interruption in run 03 and partial hardware coverage. No paid GPU compute. Local logs and restart checkpoints are private.
+
+[Run matrix](reports/runs.md) · [Progress](reports/progress.md) · [Preregistration](reports/preregistration.md) · [Research plan and to-do list](reports/plan.md) · [All configurations](design.json)
+
+## Foundations and contribution
+
+The study tests complete nested weight generation on short stories, including matched direct and single-generator controls, paired interventions and separate weight reconstruction. It makes no priority claim for the broader idea. [Recurrent fast weight programmers](https://arxiv.org/abs/2106.06295) provide related hierarchical mechanisms. [Weight reconstruction](https://arxiv.org/abs/2209.14733), [Theta](https://arxiv.org/abs/2612.25075) and its [project page](https://weightspacelabs.ai/theta/) motivate direct checks of predictions as well as parameter error. All story models here train from scratch.
+
+[Literature](reports/literature-review.md) · [Methods](reports/standardized-methods-review.md) · [Prior art](reports/state-of-the-art-review.md) · [Paper](reports/paper.pdf) · [Independent reviews](reports/reviews/)
+
+## Future work
+
+- [ ] Use Transformers at all three levels.
+- [ ] Train bigger models with more data.
+- [ ] Generalize to n full weight generators.
+- [ ] Investigate other modalities.
+- [ ] Compare open-weight and frontier LLMs separately from matched training.
