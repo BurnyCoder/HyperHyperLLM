@@ -20,7 +20,16 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|44|HHN ← 16,17|0|trained|—|—|—|0.29|9.80|0.06|16.79|1.67|
+|44|HHN ← 16,17|0|evaluated|4.437|84.528|0.151|0.29|9.80|0.06|16.79|1.67|
+
+[Endpoint metrics](../../../results/44/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E06.0|Recreated hierarchy|06|196,252|4.56172|95.748|13.88%|2.69|
+|E06.1|Recreated hierarchy|10|196,252|4.31243|74.622|16.39%|2.25|
+
+Aggregate perplexity is the geometric mean across target identities.
 
 **prompt**
 
@@ -57,3 +66,17 @@ But then something surprising</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre> it. playing in the other play with a pretty dr. Sandy was very excited. The old crd. The old crd of her mummy mummy were very excited. The old crd. The old crd. The old crd. The old crice crdinner. The old crice crdinner. The old crice crrdinnes.</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
