@@ -123,6 +123,22 @@ function runDetail(run) {
   const ev = run.eval, t = run.train;
   if (ev) {
     host.append(node("div", "Held-out continuation", "label"), measures([["NLL · nats/token", number(ev.nll, 4)], ["Perplexity", number(ev.ppl)], ["Accuracy", pct(ev.accuracy)]]));
+    if (run.parents?.length > 1) host.append(node("p", "Loss and accuracy averaged over target IDs. Perplexity is the exponential of average loss.", "small"));
+    if (ev.endpoints) {
+      const endpoints = node("details");
+      endpoints.append(node("summary", "Evaluation endpoints and controls"));
+      for (const [label, m] of Object.entries(ev.endpoints)) {
+        const diff = study.interventions?.[run.id + "-" + label];
+        endpoints.append(node("div", label, "label"), measures(finite(m.nll)
+          ? [["NLL", number(m.nll, 5)], ["Accuracy", pct(m.accuracy)]]
+          : [["Tokens / second", number(m.tokens_per_second)]]));
+        if (diff) endpoints.append(node("p", "Change in NLL " + number(diff.delta,5) + " · 95% interval [" + number(diff.low,5) + ", " + number(diff.high,5) + "]", "small"));
+      }
+      const source = node("a", "Endpoint definitions ↗");
+      source.href = "https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/runs.md";
+      endpoints.append(source);
+      host.append(endpoints);
+    }
     const other = Object.entries(ev).filter(([k,v]) => finite(v) && !["nll", "ppl", "accuracy"].includes(k));
     if (other.length) {
       const details = node("details");
@@ -135,8 +151,8 @@ function runDetail(run) {
     const plot = node("div", null, "chart");
     const metric = node("select");
     metric.setAttribute("aria-label", "Training trace");
-    for (const m of ["loss", "accuracy", "grad", "tps"]) {
-      if (t.history?.some(p => finite(p[m]))) metric.add(new Option(({loss:"Loss",accuracy:"Accuracy",grad:"Gradient norm",tps:"Tokens / second"})[m],m));
+    for (const m of ["loss", "accuracy", "grad", "tps", "weights_per_second"]) {
+      if (t.history?.some(p => finite(p[m]))) metric.add(new Option(({loss:"Loss",accuracy:"Accuracy",grad:"Gradient norm",tps:"Tokens / second",weights_per_second:"Weights / second"})[m],m));
     }
     metric.onchange = () => chart(plot, t.history, metric.value);
     if (metric.options.length) {
@@ -210,6 +226,14 @@ function renderBars(filtered) {
 }
 
 function renderComparisons() {
+  const preservation = study.preservation || {};
+  $("preservation").replaceChildren();
+  if (preservation.verdict) {
+    $("preservation").append(node("h3", "Staged reconstruction · " + preservation.verdict));
+    for (const [id, value] of Object.entries(preservation)) {
+      if (finite(value.delta)) $("preservation").append(node("p", "Original #" + id + " · relative perplexity change " + pct(value.delta) + " · 95% interval [" + pct(value.low) + ", " + pct(value.high) + "]"));
+    }
+  }
   const contrasts = study.comparisons || [];
   if (!contrasts.length) return $("comparisons").replaceChildren(empty("Paired comparisons will appear when matching scores are available."));
   const extent = Math.max(...contrasts.flatMap(c => [c.delta, c.low, c.high]).filter(finite).map(Math.abs)) || 1;
@@ -232,9 +256,10 @@ function renderComparisons() {
 }
 
 // Join continuations by their exact visible text. Array indices alone cannot guarantee alignment.
+const examplesOf = r => r.eval?.examples || r.train?.examples || [];
 function storyPanel(host, records, prompt, showAll = false) {
-  const rows = records.flatMap(r => (r.eval?.examples || [])
-    .filter(ex => ex.prompt === prompt).map(ex => ({ name: fullName(r), ex })));
+  const rows = records.flatMap(r => examplesOf(r)
+    .filter(ex => ex.prompt === prompt).map(ex => ({ name: fullName(r) + (r.parents?.length > 1 ? " · ID " + (ex.target_index ?? 0) : ""), ex })));
   if (!rows.length) return host.replaceChildren(empty("Story samples will appear when model outputs are available."));
   const grid = node("div", null, "samples");
   host.replaceChildren(node("div", "Prompt", "label"), node("p", prompt, "prompt"), grid);
@@ -263,7 +288,7 @@ function storyPanel(host, records, prompt, showAll = false) {
 }
 function renderStories() {
   const previous = prompts[$("example").selectedIndex];
-  prompts = [...new Set(runs.flatMap(r => (r.eval?.examples || []).map(e => e.prompt)).filter(p => typeof p === "string"))];
+  prompts = [...new Set(runs.flatMap(r => examplesOf(r).map(e => e.prompt)).filter(p => typeof p === "string"))];
   $("select-example").hidden = !prompts.length;
   $("example").replaceChildren(...prompts.map((p,i) => new Option("Story " + (i+1), i)));
   $("example").selectedIndex = Math.max(0, prompts.indexOf(previous));
@@ -334,14 +359,17 @@ async function monitor() {
     if (!response.ok) throw new Error();
     const event = await response.json();
     if (!event.id) throw new Error();
-    $("connection").textContent = "Last read " + new Date().toLocaleTimeString();
+    $("connection").textContent = event.time ? "Last event " + new Date(event.time).toLocaleString() : "Last read " + new Date().toLocaleTimeString();
     $("live-panel").hidden = false;
-    $("live-title").textContent = "#" + event.id + " · " + event.name + " · " + number(event.step) + " / " + number(event.updates) + " steps";
+    const evaluating = event.phase === "evaluation";
+    $("live-title").textContent = "#" + event.id + " · " + event.name + " · " + number(event.step) + " / " + number(event.updates) + (evaluating ? " evaluations" : " training steps");
     $("live-progress").max = event.updates || 1;
     $("live-progress").value = event.step || 0;
     const values = [["Loss",number(event.loss,5)],["Accuracy",pct(event.accuracy)],["Dev. loss",number(event.dev_loss,5)],["Dev. accuracy",pct(event.dev_accuracy)],["Gradient norm",number(event.grad)],["Tokens / second",number(event.tps,1)],["Elapsed",duration(event.elapsed)],["Remaining",duration(event.eta)],...hardware(event.hardware)];
-    $("live-values").replaceChildren(...measures(values).children);
-    chart($("live-chart"), event.history || []);
+    if (finite(event.weights_per_second)) values[5] = ["Weights / second", number(event.weights_per_second,1)];
+    $("live-values").replaceChildren(...measures(evaluating ? values.filter(([,v]) => v !== "—") : values).children);
+    $("live-chart").hidden = evaluating;
+    if (!evaluating) chart($("live-chart"), event.history || []);
     const samples = $("live-examples");
     const items = (event.examples || []).map(example => {
       const block = node("div");
