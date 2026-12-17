@@ -332,3 +332,27 @@ No mandatory runs remaining
 |144|HyperHyperLLM prompt dense LR 0.004|0|evaluated|2.353|10.521|0.465|1.76|24.17|1.04|21.14|2.18|
 |145|HyperLLM prompt dense LR 0.004|0|evaluated|2.338|10.358|0.467|1.58|13.38|0.41|23.80|2.17|
 |146|Direct Transformer · repeat of 02|0|evaluated|2.926|18.646|0.363|0.77|8.00|0.15|17.78|1.75|
+|147|HyperLLM prompt LR 0.032|0|planned|—|—|—|—|—|—|—|—|
+|148|Direct Transformer LR 0.032|0|planned|—|—|—|—|—|—|—|—|
+|149|Direct · matched LR 0.032|0|planned|—|—|—|—|—|—|—|—|
+|150|HyperLLM prompt LR 0.032|1|planned|—|—|—|—|—|—|—|—|
+|151|Direct Transformer LR 0.032|1|planned|—|—|—|—|—|—|—|—|
+|152|Direct · matched LR 0.032|1|planned|—|—|—|—|—|—|—|—|
+|153|HyperLLM prompt LR 0.032|2|planned|—|—|—|—|—|—|—|—|
+|154|Direct Transformer LR 0.032|2|planned|—|—|—|—|—|—|—|—|
+|155|Direct · matched LR 0.032|2|planned|—|—|—|—|—|—|—|—|
+|156|HyperLLM static LR 0.032|0|planned|—|—|—|—|—|—|—|—|
+|157|HyperHyperLLM prompt dense LR 0.008|0|planned|—|—|—|—|—|—|—|—|
+|158|HyperLLM prompt dense LR 0.008|0|planned|—|—|—|—|—|—|—|—|
+|159|HyperLLM prompt LR 0.064|0|planned|—|—|—|—|—|—|—|—|
+|160|Direct Transformer LR 0.064|0|planned|—|—|—|—|—|—|—|—|
+|161|Direct · matched LR 0.064|0|planned|—|—|—|—|—|—|—|—|
+|162|HyperLLM prompt LR 0.064|1|planned|—|—|—|—|—|—|—|—|
+|163|Direct Transformer LR 0.064|1|planned|—|—|—|—|—|—|—|—|
+|164|Direct · matched LR 0.064|1|planned|—|—|—|—|—|—|—|—|
+|165|HyperLLM prompt LR 0.064|2|planned|—|—|—|—|—|—|—|—|
+|166|Direct Transformer LR 0.064|2|planned|—|—|—|—|—|—|—|—|
+|167|Direct · matched LR 0.064|2|planned|—|—|—|—|—|—|—|—|
+|168|HyperLLM static LR 0.064|0|planned|—|—|—|—|—|—|—|—|
+|169|HyperHyperLLM prompt dense LR 0.016|0|planned|—|—|—|—|—|—|—|—|
+|170|HyperLLM prompt dense LR 0.016|0|planned|—|—|—|—|—|—|—|—|

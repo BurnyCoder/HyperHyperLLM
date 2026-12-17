@@ -492,7 +492,7 @@ async function loadStudy() {
       return n < 0 ? order.length : n;
     }
     runs = [...study.runs].sort((a,b) => rank(a)-rank(b));
-    const scheduled = runs.filter(r => !r.large);
+    const scheduled = runs.filter(r => !r.large && r.status !== "not needed");  // extension rung-2 rule
     const evaluated = scheduled.filter(r => r.status === "evaluated").length;
     $("progress").replaceChildren(node("b", evaluated + " / " + scheduled.length), " evaluated");
     $("progress-rail").replaceChildren(...scheduled.map(r => node("i", null, r.status)));

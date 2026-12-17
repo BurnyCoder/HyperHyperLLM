@@ -7,8 +7,8 @@ import math
 import pytest
 import torch
 
-from hyperhyperllm.analysis import family, select, seed_t, T975
-from hyperhyperllm.study import RUNS, ORDER, TUNING, groups, registered
+from hyperhyperllm.analysis import extend, family, needed, select, seed_t, T975
+from hyperhyperllm.study import RUNS, ORDER, TUNING, EXTENSION, groups, registered
 
 
 def test_tuning_runs_stay_outside_the_registered_queue():
@@ -36,7 +36,7 @@ def test_grid_is_complete_and_balanced():
     cells = {}
     for rid, r in RUNS.items():
         key = family(r)
-        if key:
+        if key and "extension" not in r:
             cells.setdefault(key + (r["seed"],), []).append(r["lr"])
     primary = {k: sorted(v) for k, v in cells.items() if k[0] == "primary"}
     assert len(primary) == 12
@@ -78,3 +78,46 @@ def test_seed_interval_by_hand():
     assert out["high"] - 2 == pytest.approx(4.302652729911275 / math.sqrt(3))
     assert T975[2] == pytest.approx(4.303, abs=5e-4)
     assert seed_t([1., 2.]) is None
+
+
+def test_extension_extends_only_edge_arms_by_doubling():
+    """reports/amendment-tuning-extension.md: runs 147-170, two rungs, edge arms only."""
+    assert EXTENSION == [str(i) for i in range(147, 171)]
+    assert not set(EXTENSION) & (set(ORDER) | set(TUNING))
+    arms = {}
+    for rid in EXTENSION:
+        r = RUNS[rid]
+        arms.setdefault((family(r), r["extension"]), set()).add((r["seed"], r["lr"]))
+    for arm in (("primary", "one"), ("primary", "direct"), ("primary", "matched")):
+        assert arms[(arm, 1)] == {(s, .032) for s in (0, 1, 2)}
+        assert arms[(arm, 2)] == {(s, .064) for s in (0, 1, 2)}
+    assert arms[(("static", "one"), 1)] == {(0, .032)} and arms[(("static", "one"), 2)] == {(0, .064)}
+    for arm in (("dense", "two"), ("dense", "one")):
+        assert arms[(arm, 1)] == {(0, .008)} and arms[(arm, 2)] == {(0, .016)}
+    assert not any(k[0][1] == "two" and k[0][0] != "dense" for k in arms)  # interior optima
+
+
+def test_extension_cells_match_their_arm_except_rate():
+    """Same profile, seed and starting weights as the arm's top-rate tuning cell."""
+    from hyperhyperllm.networks import make
+    def strip(r):
+        return {k: v for k, v in r.items() if k not in ("id", "lr", "extension")}
+    for grown, base in (("147", "119"), ("151", "124"), ("155", "129"), ("156", "137"),
+                        ("157", "144"), ("158", "145"), ("165", "127"), ("170", "145")):
+        a, b = RUNS[grown], RUNS[base]
+        assert strip(a) == strip(b)
+        sa, sb = make(a, "cpu").state_dict(), make(b, "cpu").state_dict()
+        assert all(torch.equal(sa[k], sb[k]) for k in sa)
+    assert groups(RUNS["147"]) == ["E09.0"] and groups(RUNS["148"]) == ["E02.0"]
+    assert groups(RUNS["157"]) == ["E21.0", "E23.0"] and groups(RUNS["158"]) == ["E22.0"]
+
+
+def test_rung_two_rule():
+    """Extend only when the arm selects its rung-1 rate; undecided while cells are pending."""
+    table = {.008: [2.40, 2.41], .016: [2.37, 2.38], .032: [2.36, 2.36]}
+    assert extend(table, .032) is True
+    assert extend({**table, .032: [2.39, 2.39]}, .032) is False
+    assert extend({**table, .032: [float("inf"), 2.0]}, .032) is False
+    assert extend({**table, .032: [2.37495, 2.37495]}, .032) is False  # within 1e-4: tie goes to 0.016
+    assert extend({**table, .032: [2.3, None]}, .032) is None
+    assert needed("147") is True and needed("82") is None

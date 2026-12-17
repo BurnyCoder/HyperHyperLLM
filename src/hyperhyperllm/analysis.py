@@ -205,13 +205,19 @@ def family(r):
     return None
 
 
-def cells():
-    """Every grid cell with its development score, held-out score and status."""
+def cells(rungs=(0,)):
+    """Every grid cell with its development score, held-out score and status.
+
+    `rungs` picks the grid: (0,) is the tuning amendment as registered; (0, 1, 2) adds the
+    upward extension (reports/amendment-tuning-extension.md), keeping rung-2 runs only
+    where its rule required them.
+    """
     data = read(RESULTS / "data.json")
     out = []
     for rid, r in RUNS.items():
         key = family(r)
-        if key is None:
+        rung = r.get("extension", 0)
+        if key is None or rung not in rungs or (rung == 2 and not needed(rid)):
             continue
         dev = read(RESULTS / rid / "dev.json")
         cell = dict(family=key[0], arm=key[1], seed=r["seed"], lr=r["lr"], id=rid,
@@ -231,6 +237,31 @@ def cells():
             cell["status"] = "pending"
         out.append(cell)
     return out
+
+
+def extend(table, top):
+    """Extension rung-2 rule: extend an arm only if it selects its rung-1 rate `top`.
+
+    None while the arm's cells are pending, so nothing is decided on partial evidence.
+    """
+    chosen = select(table)
+    return None if chosen is None else chosen["lr"] == top
+
+
+def needed(rid):
+    """Whether extension rung-2 run `rid` is required by the registered rule (None: undecided)."""
+    r = RUNS[rid]
+    if r.get("extension") != 2:
+        return r.get("extension") == 1 or None
+    fam, arm = family(r)
+    table = {}
+    for c in cells((0, 1)):
+        if (c["family"], c["arm"]) == (fam, arm):
+            dev = (float("inf") if c["status"] in ("failed", "no improvement")
+                   else c["dev"] if c["status"] == "complete" else None)
+            table.setdefault(c["lr"], []).append(dev)
+    top = max(x["lr"] for x in RUNS.values() if x.get("extension") == 1 and family(x) == (fam, arm))
+    return extend(table, top)
 
 
 def select(table, tie=TIE):
@@ -255,9 +286,9 @@ def _spearman(x, y):
     return float(np.corrcoef(rx, ry)[0, 1])
 
 
-def tuning():
+def tuning(rungs=(0,)):
     """Selections, tuned held-out contrasts, prespecified hypotheses and repeat checks."""
-    grid = cells()
+    grid = cells(rungs)
     if not any(c["id"] for c in grid if RUNS[c["id"]].get("tuning")):
         return {}
     by = {}
@@ -322,4 +353,29 @@ def tuning():
     result["swaps"] = {f"{c['id']}-{label}": dict(intervention(c["id"], label), lr=c["lr"], seed=c["seed"])
                        for c in grid if c["test"] is not None and c["arm"] == "two"
                        for label in groups(RUNS[c["id"]]) if label[:3] in ("E11", "E23")}
+    return result
+
+
+def extension():
+    """The upward grid extension, with its own predictions P1-P3, or {} before its first fit."""
+    ids = [rid for rid, r in RUNS.items() if r.get("extension")]
+    if not any((RESULTS / rid / "dev.json").exists() for rid in ids):
+        return {}
+    result = tuning((0, 1, 2))
+    result["needed"] = {rid: needed(rid) for rid in ids if RUNS[rid]["extension"] == 2}
+    sel, rows = result["selection"], {c["name"]: c for c in result["contrasts"]}
+    dense = [v["lr"] for v in sel.get("dense", {}).values() if v]
+    primary = {k: v["lr"] for k, v in sel.get("primary", {}).items() if v}
+    complete = len(rows) == 3 and len(primary) == 4 and len(dense) == 2 and None not in result["needed"].values()
+    result["hypotheses"] = {
+        "P1": dict(claim="All three extended contrasts still contradict lower NLL with two generators",
+                   verdicts={k: v["verdict"] for k, v in rows.items()},
+                   holds=complete and all(v["verdict"] == "contradicts lower NLL" for v in rows.values())),
+        "P2": dict(claim="No primary arm selects 0.064", selected=primary,
+                   holds=complete and all(lr < .064 for lr in primary.values())),
+        "P3": dict(claim="Both dense arms select a rate of at least 0.008",
+                   selected={k: v["lr"] for k, v in sel.get("dense", {}).items() if v},
+                   holds=complete and all(lr >= .008 for lr in dense)),
+    } if complete else {}
+    result["checks"] = []
     return result
