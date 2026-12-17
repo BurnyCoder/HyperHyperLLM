@@ -16,7 +16,18 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|60|HyperHyperLLM token|0|trained|—|—|—|74.37|40.07|0.55|22.48|2.20|
+|60|HyperHyperLLM token|0|evaluated|3.006|20.208|0.356|74.37|40.07|0.55|22.48|2.20|
+
+[Endpoint metrics](../../../results/60/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E16.0|Token, two generators|—|196,252|3.00609|20.208|35.63%|38.25|
+|E17.0|Untrained token, two generators|—|196,252|7.41013|1652.649|0.13%|41.75|
+|E18.0|Swapped prefix|—|195,926|4.73621|114.001|14.99%|42.09|
+|E19.0|Token noise on Network 2|—|196,252|3.00971|20.282|35.52%|43.88|
+|E19.1|Token noise on Network 3|—|196,252|3.00819|20.251|35.60%|56.11|
+|E12.0|Frozen at prompt|—|196,252|4.69945|109.887|15.34%|0.36|
 
 **prompt**
 
@@ -55,3 +66,21 @@ Timmy said, &quot;I&#x27;m sorry, Timmy, Timmy, I can&#x27;t find it. I will be 
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>. One day, she was playing with her mom and said, &quot;Hi, I accidentally happy. It&#x27;s a big, so she said, &quot;I&#x27;m sorry, I&#x27;m going to play with you.&quot;
+
+The little girl was so excited and said, &quot;I&#x27;m sorry, I&#x27;m going to play with you.&quot;
+
+The little girl was so excited and said, &quot;I&#x27;m sorry, I&#x27;m going to play with you.&quot;</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>

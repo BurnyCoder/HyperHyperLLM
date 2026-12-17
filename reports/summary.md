@@ -2,9 +2,9 @@
 
 **Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**47/81 trained · 46 models evaluated · 105/199 scheduled evaluations completed.** 34 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 94.11 min and evaluation 14.42 min. Remaining training forecast 351–1922 min (5.85–32.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**47/81 trained · 47 models evaluated · 112/199 scheduled evaluations completed.** 34 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 94.11 min and evaluation 18.59 min. Remaining training forecast 351–1922 min (5.85–32.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.0755 kWh across 93 measured stages out of 93. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.0792 kWh across 94 measured stages out of 94. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
@@ -108,3 +108,11 @@ John was so excited. He was so excited. He was so excited. He was so excited. He
 One day, she saw a big, and she was a big, but she was too high. She was so excited and she couldn&#x27;t find it. She asked her mom, &quot;What&#x27;s that&#x27;s acccessy, but it was too high. I&#x27;m so happy and said, &quot;I&#x27;m going to do it?&quot;
 
 </pre>
+
+### 60 · HyperHyperLLM token
+
+<pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her →  mom told her to her mom and said, &quot;I&#x27;m going to play with your toys.&quot;
+
+The little girl was so excited to the mouse. She was so excited to see what it was. She was so excited to go to the mouse and she was so excited. She was so excited to go to the mouse and she was so excited.
+
+The little girl was so excited to the mouse. She was so excited to help her. She</pre>

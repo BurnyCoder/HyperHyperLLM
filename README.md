@@ -18,9 +18,9 @@ The animation covers the first training seed and the initialization follow-up. U
 
 ## Live study record
 
-**47/81 trained · 46 models evaluated · 105/199 scheduled evaluations completed.** 34 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 94.11 min and evaluation 14.42 min. Remaining training forecast 351–1922 min (5.85–32.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**47/81 trained · 47 models evaluated · 112/199 scheduled evaluations completed.** 34 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 94.11 min and evaluation 18.59 min. Remaining training forecast 351–1922 min (5.85–32.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.0755 kWh across 93 measured stages out of 93. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.0792 kWh across 94 measured stages out of 94. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 ### Which model predicts the story best?
 
@@ -107,6 +107,12 @@ These are complete greedy samples on the first development story. The model pick
 <p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom said, &quot;What&#x27;s myster!&quot;<br><br>Her mom smiled and said, &quot;What&#x27;s a big, I&#x27;m going to help you. I have to go to the store to go to the park. She was so excited to go to the store and the store.<br><br>Then, she saw a big, and said, &quot;I&#x27;m going to the store!&quot;<br><br>Thenglep, the creather</p>
 
 [Full panel](results/53/eval.json) · Stopped at length limit
+
+### 60 · HyperHyperLLM token
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom told her to her mom and said, &quot;I&#x27;m going to play with your toys.&quot;<br><br>The little girl was so excited to the mouse. She was so excited to see what it was. She was so excited to go to the mouse and she was so excited. She was so excited to go to the mouse and she was so excited.<br><br>The little girl was so excited to the mouse. She was so excited to help her. She</p>
+
+[Full panel](results/60/eval.json) · Stopped at length limit
 
 <details>
 <summary>Additional ablations and initialization controls</summary>
@@ -229,6 +235,8 @@ Mean difference [95% interval] **-0.074022 [-0.078560, -0.069475]**.
 
 ![Run 18 · weight samples](docs/maps-18.png)
 
+![Run 60 · weight samples](docs/maps-60.png)
+
 ### Project overview and conference poster
 
 [![One-image summary for X showing the generated networks and prompt comparison](docs/social.png)](docs/social.png)
@@ -297,7 +305,7 @@ Run `uv run hyperhyperllm dashboard` in a second terminal. Reuse both paths to r
 |18|HHN ← 15,16,17|0|evaluated|3.848|46.910|0.231|0.45|11.87|0.07|25.05|1.67|
 |52|HyperHyperLLM static|0|evaluated|3.082|21.793|0.338|0.90|12.43|0.16|21.52|1.95|
 |53|HyperLLM static|0|evaluated|3.024|20.566|0.345|0.87|13.74|0.15|23.16|1.95|
-|60|HyperHyperLLM token|0|trained|—|—|—|74.37|40.07|0.55|22.48|2.20|
+|60|HyperHyperLLM token|0|evaluated|3.006|20.208|0.356|74.37|40.07|0.55|22.48|2.20|
 |61|HyperLLM token|0|planned|—|—|—|—|—|—|—|—|
 |68|HyperHyperLLM prompt dense|0|planned|—|—|—|—|—|—|—|—|
 |69|HyperLLM prompt dense|0|planned|—|—|—|—|—|—|—|—|

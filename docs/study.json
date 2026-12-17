@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T04:28:20+00:00",
+  "updated": "2026-12-17T04:33:23+00:00",
   "runs": [
     {
       "id": "01",
@@ -51475,7 +51475,7 @@
       "lr": 0.001,
       "profile": "T",
       "name": "HyperHyperLLM token",
-      "status": "trained",
+      "status": "evaluated",
       "train": {
         "id": "60",
         "updates": 2048,
@@ -54555,6 +54555,290 @@
           "1024": "f32a3883fe4118a58fee3018859c1d3fa5f1708d49e64ac183cc023f53649aea",
           "2048": "7769864b1199d34ea2bc00a3e65745c4837eb11fae772dcf49e36676460fdbea"
         }
+      },
+      "eval": {
+        "id": "60",
+        "nll": 3.0060888114645423,
+        "ppl": 20.20820704932697,
+        "accuracy": 0.35631229235880396,
+        "lineage": {
+          "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+          "model": "7769864b1199d34ea2bc00a3e65745c4837eb11fae772dcf49e36676460fdbea",
+          "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+          "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+          "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+        },
+        "scores": {
+          "E12.0.npz": "bcdb1884220c6af5ebb23adbad6a3eaa1d9344422f6df3009e5daaaaff22bd56",
+          "E16.0.npz": "5fed7812e30ae66991c3db9d4060baef02d610096f74ef0e26cccee3137dd36e",
+          "E17.0.npz": "6bd03ea867a9698938a27746dab2182dc3624441c98f20602ceb16ea3cc4a69a",
+          "E18.0.npz": "5963dfc4bc8a2e42b7cab37d57028338c79cc74ccc22254dc689b939a0000929",
+          "E19.0.npz": "b0ab7e19593e6b3785469c7244844bae5b4f774463b927ebed9a6f0d7bc76ec9",
+          "E19.1.npz": "9a4700ab3e5181f27a64990e724aeb79d98fb7d203abc0df28dff2fd5e24e41a"
+        },
+        "examples": [
+          {
+            "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+            "output": " mom told her to her mom and said, \"I'm going to play with your toys.\"\n\nThe little girl was so excited to the mouse. She was so excited to see what it was. She was so excited to go to the mouse and she was so excited. She was so excited to go to the mouse and she was so excited.\n\nThe little girl was so excited to the mouse. She was so excited to help her. She",
+            "eos": false,
+            "repeated_trigram_fraction": 0.42553191489361697,
+            "train_8gram_fraction": 0.25842696629213485,
+            "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+            "output": " saw a big, and he was very happy. He was so excited to go to the park. He was so excited to see what was inside.\n\nTimmy's mom said, \"I'm going to see the park. I ammma, \"I'm going to play with you.\" \n\nTimmy said, \"I'm sorry, Timmy, Timmy, I can't find it. I will be a big, and I will be a big,",
+            "eos": false,
+            "repeated_trigram_fraction": 0.21276595744680848,
+            "train_8gram_fraction": 0.33707865168539325,
+            "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+            "output": ". One day, she was playing with her mom and said, \"Hi, I accidentally happy. It's a big, so she said, \"I'm sorry, I'm going to play with you.\"\n\nThe little girl was so excited and said, \"I'm sorry, I'm going to play with you.\"\n\nThe little girl was so excited and said, \"I'm sorry, I'm going to play with you.\"",
+            "eos": false,
+            "repeated_trigram_fraction": 0.4148936170212766,
+            "train_8gram_fraction": 0.3146067415730337,
+            "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+            "target_index": 0,
+            "length": 96
+          }
+        ],
+        "eos_rate": 0.0,
+        "weights": {
+          "level_2": {
+            "mean": -0.0005092407227493823,
+            "std": 0.1507420837879181,
+            "prompt_difference_rms": 0.020200394093990326
+          },
+          "level_3": {
+            "mean": -0.002540315268561244,
+            "std": 0.24099121987819672,
+            "prompt_difference_rms": 0.05169863626360893
+          },
+          "token_change_rms": 0.035591430962085724
+        },
+        "endpoints": {
+          "E16.0": {
+            "nll": 3.0060888114645423,
+            "accuracy": 0.35631229235880396,
+            "ppl": 20.20820704932697,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E16.0.npz",
+            "seconds": 38.25
+          },
+          "E17.0": {
+            "nll": 7.410134488173262,
+            "accuracy": 0.0012585858997615311,
+            "ppl": 1652.6485936097672,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E17.0.npz",
+            "seconds": 41.75
+          },
+          "E18.0": {
+            "nll": 4.736210084402314,
+            "accuracy": 0.14989332707246614,
+            "ppl": 114.00132651260898,
+            "tokens": 195926,
+            "stories": 2048,
+            "scores": "E18.0.npz",
+            "seconds": 42.09299999999712
+          },
+          "E19.0": {
+            "nll": 3.0097096391159575,
+            "accuracy": 0.35524733505900574,
+            "ppl": 20.281510112990638,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E19.0.npz",
+            "seconds": 43.875
+          },
+          "E19.1": {
+            "nll": 3.0081869276693114,
+            "accuracy": 0.3559963720114954,
+            "ppl": 20.25065072631966,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E19.1.npz",
+            "seconds": 56.11000000000058
+          },
+          "E12.0": {
+            "nll": 4.699449732519102,
+            "accuracy": 0.15342518802356153,
+            "ppl": 109.88668874114221,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E12.0.npz",
+            "seconds": 0.35900000000037835
+          },
+          "E20.0": {
+            "traces": [
+              [
+                0.0025128999986918643,
+                0.6335976000009396
+              ],
+              [
+                0.0015177000022958964,
+                0.5289250999994692
+              ],
+              [
+                0.001222899998538196,
+                0.5564327000029152
+              ],
+              [
+                0.0012165999978606123,
+                0.5809014000005845
+              ],
+              [
+                0.0013634999995701946,
+                0.5506182000026456
+              ],
+              [
+                0.0010833999986061826,
+                0.5768520000019635
+              ],
+              [
+                0.0011231000025873072,
+                0.5320826999995916
+              ],
+              [
+                0.0012660000029427465,
+                0.551990099997056
+              ],
+              [
+                0.001607899997907225,
+                0.6870128000009572
+              ],
+              [
+                0.0016178000005311333,
+                0.6078648999973666
+              ],
+              [
+                0.0015267000017047394,
+                0.5640472999984922
+              ],
+              [
+                0.001069999998435378,
+                0.5681800000020303
+              ],
+              [
+                0.0011164999996253755,
+                0.5779636000006576
+              ],
+              [
+                0.0013342999991436955,
+                0.5637126000001444
+              ],
+              [
+                0.00120489999972051,
+                0.5853906000011193
+              ],
+              [
+                0.002351399998588022,
+                0.6503994000013336
+              ],
+              [
+                0.0011012000031769276,
+                0.532977299997583
+              ],
+              [
+                0.0011021999998774845,
+                0.5402953000011621
+              ],
+              [
+                0.001115299997763941,
+                0.5925471000009566
+              ],
+              [
+                0.0012896000007458497,
+                0.607486599998083
+              ],
+              [
+                0.0014870000013615936,
+                0.5582195999995747
+              ],
+              [
+                0.001128600000811275,
+                0.6628735000012966
+              ],
+              [
+                0.0016482999999425374,
+                0.6821027000005415
+              ],
+              [
+                0.0018127999974240083,
+                0.5994396000023698
+              ],
+              [
+                0.001759499999025138,
+                0.5883071999996901
+              ],
+              [
+                0.0011278999991191085,
+                0.5882453000012902
+              ],
+              [
+                0.0014988999973866157,
+                0.5982830000029935
+              ],
+              [
+                0.0011607000014919322,
+                0.6093845999967016
+              ],
+              [
+                0.0017072999980882742,
+                0.6326728999993065
+              ],
+              [
+                0.0011341999997966923,
+                0.634810199997446
+              ],
+              [
+                0.0014317999994091224,
+                0.6684142000012798
+              ],
+              [
+                0.0012088999974366743,
+                0.663644000000204
+              ]
+            ],
+            "units": "seconds",
+            "columns": [
+              "materialization",
+              "96 forced tokens"
+            ],
+            "median": [
+              0.001277800001844298,
+              0.5882762500004901
+            ],
+            "p95": [
+              0.002055169997947814,
+              0.6745740250009475
+            ],
+            "tokens_per_second": 163.1886379909439,
+            "seconds": 21.09400000000096
+          }
+        },
+        "seconds": 250.60900000000038,
+        "hardware": {
+          "cpu_pct": 20.2352,
+          "ram_gib": 1.78159,
+          "vram_gib": 0.28484,
+          "reserved_gib": 0.35156,
+          "gpu_pct": 44.472,
+          "device_gib": 2.92797,
+          "temp_c": 74,
+          "clock_mhz": 2614.648,
+          "watts": 52.54685,
+          "board_kwh": 0.0036929734308333148
+        },
+        "finished": "2026-12-17T04:33:12+00:00"
       }
     },
     {
@@ -65684,6 +65968,26 @@
       "delta": 0.0023311305961514137,
       "low": 0.001992479646811389,
       "high": 0.002676272298269032
+    },
+    "60-E18.0": {
+      "delta": 1.7302181202012152,
+      "low": 1.716468803118873,
+      "high": 1.7438333268299209
+    },
+    "60-E19.0": {
+      "delta": 0.0036208276514155904,
+      "low": 0.003198302766002173,
+      "high": 0.004060953745107704
+    },
+    "60-E19.1": {
+      "delta": 0.002098116204768956,
+      "low": 0.0017843724611728434,
+      "high": 0.00241553057725142
+    },
+    "60-E12.0": {
+      "delta": 1.6933609210545595,
+      "low": 1.6683280845423762,
+      "high": 1.718761025462003
     }
   },
   "figures": [
@@ -65706,6 +66010,10 @@
     {
       "url": "maps-18.png",
       "title": "Run 18 · weight samples"
+    },
+    {
+      "url": "maps-60.png",
+      "title": "Run 60 · weight samples"
     }
   ],
   "initialization": {
