@@ -1,6 +1,8 @@
 """The registered design is the source of truth for training and publication."""
+import hashlib
 import json
 import os
+import time
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -10,7 +12,7 @@ ROOT = Path.cwd()
 load_dotenv(ROOT / ".env")
 HOME = Path(os.getenv("HH_HOME", str(ROOT / ".private"))).resolve()
 DATA = HOME / "data"
-RESULTS = ROOT / "results"
+RESULTS = (ROOT / os.getenv("HH_RESULTS","results")).resolve()
 LOGS = ROOT / "logs"
 DESIGN = json.loads((ROOT / "design.json").read_text(encoding="utf-8"))
 RUNS = {r["id"]: r for r in DESIGN["runs"]}
@@ -37,6 +39,33 @@ def save(path, record):
 
 def steps(run):
     return 4096 if run["mode"]=="staged" else 2048
+
+
+def digest(path):
+    """Hash a tensor file or score archive without deserializing it."""
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream,"sha256").hexdigest()
+
+
+def manifest_digest(data):
+    """The same manifest can have different whitespace on Windows and Linux."""
+    return hashlib.sha256(json.dumps(data,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+
+
+def lineage(data,train,r):
+    """Freeze model and test identities for standalone reanalysis of archived scores."""
+    if (train["id"]!=r["id"] or train["config"]!=r or train["updates"]!=steps(r)
+            or train["manifest"]!=manifest_digest(data)):
+        raise ValueError(f"Stale training record for {r['id']}")
+    test=data["splits"]["test"]
+    return dict(manifest=train["manifest"],model=train["sha256"],windows=test["sha256"],
+                stories=test["story_ids_sha256"],tokenizer=data["tokenizer"]["sha256"])
+
+
+def check_budget():
+    """Interrupt between complete units of work. The queue sets an absolute deadline."""
+    if time.time() >= float(os.getenv("HH_DEADLINE","inf")):
+        raise TimeoutError("Local experiment budget reached")
 
 
 def name(r):

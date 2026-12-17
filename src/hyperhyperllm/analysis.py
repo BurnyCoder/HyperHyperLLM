@@ -1,13 +1,12 @@
 """Token-weighted paired uncertainty with the story (or donor pair) as resampling unit."""
-import functools
-from pathlib import Path
 import numpy as np
-from .study import RESULTS, RUNS, groups, read
+from .study import RESULTS, RUNS, digest, groups, lineage, read
 
 
 def paired(diff,count,relative=False):
     """Reuse the same draw stream. The numerator may be averaged across matched seeds."""
-    if len(diff)!=len(count) or np.any(count<=0):
+    if (diff.ndim != 1 or diff.shape != count.shape or not len(count)
+            or not np.isfinite(diff).all() or not np.isfinite(count).all() or np.any(count <= 0)):
         raise ValueError("Invalid pairing or empty target")
     rng=np.random.default_rng(20261217)
     def ratio(a,b):
@@ -21,27 +20,75 @@ def paired(diff,count,relative=False):
 
 
 def endpoint(rid,label=None):
+    """Derive paths from the registered design, never from untrusted score metadata."""
     if label is None:
         label=next(x for x in groups(RUNS[rid]) if x[:3] in
                    ("E02","E03","E05","E06","E09","E14","E16","E21","E22"))
     return RESULTS/rid/(label.replace(":","-")+".npz")
 
 
+def _verified(r, data):
+    """Missing artifacts leave comparisons pending. Inconsistent artifacts stop reporting."""
+    rid = r["id"]
+    folder = RESULTS / rid
+    ev = read(folder / "eval.json")
+    if ev is None:
+        return False
+    train = read(folder / "train.json")
+    if train is None or data is None:
+        return False
+    if ev.get("id") != rid or ev.get("lineage") != lineage(data, train, r):
+        raise ValueError(f"{rid} evaluation lineage differs from its training or test manifest")
+
+    # Verify even unpaired controls before accepting any endpoint of this run.
+    expected = {endpoint(rid, label).name for label in groups(r)
+                if not label.startswith(("E20.", "E24."))}
+    scores = ev.get("scores")
+    if not isinstance(scores, dict) or set(scores) != expected:
+        raise ValueError(f"{rid} score manifest does not cover the registered endpoints")
+    complete = True
+    for filename in sorted(expected):
+        path = folder / filename
+        if not path.is_file():
+            complete = False
+        elif digest(path) != scores[filename]:
+            raise ValueError(f"{rid}/{filename} SHA-256 mismatch")
+    return complete
+
+
 def contrast(a,b,swap=False):
+    """Only token swaps permit a smaller denominator and an aligned reference."""
     with np.load(a) as aa,np.load(b) as bb:
-        ref=aa["reference_loss"] if "reference_loss" in aa else bb["loss"]
-        if "reference_loss" not in aa and not np.array_equal(aa["count"],bb["count"]):
+        token_swap = a.name == "E18.0.npz"
+        count = aa["count"].astype(float)
+        expected = bb["count"]
+        if token_swap:
+            # Targets are right-padded, so each pair shares its shorter valid prefix.
+            expected = np.repeat(expected.reshape(-1, 2).min(axis=1), 2)
+        if not np.array_equal(count, expected) or token_swap != ("reference_loss" in aa):
             raise ValueError("Mismatched test populations")
-        diff=aa["loss"].astype(float)-ref
-        count=aa["count"].astype(float)
+        ref = aa["reference_loss"] if token_swap else bb["loss"]
+        loss = aa["loss"].astype(float)
+        if count.ndim != 1 or loss.shape != count.shape or ref.shape != count.shape:
+            raise ValueError("Expected one loss and count per story")
+        diff = loss - ref
         if swap:
             return diff.reshape(-1,2).sum(1),count.reshape(-1,2).sum(1)
         return diff,count
 
 
+def _mean_contrast(pairs):
+    """Averaging numerators is valid only with identical story denominators."""
+    counts = pairs[0][1]
+    if any(not np.array_equal(count, counts) for _, count in pairs):
+        raise ValueError("Mismatched test populations across seeds or schedules")
+    return np.mean([d for d, _ in pairs], axis=0), counts
+
+
 def analyze():
     """Only final evaluations qualify. A partial seed panel is marked preliminary."""
-    complete={rid for rid in RUNS if (RESULTS/rid/"eval.json").exists()}
+    data = read(RESULTS / "data.json")
+    complete = {rid for rid, r in RUNS.items() if _verified(r, data)}
     contrasts={"Prompt":[(1,4),(5,8),(9,12)],"Static":[(52,53),(54,55),(56,57)],
                "Token":[(60,61),(62,63),(64,65)],"Dense":[(68,69),(70,71),(72,73)],
                "Prompt vs direct":[(1,2),(5,6),(9,10)],
@@ -53,8 +100,7 @@ def analyze():
             return
         seeds=sorted(table)
         pairs=[table[i] for i in seeds]
-        assert all(np.array_equal(k[1],pairs[0][1]) for k in pairs)
-        stats=paired(np.mean([k[0] for k in pairs],axis=0),pairs[0][1])
+        stats=paired(*_mean_contrast(pairs))
         values=[float(a.sum()/b.sum()) for a,b in pairs]
         decision="preliminary" if len(seeds)<3 else (
             "supports lower NLL" if stats["high"]<0 else
@@ -74,8 +120,7 @@ def analyze():
     joint={}
     for i in range(3):
         if all(i in collected[k] for k in ("Prompt","Static","Token")):
-            joint[i]=(np.mean([collected[k][i][0] for k in ("Prompt","Static","Token")],axis=0),
-                      collected["Prompt"][i][1])
+            joint[i]=_mean_contrast([collected[k][i] for k in ("Prompt","Static","Token")])
     summary("Mean across schedules",joint)
     extra={}
     for rid in sorted(complete):
@@ -86,7 +131,7 @@ def analyze():
                 d,c=contrast(endpoint(rid,label),endpoint(rid),label[:3] in ("E11","E18","E23"))
                 extra[f"{rid}-{label}"]=paired(d,c)
     preservation={}
-    if "18" in complete:
+    if {"02", "06", "10", "18"} <= complete:
         for i,rid in enumerate(["02","06","10"]):
             d,c=contrast(endpoint("18",f"E06.{i}"),endpoint(rid))
             preservation[rid]=paired(d,c,relative=True)

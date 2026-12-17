@@ -12,18 +12,21 @@ We compare this with training the same small decoder directly and with generatin
 
 ## Getting started
 
-Use Python 3.12 and [uv](https://docs.astral.sh/uv/). Run from the repository root. See the [guide](docs/guide.md) for all variants and the data license.
+Use Python 3.12 and [uv](https://docs.astral.sh/uv/). For a fresh clone, run these commands in one PowerShell session at the repository root. They train and evaluate run 01, the prompt-conditioned model. The two private paths keep your checkpoints and scores separate from the published [results](results/) that ship with the clone.
 
 ```powershell
 uv sync --frozen
-Copy-Item .env.example .env
+$env:HH_HOME = '.private/reproduction-state'
+$env:HH_RESULTS = '.private/reproduction'
 uv run pytest -q
 uv run hyperhyperllm prepare
-uv run hyperhyperllm train --mode prompt
+uv run hyperhyperllm train --run 01
 uv run hyperhyperllm evaluate --run 01
-uv run hyperhyperllm generate --prompt "Once upon a time"
-uv run hyperhyperllm report
+uv run hyperhyperllm generate --run 01 --prompt "Once upon a time"
+uv run hyperhyperllm status
 ```
+
+Reuse both settings to resume. To start a new reproduction, choose two unused directories. The [guide](docs/guide.md) covers the local dashboard, staged comparisons, data license and generation from a [released model](https://huggingface.co/BurnyCoder/HyperHyperLLM) without training.
 
 ## How the study works
 

@@ -1,38 +1,77 @@
 # Reproducing HyperHyperLLM
 
-Run from the root of a clone. Use [uv](https://docs.astral.sh/uv/) with Python 3.12 and a CUDA 13.2-compatible NVIDIA driver on Windows or Linux for the registered runs. Small checks can run on CPU. The first sync downloads a large GPU wheel. The default local root on Windows in .env.example is D:\AI\hyperhyperllm. Change HH_HOME to a private absolute folder if needed. The source parquets are cached in its sibling shared/TinyStories. Set TINYSTORIES_DIR to override the parent of the pinned revision folder.
+Run from the root of a clone. Use [uv](https://docs.astral.sh/uv/) with Python 3.12 and a CUDA 13.2-compatible NVIDIA driver on Windows or Linux for the [registered runs](../pyproject.toml). Small checks can run on CPU. The first sync downloads a large GPU wheel. To try a released model without training, run `uv sync --frozen` and skip to [generation from a release](#generation-from-a-release).
+
+## Keep local records separate
+
+A clone includes published [measurements](../results/). The training and evaluation commands can reuse completed runs. Set both directories **before preparing data** so that a published record cannot stand in for local work. For a fresh clone, copy the example to persist these settings across terminals.
 
 ```powershell
 uv sync --frozen
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+The [example](../.env.example) uses the settings below. If you already have a `.env`, edit it or set these overrides in each PowerShell session. Environment variables take precedence over the file.
+
+```powershell
+$env:HH_HOME = '.private/reproduction-state'
+$env:HH_RESULTS = '.private/reproduction'
+```
+
+- `HH_HOME` holds the prepared windows, tokenizer, checkpoints and restart state. The [data loader](../src/hyperhyperllm/data.py) caches source Parquet shards in `shared/TinyStories` beside this directory. Set `TINYSTORIES_DIR` to share a download cache across clones. The loader appends the pinned dataset revision.
+- `HH_RESULTS` selects the data manifest copy, run records and evaluation arrays. With the example settings, run 01 writes `.private/reproduction/01/train.json` and `.private/reproduction/01/eval.json`. Without an override, [the default](../src/hyperhyperllm/study.py) is the repository's `results/`.
+- Keep both paths unchanged to resume. Choose **two new, unused paths** to start over, including when a previous run already occupies the example paths. Private terminal logs and live events stay under `logs/` in this checkout.
+
+## Train and monitor the prompt model
+
+Run these commands in the first terminal.
+
+```powershell
 uv run pytest -q
 uv run hyperhyperllm prepare
 uv run hyperhyperllm dashboard
 ```
 
-Open [the local dashboard](http://127.0.0.1:8765). In a second terminal:
+Open [the local dashboard](http://127.0.0.1:8765). In a second terminal at the same repository root, use the same environment settings and run the prompt model.
 
 ```powershell
-uv run hyperhyperllm train --mode prompt
+uv run hyperhyperllm train --run 01
 uv run hyperhyperllm evaluate --run 01
-uv run hyperhyperllm generate --prompt "Once upon a time"
-uv run hyperhyperllm report
+uv run hyperhyperllm generate --run 01 --prompt "Once upon a time"
 uv run hyperhyperllm status
 ```
 
-Training automatically resumes from a trusted local restart, including Adam moments, RNGs, schedule position and the stream cursor. Never put an untrusted file into this folder. Pass --micro 8 to reduce concurrent prompts on a small GPU. Story batch size stays fixed. Stop the local server with Ctrl+C. Local live snapshots show the training subset and full development samples. Public Pages serves released measurements only.
+[Training](../src/hyperhyperllm/train.py) automatically resumes from a trusted local restart, including optimizer moments, random generator states, schedule position and the stream cursor. Never put an untrusted file into this folder. Pass `--micro 8` to reduce concurrent prompts on a small GPU. The story batch size stays fixed.
+
+The local run monitor reads the most recent training or evaluation event. Check its timestamp if progress stalls. The experiment ledger comes from the last generated `docs/study.json` snapshot. Use `status` for current local records. Stop the local server with Ctrl+C. Public Pages serves released measurements only.
+
+**Optional report generation changes tracked files.** Run `uv run hyperhyperllm report` in a dedicated reproduction checkout to refresh the ledger, plots, paper, README and reports from your selected records. `HH_RESULTS` redirects measurements only. [Report generation](../src/hyperhyperllm/report.py) still writes to the checkout, and links in generated documents assume the published `results/` layout.
 
 ## Registered variants
 
-See [the exact order](../reports/runs.md) before running comparisons. Choose any ID with --run. Direct training is 02 and matched initialization is 03. The convenience invocations below illustrate the methods. Reuse completed originals. A staged user only needs the final export to decode.
+See [the exact order](../reports/runs.md) before running comparisons. The [CLI](../src/hyperhyperllm/cli.py) accepts a permanent ID with `--run`. Direct training is 02, matched initialization is 03 and the prompt model with one generator is 04. Train and evaluate each ID separately for matched comparisons.
+
+### Staged reconstruction
+
+Train the direct models first. Evaluate each original so the paired preservation analysis has all three references. Next fit generators to the frozen decoder weights, then fit the outer generator to those frozen generators. The staged training commands reuse completed originals in your selected directories.
 
 ```powershell
-uv run hyperhyperllm train --mode prompt --levels 1
 uv run hyperhyperllm staged train-llms
+foreach ($id in '02','06','10') { uv run hyperhyperllm evaluate --run $id }
 uv run hyperhyperllm staged train-hypernetworks
+foreach ($id in '15','16','17') { uv run hyperhyperllm evaluate --run $id }
 uv run hyperhyperllm staged train-hyperhypernetwork
 uv run hyperhyperllm staged evaluate
 uv run hyperhyperllm staged generate --model-id 0 --prompt "Once upon a time"
+```
+
+`staged evaluate` scores run 18. Keep the original and intermediate checkpoints for [these comparisons](../src/hyperhyperllm/evaluate.py). Model IDs 0, 1 and 2 correspond to originals 02, 06 and 10 through generators 15, 16 and 17 respectively. Read the individual scores in `18/eval.json` under `endpoints` at `E06.0`, `E06.1` and `E06.2`. The aggregate perplexity is the geometric mean across targets, obtained by exponentiating their mean loss. [Preservation](../src/hyperhyperllm/analysis.py) requires paired scores for all three originals. Weight error alone cannot establish that the models still behave alike. For generation alone, the final export suffices.
+
+### Alternative methods
+
+These are individual examples of the remaining conditioning schedules and the unchunked dense projection.
+
+```powershell
 uv run hyperhyperllm train --mode static
 uv run hyperhyperllm train --mode token
 uv run hyperhyperllm train --mode prompt --generator dense --levels 2 --seed 0
@@ -41,19 +80,42 @@ uv run hyperhyperllm evaluate --generator dense
 uv run hyperhyperllm generate --generator dense --levels 2 --prompt "Once upon a time"
 ```
 
+## Generation from a release
+
 For a published run, download its folder with [hf](https://huggingface.co/docs/huggingface_hub/guides/cli). A folder is available only after training. Each root checkpoint is a safetensors state dictionary, paired with a configuration and byte-level tokenizer. No remote model code is executed.
 
 ```powershell
-hf download BurnyCoder/HyperHyperLLM --include "runs/01/*" --local-dir .private/export
+uv run hf download BurnyCoder/HyperHyperLLM --include "runs/01/*" --local-dir .private/export
 uv run hyperhyperllm generate --folder .private/export/runs/01 --prompt "Once upon a time"
 ```
 
 ## Interpretation
 
-NLL is the average cost in nats of predicting a true continuation token. Smaller is better. Perplexity is exp(NLL). Accuracy counts exact top-ranked next tokens. HN means one generator. HHN means two. RMS is the square root of the mean square. Normalized MSE measures reconstruction error in units of within-group variance. KL is the mean extra log loss for matching the original model’s distribution. Causal tests keep the decoder input fixed while changing its generated weights. See [the design](../reports/plan.md), [sources](../reports/literature-review.md) and [preregistration](../reports/preregistration.md).
+Negative log-likelihood (NLL) is the average cost in nats of predicting a true continuation token. Smaller is better. Perplexity is exp(NLL). Accuracy is the fraction of correct top-ranked next tokens. HN means one generator. HHN means two. RMS is the square root of the mean square. The [staged objective](../src/hyperhyperllm/model.py) divides each squared reconstruction error by the corresponding tensor's variance pooled over training identities, with a small stabilizer, then averages over weights and identities. KL divergence measures the expected extra log loss under the original model's predictions. Causal tests keep the decoder input fixed while changing its generated weights. See [the design](../reports/plan.md), [sources](../reports/literature-review.md) and [preregistration](../reports/preregistration.md).
+
+### What the dashboard samples
+
+The [dataset builder](../src/hyperhyperllm/data.py) sets aside 512 development stories and 2,048 test stories. [Training](../src/hyperhyperllm/train.py) and [evaluation](../src/hyperhyperllm/evaluate.py) use smaller fixed development panels for diagnostics.
+
+|Reading|Stories used|
+|---|---|
+|Development loss and accuracy during language-model training|First 32 development stories|
+|Live training continuations|First 2 development stories|
+|Evaluation examples, repeated trigrams and exact eight-token matches in training text|First 3 development stories per target identity|
+|Prompt differences and one-token weight changes, where applicable|First 2 development stories|
+|Dense generation spectrum|First 32 development stories|
+|Held-out language scores|2,048 test stories, weighted by valid continuation tokens|
+
+Use the development examples to inspect individual behaviors. The small overlap check cannot estimate memorization across the corpus. Staged training curves measure weight reconstruction error. Language quality is assessed separately.
+
+### Timing and resources
+
+[Latency measurements](../src/hyperhyperllm/evaluate.py) repeat a single full-length development story at batch size one. After 3 warm-ups, 32 timed repetitions measure initial weight construction and then 96 forced next-token predictions. The second interval includes every later weight regeneration in the per-token method. Reported tokens per second use that second interval.
+
+The [monitor](../src/hyperhyperllm/runtime.py) samples GPU activity across the device and CPU activity across the system. The live panel shows recent observations. Run summaries give sampled mean utilization, peak resident memory for the process and its children, and peak PyTorch tensor allocation for VRAM. Other workloads can affect utilization. Short spikes can escape periodic sampling. Board energy, when available, integrates sampled GPU power only. After a restart, elapsed training time carries forward while utilization, memory peaks and energy can cover only the latest process. See the [independent review](../reports/reviews/01-independent.md).
 
 Development examples include excerpts from [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories/blob/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/README.md), by Ronen Eldan and Yuanzhi Li, under [CDLA-Sharing 1.0](https://cdla.dev/sharing-1-0/). Public checkpoints are experimental and may repeat or memorize material. Do not treat generated statements as facts.
 
 ## Maintainer workflow
 
-Only the owner runs the release commands with authenticated gh and Hugging Face tools. Commit and merge source changes before launching. The queue checks the project and branch, processes the registered order, saves a local publication marker for each milestone and retries interrupted work. Create logs/PAUSE to stop between stages. Delete that marker only when resuming intentionally. The public outputs are available without any keys. No credentials, full terminal traces or optimizer snapshots are part of the release.
+The [release commands](../src/hyperhyperllm/release.py) `publish` and `queue` are owner-only. They require the repository's `results/` directory, authenticated GitHub and Hugging Face access, and the original study checkpoints. Keep the official release environment separate from the local reproduction settings. Commit and merge source changes before launching. The queue checks the project and branch, processes the registered order, saves a local publication marker for each milestone and retries interrupted work. Create `logs/PAUSE` to stop between stages. Delete that marker only when resuming intentionally. The public outputs are available without any keys. Credentials, full terminal traces and optimizer snapshots stay local.

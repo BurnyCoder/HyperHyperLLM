@@ -1,0 +1,48 @@
+"""Reusing public records must require matching local resources."""
+import pytest
+from hyperhyperllm import study, networks
+
+
+def test_archived_without_private_checkpoint(tmp_path,monkeypatch):
+    r=study.RUNS["01"]
+    monkeypatch.setattr(networks,"HOME",tmp_path)
+    with pytest.raises(FileNotFoundError,match="HH_RESULTS"):
+        networks.verify(r)
+
+
+def test_changed_export_and_parent_step(tmp_path,monkeypatch):
+    r=study.RUNS["01"]
+    for key in ("HOME","DATA","RESULTS"):
+        monkeypatch.setattr(networks,key,tmp_path)
+    path=networks.directory(r)
+    study.save(path/"run.json",r)
+    (path/"model.safetensors").write_bytes(b"trained")
+    (path/"step-0.safetensors").write_bytes(b"initial")
+    data={"tokenizer":{"sha256":"abc"},"splits":{"test":{"sha256":"def","story_ids_sha256":"xyz"}}}
+    for key in ("data","manifest"):
+        study.save(tmp_path/(key+".json"),data)
+    study.save(tmp_path/"01/train.json",dict(id="01",config=r,manifest=study.manifest_digest(data),
+        updates=study.steps(r),sha256=study.digest(path/"model.safetensors"),
+        checkpoints={"0":study.digest(path/"step-0.safetensors")}))
+    networks.verify(r)
+    networks.verify(r,0)
+    for step,file in [(None,"model"),(0,"step-0")]:
+        (path/(file+".safetensors")).write_bytes(b"replaced")
+        with pytest.raises(ValueError):
+            networks.verify(r,step)
+
+
+def test_training_deadline(monkeypatch):
+    monkeypatch.setenv("HH_DEADLINE","1")
+    with pytest.raises(TimeoutError):
+        study.check_budget()
+
+
+def test_large_eligibility():
+    from hyperhyperllm.release import eligible
+    log=dict(history=[{"dev_loss":7.},{"dev_loss":4.}],hardware={"vram_gib":1.1},seconds=90)
+    assert eligible(log,6,4000)
+    assert not eligible(log,1,4000)
+    assert not eligible(log,6,300)
+    log["history"][-1]["dev_loss"]=float("nan")
+    assert not eligible(log,6,4000)
