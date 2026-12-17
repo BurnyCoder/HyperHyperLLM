@@ -27,9 +27,9 @@ The animation covers the first training seed and the initialization follow-up. U
 
 ## Live study record
 
-**80/82 trained · 80 models evaluated · 196/199 scheduled evaluations completed.** 2 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 589.66 min and evaluation 37.98 min. Remaining training forecast 5–23 min (0.08–0.38 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**81/82 trained · 80 models evaluated · 196/199 scheduled evaluations completed.** 1 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 591.40 min and evaluation 37.98 min. Remaining training forecast 2–8 min (0.03–0.13 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.4684 kWh across 160 measured stages out of 160. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.4692 kWh across 161 measured stages out of 161. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 ### Which model predicts the story best?
 
