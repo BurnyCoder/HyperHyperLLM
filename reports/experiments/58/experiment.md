@@ -16,7 +16,13 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|58|HyperHyperLLM static LR 0.0005|0|trained|—|—|—|0.69|9.23|0.16|15.61|1.95|
+|58|HyperHyperLLM static LR 0.0005|0|evaluated|3.411|30.306|0.288|0.69|9.23|0.16|15.61|1.95|
+
+[Endpoint metrics](../../../results/58/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E03.0|Static|—|196,252|3.41135|30.306|28.81%|0.56|
 
 **prompt**
 
@@ -55,3 +61,21 @@ Timmy was very happy. He was very happy and he was very happy. He was so excited
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>. She was a big per and she was so excited.
+
+One day, the park to the park and the park. She was so excited and said, &quot;I&#x27;m so happy to the puffly. It was so happy and said, &quot;I&#x27;m so happy to the pull of the party.
+
+The little girl was so excited. It was so excited. She was so excited and said, &quot;I&#x27;m so happy to</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>

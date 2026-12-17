@@ -1,0 +1,84 @@
+{
+  "id": "58",
+  "nll": 3.4113541051308176,
+  "ppl": 30.306254341652238,
+  "accuracy": 0.2881040702769908,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "de21557a6cb9573a6adddd7a1e444642980d822d4f0dc8df161f27b3899a5665",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E03.0.npz": "46ff3e6a927e8849222313d408c2a78ca4bcd5a6f1830837e7dd484e5c09ccb5"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom said, \"I'm a big, I can't find a big, but it is so happy. \n\nThe little girl was very happy and said, \"I want to play with a big, I can be careful. I want to play with a big, but she was so excited. She was so excited and said, \"I'm so happy to the pap. I'm not to the pull of the breat.\n\nThe little girl",
+      "eos": false,
+      "repeated_trigram_fraction": 0.21276595744680848,
+      "train_8gram_fraction": 0.16853932584269662,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, he was a big and he was very happy. He was very excited and he was very happy.\n\nSuddenly, Timmy's mom said, \"I'm so happy. \"I'm so happy to the store. I can I have to the store to the store. He was very happy and he was very happy.\n\nTimmy was very happy. He was very happy and he was very happy. He was so excited.",
+      "eos": false,
+      "repeated_trigram_fraction": 0.37234042553191493,
+      "train_8gram_fraction": 0.19101123595505617,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": ". She was a big per and she was so excited.\n\nOne day, the park to the park and the park. She was so excited and said, \"I'm so happy to the puffly. It was so happy and said, \"I'm so happy to the pull of the party.\n\nThe little girl was so excited. It was so excited. She was so excited and said, \"I'm so happy to",
+      "eos": false,
+      "repeated_trigram_fraction": 0.3191489361702128,
+      "train_8gram_fraction": 0.25842696629213485,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_2": {
+      "mean": -0.00035934874904341996,
+      "std": 0.1419905573129654
+    },
+    "level_3": {
+      "mean": -0.0012827730970457196,
+      "std": 0.2056451439857483
+    }
+  },
+  "endpoints": {
+    "E03.0": {
+      "nll": 3.4113541051308176,
+      "accuracy": 0.2881040702769908,
+      "ppl": 30.306254341652238,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E03.0.npz",
+      "seconds": 0.5620000000017171
+    }
+  },
+  "seconds": 6.75,
+  "hardware": {
+    "cpu_pct": 9.62,
+    "ram_gib": 1.60891,
+    "vram_gib": 0.07014,
+    "reserved_gib": 0.0957,
+    "gpu_pct": 4.4,
+    "device_gib": 2.22026,
+    "temp_c": 47,
+    "clock_mhz": 1548.0,
+    "watts": 8.255,
+    "board_kwh": 1.8291196666665813e-05
+  },
+  "finished": "2026-12-17T06:13:00+00:00"
+}
