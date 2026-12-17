@@ -6,7 +6,7 @@ from torch.func import functional_call
 from safetensors.torch import load_file
 from .study import RUNS, HOME, DATA, RESULTS, read, lineage, digest
 from .runtime import DEVICE, log
-from .model import Chain, Generator, decode, decoder_sizes
+from .model import Chain, Generator, decode, decoder_sizes, CODE_STD
 from . import data
 
 
@@ -23,8 +23,17 @@ def make(r,device=DEVICE):
     if not inner:
         count=sum(p.numel() for p in template(r).parameters())
         torch.manual_seed(r["seed"])
-    return Generator(count,hidden=r.get("hidden",64),chunk=r.get("chunk",32),
-        targets=len(r["parents"]),stage=r["levels"]+1,target_hidden=width,target_chunk=chunk).to(device)
+    net=Generator(count,hidden=r.get("hidden",64),chunk=r.get("chunk",32),
+        targets=len(r["parents"]),stage=r["levels"]+1,target_hidden=width,target_chunk=chunk)
+    # Post hoc randomization controls. Change only the code table before any fitting.
+    # https://docs.pytorch.org/docs/stable/generated/torch.Generator.html
+    with torch.no_grad():
+        if "code_seed" in r:
+            stream=torch.Generator(device="cpu").manual_seed(r["code_seed"])
+            net.codes.copy_(torch.randn(net.codes.shape,generator=stream)*CODE_STD)
+        if "code_roll" in r:
+            net.codes.copy_(net.codes.roll(r["code_roll"],dims=0))
+    return net.to(device)
 
 
 def template(r):

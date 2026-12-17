@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 from .study import ROOT, DESIGN, RUNS, ORDER, RESULTS, name, read, save, now, groups, unresolved
 from .analysis import analyze
+from . import crossover
 from .reporting import headline, endpoint_table, costs
 
 DOC=ROOT/"docs"
@@ -85,7 +86,7 @@ def raw_rows():
         yield row
 
 
-def documentation(runs,comparisons,preservation,plots):
+def documentation(runs,comparisons,preservation,plots,assignments):
     """All experiment numbers originate in public JSON or design.json."""
     train=[r for r in runs if "train" in r]
     done=[r for r in runs if "eval" in r]
@@ -151,6 +152,7 @@ def documentation(runs,comparisons,preservation,plots):
         inference+="\n\nFunctional preservation across known checkpoints — "+preservation["verdict"]+". See the [paired estimates](../results/analysis.json)."
     warning="\n\nNegative differences favor the first model. Intervals describe variation across stories conditional on the trained checkpoints. Single-seed results are preliminary. Accuracy is a fraction. GPU and CPU are sampled means. Memory is the measured peak, with VRAM from the PyTorch allocator.\n\n"
     body=headline(comparisons)+summary+costs(runs)+inference+warning
+    body+=crossover.markdown(assignments)+"\n"
     if (RESULTS/"initialization.json").exists():
         body+=("**Reconstruction caveat** — A post hoc [initialization audit](../results/initialization.json) "
                "found shared starting draws between source A and the first code tables at both levels. "
@@ -175,12 +177,14 @@ def report():
     from .paper import render
     runs=list(raw_rows())
     comparisons,interventions,preservation=analyze()
-    save(RESULTS/"analysis.json",dict(comparisons=comparisons,interventions=interventions,preservation=preservation))
+    assignments=crossover.analyze()
+    save(RESULTS/"analysis.json",dict(comparisons=comparisons,interventions=interventions,preservation=preservation,
+                                    assignments=assignments))
     plots=figures(runs)
     study=dict(updated=now(),runs=runs,order=ORDER,profiles=DESIGN["profiles"],comparisons=comparisons,
                preservation=preservation,interventions=interventions,figures=plots,
-               initialization=read(RESULTS/"initialization.json"))
+               initialization=read(RESULTS/"initialization.json"),assignments=assignments)
     save(DOC/"study.json",study)
-    documentation(runs,comparisons,preservation,plots)
+    documentation(runs,comparisons,preservation,plots,assignments)
     render(study)
     return study

@@ -93,7 +93,9 @@ def name(r):
         return f"{kind} ← {','.join(r['parents'])}"+(" early" if "source_step" in r else "")+(
             " "+r["loss"] if "loss" in r else "")+(
             f" width {r['hidden']}" if "hidden" in r else "")+(
-            f" chunk {r['chunk']}" if "chunk" in r else "")
+            f" chunk {r['chunk']}" if "chunk" in r else "")+(
+            f" code seed {r['code_seed']}" if "code_seed" in r else "")+(
+            f" code roll +{r['code_roll']}" if "code_roll" in r else "")
     if r["levels"]==0:
         return "Direct · matched" if r.get("matched") else "Direct Transformer"
     return "Hyper"*r["levels"]+"LLM "+r["mode"]+(" dense" if r.get("generator") else "")+(
