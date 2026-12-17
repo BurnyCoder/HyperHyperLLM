@@ -22,3 +22,22 @@ def test_resource_ranges():
     runs=[{"train":{"hardware":{"vram_gib":v,"cpu_pct":11},"seconds":1.5}} for v in (.04,.23)]
     assert "0.040–0.230" in resource_ranges(runs)
     assert "11.0–11.0" in resource_ranges(runs)
+
+
+def test_seed_table_requires_complete_pairs_and_uses_equal_seed_weights():
+    from hyperhyperllm.reporting import seed_table
+    arms = {"01": .2, "05": .3, "09": .4, "04": .3, "08": .4, "12": .5}
+    runs = {i: {"train": {"seconds": 120, "params": 1000},
+                "eval": {"accuracy": a, "nll": 4 - a}} for i, a in arms.items()}
+    comparison = {"name": "Prompt", "seeds": [0, 1, 2]}
+    text = seed_table(runs, [comparison])
+    assert "30.00%" in text and "40.00%" in text and "3.7000" in text
+    assert "1,000" in text and "2.00" in text
+    assert not seed_table(runs, [dict(comparison, seeds=[0, 1])])
+
+
+def test_final_summary_separates_optional_evaluation():
+    from hyperhyperllm.reporting import completion
+    summary = completion(82, 82, 82, 199, 199, 1, 3600, 60, [])
+    assert "199/199" in summary and "one additional" in summary
+    assert "forecast" not in summary and "60.00 min" in summary

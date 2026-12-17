@@ -85,14 +85,21 @@ def _mean_contrast(pairs):
     return np.mean([d for d, _ in pairs], axis=0), counts
 
 
+# The arm table and contrasts must use the same registered pairings.
+PAIRS = {
+    "Prompt": [(1,4), (5,8), (9,12)],
+    "Static": [(52,53), (54,55), (56,57)],
+    "Token": [(60,61), (62,63), (64,65)],
+    "Dense": [(68,69), (70,71), (72,73)],
+    "Prompt vs direct": [(1,2), (5,6), (9,10)],
+    "Prompt vs matched": [(1,3), (5,7), (9,11)],
+}
+
+
 def analyze():
     """Only final evaluations qualify. A partial seed panel is marked preliminary."""
     data = read(RESULTS / "data.json")
     complete = {rid for rid, r in RUNS.items() if _verified(r, data)}
-    contrasts={"Prompt":[(1,4),(5,8),(9,12)],"Static":[(52,53),(54,55),(56,57)],
-               "Token":[(60,61),(62,63),(64,65)],"Dense":[(68,69),(70,71),(72,73)],
-               "Prompt vs direct":[(1,2),(5,6),(9,10)],
-               "Prompt vs matched":[(1,3),(5,7),(9,11)]}
     rows=[]
     collected={}
     def summary(title,table):
@@ -108,7 +115,7 @@ def analyze():
         rows.append(dict(name=title,seeds=seeds,verdict=decision,**stats,values=values,
             sd=float(np.std(values,ddof=1)) if len(seeds)>1 else None,
             minimum=min(values),maximum=max(values),negative=sum(v<0 for v in values)))
-    for title,pairs in contrasts.items():
+    for title,pairs in PAIRS.items():
         table={}
         for i,(a,b) in enumerate(pairs):
             ids=[f"{n:02}" for n in (a,b)]

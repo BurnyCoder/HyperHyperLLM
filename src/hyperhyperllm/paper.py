@@ -141,7 +141,7 @@ def _finding(p):
     """Summarize only the designated contrast. Never select by effect size."""
     for entry in p.comparisons:
         if entry["name"] == "Prompt" and entry["seeds"] == [0, 1, 2]:
-            return (f'The prompt contrast across seeds is {entry["delta"]:+.4f} nats/token '
+            return (f'Prompt loss with two generators minus one averaged {entry["delta"]:+.4f} nats/token '
                     f'(95% story interval [{entry["low"]:+.4f}, {entry["high"]:+.4f}]).')
     a, b = (_score(p, rid).get("nll") for rid in ("01", "04"))
     if a is None or b is None:
@@ -577,17 +577,26 @@ def _assignment_results(p):
 def _discussion(p):
     p.header("Discussion and references")
     p.heading(76, "5    Discussion, limitations and conclusion")
-    p.body(98, _finding(p) + " The main contrast estimates the effect of this particular change "
-           "to the generator pipeline. Decoder size and examples are matched, but optimized "
-           "parameter counts and computation differ. A prompt swap tests dependence on the "
-           "conditioning path. A change in loss alone cannot establish what it encodes.")
+    if p.preservation.get("verdict") == "contradicted" and all(
+            r["seeds"] == [0, 1, 2] and r["minimum"] > 0 for r in p.comparisons) and len(p.comparisons) == 7:
+        p.body(98, "One generator gave lower loss for every matched seed in all four depth comparisons. "
+               "Per-token swaps hurt prediction much more than prompt swaps (Appendix C). The dense "
+               "models had the lowest losses and many more trainable parameters. Matching decoder size "
+               "and training examples leaves differences in parameter count, conditioning and compute. "
+               "These results cannot establish an effect of depth in isolation.")
+    else:
+        p.body(98, _finding(p) + " Decoder size and examples are matched, but optimized "
+               "parameter counts and computation differ. A prompt swap tests dependence on the "
+               "conditioning path. A change in loss alone cannot establish what it encodes.")
     if p.initialization:
-        p.body(183, "A post hoc audit found shared initial random draws for source A and the first "
-               "code tables at both levels [15]. Target identity and initialization are confounded. "
-               "These reconstructions test known targets only. Short stories and few training seeds "
-               "limit generalization. See [2] for planned extensions.", size=9.6)
-        p.source(250, "Post hoc audit    /    Initial weight correspondence and reconstruction  ↗",
-                 REPO+"reports/reviews/04-reconstruction.md")
+        status = ("The second reconstruction failed the preservation test (Appendix B). "
+                  if p.preservation.get("verdict") == "contradicted" else "")
+        p.body(183, status + "A post hoc audit found shared initial draws for source A and the first "
+               "code tables at both levels [15]. This confounds identity with initialization. The "
+               "targets were known. Short stories and few training seeds limit generalization. "
+               "See [2] for planned extensions.", size=9.6)
+        p.source(250, "Audit    /    Seed variation, intervention checks and reconstruction  ↗",
+                 REPO+"reports/reviews/11-final.md")
     else:
         p.body(181, "Short synthetic stories and three seeds limit generalization. The staged model "
                "can memorize known identities and may require more storage than its targets. "

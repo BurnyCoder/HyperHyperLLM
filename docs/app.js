@@ -250,7 +250,11 @@ function renderComparisons() {
       line.append(interval, center);
       card.append(line, node("div","Δ " + number(c.delta,5) + " · 95% interval [" + number(c.low,5) + ", " + number(c.high,5) + "] · center line at zero", "small"));
     }
-    if (c.seeds?.length) card.append(node("div", "Training seeds " + c.seeds.join(", "), "small"));
+    if (c.seeds?.length) {
+      const differences = c.seeds.map((s, i) => "Seed " + s + "  " + number(c.values[i], 5));
+      card.append(node("div", differences.join(" · "), "small"));
+      if (finite(c.sd)) card.append(node("div", "Sample SD across seeds " + number(c.sd, 5), "small"));
+    }
     return card;
   }));
 }

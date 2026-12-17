@@ -83,13 +83,39 @@ def analyze(checkpoints, results):
     }
 
 
+def repeats(checkpoints, results):
+    """Measure coordinate reuse in the final sensitivity runs, outside the crossover."""
+    def start(rid):
+        record = json.loads((results / rid / "train.json").read_bytes())
+        return weights(checkpoints / rid, "step-0", record["checkpoints"]["0"])
+
+    center, scale = calibration()
+    direct = [start(rid)["direct"].ravel() for rid in ("02", "06", "10")]
+    original = start("18")
+    print("Matching coordinates after applying the decoder initialization to the first code block")
+    print("Run | A | B | C | total coordinates")
+    for rid in ("18", "46", "47", "48", "49", "50", "51"):
+        tensors = start(rid)
+        if rid == "49" and (tensors.keys() != original.keys() or
+                            any(not np.array_equal(tensors[k], v) for k, v in original.items())):
+            raise ValueError("Runs 18 and 49 have different outer initializations")
+        # Compare equally long prefixes. An outer block also contains projection coordinates.
+        draws = np.float32(8) * tensors["codes"].ravel()[:center.size]
+        predicted = center + scale * draws
+        print(rid, *(np.count_nonzero(predicted == d) for d in direct), center.size, sep=" | ")
+
+
 if __name__ == "__main__":
     load_dotenv(".env")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoints", type=Path,
                         default=Path(os.getenv("HH_HOME", ".private")) / "checkpoints")
     parser.add_argument("--results", type=Path, default=Path(os.getenv("HH_RESULTS", "results")))
+    parser.add_argument("--repeats", action="store_true", help="Inspect seed sensitivity without writing files")
     args = parser.parse_args()
+    if args.repeats:
+        repeats(args.checkpoints, args.results)
+        raise SystemExit(0)
     report = analyze(args.checkpoints, args.results)
     path = args.results / "initialization.json"
     path.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")

@@ -10,7 +10,7 @@ def test_release_includes_only_designated_checkpoint_steps():
     for rid, run in study.RUNS.items():
         published = checkpoint_digests({**run, "train": record})
         expected = {"model.safetensors": "final"}
-        if rid in {"02", "06", "10", "15", "16", "17", "18"} or "74" <= rid <= "81":
+        if rid in {"02", "06", "10", "15", "16", "17", "18"} or "74" <= rid <= "81" or "46" <= rid <= "51":
             expected["step-0.safetensors"] = "start"
         if rid in {"15", "16", "17", "18"}:
             expected["step-1024.safetensors"] = "early"
