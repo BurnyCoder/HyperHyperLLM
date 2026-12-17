@@ -3,6 +3,20 @@ import pytest
 from hyperhyperllm import study, networks
 
 
+def test_release_includes_only_designated_checkpoint_steps():
+    from hyperhyperllm.release import checkpoint_digests
+
+    record = {"sha256": "final", "checkpoints": {"0": "start", "256": "private", "1024": "early"}}
+    for rid, run in study.RUNS.items():
+        published = checkpoint_digests({**run, "train": record})
+        expected = {"model.safetensors": "final"}
+        if rid in {"02", "06", "10", "15", "16", "17", "18"} or "74" <= rid <= "81":
+            expected["step-0.safetensors"] = "start"
+        if rid in {"15", "16", "17", "18"}:
+            expected["step-1024.safetensors"] = "early"
+        assert published == expected
+
+
 def test_archived_without_private_checkpoint(tmp_path,monkeypatch):
     r=study.RUNS["01"]
     monkeypatch.setattr(networks,"HOME",tmp_path)

@@ -71,7 +71,7 @@ Negative differences favor the first model. Prompt compares two generators with 
 
 [All runs](reports/progress.md) · [Held-out analysis](results/analysis.json) · [First comparison audit](reports/reviews/03-comparisons.md) · [Experiment notes](reports/experiments/experiments.md)
 
-Read the first-seed reviews for [reconstruction ablations](reports/reviews/06-staged-ablations.md), [static generation](reports/reviews/07-static.md), [per-token generation](reports/reviews/08-per-token.md) and [dense generation and scaling](reports/reviews/09-dense-and-scaling.md).
+Read the first-seed reviews for [reconstruction ablations](reports/reviews/06-staged-ablations.md), [static generation](reports/reviews/07-static.md), [per-token generation](reports/reviews/08-per-token.md), [dense generation and scaling](reports/reviews/09-dense-and-scaling.md) and [learning rate and training duration](reports/reviews/10-sensitivity.md).
 
 ### One opening, different continuations
 

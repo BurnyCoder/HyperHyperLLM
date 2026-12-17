@@ -41,6 +41,18 @@ def paths():
         yield Path(filename)
 
 
+def checkpoint_digests(row):
+    """Release final roots and only the extra tensor exports used in the two audits."""
+    i, train = row["id"], row["train"]
+    exports = {"model.safetensors": train["sha256"]}
+    if i in {"02", "06", "10", "15", "16", "17", "18"} or "code_seed" in row or "code_roll" in row:
+        exports["step-0.safetensors"] = train["checkpoints"]["0"]
+    # Run 45 targets early 15–17 and also evaluates the early outer model from 18.
+    if i in {"15", "16", "17", "18"}:
+        exports["step-1024.safetensors"] = train["checkpoints"]["1024"]
+    return exports
+
+
 def upload(rid=None):
     """Ship a verified root-only export and the source, evidence and card together."""
     from huggingface_hub import HfApi,CommitOperationAdd
@@ -90,17 +102,13 @@ def upload(rid=None):
         include(path,"study/"+path.as_posix())
     for r in rows:
         i=r["id"]
-        files=["model.safetensors","run.json","tokenizer.json"]
-        if i in {"02","06","10","15","16","17","18"} or "code_seed" in r or "code_roll" in r:
-            files.append("step-0.safetensors")
-        for file in files:
+        exports=checkpoint_digests(r)
+        for file in (*exports,"run.json","tokenizer.json"):
             src=DATA/file if file=="tokenizer.json" else HOME/"checkpoints"/i/file
             dst=f"runs/{i}/{file}"
             include(src,dst)
-            if file=="step-0.safetensors" and current[dst]!=r["train"]["checkpoints"]["0"]:
-                raise RuntimeError("Initial weights differ from their training record")
-            if file=="model.safetensors" and current[dst]!=r["train"]["sha256"]:
-                raise RuntimeError("Checkpoint does not match the recorded digest")
+            if file in exports and current[dst]!=exports[file]:
+                raise RuntimeError(f"Checkpoint digest mismatch for {dst}")
     ref=api.create_commit(repo_id=REPO,operations=ops,commit_message=f"Publish {rid or 'initial'} study evidence and reproducibility files")
     info=api.model_info(REPO,revision=ref.oid)
     if info.private or info.sha!=ref.oid:
