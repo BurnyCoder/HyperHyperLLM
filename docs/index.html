@@ -36,7 +36,7 @@
         <div class="eyebrow"><span class="dot"></span> Language modeling &nbsp; / &nbsp; TinyStories</div>
         <h1>HyperHyper<span>LLM</span></h1>
         <p id="verdict">Does a second weight generator improve next-token prediction?</p>
-        <p>One network reads a story opening and writes every weight of a second network. That network builds the entire Transformer that continues the story.</p>
+        <p>One network reads a story opening and generates all the weights for a second network. That network generates all the weights for the Transformer that continues the story.</p>
         <div class="intro-links">
           <a class="link-button" href="#examples">Compare stories ↓</a>
           <a href="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/paper.pdf">Read the paper ↗</a>
@@ -78,14 +78,14 @@
       <figure class="architecture">
         <img src="architecture.svg" width="1140" height="290" alt="The hyperhypernetwork creates all weights of the hypernetwork, which creates every parameter of a Transformer predicting the next token.">
         <div class="vertical-flow">
-          <div><i></i><p><strong>Hyperhypernetwork</strong>Builds the weight generator</p></div>
-          <div><i></i><p><strong>Hypernetwork</strong>Builds the entire decoder</p></div>
+          <div><i></i><p><strong>Hyperhypernetwork</strong>Generates weights for the hypernetwork</p></div>
+          <div><i></i><p><strong>Hypernetwork</strong>Generates weights for the Transformer</p></div>
           <div><i></i><p><strong>Transformer</strong>Predicts the next story token</p></div>
         </div>
         <figcaption>
           <div id="method-text" aria-live="polite">
             <strong>Once per prompt</strong>
-            <p>A recurrent encoder reads the prompt. The outer network generates the entire inner network, which creates the decoder. Gradients flow through all three, and the optimizer updates only the outer network.</p>
+            <p>A recurrent encoder reads the prompt. The outer network generates all the inner network’s weights. The inner network generates all the decoder’s weights. Gradients flow through all three, and the optimizer updates only the outer network.</p>
           </div>
           <a id="method-filter" href="#runs">Explore runs <span aria-hidden="true">↓</span></a>
         </figcaption>

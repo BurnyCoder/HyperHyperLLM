@@ -57,7 +57,7 @@
         <g fill="#ff9e7b"><circle cx="-95" r="5"/><circle cx="95" r="5"/></g>
       </g>
       <text class="name" y="228">Hyperhypernetwork</text>
-      <text class="note" y="254">Builds the weight generator</text>
+      <text class="note" y="254">Generates weights for the hypernetwork</text>
     </g>
     <use href="#flow" x="309" y="126"/>
     <text x="383" y="113" font-size="20" fill="#8fe9db">θ₂</text>
@@ -70,7 +70,7 @@
         <use href="#plane" transform="translate(90 42)"/>
       </g>
       <text class="name" y="228">Hypernetwork</text>
-      <text class="note" y="254">Builds the entire decoder</text>
+      <text class="note" y="254">Generates weights for the Transformer</text>
     </g>
     <use href="#flow" x="684" y="126"/>
     <text x="758" y="113" font-size="20" fill="#beb4ff">θ₃</text>
