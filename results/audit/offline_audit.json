@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-17T21:48:45+00:00",
+  "generated_utc": "2026-12-17T23:43:27+00:00",
   "integrity": {
     "manifest_matches_local": true,
     "evaluated_runs": 164,
@@ -453,49 +453,49 @@
     "fp64_finite_difference_gradients": {
       "chunked": {
         "root.codes": {
-          "analytic": 2.265663230735299,
-          "numeric": 2.2656632312489933,
-          "rel_err": 2.2673026307074657e-10
+          "analytic": -2.2790921412392544,
+          "numeric": -2.2790921407889186,
+          "rel_err": 1.9759436686528343e-10
         },
         "root.first": {
-          "analytic": 1.8313345384395767,
-          "numeric": 1.8313345400144954,
-          "rel_err": 8.599841300912809e-10
+          "analytic": 1.7418925449781506,
+          "numeric": 1.7418925457590717,
+          "rel_err": 4.483176116747855e-10
         },
         "root.second": {
-          "analytic": -1.809688878442365,
-          "numeric": -1.809688877862925,
-          "rel_err": 3.2018766230940744e-10
+          "analytic": -2.156667346008197,
+          "numeric": -2.1566673460426955,
+          "rel_err": 1.599626675938049e-11
         },
         "embed.weight": {
-          "analytic": 0.13017696592205744,
-          "numeric": 0.13017696698369718,
-          "rel_err": 8.155357906942892e-09
+          "analytic": -0.0857810756647428,
+          "numeric": -0.08578107646428634,
+          "rel_err": 9.320745121096614e-09
         },
         "gru.weight_ih_l0": {
-          "analytic": -0.5141562443156573,
-          "numeric": -0.5141562429145097,
-          "rel_err": 2.7251397952381217e-09
+          "analytic": -0.5909078646046739,
+          "numeric": -0.590907865749557,
+          "rel_err": 1.937498459251127e-09
         },
         "gru.weight_hh_l0": {
-          "analytic": 0.07780961214308849,
-          "numeric": 0.07780961297498834,
-          "rel_err": 1.0691479261313413e-08
+          "analytic": 0.09306660084578143,
+          "numeric": 0.09306659976004994,
+          "rel_err": 1.1666177564852497e-08
         },
         "gru.bias_ih_l0": {
-          "analytic": 0.34292033686924495,
-          "numeric": 0.34292033657123966,
-          "rel_err": 8.690219128864214e-10
+          "analytic": 0.3446424142499794,
+          "numeric": 0.34464241327469836,
+          "rel_err": 2.8298345829856068e-09
         },
         "gru.bias_hh_l0": {
-          "analytic": 0.16086184138584825,
-          "numeric": 0.16086184118080382,
-          "rel_err": 1.2746616855574535e-09
+          "analytic": 0.18260444797119582,
+          "numeric": 0.18260444711870605,
+          "rel_err": 4.668504971752305e-09
         },
         "condition.weight": {
-          "analytic": -1.1676284734019797,
-          "numeric": -1.1676284730199882,
-          "rel_err": 3.2715162245911183e-10
+          "analytic": -0.7844318648370531,
+          "numeric": -0.7844318634653291,
+          "rel_err": 1.7486846444331868e-09
         }
       },
       "dense": {
@@ -1006,7 +1006,7 @@
     }
   },
   "urls": {
-    "total_unique_urls": 110,
+    "total_unique_urls": 111,
     "urls": [
       "http://127.0.0.1:8765",
       "http://127.0.0.1:8765/",
@@ -1067,6 +1067,7 @@
       "https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html",
       "https://docs.reportlab.com/reportlab/userguide/ch2_graphics/",
       "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html",
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html",
       "https://doi.org/10.1145/1367497.1367516",
       "https://en.wikipedia.org/wiki/Student%27s_t-distribution",
       "https://git-scm.com/downloads",
@@ -1083,6 +1084,7 @@
       "https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/reviews/04-reconstruction.md",
       "https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/reviews/10-sensitivity.md",
       "https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/reviews/11-final.md",
+      "https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/reviews/16-independent-audit.md",
       "https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/runs.md",
       "https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/standardized-methods-review.md",
       "https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/state-of-the-art-review.md",
@@ -1116,21 +1118,20 @@
       "https://pytorch.org/",
       "https://weightspacelabs.ai/theta/",
       "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm",
-      "https://www.kaggle.com/code/pitchet2/tiny-stories-with-nanogpt/notebook",
       "https://www.lesswrong.com/posts/cbBwwm4jW6AZctymL/my-research-process-key-mindsets-truth-seeking"
     ],
     "by_file_count": {
       "src/hyperhyperllm/paper.py": 11,
       "src/hyperhyperllm/model.py": 7,
       "src/hyperhyperllm/data.py": 5,
-      "src/hyperhyperllm/analysis.py": 2,
+      "src/hyperhyperllm/analysis.py": 3,
       "templates/README.md.in": 20,
       "docs/guide.md": 8,
-      "docs/index.html": 23,
+      "docs/index.html": 24,
       "reports/preregistration.md": 3,
       "reports/plan.md": 2,
       "reports/literature-review.md": 22,
-      "reports/state-of-the-art-review.md": 15,
+      "reports/state-of-the-art-review.md": 14,
       "reports/standardized-methods-review.md": 29,
       "reports/amendment-initialization.md": 2,
       "reports/amendment-tuning.md": 5,

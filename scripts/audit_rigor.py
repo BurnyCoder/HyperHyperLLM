@@ -22,7 +22,7 @@ import math
 import os
 import re
 import subprocess
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -37,7 +37,6 @@ from hyperhyperllm.model import (
     _decoder_stats,
     decode,
     decoder_layout,
-    decoder_sizes,
 )
 
 # Repository and private state roots (mirrors study.py without importing analysis/crossover).
@@ -59,7 +58,7 @@ T975_DF2 = 0.95 * math.sqrt(2.0 / (1.0 - 0.95**2))
 
 def _now() -> str:
     """Return an ISO-8601 UTC timestamp for audit logs and artifacts."""
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 def _sha256(path: Path) -> str:
@@ -282,12 +281,12 @@ def audit_integrity_and_chronology(design: dict) -> dict:
             encoding="utf-8",
         ).strip()
         commit, ts_raw = out.splitlines()[-1].split()
-        cutoff = datetime.fromisoformat(ts_raw).astimezone(timezone.utc)
+        cutoff = datetime.fromisoformat(ts_raw).astimezone(UTC)
         starts = []
         for rid in ids:
             tr = _read_json(RESULTS / rid / "train.json")
             if tr is not None:
-                starts.append((datetime.fromisoformat(tr["started"]).astimezone(timezone.utc), rid))
+                starts.append((datetime.fromisoformat(tr["started"]).astimezone(UTC), rid))
         starts.sort()
         violations = [rid for dt, rid in starts if dt < cutoff]
         chronology[label] = {
@@ -458,7 +457,7 @@ def audit_statistics(design: dict) -> dict:
                     "id": rid,
                     **st,
                     "raised": int((d > 0).sum()),
-                    "units": int(len(d)),
+                    "units": len(d),
                 }
 
     return {
@@ -506,7 +505,7 @@ def audit_leakage_sensitivity() -> dict:
     span16_hits = 0
     for row in tr:
         valid = row[row != data_mod.PAD]
-        for i in range(0, len(valid) - 15):
+        for i in range(len(valid) - 15):
             key = valid[i : i + 16].tobytes()
             if key in te_16:
                 span16_hits += 1
@@ -687,7 +686,6 @@ def audit_math_and_antihack() -> dict:
 
     # Check AdamW weight decay effect on Direct 1D RMSNorm gains at step 2048.
     norm_gain_drift = {}
-    sizes = decoder_sizes(False)
     layout = decoder_layout(False)
     for rid in ("02", "03", "120", "121", "148", "149"):
         w0 = load_file(str(HOME / "checkpoints" / rid / "step-0.safetensors"))["direct"]

@@ -1,0 +1,504 @@
+{
+  "runs": {
+    "s2_16_lr004": {
+      "base_run": "16",
+      "levels": 1,
+      "parents": [
+        "06"
+      ],
+      "lr": 0.004,
+      "tensor_balanced_loss": false,
+      "final_train_loss": 0.0006370947230607271,
+      "seconds": 16.78,
+      "targets": [
+        {
+          "target_index": 0,
+          "parent": "06",
+          "original_id": "06",
+          "nll": 2.9237525793920662,
+          "ppl": 18.610995824254857,
+          "kl": 0.005810127189757414,
+          "target_nmse": 0.0006370947230607271,
+          "decoder_nmse": 0.0006370947230607271,
+          "amplification": 1.0,
+          "rel_ppl_change": {
+            "delta": 0.0061401714681222595,
+            "low": 0.0056213272214653935,
+            "high": 0.006655578407043112
+          }
+        }
+      ],
+      "passes_5pct_preservation": true
+    },
+    "s2_16_lr008": {
+      "base_run": "16",
+      "levels": 1,
+      "parents": [
+        "06"
+      ],
+      "lr": 0.008,
+      "tensor_balanced_loss": false,
+      "final_train_loss": 0.00022546350373886526,
+      "seconds": 17.09,
+      "targets": [
+        {
+          "target_index": 0,
+          "parent": "06",
+          "original_id": "06",
+          "nll": 2.9201390890969123,
+          "ppl": 18.54386653003136,
+          "kl": 0.0023306288354769215,
+          "target_nmse": 0.00022546350373886526,
+          "decoder_nmse": 0.00022546350373886526,
+          "amplification": 1.0,
+          "rel_ppl_change": {
+            "delta": 0.002511054561194797,
+            "low": 0.002184310102911144,
+            "high": 0.0028452242076223108
+          }
+        }
+      ],
+      "passes_5pct_preservation": true
+    },
+    "s2_16_lr016": {
+      "base_run": "16",
+      "levels": 1,
+      "parents": [
+        "06"
+      ],
+      "lr": 0.016,
+      "tensor_balanced_loss": false,
+      "final_train_loss": 9.373803550261073e-06,
+      "seconds": 17.39,
+      "targets": [
+        {
+          "target_index": 0,
+          "parent": "06",
+          "original_id": "06",
+          "nll": 2.9177696690719173,
+          "ppl": 18.49998033428176,
+          "kl": 0.00027979964658623866,
+          "target_nmse": 9.373803550261073e-06,
+          "decoder_nmse": 9.373803550261073e-06,
+          "amplification": 1.0,
+          "rel_ppl_change": {
+            "delta": 0.00013849669628769465,
+            "low": 3.00693023643837e-05,
+            "high": 0.0002456469330393662
+          }
+        }
+      ],
+      "passes_5pct_preservation": true
+    },
+    "s3_18_lr004": {
+      "base_run": "18",
+      "levels": 2,
+      "parents": [
+        "15",
+        "16",
+        "17"
+      ],
+      "lr": 0.004,
+      "tensor_balanced_loss": false,
+      "final_train_loss": 0.00023615211830474436,
+      "seconds": 22.98,
+      "targets": [
+        {
+          "target_index": 0,
+          "parent": "15",
+          "original_id": "02",
+          "nll": 2.949272192417478,
+          "ppl": 19.092053329258405,
+          "kl": 0.02247457521557431,
+          "target_nmse": 8.432997856289148e-05,
+          "decoder_nmse": 0.0017917120130732656,
+          "amplification": 21.246442174025283,
+          "rel_ppl_change": {
+            "delta": 0.023919661646891105,
+            "low": 0.022868907282660677,
+            "high": 0.024981016838304428
+          }
+        },
+        {
+          "target_index": 1,
+          "parent": "16",
+          "original_id": "06",
+          "nll": 3.141231611160722,
+          "ppl": 23.13233936893281,
+          "kl": 0.20967835207377877,
+          "target_nmse": 0.0003369728510733694,
+          "decoder_nmse": 0.01755485124886036,
+          "amplification": 52.0957435975699,
+          "rel_ppl_change": {
+            "delta": 0.2505712278321201,
+            "low": 0.2464071432237158,
+            "high": 0.2547086047241036
+          }
+        },
+        {
+          "target_index": 2,
+          "parent": "17",
+          "original_id": "10",
+          "nll": 3.0340256224065785,
+          "ppl": 20.780719763828692,
+          "kl": 0.11468670884007981,
+          "target_nmse": 0.00028715349617414176,
+          "decoder_nmse": 0.01087276078760624,
+          "amplification": 37.86393316629705,
+          "rel_ppl_change": {
+            "delta": 0.1348765544300671,
+            "low": 0.13212224178996324,
+            "high": 0.13764312177091995
+          }
+        }
+      ],
+      "passes_5pct_preservation": false
+    },
+    "s3_18_lr008": {
+      "base_run": "18",
+      "levels": 2,
+      "parents": [
+        "15",
+        "16",
+        "17"
+      ],
+      "lr": 0.008,
+      "tensor_balanced_loss": false,
+      "final_train_loss": 3.542606282280758e-05,
+      "seconds": 19.91,
+      "targets": [
+        {
+          "target_index": 0,
+          "parent": "15",
+          "original_id": "02",
+          "nll": 2.9309071300015472,
+          "ppl": 18.744626599826393,
+          "kl": 0.005104245698130694,
+          "target_nmse": 1.667206743150018e-05,
+          "decoder_nmse": 0.00046087204827927053,
+          "amplification": 27.643365177884267,
+          "rel_ppl_change": {
+            "delta": 0.005286932463071491,
+            "low": 0.0048014145387204965,
+            "high": 0.005760374888429442
+          }
+        },
+        {
+          "target_index": 1,
+          "parent": "16",
+          "original_id": "06",
+          "nll": 2.9905139535694323,
+          "ppl": 19.895905435896196,
+          "kl": 0.06805157826376808,
+          "target_nmse": 4.4766904466087e-05,
+          "decoder_nmse": 0.00614438159391284,
+          "amplification": 137.25276891922454,
+          "rel_ppl_change": {
+            "delta": 0.07560443814067781,
+            "low": 0.07366089931698228,
+            "high": 0.07748024818833577
+          }
+        },
+        {
+          "target_index": 2,
+          "parent": "17",
+          "original_id": "10",
+          "nll": 2.9707958344333925,
+          "ppl": 19.507438111083815,
+          "kl": 0.05714225840778534,
+          "target_nmse": 4.4839212932856753e-05,
+          "decoder_nmse": 0.005125978495925665,
+          "amplification": 114.31910064080341,
+          "rel_ppl_change": {
+            "delta": 0.06534010375325519,
+            "low": 0.06360026818187292,
+            "high": 0.06709296139055186
+          }
+        }
+      ],
+      "passes_5pct_preservation": false
+    },
+    "s3_18_lr016": {
+      "base_run": "18",
+      "levels": 2,
+      "parents": [
+        "15",
+        "16",
+        "17"
+      ],
+      "lr": 0.016,
+      "tensor_balanced_loss": false,
+      "final_train_loss": 1.0364780109739513e-06,
+      "seconds": 20.38,
+      "targets": [
+        {
+          "target_index": 0,
+          "parent": "15",
+          "original_id": "02",
+          "nll": 2.926036469971018,
+          "ppl": 18.653549878186837,
+          "kl": 0.0004537189003047738,
+          "target_nmse": 4.112961846658436e-07,
+          "decoder_nmse": 2.1706184270442463e-05,
+          "amplification": 52.77506838065515,
+          "rel_ppl_change": {
+            "delta": 0.0004024266219860769,
+            "low": 0.00026427888516253914,
+            "high": 0.0005431376396149284
+          }
+        },
+        {
+          "target_index": 1,
+          "parent": "16",
+          "original_id": "06",
+          "nll": 2.968975933689081,
+          "ppl": 19.471968795052813,
+          "kl": 0.048937996329637155,
+          "target_nmse": 1.6341176660716883e-06,
+          "decoder_nmse": 0.004604661371558905,
+          "amplification": 2817.8273004221346,
+          "rel_ppl_change": {
+            "delta": 0.05268574595796887,
+            "low": 0.051063310878185296,
+            "high": 0.05423797156661216
+          }
+        },
+        {
+          "target_index": 2,
+          "parent": "17",
+          "original_id": "10",
+          "nll": 2.9595438659641977,
+          "ppl": 19.28917130100912,
+          "kl": 0.047002568055835386,
+          "target_nmse": 1.0640198979672277e-06,
+          "decoder_nmse": 0.00433903094381094,
+          "amplification": 4077.960338994134,
+          "rel_ppl_change": {
+            "delta": 0.05342011791161075,
+            "low": 0.051895497287596834,
+            "high": 0.05498239535827333
+          }
+        }
+      ],
+      "passes_5pct_preservation": false
+    },
+    "s3_40_lr004": {
+      "base_run": "40",
+      "levels": 2,
+      "parents": [
+        "16"
+      ],
+      "lr": 0.004,
+      "tensor_balanced_loss": false,
+      "final_train_loss": 7.63420102884993e-05,
+      "seconds": 18.22,
+      "targets": [
+        {
+          "target_index": 0,
+          "parent": "16",
+          "original_id": "06",
+          "nll": 3.0131860495675142,
+          "ppl": 20.35213966424352,
+          "kl": 0.09013054215235909,
+          "target_nmse": 7.63420102884993e-05,
+          "decoder_nmse": 0.007622054312378168,
+          "amplification": 99.8408907962227,
+          "rel_ppl_change": {
+            "delta": 0.1002691895099068,
+            "low": 0.09806776201505854,
+            "high": 0.102455040236296
+          }
+        }
+      ],
+      "passes_5pct_preservation": false
+    },
+    "s3_40_lr008": {
+      "base_run": "40",
+      "levels": 2,
+      "parents": [
+        "16"
+      ],
+      "lr": 0.008,
+      "tensor_balanced_loss": false,
+      "final_train_loss": 7.817052392056212e-06,
+      "seconds": 16.0,
+      "targets": [
+        {
+          "target_index": 0,
+          "parent": "16",
+          "original_id": "06",
+          "nll": 2.9758331284719435,
+          "ppl": 19.60595072297694,
+          "kl": 0.054983725316258475,
+          "target_nmse": 7.817052392056212e-06,
+          "decoder_nmse": 0.004943178500980139,
+          "amplification": 632.3583689938499,
+          "rel_ppl_change": {
+            "delta": 0.059929023061901045,
+            "low": 0.05819061167372556,
+            "high": 0.06161494906176397
+          }
+        }
+      ],
+      "passes_5pct_preservation": false
+    },
+    "s3_18_lr001_balanced": {
+      "base_run": "18",
+      "levels": 2,
+      "parents": [
+        "15",
+        "16",
+        "17"
+      ],
+      "lr": 0.001,
+      "tensor_balanced_loss": true,
+      "final_train_loss": 0.0028748386539518833,
+      "seconds": 20.34,
+      "targets": [
+        {
+          "target_index": 0,
+          "parent": "15",
+          "original_id": "02",
+          "nll": 3.069906346999226,
+          "ppl": 21.53988530564234,
+          "kl": 0.13474170666027147,
+          "target_nmse": 0.003216664306819439,
+          "decoder_nmse": 0.009761973284184933,
+          "amplification": 3.034812573848385,
+          "rel_ppl_change": {
+            "delta": 0.15519853698852193,
+            "low": 0.1520965356898789,
+            "high": 0.1582721826585208
+          }
+        },
+        {
+          "target_index": 1,
+          "parent": "16",
+          "original_id": "06",
+          "nll": 3.729064486890495,
+          "ppl": 41.64013504472378,
+          "kl": 0.7742664286798855,
+          "target_nmse": 0.0105633195489645,
+          "decoder_nmse": 0.05979170650243759,
+          "amplification": 5.6603140921074235,
+          "rel_ppl_change": {
+            "delta": 1.2511322343779838,
+            "low": 1.2356973892322405,
+            "high": 1.2666963490331302
+          }
+        },
+        {
+          "target_index": 2,
+          "parent": "17",
+          "original_id": "10",
+          "nll": 3.789329049469331,
+          "ppl": 44.22671638005913,
+          "kl": 0.8389738045422379,
+          "target_nmse": 0.010602734982967377,
+          "decoder_nmse": 0.0600367896258831,
+          "amplification": 5.662387084306871,
+          "rel_ppl_change": {
+            "delta": 1.4153091937904003,
+            "low": 1.3983731600109608,
+            "high": 1.4320558217663677
+          }
+        }
+      ],
+      "passes_5pct_preservation": false
+    },
+    "s3_18_lr004_balanced": {
+      "base_run": "18",
+      "levels": 2,
+      "parents": [
+        "15",
+        "16",
+        "17"
+      ],
+      "lr": 0.004,
+      "tensor_balanced_loss": true,
+      "final_train_loss": 0.0007799039012752473,
+      "seconds": 21.8,
+      "targets": [
+        {
+          "target_index": 0,
+          "parent": "15",
+          "original_id": "02",
+          "nll": 2.9616431892232136,
+          "ppl": 19.32970804194236,
+          "kl": 0.03281868533018724,
+          "target_nmse": 0.0008584811585023999,
+          "decoder_nmse": 0.0025719052646309137,
+          "amplification": 2.9958785223866085,
+          "rel_ppl_change": {
+            "delta": 0.036665243738223136,
+            "low": 0.035381626715302046,
+            "high": 0.037954381053878286
+          }
+        },
+        {
+          "target_index": 1,
+          "parent": "16",
+          "original_id": "06",
+          "nll": 3.1641769148321384,
+          "ppl": 23.669254200968478,
+          "kl": 0.23327044996930804,
+          "target_nmse": 0.0029427066911011934,
+          "decoder_nmse": 0.019871965050697327,
+          "amplification": 6.752954723890955,
+          "rel_ppl_change": {
+            "delta": 0.279597701550636,
+            "low": 0.2749871608122534,
+            "high": 0.2841845971780921
+          }
+        },
+        {
+          "target_index": 2,
+          "parent": "17",
+          "original_id": "10",
+          "nll": 3.175982449840339,
+          "ppl": 23.950338319692328,
+          "kl": 0.2537815201233009,
+          "target_nmse": 0.0030341604724526405,
+          "decoder_nmse": 0.02063092589378357,
+          "amplification": 6.799550017572643,
+          "rel_ppl_change": {
+            "delta": 0.30797574571974307,
+            "low": 0.3033834009572364,
+            "high": 0.3126712685397711
+          }
+        }
+      ],
+      "passes_5pct_preservation": false
+    },
+    "s3_40_lr004_balanced": {
+      "base_run": "40",
+      "levels": 2,
+      "parents": [
+        "16"
+      ],
+      "lr": 0.004,
+      "tensor_balanced_loss": true,
+      "final_train_loss": 0.00037565059028565884,
+      "seconds": 19.28,
+      "targets": [
+        {
+          "target_index": 0,
+          "parent": "16",
+          "original_id": "06",
+          "nll": 3.0776234252843553,
+          "ppl": 21.70675332545721,
+          "kl": 0.15127871175407104,
+          "target_nmse": 0.001104259048588574,
+          "decoder_nmse": 0.011986225843429565,
+          "amplification": 10.854541657367397,
+          "rel_ppl_change": {
+            "delta": 0.17350176847757076,
+            "low": 0.1702458115870671,
+            "high": 0.17671129597378818
+          }
+        }
+      ],
+      "passes_5pct_preservation": false
+    }
+  }
+}

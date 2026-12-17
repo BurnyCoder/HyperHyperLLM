@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-12-17T22:14:11+00:00",
+  "source_revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+  "stories": 2048,
+  "targets": 196266,
+  "sha256": "16e826ea60abd0af3c0c2ab594b81512bea6a27d95f0e7ee648d8a84a98d2a29",
+  "story_ids_sha256": "675bc33104100d6fb91ee94831a1c91641f903de1a3100ef5f4ba73dd2aaa504",
+  "screening_counts": {
+    "val_rows": 21990,
+    "already_in_train_dev_test": 2560,
+    "too_short": 1
+  },
+  "disjoint_guarantee": "Exact SHA-256 and 5-word Jaccard < 0.8 (decoded windows vs train/dev/test, full stories vs dev/test/self)."
+}
