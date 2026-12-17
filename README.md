@@ -6,7 +6,7 @@ We compare this with training the same small decoder directly and with generatin
 
 [Research plan and to-do list](reports/plan.md) · [Preregistration](reports/preregistration.md) · [Run matrix](reports/runs.md) · [Progress](reports/progress.md) · [Literature](reports/literature-review.md) · [Methods](reports/standardized-methods-review.md) · [Prior art](reports/state-of-the-art-review.md) · [Collection](https://huggingface.co/collections/BurnyCoder/hyperhyperllm-6b2335577d950870b34590e2)
 
-[Interactive explorer](https://burnycoder.github.io/HyperHyperLLM/) · [Paper](reports/paper.pdf) · [Install, train and reproduce](docs/guide.md) · [Released checkpoints](https://huggingface.co/BurnyCoder/HyperHyperLLM) · [Current comparisons](#live-study-record)
+[Interactive explorer](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/) · [Paper](reports/paper.pdf) · [Install, train and reproduce](docs/guide.md) · [Released checkpoints](https://huggingface.co/BurnyCoder/HyperHyperLLM) · [Current comparisons](#live-study-record)
 
 ![A prompt generates a hypernetwork that generates the full Transformer](docs/architecture.svg)
 

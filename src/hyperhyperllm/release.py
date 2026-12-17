@@ -9,7 +9,7 @@ import time
 from .study import ROOT, HOME, LOGS, RESULTS, DATA, ORDER, RUNS, read, save, now, name, groups
 
 REPO="BurnyCoder/HyperHyperLLM"
-BASE="https://github.com/"+REPO
+BASE="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation"
 ALLOWED={".md",".svg",".html",".png",".jpg",".css",".js",".json",".npz",".pdf",".py",".toml",".lock"}
 
 
@@ -20,7 +20,7 @@ def git(*args):
 def owner():
     remote=git("remote","get-url","--push","origin").removesuffix(".git")
     if remote!=BASE or git("branch","--show-current")!="main":
-        raise RuntimeError("Publication requires BurnyCoder/HyperHyperLLM on main")
+        raise RuntimeError("Publication requires the registered GitHub repository on main")
     if git("status","--porcelain","--","src","tests","pyproject.toml","uv.lock","design.json"):
         raise RuntimeError("Commit implementation changes before releasing")
     if git("diff","--cached","--name-only"):
@@ -54,7 +54,7 @@ def upload(rid=None):
           "Direct controls store the decoder. Models can repeat text or produce incoherent continuations.",
           "",f"[Code]({BASE}) · [Paper]({BASE}/blob/main/reports/paper.pdf) · "
           f"[Reproduction and data attribution]({BASE}/blob/main/docs/guide.md) · "
-          "[Live study](https://burnycoder.github.io/HyperHyperLLM/)","",
+          "[Live study](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/)","",
           "For each released ID, use the repository CLI with the downloaded runs/ID folder. "
           "No remote code is required. Inference for staged models requires only the selected final root. "
           "Metrics are held-out averages. Single-seed outcomes are preliminary.","",

@@ -17,7 +17,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
-BASE = "https://github.com/BurnyCoder/HyperHyperLLM"
+BASE = "https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation"
 REPO = BASE + "/blob/main/"
 AUTHOR = "Libor “Burny” Burian"
 BYLINE = AUTHOR + "   ·   Hypercurious Lab   ·   burian.lib@gmail.com"
