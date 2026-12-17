@@ -1,0 +1,116 @@
+{
+  "id": "158",
+  "nll": 2.3284569588076316,
+  "ppl": 10.262094475360888,
+  "accuracy": 0.4673430079693455,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "3990033b96a47adf73bc07e28b4b8caeb2363861b54a3a55d06cc36f7450ce09",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E22.0.npz": "1486ef2141cc53ec47faacaee5840b9a211df3b8960bb6b316c5f33a731cd4e0"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom came to her and said, \"I'm sorry, Lucy. I'm going to be a bit scared. I will help you.\n\nLucy was so excited to see what she was doing. She asked her mom if she could go to the park. Her mom said yes and they both said, \"I'm sorry, Lucy. I will help you. I will help you. I will help you.\"\n\nLucy was so excited to",
+      "eos": false,
+      "repeated_trigram_fraction": 0.276595744680851,
+      "train_8gram_fraction": 0.2696629213483146,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " found a big, shiny rock. He was very happy and wanted to play with it.\n\nTimmy's friend, Timmy, came to play. He said, \"Hi, I want to play with you, but you need to be careful.\" Timmy was sad and didn't know what to do. He asked, \"Can I play with me?\"\n\nTimmy replied, \"I want to play with you.\"\n\nTimmy was sad",
+      "eos": false,
+      "repeated_trigram_fraction": 0.08510638297872342,
+      "train_8gram_fraction": 0.48314606741573035,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "ients. One day, she was walking through the bowl of the bowl of the bowl. She was so excited and she decided to take a bowl.\n\nThe bowl of the bowl and the bowl started to feel better. She was so excited and started to feel the bowl. She ran around and around the bowl of the bowl.\n\nThe bowl",
+      "eos": false,
+      "repeated_trigram_fraction": 0.42553191489361697,
+      "train_8gram_fraction": 0.06741573033707865,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_3": {
+      "mean": -0.0045289588160812855,
+      "std": 0.4375569224357605,
+      "prompt_difference_rms": 0.004913504235446453,
+      "singular_values": [
+        33.18119562230322,
+        3.8743976065317858,
+        3.041263180082868,
+        2.108826298842707,
+        1.2837597796639986,
+        1.1506865216289621,
+        0.886067503102822,
+        0.7018580171978455,
+        0.6327232576307183,
+        0.4913063710098166,
+        0.45880004833947696,
+        0.36244937243563563,
+        0.3101521599871512,
+        0.2580570971540313,
+        0.20576705067123738,
+        0.18043382249563328,
+        0.1694465177206579,
+        0.16186477717502198,
+        0.13507037454080018,
+        0.11362166522067042,
+        0.08645161092256749,
+        0.07466283022623642,
+        0.06981723584197501,
+        0.0602274403857989,
+        0.051136125214711545,
+        0.04735178930185062,
+        0.03753677967422468,
+        0.026444300764699842,
+        0.023429176212871952,
+        0.021999334374120317,
+        0.017404645974384656,
+        5.317850436739279e-06
+      ],
+      "participation_ratio": 1.0629726667331707
+    }
+  },
+  "endpoints": {
+    "E22.0": {
+      "nll": 2.3284569588076316,
+      "accuracy": 0.4673430079693455,
+      "ppl": 10.262094475360888,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E22.0.npz",
+      "seconds": 0.625
+    }
+  },
+  "seconds": 7.375,
+  "hardware": {
+    "cpu_pct": 22.96,
+    "ram_gib": 1.90019,
+    "vram_gib": 0.15295,
+    "reserved_gib": 0.1875,
+    "gpu_pct": 3.8,
+    "device_gib": 2.71668,
+    "temp_c": 54,
+    "clock_mhz": 1547.8,
+    "watts": 7.9214,
+    "board_kwh": 1.7755006111114123e-05
+  },
+  "finished": "2026-12-17T19:24:12+00:00"
+}
