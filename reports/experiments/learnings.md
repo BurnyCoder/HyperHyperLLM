@@ -173,3 +173,12 @@ These are hand-written. The [tuning review](../reviews/14-tuning-review.md) has 
 - [144 · HyperHyperLLM prompt dense LR 0.004](144/experiment.md) — Small development panel NLL from 7.439 to 2.319. Inspect held-out comparisons before interpreting this trajectory.
 - [145 · HyperLLM prompt dense LR 0.004](145/experiment.md) — Small development panel NLL from 7.409 to 2.312. Inspect held-out comparisons before interpreting this trajectory.
 - [146 · Direct Transformer · repeat of 02](146/experiment.md) — Small development panel NLL from 7.496 to 2.933. Inspect held-out comparisons before interpreting this trajectory.
+- [147 · HyperLLM prompt LR 0.032](147/experiment.md) — Small development panel NLL from 7.420 to 2.448. Inspect held-out comparisons before interpreting this trajectory.
+- [148 · Direct Transformer LR 0.032](148/experiment.md) — Small development panel NLL from 7.496 to 2.321. Inspect held-out comparisons before interpreting this trajectory.
+- [149 · Direct · matched LR 0.032](149/experiment.md) — Small development panel NLL from 7.420 to 2.341. Inspect held-out comparisons before interpreting this trajectory.
+- [150 · HyperLLM prompt LR 0.032](150/experiment.md) — Small development panel NLL from 7.508 to 2.460. Inspect held-out comparisons before interpreting this trajectory.
+- [151 · Direct Transformer LR 0.032](151/experiment.md) — Small development panel NLL from 7.503 to 2.316. Inspect held-out comparisons before interpreting this trajectory.
+- [152 · Direct · matched LR 0.032](152/experiment.md) — Small development panel NLL from 7.508 to 2.325. Inspect held-out comparisons before interpreting this trajectory.
+- [153 · HyperLLM prompt LR 0.032](153/experiment.md) — Small development panel NLL from 7.403 to 2.465. Inspect held-out comparisons before interpreting this trajectory.
+- [154 · Direct Transformer LR 0.032](154/experiment.md) — Small development panel NLL from 7.286 to 2.337. Inspect held-out comparisons before interpreting this trajectory.
+- [155 · Direct · matched LR 0.032](155/experiment.md) — Small development panel NLL from 7.403 to 2.337. Inspect held-out comparisons before interpreting this trajectory.

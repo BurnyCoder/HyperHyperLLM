@@ -10,7 +10,9 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 
 **[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 65/65 trained · 65 evaluated · 0 failed.** Recorded training 61.89 min and evaluation 7.50 min.
 
-Sampled GPU board energy was 0.5036 kWh across 294 measured stages out of 294. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+**[Grid extension](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning-extension.md): 9/24 trained · 6 not needed under the rung-2 rule · 0 failed.** Recorded training 8.26 min.
+
+Sampled GPU board energy was 0.5078 kWh across 312 measured stages out of 312. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 ### Results across three training seeds
 
@@ -168,8 +170,8 @@ Mean difference [95% interval] **-0.074022 [-0.078560, -0.069475]**.
 
 |Stage|Runs|Minutes|Mean GPU %|Tensor peak GiB|Device peak GiB|Mean CPU %|Process RAM peak GiB|
 |---|---:|---:|---:|---:|---:|---:|---:|
-|train|147|654.93|4.0–42.0|0.041–1.043|1.967–5.242|8.0–62.7|1.667–2.217|
-|eval|147|45.74|0.2–49.1|0.066–0.375|1.876–4.794|7.2–65.3|1.441–2.713|
+|train|156|663.19|4.0–42.0|0.041–1.043|1.967–5.242|8.0–62.7|1.667–2.217|
+|eval|156|46.75|0.2–49.1|0.066–0.375|1.876–4.794|7.2–65.3|1.441–2.713|
 
 Ranges span completed runs. GPU activity and device memory include other workloads. CPU is system-wide. Tensor peaks include allocations tracked by PyTorch. Recorded seconds omit environment startup, publication, review and discarded work. For an interrupted stage, the hardware measurements can cover only the latest process.
 
@@ -332,27 +334,27 @@ No mandatory runs remaining
 |144|HyperHyperLLM prompt dense LR 0.004|0|evaluated|2.353|10.521|0.465|1.76|24.17|1.04|21.14|2.18|
 |145|HyperLLM prompt dense LR 0.004|0|evaluated|2.338|10.358|0.467|1.58|13.38|0.41|23.80|2.17|
 |146|Direct Transformer · repeat of 02|0|evaluated|2.926|18.646|0.363|0.77|8.00|0.15|17.78|1.75|
-|147|HyperLLM prompt LR 0.032|0|planned|—|—|—|—|—|—|—|—|
-|148|Direct Transformer LR 0.032|0|planned|—|—|—|—|—|—|—|—|
-|149|Direct · matched LR 0.032|0|planned|—|—|—|—|—|—|—|—|
-|150|HyperLLM prompt LR 0.032|1|planned|—|—|—|—|—|—|—|—|
-|151|Direct Transformer LR 0.032|1|planned|—|—|—|—|—|—|—|—|
-|152|Direct · matched LR 0.032|1|planned|—|—|—|—|—|—|—|—|
-|153|HyperLLM prompt LR 0.032|2|planned|—|—|—|—|—|—|—|—|
-|154|Direct Transformer LR 0.032|2|planned|—|—|—|—|—|—|—|—|
-|155|Direct · matched LR 0.032|2|planned|—|—|—|—|—|—|—|—|
+|147|HyperLLM prompt LR 0.032|0|evaluated|2.469|11.810|0.440|1.02|17.91|0.36|34.08|2.14|
+|148|Direct Transformer LR 0.032|0|evaluated|2.366|10.659|0.460|0.99|13.42|0.15|52.17|1.75|
+|149|Direct · matched LR 0.032|0|evaluated|2.377|10.768|0.457|0.95|15.10|0.15|47.89|1.75|
+|150|HyperLLM prompt LR 0.032|1|evaluated|2.478|11.913|0.439|0.98|20.27|0.36|28.89|2.15|
+|151|Direct Transformer LR 0.032|1|evaluated|2.359|10.583|0.460|0.87|10.07|0.15|38.48|1.75|
+|152|Direct · matched LR 0.032|1|evaluated|2.373|10.726|0.460|0.94|17.14|0.15|33.14|1.75|
+|153|HyperLLM prompt LR 0.032|2|evaluated|2.471|11.833|0.440|0.98|24.20|0.36|28.62|2.15|
+|154|Direct Transformer LR 0.032|2|evaluated|2.371|10.704|0.458|0.77|9.79|0.15|25.95|1.75|
+|155|Direct · matched LR 0.032|2|evaluated|2.384|10.850|0.456|0.76|9.62|0.15|22.77|1.75|
 |156|HyperLLM static LR 0.032|0|planned|—|—|—|—|—|—|—|—|
 |157|HyperHyperLLM prompt dense LR 0.008|0|planned|—|—|—|—|—|—|—|—|
 |158|HyperLLM prompt dense LR 0.008|0|planned|—|—|—|—|—|—|—|—|
-|159|HyperLLM prompt LR 0.064|0|planned|—|—|—|—|—|—|—|—|
+|159|HyperLLM prompt LR 0.064|0|not needed|—|—|—|—|—|—|—|—|
 |160|Direct Transformer LR 0.064|0|planned|—|—|—|—|—|—|—|—|
-|161|Direct · matched LR 0.064|0|planned|—|—|—|—|—|—|—|—|
-|162|HyperLLM prompt LR 0.064|1|planned|—|—|—|—|—|—|—|—|
+|161|Direct · matched LR 0.064|0|not needed|—|—|—|—|—|—|—|—|
+|162|HyperLLM prompt LR 0.064|1|not needed|—|—|—|—|—|—|—|—|
 |163|Direct Transformer LR 0.064|1|planned|—|—|—|—|—|—|—|—|
-|164|Direct · matched LR 0.064|1|planned|—|—|—|—|—|—|—|—|
-|165|HyperLLM prompt LR 0.064|2|planned|—|—|—|—|—|—|—|—|
+|164|Direct · matched LR 0.064|1|not needed|—|—|—|—|—|—|—|—|
+|165|HyperLLM prompt LR 0.064|2|not needed|—|—|—|—|—|—|—|—|
 |166|Direct Transformer LR 0.064|2|planned|—|—|—|—|—|—|—|—|
-|167|Direct · matched LR 0.064|2|planned|—|—|—|—|—|—|—|—|
+|167|Direct · matched LR 0.064|2|not needed|—|—|—|—|—|—|—|—|
 |168|HyperLLM static LR 0.064|0|planned|—|—|—|—|—|—|—|—|
 |169|HyperHyperLLM prompt dense LR 0.016|0|planned|—|—|—|—|—|—|—|—|
 |170|HyperLLM prompt dense LR 0.016|0|planned|—|—|—|—|—|—|—|—|
