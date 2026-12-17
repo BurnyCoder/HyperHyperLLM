@@ -54,7 +54,7 @@ def main():
     sys.excepthook=record_exception
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("command",choices=["prepare","train","evaluate","generate","dashboard","report",
-                                     "staged","publish","queue","status"])
+                                     "staged","publish","queue","status","dev","tune"])
     p.add_argument("action",nargs="?")
     p.add_argument("--run")
     p.add_argument("--model-id",type=int,default=0)
@@ -108,9 +108,21 @@ def main():
     elif a.command=="evaluate":
         from .evaluate import evaluate
         evaluate(resolve(a),a.micro)
+    elif a.command=="dev":
+        from .evaluate import development
+        development(resolve(a),a.micro)
+    elif a.command=="tune":
+        from .release import tune
+        tune()
     elif a.command=="train":
         from .train import train
-        train(resolve(a),a.micro)
+        try:
+            train(resolve(a),a.micro)
+        except ArithmeticError as error:
+            # Divergence or no development improvement: a valid tuning outcome (+inf), not a crash.
+            from .runtime import log
+            log(f"Training stopped: {error}")
+            raise SystemExit(3) from error
     elif a.staged and a.command in ("train-llms","train-hypernetworks","train-hyperhypernetwork"):
         from .train import train
         for rid in {"train-llms":["02","06","10"],"train-hypernetworks":["15","16","17"],

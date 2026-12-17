@@ -3,14 +3,16 @@ import html
 import json
 from pathlib import Path
 import numpy as np
-from .study import ROOT, DESIGN, RUNS, ORDER, RESULTS, name, read, save, now, groups, unresolved
-from .analysis import analyze
+from .study import ROOT, DESIGN, RUNS, ORDER, RESULTS, name, read, save, now, groups, registered, unresolved
+from .analysis import analyze, tuning
 from . import crossover, evidence_motion, readme
 from .reporting import (baseline_summary, comparison_label, completion, headline,
                         endpoint_table, costs, resource_ranges, seed_table)
 
 DOC=ROOT/"docs"
 REPORTS=ROOT/"reports"
+# Absolute link: the same summary text is rendered from several folders.
+AMENDMENT="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md"
 
 
 def figures(runs, comparisons):
@@ -152,14 +154,28 @@ def documentation(runs,comparisons,preservation,plots,assignments):
     """All experiment numbers originate in public JSON or design.json."""
     train=[r for r in runs if "train" in r]
     done=[r for r in runs if "eval" in r]
-    chosen=[r for r in runs if not r.get("large") or "train" in r]
+    # The registered counts exclude the learning-rate tuning amendment, reported separately.
+    chosen=[r for r in runs if (not r.get("large") or "train" in r) and registered(r)]
     num=sum(len(r.get("eval",{}).get("endpoints",{})) for r in chosen if not r.get("large"))
     planned=sum(len(groups(r)) for r in chosen if not r.get("large"))
     t=sum(r["train"]["seconds"] for r in train)
     e=sum(r["eval"]["seconds"] for r in done)
     pending=[DESIGN["profiles"][r["profile"]] for r in chosen if "train" not in r]
+    train=[r for r in train if registered(r)]
+    done=[r for r in done if registered(r)]
+    t=sum(r["train"]["seconds"] for r in train)
+    e=sum(r["eval"]["seconds"] for r in done)
     summary=completion(len(train),len(chosen),len(done),num,planned,
                        any(r.get("large") for r in done),t,e,pending)
+    extra=[r for r in runs if not registered(r)]
+    if extra:
+        fits=[r for r in extra if "train" in r]
+        scored=[r for r in extra if "eval" in r]
+        failed=[r for r in extra if r["status"]=="failed"]
+        summary+=(f"**[Learning-rate tuning amendment]({AMENDMENT}): {len(fits)}/{len(extra)} trained · "
+                  f"{len(scored)} evaluated · {len(failed)} failed.** Recorded training "
+                  f"{sum(r['train']['seconds'] for r in fits)/60:.2f} min and evaluation "
+                  f"{sum(r['eval']['seconds'] for r in scored)/60:.2f} min.\n\n")
     table=["|Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|",
            "|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     examples=[]
@@ -258,13 +274,14 @@ def report():
     runs=list(raw_rows())
     comparisons,interventions,preservation=analyze()
     assignments=crossover.analyze()
+    tuned=tuning()
     save(RESULTS/"analysis.json",dict(comparisons=comparisons,interventions=interventions,preservation=preservation,
-                                    assignments=assignments))
+                                    assignments=assignments,tuning=tuned))
     plots=figures(runs, comparisons)
     display = [dict(c, label=comparison_label(c)) for c in comparisons]
     study=dict(updated=now(),runs=runs,order=ORDER,profiles=DESIGN["profiles"],comparisons=display,
                preservation=preservation,interventions=interventions,figures=plots,
-               initialization=read(RESULTS/"initialization.json"),assignments=assignments)
+               initialization=read(RESULTS/"initialization.json"),assignments=assignments,tuning=tuned)
     study["baseline"]=baseline_summary({r["id"]:r for r in runs}, comparisons)
     study["motion"]=evidence_motion.render(study,DOC)
     save(DOC/"study.json",study)

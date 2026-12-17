@@ -17,6 +17,14 @@ LOGS = ROOT / "logs"
 DESIGN = json.loads((ROOT / "design.json").read_text(encoding="utf-8"))
 RUNS = {r["id"]: r for r in DESIGN["runs"]}
 ORDER = DESIGN["order"]
+# Learning-rate tuning amendment (reports/amendment-tuning.md). Kept out of ORDER so the
+# registered queue, its counts and its stopping rules stay exactly as preregistered.
+TUNING = DESIGN.get("tuning", [])
+
+
+def registered(r):
+    """True for the originally registered runs, false for tuning cells and repeat checks."""
+    return not r.get("tuning") and "check" not in r
 
 
 def now():
@@ -97,9 +105,12 @@ def name(r):
             f" code seed {r['code_seed']}" if "code_seed" in r else "")+(
             f" code roll +{r['code_roll']}" if "code_roll" in r else "")
     if r["levels"]==0:
-        return "Direct · matched" if r.get("matched") else "Direct Transformer"
+        base = "Direct · matched" if r.get("matched") else "Direct Transformer"
+        return base+(f" LR {r['lr']}" if r["lr"]!=.001 else "")+(
+            f" · repeat of {r['check']}" if "check" in r else "")
     return "Hyper"*r["levels"]+"LLM "+r["mode"]+(" dense" if r.get("generator") else "")+(
-        " large" if r.get("large") else "")+(f" LR {r['lr']}" if r["lr"]!=.001 else "")
+        " large" if r.get("large") else "")+(f" LR {r['lr']}" if r["lr"]!=.001 else "")+(
+        f" · repeat of {r['check']}" if "check" in r else "")
 
 
 def groups(r):
@@ -122,12 +133,16 @@ def groups(r):
             # Early HN and early HHN comparisons only after completing all methods.
             out.extend(f"early:{idx}.{j}" for idx in ("E05","E06") for j in range(3))
         return out
+    # Tuning cells and repeat checks score only the primary endpoint, plus the
+    # generator-input swap for two-generator prompt models (reports/amendment-tuning.md).
+    light = not registered(r)
     if n in (2,6,10):
         add(1)
     if r["mode"]=="direct":
         add(2)
-        add(4)
-    elif n>=68:
+        if not light:
+            add(4)
+    elif r.get("generator")=="dense":
         add(21 if r["levels"]==2 else 22)
         if r["levels"]==2:
             add(23)
@@ -146,6 +161,8 @@ def groups(r):
             if r["levels"]==2:
                 add(11)
                 add(13,2)
+        elif light and r["levels"]==2:
+            add(11)
     elif r["levels"]==1:
         add(14)
         add(15)
@@ -159,3 +176,12 @@ def groups(r):
     if n in (1,2,3,4,52,53,60,61):
         add(20)
     return out
+
+
+# Codes of each run's primary held-out endpoint, shared by analysis, dev scoring and reports.
+PRIMARY = ("E02","E03","E05","E06","E09","E14","E16","E21","E22")
+
+
+def primary(r):
+    """The first scheduled primary endpoint label of a run (the score used for comparisons)."""
+    return next(x for x in groups(r) if x[:3] in PRIMARY)

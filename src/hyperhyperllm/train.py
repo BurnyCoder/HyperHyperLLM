@@ -180,7 +180,12 @@ def train(r,micro=32):
                     state["micro"]=micro
                     log(f"Retrying update {step} at {micro} simultaneous stories")
                 torch.cuda.empty_cache()
-            norm=torch.nn.utils.clip_grad_norm_(net.parameters(),1.,error_if_nonfinite=True)
+            # Identical clipping for finite norms. A nonfinite norm is a divergence, reported as
+            # ArithmeticError so the tuning driver can count it as +inf development loss.
+            # https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html
+            norm=torch.nn.utils.clip_grad_norm_(net.parameters(),1.,error_if_nonfinite=False)
+            if not torch.isfinite(norm):
+                raise ArithmeticError(f"Nonfinite gradient norm at update {step}")
             if step==1 and (float(norm)==0 or (r["levels"]==2 and not staged and
                     any(grads.get(k,0)<=0 for k in ("generator_grad","decoder_grad")))):
                 raise ArithmeticError("No learning signal through the weight chain")
