@@ -1,11 +1,14 @@
 # Findings
 
-**4/73 trained · 3 models evaluated · 13/187 scheduled evaluations completed.** 69 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 3.48 min and evaluation 1.36 min. Remaining training forecast 435–2359 min (7.25–39.32 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-Sampled GPU board energy was 0.0021 kWh across 7 measured stages out of 7. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+**4/73 trained · 4 models evaluated · 16/187 scheduled evaluations completed.** 69 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 3.48 min and evaluation 1.77 min. Remaining training forecast 435–2359 min (7.25–39.32 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+
+Sampled GPU board energy was 0.0022 kWh across 8 measured stages out of 8. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
+|Prompt|[0]|0.03718|[0.03359, 0.04084]|preliminary|
 |Prompt vs direct|[0]|0.14867|[0.14432, 0.15298]|preliminary|
 |Prompt vs matched|[0]|0.17616|[0.17185, 0.18039]|preliminary|
 
@@ -34,3 +37,15 @@ A</pre>
 Suddenly, Lucy&#x27;s mom came to the park. She was so excited and she was very happy. She was so excited and she wanted to play with her. She was so excited and she wanted to play with her.
 
 She said, &quot;I&#x27;m going to be careful. It&#x27;s a big, but it was too h</pre>
+
+### 04 · HyperLLM prompt
+
+<pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her →  mom said, &quot;Hello, I can&#x27;t find your room.&quot;
+
+Her mom smiled and said, &quot;I want to play with your toys.&quot;
+
+Her mom smiled and said, &quot;I want to play with the perf. I want to play with the pet.&quot;
+
+Max said, &quot;I want to play with the pet.&quot;
+
+Then, the pull of the pull and said, &quot;I want</pre>

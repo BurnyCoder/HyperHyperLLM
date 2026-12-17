@@ -1,6 +1,23 @@
 {
   "comparisons": [
     {
+      "name": "Prompt",
+      "seeds": [
+        0
+      ],
+      "verdict": "preliminary",
+      "delta": 0.03718064570790887,
+      "low": 0.03359200826107356,
+      "high": 0.040844666352733344,
+      "values": [
+        0.03718064570790887
+      ],
+      "sd": null,
+      "minimum": 0.03718064570790887,
+      "maximum": 0.03718064570790887,
+      "negative": 0
+    },
+    {
       "name": "Prompt vs direct",
       "seeds": [
         0
