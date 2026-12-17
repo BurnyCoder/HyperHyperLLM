@@ -5,8 +5,8 @@ const local = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
 const methods = {
   prompt: [...$("method-text").children].map(el => el.textContent),
   staged: ["Three separate training stages", "First train decoders. Freeze them, then fit a generator to each decoder. Freeze those generators and fit a shared outer network to their weights. At inference, a model ID selects the weights to reconstruct."],
-  static: ["One set of weights for every prompt", "Build the same decoder for all stories in an optimizer update. At inference, generate it once and reuse it across prompts. Only the decoder reads the words."],
-  token: ["Rebuild before every prediction", "Read the entire visible prefix, regenerate both networks and recompute the prefix under the new decoder weights. Reusing an old attention cache would mix two different models."],
+  static: ["One set of weights for every prompt", "Generate the same decoder weights for all stories in an optimizer update. At inference, generate them once and reuse them across prompts. Only the decoder reads the words."],
+  token: ["Regenerate weights before every prediction", "Read the entire visible prefix, regenerate the weights of both networks and recompute the prefix under the new decoder weights. Reusing an old attention cache would mix two different models."],
   dense: ["One projection per network", "Each generator emits all downstream weights in one pass without chunk indices. The inner generator receives a constant scalar. The prompt influences it entirely through its generated parameters."]
 };
 let study, runs = [], selected, prompts = [], currentMethod = "prompt";

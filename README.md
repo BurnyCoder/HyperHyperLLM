@@ -2,11 +2,11 @@
 
 ## In plain English
 
-We taught one AI to build a second AI that builds a third to write stories. **The system learned to continue stories, but simpler models predicted what came next more accurately in our [main test](#results-across-three-training-seeds).**
+HyperHyperLLM uses three neural networks. The first generates all the weights for the second. The second generates all the weights for the third, which writes the story. **The system learned to continue stories, but simpler models predicted what came next more accurately in our [main test](#results-across-three-training-seeds).**
 
-Take [Lucy’s story](#one-opening-different-continuations). She wants to watch a movie, but there’s no TV at home. The first AI reads that opening and generates all the numbers that control the second AI. The second does the same for the storyteller. The storyteller writes “mom told her to play with her mom” and soon starts repeating itself.
+Take [Lucy’s story](#one-opening-different-continuations). She wants to watch a movie, but there’s no TV at home. The first AI reads that opening and generates the second AI’s **weights**, the numbers that control how it responds. The second does the same for the storyteller. The storyteller writes “mom told her to play with her mom” and soon starts repeating itself.
 
-We trained the models on short English stories and tested them on stories they hadn’t seen. Training the storyteller directly worked best in the main test. Having just one AI build it also beat HyperHyperLLM. That advantage held even when we [rebuilt the storyteller at every prediction](#alternative-methods-across-three-training-seeds), which took much longer.
+We trained the models on short English stories and tested them on stories they hadn’t seen. Training the storyteller directly worked best in the main test. A single AI that generates weights for the storyteller also beat HyperHyperLLM. That advantage held even when we [regenerated the storyteller’s weights at every prediction](#alternative-methods-across-three-training-seeds), which took much longer.
 
 HyperHyperLLM pulled ahead in one trial when we [let it make larger changes as it learned](reports/reviews/10-sensitivity.md). We don’t yet know which model would win if we gave the simpler models the same chance to improve.
 
@@ -52,7 +52,7 @@ The animation covers the first training seed and the initialization follow-up. U
 **Research behind the experiments**
 
 - **Why short stories?** We train from scratch in [PyTorch](https://pytorch.org/) on [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories), which [Eldan and Li](https://arxiv.org/abs/2305.07759) created to study how small language models learn to tell stories.
-- **Can a generator build another generator?** [HyperNetworks](https://arxiv.org/abs/1609.09106) showed how one network can write another’s weights. [Lutati and Wolf](https://proceedings.mlr.press/v139/lutati21a.html) used nested generators to design antenna arrays. [Liao, Liu and Tegmark](https://arxiv.org/abs/2312.03051) used them to build interpretable networks.
+- **Can one network generate the weights of another generator?** [HyperNetworks](https://arxiv.org/abs/1609.09106) showed how one network can write another’s weights. [Lutati and Wolf](https://proceedings.mlr.press/v139/lutati21a.html) used nested generators to design antenna arrays. [Liao, Liu and Tegmark](https://arxiv.org/abs/2312.03051) used them to build interpretable networks.
 - **When should the weights change?** In [Learning to Control Fast-Weight Memories](https://people.idsia.ch/~juergen/fastweights/) (1992), Jürgen Schmidhuber trained one network to update another’s weights as a sequence unfolds. [Irie, Schlag, Csordás and Schmidhuber](https://arxiv.org/abs/2106.06295) later tested hierarchical weight updates in language modeling. We compare fixed weights, weights generated from the opening, and weights regenerated before each new token.
 - **All at once or in chunks?** [Von Oswald et al.](https://arxiv.org/abs/1906.00695) describe both ways to produce a network’s weights. We compare their prediction quality and count how many parameters each generator needs.
 - **Does a reconstructed model still behave the same way?** [Schürholt et al.](https://arxiv.org/abs/2209.14733) show how a small average error can hide a poorly reconstructed layer. In [Theta: A Foundation Model of Neural Networks](https://arxiv.org/abs/2612.25075), Knyazev and colleagues train Transformers to encode and reconstruct neural network weights. The [Weight Space Labs examples](https://weightspacelabs.ai/theta/) illustrate why we check predictions alongside weight errors.
@@ -293,7 +293,7 @@ These are complete greedy samples on the first development story. The model pick
 
 ### In everyday language
 
-Imagine giving each model the same unfinished story. One model uses the same storyteller every time. Another reads the opening and builds a storyteller for it. HyperHyperLLM takes an extra step. It first builds the network that will build the storyteller. We compare how well each predicts the same unseen words. There are many plausible endings, so we also show the text each one writes on its own.
+Imagine giving each model the same unfinished story. One model uses the same storyteller every time. Another reads the opening and generates weights for a storyteller. HyperHyperLLM takes an extra step. Its first network generates weights for a second network, which then generates the storyteller’s weights. We compare how well each predicts the same unseen words. There are many plausible endings, so we also show the text each one writes on its own.
 
 ### What changes during learning?
 
@@ -357,7 +357,7 @@ Mean difference [95% interval] **-0.074022 [-0.078560, -0.069475]**.
 
 **What you can do here.** The command line prepares stories, trains the models, scores held-out continuations and generates text. The explorer compares predictions, weight samples, loss curves and measured costs. The local dashboard adds live progress. The reporting command rebuilds the public tables, plots, poster and paper from the saved evidence.
 
-**What happens when you run it?** Training starts with a story opening. The outer generator produces the inner generator, which produces the complete decoder. The decoder predicts the continuation, and the prediction error updates the outer generator. At generation time the same chain builds a decoder from your prompt. It then writes one token at a time until the end marker or length limit.
+**What happens when you run it?** Training starts with a story opening. The outer network generates all the weights for the inner network, which in turn generates all the decoder’s weights. The decoder predicts the continuation, and the prediction error updates the outer generator. At generation time the same chain generates the decoder’s weights from your prompt. The decoder then writes one token at a time until the end marker or length limit.
 
 Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/). Use Python 3.12 and a CUDA 13.2-compatible NVIDIA driver for the registered GPU setup. Small checks can run on CPU. The commands below use PowerShell. The [locked environment](uv.lock) includes PyTorch, NumPy, PyArrow, Hugging Face Tokenizers, safetensors, Matplotlib, ReportLab and pytest.
 
