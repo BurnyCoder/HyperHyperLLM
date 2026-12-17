@@ -2,7 +2,7 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
-**46/81 trained · 46 models evaluated · 105/199 scheduled evaluations completed.** 35 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 19.75 min and evaluation 14.42 min. Remaining training forecast 401–2222 min (6.68–37.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**47/81 trained · 46 models evaluated · 105/199 scheduled evaluations completed.** 34 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 94.11 min and evaluation 14.42 min. Remaining training forecast 351–1922 min (5.85–32.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -65,7 +65,7 @@
 |57|HyperLLM static|2|planned|—|—|—|—|—|—|—|—|
 |58|HyperHyperLLM static LR 0.0005|0|planned|—|—|—|—|—|—|—|—|
 |59|HyperHyperLLM static LR 0.002|0|planned|—|—|—|—|—|—|—|—|
-|60|HyperHyperLLM token|0|planned|—|—|—|—|—|—|—|—|
+|60|HyperHyperLLM token|0|trained|—|—|—|74.37|40.07|0.55|22.48|2.20|
 |61|HyperLLM token|0|planned|—|—|—|—|—|—|—|—|
 |62|HyperHyperLLM token|1|planned|—|—|—|—|—|—|—|—|
 |63|HyperLLM token|1|planned|—|—|—|—|—|—|—|—|
@@ -129,6 +129,7 @@
 - [44 · HHN ← 16,17](44/experiment.md) — Regression objective from first logged 1.460661 to 0.003557. Weight error alone cannot establish functional preservation.
 - [52 · HyperHyperLLM static](52/experiment.md) — Small development panel NLL from 7.420 to 3.074. Inspect held-out comparisons before interpreting this trajectory.
 - [53 · HyperLLM static](53/experiment.md) — Small development panel NLL from 7.420 to 3.041. Inspect held-out comparisons before interpreting this trajectory.
+- [60 · HyperHyperLLM token](60/experiment.md) — Small development panel NLL from 7.420 to 3.023. Inspect held-out comparisons before interpreting this trajectory.
 - [74 · HN ← 02 code seed 1](74/experiment.md) — Regression objective from first logged 1.838480 to 0.004182. Weight error alone cannot establish functional preservation.
 - [75 · HN ← 06 code seed 1](75/experiment.md) — Regression objective from first logged 1.897858 to 0.000014. Weight error alone cannot establish functional preservation.
 - [76 · HN ← 10 code seed 1](76/experiment.md) — Regression objective from first logged 1.845989 to 0.004726. Weight error alone cannot establish functional preservation.
