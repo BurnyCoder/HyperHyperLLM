@@ -1,0 +1,146 @@
+{
+  "id": "48",
+  "nll": 2.9533202976410386,
+  "ppl": 19.169496613594763,
+  "accuracy": 0.357127570674439,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "ae0cf826345bf58317475dda130ef66df01784f08de2c7c7a374759b01b2a57d",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E05.0.npz": "5d74e3f408f3ccaac61f7e2e412572aae6ff0bf789397cf917a81b82d4f4c4f5"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom came to the park, she saw a big bug. She was so excited to see what she was.\n\nSuddenly, she saw a big bowl. She was so happy to see what she was. She was so happy to see what she was. She was so happy to see the perfect. She was so happy to see what she was.\n\nSuddenly, she saw a big bowl. She was so happy.",
+      "eos": false,
+      "repeated_trigram_fraction": 0.5425531914893618,
+      "train_8gram_fraction": 0.2696629213483146,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, and he was walking in the sky. He was very excited and he was very happy.\n\nTimmy was very excited to see the store. He was so happy to see what he was. He was so happy to see what he was. He was so happy to see what he was.\n\nTimmy was so happy and he was very happy. He was so happy to see what he was. He was so happy to see what he",
+      "eos": false,
+      "repeated_trigram_fraction": 0.5106382978723405,
+      "train_8gram_fraction": 0.12359550561797752,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "ients and the perfect. One day, the little girl was so excited to see what she was. She was so excited to see what she was.\n\nThe little girl was so excited to see what she was. She was so excited to see what she was. She was so excited to see what she was. She was so excited to see what she was. She was so excited to see what she was.\n\nThen, she saw",
+      "eos": false,
+      "repeated_trigram_fraction": 0.6276595744680851,
+      "train_8gram_fraction": 0.19101123595505617,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {},
+  "endpoints": {
+    "E05.0": {
+      "nll": 2.9533202976410386,
+      "accuracy": 0.357127570674439,
+      "ppl": 19.169496613594763,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E05.0.npz",
+      "original_id": "10",
+      "target_id": "10",
+      "target_error": {
+        "mse": 6.985529034864157e-05,
+        "normalized_mse": 0.00434308685362339,
+        "cosine": 0.9980594515800476,
+        "tensor_mse": [
+          6.750795000698417e-05,
+          5.273359420243651e-05,
+          5.009296728530899e-05,
+          4.414853174239397e-05,
+          2.97051556117367e-05,
+          5.407984644989483e-06,
+          1.5622845239704475e-05,
+          5.977079854346812e-05,
+          8.410858754359651e-06,
+          4.860092667513527e-05,
+          6.105202191974968e-05,
+          4.708910273620859e-05,
+          6.301446410361677e-05,
+          1.912953121063765e-05,
+          1.9922568753827363e-05,
+          7.283802551683038e-05,
+          1.4540481060976163e-05,
+          0.0002634604461491108,
+          0.0001180681720143184
+        ]
+      },
+      "decoder_error": {
+        "mse": 6.985529034864157e-05,
+        "normalized_mse": 0.00434308685362339,
+        "cosine": 0.9980594515800476,
+        "tensor_mse": [
+          6.750795000698417e-05,
+          5.273359420243651e-05,
+          5.009296728530899e-05,
+          4.414853174239397e-05,
+          2.97051556117367e-05,
+          5.407984644989483e-06,
+          1.5622845239704475e-05,
+          5.977079854346812e-05,
+          8.410858754359651e-06,
+          4.860092667513527e-05,
+          6.105202191974968e-05,
+          4.708910273620859e-05,
+          6.301446410361677e-05,
+          1.912953121063765e-05,
+          1.9922568753827363e-05,
+          7.283802551683038e-05,
+          1.4540481060976163e-05,
+          0.0002634604461491108,
+          0.0001180681720143184
+        ]
+      },
+      "vs_original": {
+        "02": {
+          "kl": 0.4471605753142006,
+          "agreement": 0.6301388011332368,
+          "delta_nll": 0.02768618487562735
+        },
+        "06": {
+          "kl": 0.44287713717965294,
+          "agreement": 0.6310712757067444,
+          "delta_nll": 0.03568908401009496
+        },
+        "10": {
+          "kl": 0.04218798453645088,
+          "agreement": 0.8350895787049304,
+          "delta_nll": 0.045818573733448
+        }
+      },
+      "seconds": 2.0930000000007567
+    }
+  },
+  "seconds": 8.485000000000582,
+  "hardware": {
+    "cpu_pct": 12.92,
+    "ram_gib": 1.76821,
+    "vram_gib": 0.08747,
+    "reserved_gib": 0.14062,
+    "gpu_pct": 2.2,
+    "device_gib": 1.99044,
+    "temp_c": 46,
+    "clock_mhz": 1621.4,
+    "watts": 12.6786,
+    "board_kwh": 3.4614057500010034e-05
+  },
+  "finished": "2026-12-17T08:48:48+00:00"
+}
