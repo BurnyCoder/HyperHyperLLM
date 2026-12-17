@@ -20,7 +20,15 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|30|HN ← 06 width 128|0|trained|—|—|—|0.31|7.36|0.05|29.73|1.67|
+|30|HN ← 06 width 128|0|evaluated|2.934|18.804|0.360|0.31|7.36|0.05|29.73|1.67|
+
+[Endpoint metrics](../../../results/30/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E05.0|Recreated decoder|06|196,252|2.93409|18.804|36.01%|2.50|
+
+Aggregate perplexity is the geometric mean across target identities.
 
 **prompt**
 
@@ -59,3 +67,21 @@ Tim</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>ient. One day, she saw a big, a big, mumboxing in the sky. The bird was so excited to see what was.
+
+The little girl was so excited to the park, and she was very excited. She was so excited to see what was. She was so excited to see what was. She was so excited to see what was.
+
+The little girl was so excited. She was so excited to see what was</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
