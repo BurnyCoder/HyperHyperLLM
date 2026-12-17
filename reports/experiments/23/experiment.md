@@ -22,7 +22,17 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|23|HHN ← 15,16,17 mse|0|trained|—|—|—|0.40|10.08|0.07|30.28|1.70|
+|23|HHN ← 15,16,17 mse|0|evaluated|3.615|37.159|0.256|0.40|10.08|0.07|30.28|1.70|
+
+[Endpoint metrics](../../../results/23/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E06.0|Recreated hierarchy|02|196,252|3.04485|21.007|33.88%|4.23|
+|E06.1|Recreated hierarchy|06|196,252|3.96422|52.679|20.95%|3.72|
+|E06.2|Recreated hierarchy|10|196,252|3.83651|46.363|21.95%|3.44|
+
+Aggregate perplexity is the geometric mean across target identities.
 
 **prompt**
 
@@ -61,3 +71,23 @@ John was so excited. He was so excited and he</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre> her to the store.
+
+One day, the little girl was playing with her mom. She was so excited.
+
+Jenie was so excited. She said, &quot;I&#x27;m ammmmmmmmer, it&#x27;s mom&#x27;s mom. Iner, it&#x27;s mom&#x27;s mom&#x27;s mom. It was amazed and it was amazed.
+
+John was so excited. She said, &quot;</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
