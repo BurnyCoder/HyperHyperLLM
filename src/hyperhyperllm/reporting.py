@@ -77,7 +77,8 @@ def baseline_summary(rows, comparisons):
             f"On the first seed, raising HyperHyperLLM’s peak learning rate from {rows['01']['lr']} "
             f"to {tuned['lr']} lowered its loss from {rows['01']['eval']['nll']:.4f} to "
             f"{tuned['eval']['nll']:.4f}. That beat all three baselines at their original settings. "
-            "The baselines did not receive the same sweep.")
+            "The baselines did not receive the same sweep, and these rates were compared on the "
+            "test stories, so this is exploratory.")
     return result
 
 
@@ -127,14 +128,39 @@ def seed_table(rows, comparisons, base="results", include_main=True):
 
 
 def comparison_label(row):
-    """Translate the preregistered decision without changing the saved analysis."""
+    """Translate the preregistered decision without changing the saved analysis.
+
+    The registered rule reads the story bootstrap, which holds the three fits fixed.
+    When the seed-level t-interval includes zero, the label says the direction is not
+    established across training seeds.
+    """
     if row["verdict"] == "contradicts lower NLL":
         comparator = {"Prompt vs matched": "matched direct", "Prompt vs direct": "direct"}.get(
             row["name"], "one generator")
-        return "Favors " + comparator
-    if row["verdict"] == "supports lower NLL":
-        return "Favors two generators"
-    return row["verdict"].capitalize()
+        label = "Favors " + comparator
+    elif row["verdict"] == "supports lower NLL":
+        label = "Favors two generators"
+    else:
+        return row["verdict"].capitalize()
+    seed = row.get("seed_interval")
+    if seed and seed["low"] <= 0 <= seed["high"]:
+        label += " across stories; seed interval includes 0"
+    return label
+
+
+def seed_interval(row):
+    """Format the seed-level paired t-interval stored with each comparison."""
+    seed = row.get("seed_interval")
+    return f"[{seed['low']:+.4f}, {seed['high']:+.4f}]" if seed else "—"
+
+
+def swap_range(interventions, kind):
+    """Range of one swap endpoint over the registered seeds, read from the analysis record."""
+    rows = [v for k, v in sorted(interventions.items()) if k.endswith(f"-{kind}.0")]
+    if not rows or any("raised" not in r for r in rows):
+        return None
+    return dict(low=min(r["delta"] for r in rows), high=max(r["delta"] for r in rows),
+                raised=[r["raised"] for r in rows], units=rows[0]["units"], fits=len(rows))
 
 
 def headline(comparisons):

@@ -54,6 +54,18 @@ def checkpoint_digests(row):
     return exports
 
 
+def _context(interventions):
+    """One data-derived sentence on how much the generated decoder depended on its input."""
+    from .reporting import swap_range
+    prompt, token = swap_range(interventions, "E11"), swap_range(interventions, "E18")
+    if not (prompt and token):
+        return ""
+    return (f"Swapping story openings between prompt-conditioned two-generator models changed loss by only "
+            f"{prompt['low']:+.4f} to {prompt['high']:+.4f} nats per token; swapping per-token inputs raised "
+            f"it by {token['low']:+.2f} to {token['high']:+.2f}. The prompt-conditioned decoders were nearly "
+            "the same for every story.")
+
+
 def upload(rid=None):
     """Ship a verified root-only export and the source, evidence and card together."""
     from huggingface_hub import HfApi,CommitOperationAdd
@@ -71,7 +83,7 @@ def upload(rid=None):
                      "Lower loss is better. Accuracy counts correct next-token predictions. "
                      "Each row averages three training seeds. The decoder size and stories match. "
                      "The optimized parameter count and training time differ.", "",
-                     result.get("reversal", ""),
+                     result.get("reversal", ""), "", _context(release.get("interventions", {})),
                      f"[Registered comparison]({BASE}/blob/main/reports/preregistration.md) · "
                      f"[Learning-rate caveat]({BASE}/blob/main/reports/reviews/10-sensitivity.md)", ""])
     card.extend([

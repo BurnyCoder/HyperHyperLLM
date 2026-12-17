@@ -7,7 +7,7 @@ from .study import ROOT, DESIGN, RUNS, ORDER, RESULTS, name, read, save, now, gr
 from .analysis import analyze, tuning
 from . import crossover, evidence_motion, readme
 from .reporting import (baseline_summary, comparison_label, completion, headline,
-                        endpoint_table, costs, resource_ranges, seed_table)
+                        endpoint_table, costs, resource_ranges, seed_interval, seed_table)
 
 DOC=ROOT/"docs"
 REPORTS=ROOT/"reports"
@@ -43,10 +43,15 @@ def figures(runs, comparisons):
                   lw=2.5, color="#10253a")
         ax.scatter([r["delta"] for r in depth], y + .19, color="#10253a", marker="D",
                    label="Mean and 95% paired story interval", zorder=3)
+        # The seed-level t-interval (df=2) also covers training variation, so it is much wider.
+        seeds = [r for r in depth if r.get("seed_interval")]
+        ax.hlines([y[depth.index(r)] + .31 for r in seeds], [r["seed_interval"]["low"] for r in seeds],
+                  [r["seed_interval"]["high"] for r in seeds], lw=1.4, color="#475d70",
+                  linestyles="dashed", label="95% seed interval (t, df = 2)")
         ax.set_yticks(y, [r["name"] for r in depth])
         ax.set_ylim(len(depth) - .55, -.65)
         ax.set_xlabel("Loss with two generators minus loss with one (nats per token)")
-        ax.legend(loc="lower center", bbox_to_anchor=(.5, 1), frameon=False, ncol=4, fontsize=9)
+        ax.legend(loc="lower center", bbox_to_anchor=(.5, 1), frameon=False, ncol=5, fontsize=8.5)
         finish(fig, "seed-effects.png", "Loss difference by seed · positive values favor one generator")
     for stage,path in ((False,"training.png"),(True,"reconstruction.png")):
         selected=[r for r in trained if (r["mode"]=="staged")==stage and
@@ -150,7 +155,7 @@ def seed_details(rows, comparisons):
     return "\n".join(lines)+"\n\n"
 
 
-def documentation(runs,comparisons,preservation,plots,assignments):
+def documentation(runs,comparisons,preservation,plots,assignments,interventions):
     """All experiment numbers originate in public JSON or design.json."""
     train=[r for r in runs if "train" in r]
     done=[r for r in runs if "eval" in r]
@@ -219,9 +224,9 @@ def documentation(runs,comparisons,preservation,plots,assignments):
         (folder/"experiment.md").write_text(entry,encoding="utf-8")
         (folder/"learnings.md").write_text(f"# {rid} · Observations\n\n{observation}\n\n[Evidence](experiment.md)\n",encoding="utf-8")
         notes.append(f"- [{rid} · {r['name']}]({rid}/experiment.md) — {observation}")
-    contrasts=["|Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|","|---|---|---:|---|---|"]
+    contrasts=["|Comparison|Seeds|Δ NLL|95% paired story interval|95% seed interval (t, df=2)|Verdict|","|---|---|---:|---|---|---|"]
     for row in comparisons:
-        contrasts.append(f"|{row['name']}|{row['seeds']}|{row['delta']:+.5f}|[{row['low']:+.5f}, {row['high']:+.5f}]|{comparison_label(row)}|")
+        contrasts.append(f"|{row['name']}|{row['seeds']}|{row['delta']:+.5f}|[{row['low']:+.5f}, {row['high']:+.5f}]|{seed_interval(row)}|{comparison_label(row)}|")
     inference="\n".join(contrasts) if comparisons else "Waiting for matched held-out scores."
     if preservation:
         inference+="\n\nFunctional preservation across known checkpoints — "+preservation["verdict"]+". See the [paired estimates](../results/analysis.json)."
@@ -263,9 +268,12 @@ def documentation(runs,comparisons,preservation,plots,assignments):
     contrast=("\n".join(contrasts) if comparisons else "Waiting for matched held-out scores.")
     contrast+="\n\nEach difference subtracts the named baseline’s loss from the two-generator loss. "
     contrast+="Positive values favor the baseline. Unless a direct model is named, the baseline has one generator. "
-    contrast+="The intervals measure uncertainty across stories conditional on the fitted models."
+    contrast+="The story intervals measure uncertainty across stories conditional on the fitted models. "
+    contrast+="The seed interval is a paired t-interval over the three per-seed differences, "
+    contrast+="mean ± 4.303·SD/√3, so it includes variation from training [(NIST t-table)](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm). "
+    contrast+="The registered verdict uses the story interval only."
     page=readme.render(by_id, comparisons, assignments, preservation,
-                       plots,summary+costs(runs),contrast,panel)
+                       plots,summary+costs(runs),contrast,panel,interventions)
     (ROOT/"README.md").write_text(page,encoding="utf-8")
 
 
@@ -285,6 +293,6 @@ def report():
     study["baseline"]=baseline_summary({r["id"]:r for r in runs}, comparisons)
     study["motion"]=evidence_motion.render(study,DOC)
     save(DOC/"study.json",study)
-    documentation(runs,comparisons,preservation,plots,assignments)
+    documentation(runs,comparisons,preservation,plots,assignments,interventions)
     render(study)
     return study
