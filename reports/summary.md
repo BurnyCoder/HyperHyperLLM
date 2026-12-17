@@ -8,9 +8,9 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 
 **82/82 trained · 82 models evaluated · 199/199 scheduled evaluations completed.** We also evaluated one additional model at a larger scale. Recorded training 593.03 min and evaluation 38.25 min. All runs used local hardware with no GPU rental fees.
 
-**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 55/65 trained · 55 evaluated · 0 failed.** Recorded training 46.20 min and evaluation 6.13 min.
+**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 57/65 trained · 57 evaluated · 0 failed.** Recorded training 48.06 min and evaluation 6.37 min.
 
-Sampled GPU board energy was 0.4960 kWh across 274 measured stages out of 274. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.4968 kWh across 278 measured stages out of 278. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 ### Results across three training seeds
 

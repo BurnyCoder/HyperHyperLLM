@@ -8,7 +8,7 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 
 **82/82 trained · 82 models evaluated · 199/199 scheduled evaluations completed.** We also evaluated one additional model at a larger scale. Recorded training 593.03 min and evaluation 38.25 min. All runs used local hardware with no GPU rental fees.
 
-**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 55/65 trained · 55 evaluated · 0 failed.** Recorded training 46.20 min and evaluation 6.13 min.
+**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 57/65 trained · 57 evaluated · 0 failed.** Recorded training 48.06 min and evaluation 6.37 min.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -150,8 +150,8 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 |133|HyperLLM static LR 0.004|0|evaluated|2.489|12.044|0.440|1.04|8.12|0.15|62.73|1.92|
 |134|HyperHyperLLM static LR 0.008|0|evaluated|2.477|11.908|0.441|1.06|8.12|0.16|33.77|1.92|
 |135|HyperLLM static LR 0.008|0|evaluated|2.391|10.924|0.456|0.82|9.88|0.15|20.95|1.92|
-|136|HyperHyperLLM static LR 0.016|0|planned|—|—|—|—|—|—|—|—|
-|137|HyperLLM static LR 0.016|0|planned|—|—|—|—|—|—|—|—|
+|136|HyperHyperLLM static LR 0.016|0|evaluated|2.555|12.866|0.424|0.91|8.93|0.16|28.86|1.92|
+|137|HyperLLM static LR 0.016|0|evaluated|2.374|10.737|0.459|0.95|9.10|0.15|26.72|1.92|
 |138|HyperHyperLLM prompt dense LR 0.00025|0|planned|—|—|—|—|—|—|—|—|
 |139|HyperLLM prompt dense LR 0.00025|0|planned|—|—|—|—|—|—|—|—|
 |140|HyperHyperLLM prompt dense LR 0.0005|0|planned|—|—|—|—|—|—|—|—|
@@ -298,4 +298,6 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 - [133 · HyperLLM static LR 0.004](133/experiment.md) — Small development panel NLL from 7.420 to 2.440. Inspect held-out comparisons before interpreting this trajectory.
 - [134 · HyperHyperLLM static LR 0.008](134/experiment.md) — Small development panel NLL from 7.420 to 2.446. Inspect held-out comparisons before interpreting this trajectory.
 - [135 · HyperLLM static LR 0.008](135/experiment.md) — Small development panel NLL from 7.420 to 2.359. Inspect held-out comparisons before interpreting this trajectory.
+- [136 · HyperHyperLLM static LR 0.016](136/experiment.md) — Small development panel NLL from 7.420 to 2.540. Inspect held-out comparisons before interpreting this trajectory.
+- [137 · HyperLLM static LR 0.016](137/experiment.md) — Small development panel NLL from 7.420 to 2.355. Inspect held-out comparisons before interpreting this trajectory.
 - [146 · Direct Transformer · repeat of 02](146/experiment.md) — Small development panel NLL from 7.496 to 2.933. Inspect held-out comparisons before interpreting this trajectory.
