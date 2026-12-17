@@ -16,7 +16,14 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|57|HyperLLM static|2|trained|—|—|—|0.76|7.79|0.15|16.57|1.95|
+|57|HyperLLM static|2|evaluated|3.005|20.191|0.350|0.76|7.79|0.15|16.57|1.95|
+
+[Endpoint metrics](../../../results/57/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E03.0|Static|—|196,252|3.00525|20.191|35.00%|0.56|
+|E04.0|Untrained|—|196,252|7.37306|1592.493|0.32%|0.38|
 
 **prompt**
 
@@ -57,3 +64,21 @@ The little girl was so happy. He was so happy. He was so happy</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>ients. She was so excited and she was so excited.
+
+One day, she saw a big, she saw a big tree. She was so excited and said, &quot;Her, I have a big, per!&quot;
+
+The little girl said, &quot;I&#x27;m going to the park, but it was tooling. It was a big, but it was tooling. She was so excited to see what it was a big, but</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>

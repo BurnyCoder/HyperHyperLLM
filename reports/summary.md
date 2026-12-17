@@ -2,14 +2,14 @@
 
 **Prompt conditioning** — Across 3 matched training seeds, the loss with two generators was 0.0455 nats per token higher compared with one generator. The paired difference was +0.0455 (95% story interval +0.0435 to +0.0475). The result contradicts lower NLL with two generators. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**74/82 trained · 73 models evaluated · 175/199 scheduled evaluations completed.** 8 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 313.92 min and evaluation 27.04 min. Remaining training forecast 180–1006 min (3.00–16.77 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**74/82 trained · 74 models evaluated · 177/199 scheduled evaluations completed.** 8 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 313.92 min and evaluation 27.16 min. Remaining training forecast 180–1006 min (3.00–16.77 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.2551 kWh across 147 measured stages out of 147. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.2551 kWh across 148 measured stages out of 148. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
 |Prompt|[0, 1, 2]|0.04551|[0.04350, 0.04753]|contradicts lower NLL|
-|Static|[0, 1]|0.06775|[0.06528, 0.07025]|preliminary|
+|Static|[0, 1, 2]|0.06703|[0.06504, 0.06907]|contradicts lower NLL|
 |Token|[0]|0.04710|[0.04324, 0.05089]|preliminary|
 |Dense|[0]|0.00514|[0.00101, 0.00928]|preliminary|
 |Prompt vs direct|[0, 1, 2]|0.14186|[0.13925, 0.14452]|contradicts lower NLL|
