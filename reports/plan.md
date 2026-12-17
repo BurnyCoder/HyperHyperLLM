@@ -1,4 +1,6 @@
 # HyperHyperLLM | Study design
+
+**17 December 2026 update** — After observing the first staged results, add [eight targeted initialization checks](amendment-initialization.md) immediately after 18. The original study below and its broader sensitivity order remain intact.
 [Preregistration](preregistration.md) · [Run order and resources](runs.md) · [Literature](literature-review.md) · [State of the art](state-of-the-art-review.md) · [Standards](standardized-methods-review.md)
 
 **Goal** — Train a generator that can produce every parameter of another generator, including the second network’s embeddings. That generated network must synthesize the entire language model. No independently trained decoder, adapter or base weights are allowed in the end-to-end chain. Study short English stories from scratch with one local GPU. No claim of novelty or superiority is assumed.

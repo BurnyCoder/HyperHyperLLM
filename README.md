@@ -35,7 +35,9 @@ A GRU reads the visible prompt. A nonlinear generator emits a full hypernetwork 
 |Order|Registered runs|Question|
 |---|---|---|
 |Primary|01–04|Do two generators beat one or direct training?|
-|Reconstruction|06, 10, 15–44|Do the original models survive weight reconstruction?|
+|Reconstruction|06, 10, 15–18|Do the original models survive weight reconstruction?|
+|[Post hoc initialization checks](reports/amendment-initialization.md)|74–81|Does the reconstruction advantage move when only the starting codes change?|
+|Reconstruction ablations|19–44|How do the objective, generator architecture and number of targets affect fidelity?|
 |Alternatives|52–53, 60–61, optional L, 68–69|How do conditioning frequency, scaling and dense emission affect quality and cost?|
 |Delayed checks|13–14, 45, 58–59, 66–67|How sensitive are the findings to learning rate and duration?|
 |Final seeds|05, 07–09, 11–12, 46–51, 54–57, 62–65, 70–73|How much do outcomes vary across seeds?|
