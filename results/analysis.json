@@ -248,6 +248,21 @@
       "low": 0.00631789541077412,
       "high": 0.007978824095775616
     },
+    "106-E11.0": {
+      "delta": 0.00979884640281416,
+      "low": 0.008841831750751804,
+      "high": 0.01076388310743174
+    },
+    "110-E11.0": {
+      "delta": 0.01013419444488458,
+      "low": 0.00917726537478969,
+      "high": 0.01110104381737668
+    },
+    "114-E11.0": {
+      "delta": 0.016892222348996847,
+      "low": 0.015494054446211398,
+      "high": 0.018321504560974373
+    },
     "52-E08.0": {
       "delta": 0.003885064171447284,
       "low": 0.003443189655248592,
@@ -996,10 +1011,10 @@
         "seed": 0,
         "lr": 0.008,
         "id": "106",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.485068823113348,
+        "test": 2.47122433261293,
+        "accuracy": 0.4415445447689705,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -1007,10 +1022,10 @@
         "seed": 0,
         "lr": 0.008,
         "id": "107",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.405859465300948,
+        "test": 2.3904800892798126,
+        "accuracy": 0.45750361779752563,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -1018,10 +1033,10 @@
         "seed": 0,
         "lr": 0.008,
         "id": "108",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.407123275565746,
+        "test": 2.3987792400390915,
+        "accuracy": 0.4552208385137476,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -1029,10 +1044,10 @@
         "seed": 0,
         "lr": 0.008,
         "id": "109",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.399959525415365,
+        "test": 2.391529805531869,
+        "accuracy": 0.45546542200843815,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -1040,10 +1055,10 @@
         "seed": 1,
         "lr": 0.008,
         "id": "110",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.484537070163148,
+        "test": 2.473269701940231,
+        "accuracy": 0.43964902268511913,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -1051,10 +1066,10 @@
         "seed": 1,
         "lr": 0.008,
         "id": "111",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.4116487580905215,
+        "test": 2.4014018271353947,
+        "accuracy": 0.4543240323665491,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -1062,10 +1077,10 @@
         "seed": 1,
         "lr": 0.008,
         "id": "112",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.397400077520723,
+        "test": 2.380961840418703,
+        "accuracy": 0.4581711269184518,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -1073,10 +1088,10 @@
         "seed": 1,
         "lr": 0.008,
         "id": "113",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.4093383144880693,
+        "test": 2.3974195590478757,
+        "accuracy": 0.4552616024295294,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -1084,10 +1099,10 @@
         "seed": 2,
         "lr": 0.008,
         "id": "114",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.474069053923294,
+        "test": 2.4692519494058085,
+        "accuracy": 0.44222734035831485,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -1095,10 +1110,10 @@
         "seed": 2,
         "lr": 0.008,
         "id": "115",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.4031427955789977,
+        "test": 2.3930239494140575,
+        "accuracy": 0.4569278274871084,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -1106,10 +1121,10 @@
         "seed": 2,
         "lr": 0.008,
         "id": "116",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.404644100496701,
+        "test": 2.397020936701292,
+        "accuracy": 0.45444122862442166,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -1117,10 +1132,10 @@
         "seed": 2,
         "lr": 0.008,
         "id": "117",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.4039932169889973,
+        "test": 2.3887109016600494,
+        "accuracy": 0.45600554389254633,
+        "status": "complete"
       },
       {
         "family": "primary",

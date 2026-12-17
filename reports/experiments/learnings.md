@@ -108,4 +108,16 @@
 - [103 · HyperLLM prompt LR 0.004](103/experiment.md) — Small development panel NLL from 7.403 to 2.475. Inspect held-out comparisons before interpreting this trajectory.
 - [104 · Direct Transformer LR 0.004](104/experiment.md) — Small development panel NLL from 7.286 to 2.443. Inspect held-out comparisons before interpreting this trajectory.
 - [105 · Direct · matched LR 0.004](105/experiment.md) — Small development panel NLL from 7.403 to 2.441. Inspect held-out comparisons before interpreting this trajectory.
+- [106 · HyperHyperLLM prompt LR 0.008](106/experiment.md) — Small development panel NLL from 7.420 to 2.465. Inspect held-out comparisons before interpreting this trajectory.
+- [107 · HyperLLM prompt LR 0.008](107/experiment.md) — Small development panel NLL from 7.420 to 2.367. Inspect held-out comparisons before interpreting this trajectory.
+- [108 · Direct Transformer LR 0.008](108/experiment.md) — Small development panel NLL from 7.496 to 2.357. Inspect held-out comparisons before interpreting this trajectory.
+- [109 · Direct · matched LR 0.008](109/experiment.md) — Small development panel NLL from 7.420 to 2.369. Inspect held-out comparisons before interpreting this trajectory.
+- [110 · HyperHyperLLM prompt LR 0.008](110/experiment.md) — Small development panel NLL from 7.508 to 2.454. Inspect held-out comparisons before interpreting this trajectory.
+- [111 · HyperLLM prompt LR 0.008](111/experiment.md) — Small development panel NLL from 7.508 to 2.387. Inspect held-out comparisons before interpreting this trajectory.
+- [112 · Direct Transformer LR 0.008](112/experiment.md) — Small development panel NLL from 7.503 to 2.358. Inspect held-out comparisons before interpreting this trajectory.
+- [113 · Direct · matched LR 0.008](113/experiment.md) — Small development panel NLL from 7.508 to 2.374. Inspect held-out comparisons before interpreting this trajectory.
+- [114 · HyperHyperLLM prompt LR 0.008](114/experiment.md) — Small development panel NLL from 7.403 to 2.419. Inspect held-out comparisons before interpreting this trajectory.
+- [115 · HyperLLM prompt LR 0.008](115/experiment.md) — Small development panel NLL from 7.403 to 2.358. Inspect held-out comparisons before interpreting this trajectory.
+- [116 · Direct Transformer LR 0.008](116/experiment.md) — Small development panel NLL from 7.286 to 2.362. Inspect held-out comparisons before interpreting this trajectory.
+- [117 · Direct · matched LR 0.008](117/experiment.md) — Small development panel NLL from 7.403 to 2.350. Inspect held-out comparisons before interpreting this trajectory.
 - [146 · Direct Transformer · repeat of 02](146/experiment.md) — Small development panel NLL from 7.496 to 2.933. Inspect held-out comparisons before interpreting this trajectory.

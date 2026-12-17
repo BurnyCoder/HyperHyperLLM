@@ -1,0 +1,96 @@
+{
+  "id": "114",
+  "nll": 2.4692519494058085,
+  "ppl": 11.813606370230124,
+  "accuracy": 0.44222734035831485,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "0f02acd01122b231d111f574a7556d8fa66e0ed8136cb9dbd53c338e7290bc62",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E09.0.npz": "ac5344e7642895f9fbf96a154b4a4e3930500a7adaae0a8b01c833b33b276d76",
+    "E11.0.npz": "b22d5fa81b1a24bf0099375d6176cd776da55feb8434a2f8b4fede684adfb3fb"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mommy said, \"I'm going to the park.\"\n\nThe little girl was so excited! She asked her mom if she could go to the park. Her mom said, \"I'm sorry, but be careful. I'm going to make a big patch. I'm going to the park with the path. In the park, she saw a big dog.\n\nLucy was so excited. She asked her mom if she could go to",
+      "eos": false,
+      "repeated_trigram_fraction": 0.19148936170212771,
+      "train_8gram_fraction": 0.3595505617977528,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, shiny car and wanted to play with it. He asked his mom, \"What's that?\" His mom said, \"I'm sorry, but you can't play with you?\"\n\nTimmy said, \"Yes, I can't play with you.\"\n\nTimmy said, \"Yes, I can't play with you.\"\n\nTimmy said, \"I want to play with me?\"\n\nTimmy said, \"Yes, I",
+      "eos": false,
+      "repeated_trigram_fraction": 0.3829787234042553,
+      "train_8gram_fraction": 0.5056179775280899,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "ients and passents. One day, she was playing in the park when she saw a big, shiny paper. She wanted to play with her friends.\n\nThe little girl was so excited! She asked her mom, \"What is that?\"\n\nThe little girl said, \"I'm going to the park.\"\n\nThe little girl was so excited! She ran to the park and said, \"I'm going to the park",
+      "eos": false,
+      "repeated_trigram_fraction": 0.2021276595744681,
+      "train_8gram_fraction": 0.550561797752809,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_2": {
+      "mean": 0.003854029346257448,
+      "std": 0.20009897649288177,
+      "prompt_difference_rms": 0.004052185453474522
+    },
+    "level_3": {
+      "mean": -0.008472993969917297,
+      "std": 0.3140706717967987,
+      "prompt_difference_rms": 0.01982538402080536
+    }
+  },
+  "endpoints": {
+    "E09.0": {
+      "nll": 2.4692519494058085,
+      "accuracy": 0.44222734035831485,
+      "ppl": 11.813606370230124,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E09.0.npz",
+      "seconds": 0.7030000000086147
+    },
+    "E11.0": {
+      "nll": 2.486144171754805,
+      "accuracy": 0.4398273648166643,
+      "ppl": 12.014859456156971,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E11.0.npz",
+      "seconds": 0.4370000000053551
+    }
+  },
+  "seconds": 6.734000000011292,
+  "hardware": {
+    "cpu_pct": 13.575,
+    "ram_gib": 1.72602,
+    "vram_gib": 0.2222,
+    "reserved_gib": 0.27344,
+    "gpu_pct": 14.25,
+    "device_gib": 2.69155,
+    "temp_c": 61,
+    "clock_mhz": 1818.25,
+    "watts": 20.65575,
+    "board_kwh": 4.681820027777083e-05
+  },
+  "finished": "2026-12-17T17:18:17+00:00"
+}
