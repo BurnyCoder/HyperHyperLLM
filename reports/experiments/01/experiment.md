@@ -20,6 +20,14 @@
 
 [Endpoint metrics](../../../results/01/eval.json)
 
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E09.0|Prompt|—|196,252|3.07430|21.635|33.81%|0.72|
+|E10.0|Untrained prompt model|—|196,252|7.41013|1652.649|0.13%|0.52|
+|E11.0|Swapped prompt|—|196,252|3.07580|21.667|33.82%|0.58|
+|E13.0|Prompt noise on Network 2|—|196,252|3.07832|21.722|33.74%|0.70|
+|E13.1|Prompt noise on Network 3|—|196,252|3.07671|21.687|33.75%|0.81|
+
 **prompt**
 
 <pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</pre>

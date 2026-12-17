@@ -20,6 +20,12 @@
 
 [Endpoint metrics](../../../results/02/eval.json)
 
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E01.0|Add-one bigram|—|196,252|3.43437|31.012|22.80%|0.45|
+|E02.0|Direct|—|196,252|2.92563|18.646|36.32%|0.42|
+|E04.0|Untrained|—|196,252|7.48676|1784.270|0.09%|0.34|
+
 **prompt**
 
 <pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</pre>
