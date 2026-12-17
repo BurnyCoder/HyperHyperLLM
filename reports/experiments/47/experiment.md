@@ -19,7 +19,15 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|47|HN ← 06|11|trained|—|—|—|0.30|4.40|0.05|22.88|1.67|
+|47|HN ← 06|11|evaluated|2.972|19.522|0.352|0.30|4.40|0.05|22.88|1.67|
+
+[Endpoint metrics](../../../results/47/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E05.0|Recreated decoder|06|196,252|2.97153|19.522|35.23%|2.17|
+
+Aggregate perplexity is the geometric mean across target identities.
 
 **prompt**
 
@@ -56,3 +64,23 @@ John</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>ious. She was so excited and she was a big pation.
+
+One day, she saw a big, a little girl named Lily. She was so excited and said, &quot;I want to play with me?&quot;
+
+The little girl was so excited. She was so excited and said, &quot;I want to play with me?&quot;
+
+The little girl was so excited. She was so excited. She was so excited. She was so happy and said</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
