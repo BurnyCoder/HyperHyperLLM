@@ -22,7 +22,23 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|45|HHN ← 15,16,17 early|0|trained|—|—|—|0.30|7.80|0.07|11.85|1.67|
+|45|HHN ← 15,16,17 early|0|evaluated|3.501|33.145|0.262|0.30|7.80|0.07|11.85|1.67|
+
+[Endpoint metrics](../../../results/45/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E06.0|Recreated hierarchy|02|196,252|3.03297|20.759|34.17%|2.45|
+|E06.1|Recreated hierarchy|06|196,252|3.87847|48.350|20.39%|1.86|
+|E06.2|Recreated hierarchy|10|196,252|3.59127|36.280|24.13%|1.98|
+|early:E05.0|Recreated decoder at update 1,024|02|196,252|2.93444|18.811|36.21%|1.61|
+|early:E05.1|Recreated decoder at update 1,024|06|196,252|3.26163|26.092|29.92%|1.70|
+|early:E05.2|Recreated decoder at update 1,024|10|196,252|3.23572|25.425|30.07%|1.64|
+|early:E06.0|Recreated hierarchy at update 1,024|02|196,252|3.44434|31.323|26.59%|5.47|
+|early:E06.1|Recreated hierarchy at update 1,024|06|196,252|6.79122|890.000|2.21%|1.98|
+|early:E06.2|Recreated hierarchy at update 1,024|10|196,252|5.81207|334.312|4.78%|2.06|
+
+Aggregate perplexity is the geometric mean across target identities.
 
 **prompt**
 
@@ -61,3 +77,23 @@ Then, he saw a big pupping in the sky. He was so excited to see what was. He was
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>iver search. One day, she saw a big puppy. She was so excited to see what was.
+
+The little girl was so excited to do. She was so excited to see what was. She was so excited.
+
+The little girl was so excited to see what was. She was so excited. She was so excited to see what it was.
+
+The little girl was very happy. She was so excited to see what</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
