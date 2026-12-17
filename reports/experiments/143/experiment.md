@@ -1,0 +1,88 @@
+# 143 · HyperLLM prompt dense LR 0.002
+
+[Protocol](../../preregistration.md) · [Training record](../../../results/143/train.json) · [Observations](learnings.md)
+
+
+```json
+{
+  "id": "143",
+  "mode": "prompt",
+  "levels": 1,
+  "seed": 0,
+  "lr": 0.002,
+  "profile": "B",
+  "generator": "dense",
+  "tuning": "dense"
+}
+```
+
+|Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|143|HyperLLM prompt dense LR 0.002|0|evaluated|2.385|10.857|0.458|1.62|14.24|0.41|18.74|2.17|
+
+[Endpoint metrics](../../../results/143/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E22.0|Dense, one generator|—|196,252|2.38485|10.857|45.81%|0.77|
+
+**prompt**
+
+<pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</pre>
+
+**output**
+
+<pre> mom came to her. She said, &quot;I&#x27;m going to be able today.&quot;
+
+Lucy was so excited to see the little girl and she was so excited. She asked her mom if she could go to the park. She said, &quot;I&#x27;m going to be able to be able today.&quot;
+
+Lucy was so excited and said, &quot;I&#x27;m going to be able to be able today.&quot;
+</pre>
+
+**reference**
+
+<pre> mommy said, &quot;Let&#x27;s go to the movies!&quot;
+
+When they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, &quot;No, Lucy. That&#x27;s a movie screen. You can&#x27;t touch it.&quot;
+
+But then something surprising</pre>
+
+**prompt**
+
+<pre>Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he</pre>
+
+**output**
+
+<pre> saw a big, a little boy named Max. He wanted to play with it, but he didn&#x27;t want to share.
+
+Timmy&#x27;s mom said, &quot;Timmy, I can&#x27;t get it. I want to play with you.&quot;
+
+Timmy said, &quot;Yes, I can play with you.&quot;
+
+Timmy was sad and didn&#x27;t want to share. He said, &quot;I want to play with you.&quot;
+
+Timmy was sad and</pre>
+
+**reference**
+
+<pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
+
+When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>ients and she would make her favorite toy. One day, she went to the park to play with her friends.
+
+Then, the girl was so excited. She asked her mom if she could go to the park. She said, &quot;I&#x27;m going to be able today.&quot;
+
+Then, the girl was so excited. She asked her mom if she could go to the park. She said, &quot;I&#x27;m going</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
