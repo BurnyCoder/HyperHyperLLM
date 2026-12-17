@@ -19,3 +19,11 @@ These are hand-written. The [tuning review](../reviews/14-tuning-review.md) has 
 - **"The decoder is static" depends on the learning rate.** Prompt-swap effects grew about sixfold between 0.001 and the selected 0.008, and further at 0.016. Lesson: tie claims about how much a model uses its conditioning to the training setting they were measured in.
 - **Record transient failures even when the retry succeeds.** One checkpoint write failed (run 98). The driver kept the failure file and resumed. The resumed run matched the logged losses and gradient norms of the first attempt exactly. Lesson: keep the failure record, and verify a resumed run against the original before counting it.
 - **Implement every registered rule before the first fit.** The "no development improvement" clause was coded halfway through the grid. It never triggered, but it had to be disclosed. Lesson: test every clause of the selection rule with synthetic cells before launching.
+
+## Lessons from the grid extension (17 December 2026)
+
+These are hand-written. The [extension review](../reviews/15-extension-review.md) has the evidence.
+
+- **A conditional rung saves compute without adding researcher choices.** Registering "extend only if the arm selects the new rate" let the driver skip 7 of 12 second-rung runs. Every skip followed from the development scores alone.
+- **Tie thresholds decide borderline cases, so register them.** The direct model moved to 0.032 on a 0.00014-nat development margin, just past the 1e-4 rule, while its test loss went the other way. Lesson: report the margin next to any selection that clears the tie rule narrowly, and do not read it as a real preference.
+- **Check the publish schedule against skipped work.** A skipped run bypassed the per-rung publish, so one rung was published late. Lesson: test the driver's bookkeeping with skipped and failed cells, not only with completed ones.
