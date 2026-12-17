@@ -20,7 +20,15 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|79|HN ← 10 code seed 2|0|trained|—|—|—|0.35|10.58|0.05|18.28|1.67|
+|79|HN ← 10 code seed 2|0|evaluated|2.911|18.381|0.366|0.35|10.58|0.05|18.28|1.67|
+
+[Endpoint metrics](../../../results/79/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E05.0|Recreated decoder|10|196,252|2.91132|18.381|36.62%|2.84|
+
+Aggregate perplexity is the geometric mean across target identities.
 
 **prompt**
 
@@ -59,3 +67,23 @@ Timmy was very happy and he was very happy. He was so excited to see what he was
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>ients and a big, and accidentally differents.
+
+One day, the little girl was very excited. She wanted to play with her. She was so excited to see what she was. She was so excited to see what she was.
+
+The little girl was so excited to see what she was. She was so excited to see what she was. She was so excited! She was so excited!
+
+</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
