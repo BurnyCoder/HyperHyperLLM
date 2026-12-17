@@ -63,6 +63,7 @@
 - [59 · HyperHyperLLM static LR 0.002](59/experiment.md) — Small development panel NLL from 7.420 to 2.742. Inspect held-out comparisons before interpreting this trajectory.
 - [60 · HyperHyperLLM token](60/experiment.md) — Small development panel NLL from 7.420 to 3.023. Inspect held-out comparisons before interpreting this trajectory.
 - [61 · HyperLLM token](61/experiment.md) — Small development panel NLL from 7.420 to 2.953. Inspect held-out comparisons before interpreting this trajectory.
+- [62 · HyperHyperLLM token](62/experiment.md) — Small development panel NLL from 7.508 to 2.941. Inspect held-out comparisons before interpreting this trajectory.
 - [66 · HyperHyperLLM token LR 0.0005](66/experiment.md) — Small development panel NLL from 7.420 to 3.357. Inspect held-out comparisons before interpreting this trajectory.
 - [67 · HyperHyperLLM token LR 0.002](67/experiment.md) — Small development panel NLL from 7.420 to 2.771. Inspect held-out comparisons before interpreting this trajectory.
 - [68 · HyperHyperLLM prompt dense](68/experiment.md) — Small development panel NLL from 7.439 to 2.411. Inspect held-out comparisons before interpreting this trajectory.
