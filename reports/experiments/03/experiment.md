@@ -26,6 +26,8 @@
 |E02.0|Direct|—|196,252|2.89814|18.140|36.87%|0.58|
 |E04.0|Untrained|—|196,252|7.41013|1652.635|0.13%|0.48|
 
+[Earlier interrupted attempt](../../../results/03/failure.json). Resource samples cover the latest process only.
+
 **prompt**
 
 <pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</pre>
