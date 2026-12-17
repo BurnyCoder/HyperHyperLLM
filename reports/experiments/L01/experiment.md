@@ -17,7 +17,13 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|L01|HyperHyperLLM prompt large|0|trained|—|—|—|5.24|32.74|0.64|24.75|2.12|
+|L01|HyperHyperLLM prompt large|0|evaluated|2.520|12.432|0.438|5.24|32.74|0.64|24.75|2.12|
+
+[Endpoint metrics](../../../results/L01/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|scale|Larger decoder|—|196,252|2.52025|12.432|43.83%|2.98|
 
 **prompt**
 
@@ -58,3 +64,21 @@ Timmy&#x27;s mom said, &quot;No, Timmy! I want to play with it.&quot;
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>ients and singing. She was so excited to see what was happening.
+
+One day, she was playing in the park when she saw a big, shiny paw on the ground. She was so excited! She ran to the tree and started to cry. She was so excited!
+
+Then, she saw a big, shiny paw on the ground. She was so excited! She ran to the tree and said,</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
