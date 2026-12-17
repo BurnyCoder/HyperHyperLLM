@@ -2,7 +2,7 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
-**75/82 trained · 74 models evaluated · 177/199 scheduled evaluations completed.** 7 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 400.04 min and evaluation 27.16 min. Remaining training forecast 130–706 min (2.17–11.77 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**75/82 trained · 75 models evaluated · 183/199 scheduled evaluations completed.** 7 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 400.04 min and evaluation 31.68 min. Remaining training forecast 130–706 min (2.17–11.77 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -67,7 +67,7 @@
 |59|HyperHyperLLM static LR 0.002|0|evaluated|2.780|16.125|0.387|0.69|9.77|0.16|15.31|1.95|
 |60|HyperHyperLLM token|0|evaluated|3.006|20.208|0.356|74.37|40.07|0.55|22.48|2.20|
 |61|HyperLLM token|0|evaluated|2.959|19.279|0.362|69.03|23.06|0.38|22.33|2.20|
-|62|HyperHyperLLM token|1|trained|—|—|—|86.11|30.84|0.55|13.73|2.20|
+|62|HyperHyperLLM token|1|evaluated|2.970|19.490|0.363|86.11|30.84|0.55|13.73|2.20|
 |63|HyperLLM token|1|planned|—|—|—|—|—|—|—|—|
 |64|HyperHyperLLM token|2|planned|—|—|—|—|—|—|—|—|
 |65|HyperLLM token|2|planned|—|—|—|—|—|—|—|—|

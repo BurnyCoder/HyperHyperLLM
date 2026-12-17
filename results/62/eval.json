@@ -1,0 +1,137 @@
+{
+  "id": "62",
+  "nll": 2.9699179986587776,
+  "ppl": 19.49032129801343,
+  "accuracy": 0.3626205083260298,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "41358d7f33eec22ed0fec09a779e0ee866907c5ae9b5bd0edc33c38488f0a8ab",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E12.0.npz": "651cc005fd10ebc4917aa7a482d535cbab85e911173c8e5664b92113b9f38f73",
+    "E16.0.npz": "4297083fabf0a5b902dde42fdcc1a5a9e3633819c715040604e4b51fe62d4f67",
+    "E17.0.npz": "9507d6377e05f0a9bfd12eb9e53c4751c7e3d4b53d539aed35ea28faf21be033",
+    "E18.0.npz": "320715479deddfbf17d54d4264df1c6be785ee59cbce0bf5c6cfae12a5c25e17",
+    "E19.0.npz": "f7cbf41a95c2cff9909679cf35afe868e924136dec06b24220726d246eb64464",
+    "E19.1.npz": "11d500cd9da2ded56b97ae8ba29e2ab690f9889ddeb71d39c2e46442145c64fc"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom said, \"I want to play with me?\"\n\nThe little girl was so excited. She said, \"I'm going to the perfect!\"\n\nThe little girl was so excited. She said, \"I want to play with me?\"\n\nThe girl was so excited. She said, \"I'm going to the perfect!\"\n\nThe girl was so excited. She said, \"I'm going to doing the p",
+      "eos": false,
+      "repeated_trigram_fraction": 0.5957446808510638,
+      "train_8gram_fraction": 0.43820224719101125,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, he was very excited. He was very excited and he was so excited.\n\nTimmy was so excited to go to the park. He was so happy and he wanted to play with his friends. He was so excited to go to the park, but he was too high. He was very excited and he was so excited.\n\nTimmy was so excited to go to the park. He was so happy and he wanted to play with his",
+      "eos": false,
+      "repeated_trigram_fraction": 0.46808510638297873,
+      "train_8gram_fraction": 0.5842696629213483,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "dy. She was so excited to see what was. She was so excited to see what was.\n\nThe little girl was so excited! She was so excited. She was so happy. She was so happy.\n\nThe girl was so excited! She was so happy. She was so happy. She was so happy.\n\nThe girl was so happy. She was so happy. She was so happy. She was so happy.\n\nThe little girl was",
+      "eos": false,
+      "repeated_trigram_fraction": 0.7021276595744681,
+      "train_8gram_fraction": 0.34831460674157305,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_2": {
+      "mean": -0.0008277343586087227,
+      "std": 0.15041124820709229,
+      "prompt_difference_rms": 0.01744746044278145
+    },
+    "level_3": {
+      "mean": -0.005254142917692661,
+      "std": 0.24280546605587006,
+      "prompt_difference_rms": 0.05226697772741318
+    },
+    "token_change_rms": 0.038267042487859726
+  },
+  "endpoints": {
+    "E16.0": {
+      "nll": 2.9699179986587776,
+      "accuracy": 0.3626205083260298,
+      "ppl": 19.49032129801343,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E16.0.npz",
+      "seconds": 49.20300000000134
+    },
+    "E17.0": {
+      "nll": 7.510728263119748,
+      "accuracy": 0.0006471271630352812,
+      "ppl": 1827.5439911880649,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E17.0.npz",
+      "seconds": 49.25
+    },
+    "E18.0": {
+      "nll": 4.422277466083628,
+      "accuracy": 0.18151751171360617,
+      "ppl": 83.28574999767419,
+      "tokens": 195926,
+      "stories": 2048,
+      "scores": "E18.0.npz",
+      "seconds": 47.56199999999808
+    },
+    "E19.0": {
+      "nll": 2.973567755584727,
+      "accuracy": 0.3625950308786662,
+      "ppl": 19.56158620384331,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E19.0.npz",
+      "seconds": 64.25
+    },
+    "E19.1": {
+      "nll": 2.971651342847334,
+      "accuracy": 0.3624166887471211,
+      "ppl": 19.524134029253226,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E19.1.npz",
+      "seconds": 54.95299999999406
+    },
+    "E12.0": {
+      "nll": 4.4083492890548035,
+      "accuracy": 0.18342743003892953,
+      "ppl": 82.13377242452648,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E12.0.npz",
+      "seconds": 0.375
+    }
+  },
+  "seconds": 271.23399999999674,
+  "hardware": {
+    "cpu_pct": 16.5,
+    "ram_gib": 1.75479,
+    "vram_gib": 0.28484,
+    "reserved_gib": 0.35156,
+    "gpu_pct": 40.39259,
+    "device_gib": 2.23183,
+    "temp_c": 71,
+    "clock_mhz": 2697.26667,
+    "watts": 52.86341,
+    "board_kwh": 0.004009627994444431
+  },
+  "finished": "2026-12-17T10:36:44+00:00"
+}

@@ -16,7 +16,18 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|62|HyperHyperLLM token|1|trained|—|—|—|86.11|30.84|0.55|13.73|2.20|
+|62|HyperHyperLLM token|1|evaluated|2.970|19.490|0.363|86.11|30.84|0.55|13.73|2.20|
+
+[Endpoint metrics](../../../results/62/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E16.0|Token, two generators|—|196,252|2.96992|19.490|36.26%|49.20|
+|E17.0|Untrained token, two generators|—|196,252|7.51073|1827.544|0.06%|49.25|
+|E18.0|Swapped prefix|—|195,926|4.42228|83.286|18.15%|47.56|
+|E19.0|Token noise on Network 2|—|196,252|2.97357|19.562|36.26%|64.25|
+|E19.1|Token noise on Network 3|—|196,252|2.97165|19.524|36.24%|54.95|
+|E12.0|Frozen at prompt|—|196,252|4.40835|82.134|18.34%|0.38|
 
 **prompt**
 
@@ -59,3 +70,25 @@ Timmy was so excited to go to the park. He was so happy and he wanted to play wi
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>dy. She was so excited to see what was. She was so excited to see what was.
+
+The little girl was so excited! She was so excited. She was so happy. She was so happy.
+
+The girl was so excited! She was so happy. She was so happy. She was so happy.
+
+The girl was so happy. She was so happy. She was so happy. She was so happy.
+
+The little girl was</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
