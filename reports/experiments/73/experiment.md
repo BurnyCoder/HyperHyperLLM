@@ -17,7 +17,13 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|73|HyperLLM prompt dense|2|trained|—|—|—|1.64|12.84|0.41|14.75|2.20|
+|73|HyperLLM prompt dense|2|evaluated|2.429|11.353|0.450|1.64|12.84|0.41|14.75|2.20|
+
+[Endpoint metrics](../../../results/73/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E22.0|Dense, one generator|—|196,252|2.42945|11.353|45.02%|0.75|
 
 **prompt**
 
@@ -58,3 +64,21 @@ Timmy and his friends were playing with the dog. They played together and they p
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>ients. One day, she was walking in the park when she saw a big, she saw a big, shiny pink dress. She was so excited to see what it was.
+
+The little girl was so excited to see what was inside. She wanted to go to the park and see what was inside. She wanted to go to the park and see what it was. She asked her mom if she could go to the park.
+
+The little</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
