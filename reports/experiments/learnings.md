@@ -13,6 +13,7 @@
 - [09 · HyperHyperLLM prompt](09/experiment.md) — Small development panel NLL from 7.403 to 3.072. Inspect held-out comparisons before interpreting this trajectory.
 - [10 · Direct Transformer](10/experiment.md) — Small development panel NLL from 7.286 to 2.894. Inspect held-out comparisons before interpreting this trajectory.
 - [11 · Direct · matched](11/experiment.md) — Small development panel NLL from 7.403 to 2.901. Inspect held-out comparisons before interpreting this trajectory.
+- [12 · HyperLLM prompt](12/experiment.md) — Small development panel NLL from 7.403 to 3.013. Inspect held-out comparisons before interpreting this trajectory.
 - [13 · HyperHyperLLM prompt LR 0.0005](13/experiment.md) — Small development panel NLL from 7.420 to 3.425. Inspect held-out comparisons before interpreting this trajectory.
 - [14 · HyperHyperLLM prompt LR 0.002](14/experiment.md) — Small development panel NLL from 7.420 to 2.742. Inspect held-out comparisons before interpreting this trajectory.
 - [15 · HN ← 02](15/experiment.md) — Regression objective from first logged 1.884810 to 0.000020. Weight error alone cannot establish functional preservation.
