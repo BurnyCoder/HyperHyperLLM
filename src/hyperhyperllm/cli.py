@@ -57,6 +57,9 @@ def main():
     p.add_argument("--seed",type=int,default=0)
     p.add_argument("--generator",choices=["chunked","dense"],default="chunked")
     p.add_argument("--prompt",default="Once upon a time")
+    p.add_argument("--temperature",type=float,default=0.,help="Positive for sampling, zero for greedy")
+    p.add_argument("--top-k",type=int,default=40)
+    p.add_argument("--sample-seed",type=int,default=0)
     p.add_argument("--folder",type=Path)
     p.add_argument("--micro",type=int,default=32,choices=[1,2,4,8,16,32])
     p.add_argument("--port",type=int,default=8765)
@@ -94,7 +97,8 @@ def main():
         ids=encode(root,a.prompt)
         if len(ids)>=128:
             raise SystemExit("The prompt exceeds 126 BPE tokens. Use a shorter prompt.")
-        complete(r,net,[ids],index=a.model_id,root=root)
+        complete(r,net,[ids],index=a.model_id,root=root,temperature=a.temperature,
+                 top_k=a.top_k,sample_seed=a.sample_seed)
     elif a.command=="evaluate":
         from .evaluate import evaluate
         evaluate(resolve(a),a.micro)

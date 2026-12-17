@@ -1,0 +1,9 @@
+# Pre-training review response
+
+17 December 2026 · [Review](01-independent.md) · [Corrections](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/pull/5)
+
+The corrected revision passed the full initial test suite, including isolated checks for changed checkpoint bytes, inconsistent data, score archives and pending comparisons. See the [artifact](../../tests/test_artifacts.py) and [lineage](../../tests/test_lineage.py) cases. The [guide](../../docs/guide.md) separates local reproductions from published measurements and explains the latency columns, monitoring scope and development panel. The recorded SHA-256 commitments identify the ordered windows, normalized story identities, checkpoint and tokenizer. The comparison code rejects changed evidence and leaves incomplete staged comparisons pending.
+
+The serial runner records a failed subprocess with its exit code and available diagnostic measurements. It halts before attempting another arm. The deadline is now checked within optimization and between evaluation batches. The larger-model decision uses available GPU memory and a conservative time reserve based on prior measurements or the registered upper estimate for unmeasured profiles. A preflight estimate cannot guarantee an allocation will succeed. Microbatch reduction keeps the effective batch constant.
+
+The common-step fallback remains a scientific decision under the preregistration. If a timing forecast shows the full comparison is infeasible, pause the queue, document the timing evidence and common saved step, preserve full outcomes, and regenerate all matched evaluations in a separate namespace before interpreting them. Never mix update budgets in a contrast. Hardware samples after an interrupted process describe the last segment only. The first run still needs a downloaded-checkpoint reproduction, real throughput and independent inspection of the resulting scores.

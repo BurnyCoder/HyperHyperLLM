@@ -1,4 +1,5 @@
 """Construction, standalone restoration and inference for all registered architectures."""
+import math
 from pathlib import Path
 import torch
 from torch.func import functional_call
@@ -96,10 +97,24 @@ def targets(r):
     return torch.stack(rows),sizes
 
 
+def next_token(logits,temperature,top_k,stream):
+    """Keep EOS but exclude padding and BOS. Greedy remains the evaluation default."""
+    if temperature<0 or not math.isfinite(temperature) or top_k<1:
+        raise ValueError("Provide a nonnegative finite temperature and a positive top-k")
+    valid=logits[:,2:]
+    if temperature==0:
+        return valid.argmax(-1,keepdim=True)+2
+    # https://docs.pytorch.org/docs/stable/generated/torch.multinomial.html
+    values,ids=valid.float().topk(min(top_k,valid.size(1)),dim=-1)
+    probs=((values-values[:,:1])/temperature).softmax(-1)
+    return ids.gather(1,torch.multinomial(probs,1,generator=stream))+2
+
+
 @torch.no_grad()
-def complete(r,net,prompts,limit=96,index=0,root=DATA):
-    """Greedy decoding. Batch prompts of equal length and freeze prompt weights."""
+def complete(r,net,prompts,limit=96,index=0,root=DATA,temperature=0.,top_k=40,sample_seed=0):
+    """Batch prompts of equal length and freeze prompt weights during decoding."""
     ids=torch.tensor(prompts,dtype=torch.long,device=DEVICE)
+    stream=torch.Generator(device=DEVICE).manual_seed(sample_seed) if temperature else None
     start=ids.shape[1]
     if not 1<=start<128:
         raise ValueError("A prompt must contain 1 to 127 tokens including BOS")
@@ -112,15 +127,14 @@ def complete(r,net,prompts,limit=96,index=0,root=DATA):
         if r["mode"]=="token":
             w=net.generate_weights(ids)[1]
         logits=decode(ids,w,large=r.get("large",False),last=True)
-        # Exclude padding and beginning-of-story symbols at generation time.
-        nxt=logits[:,2:].argmax(-1,keepdim=True)+2
+        nxt=next_token(logits,temperature,top_k,stream)
         ids=torch.cat((ids,nxt),1)
     for prefix,row in zip(prompts,ids[:,start:].tolist(),strict=True):
         eos=2 in row
         row=row[:row.index(2)] if eos else row
         p=data.decode(root,list(prefix))
         out=data.decode(root,row)
-        log(f"run {r['id']} target {index} prompt={p!r} output={out!r} eos={eos}")
+        log(f"run {r['id']} target {index} temperature={temperature} top_k={top_k} sampling_seed={sample_seed} prompt={p!r} output={out!r} eos={eos}")
         outputs.append({"prompt":p,"output":out,"eos":eos,"ids":row})
     return outputs
 
