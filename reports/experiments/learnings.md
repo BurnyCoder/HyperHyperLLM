@@ -4,3 +4,4 @@
 
 - [01 · HyperHyperLLM prompt](01/experiment.md) — Small development panel NLL from 7.420 to 3.071. Inspect held-out comparisons before interpreting this trajectory.
 - [02 · Direct Transformer](02/experiment.md) — Small development panel NLL from 7.496 to 2.933. Inspect held-out comparisons before interpreting this trajectory.
+- [03 · Direct · matched](03/experiment.md) — Small development panel NLL from 7.420 to 2.919. Inspect held-out comparisons before interpreting this trajectory.
