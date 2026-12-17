@@ -15,3 +15,10 @@ def test_staged_id_table():
           "E20.0":dict(seconds=2)}
     table=endpoint_table(arms)
     assert "06" in table and "195,000" in table and "E20" not in table
+
+
+def test_resource_ranges():
+    from hyperhyperllm.reporting import resource_ranges
+    runs=[{"train":{"hardware":{"vram_gib":v,"cpu_pct":11},"seconds":1.5}} for v in (.04,.23)]
+    assert "0.040–0.230" in resource_ranges(runs)
+    assert "11.0–11.0" in resource_ranges(runs)

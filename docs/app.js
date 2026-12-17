@@ -255,6 +255,87 @@ function renderComparisons() {
   }));
 }
 
+// The two grids use different assignments. Keep their losses and paired estimates from
+// the same verified snapshot, without recomputing a comparison from partially released runs.
+function assignmentCard(kind) {
+  const inner = kind === "inner", data = study.assignments?.[kind];
+  const name = inner ? "Inner generator" : "Outer generator";
+  const card = node("article", null, "assignment");
+  card.append(node("h4", name), node("p", inner
+    ? "On the diagonal, the initial code seed matches the original decoder’s seed. The projections start identically."
+    : "Each shift moves the first code block to another target on the diagonal. All three target generators started identically.", "small"));
+  const triple = row => Array.isArray(row) && row.length === 3;
+  const complete = rows => triple(rows) && rows.every(triple);
+  const hasInterval = v => [v?.delta, v?.low, v?.high].every(finite);
+  if (!complete(data?.nll_grid) || !data.nll_grid.flat().every(finite) || !complete(data.runs) ||
+      !triple(data.targets) || !hasInterval(data) || !data.targets.every(t => hasInterval(data.per_target?.[t]))) {
+    card.append(empty("Pending verification of all nine scores and their source checkpoints."));
+    return card;
+  }
+  const label = i => "ABC"[i] + " · " + data.targets[i];
+  const table = node("table");
+  table.setAttribute("aria-label", name + " loss by " + (inner ? "code seed" : "block shift") + " and target run, nats per token");
+  const heading = table.createTHead().insertRow();
+  for (const text of [inner ? "Seed" : "Shift", ...data.targets.map((_, i) => label(i))]) {
+    const th = node("th", text);
+    th.scope = "col";
+    heading.append(th);
+  }
+  const body = table.createTBody(), detail = node("output", null, "small");
+  let selectedCell;
+  data.nll_grid.forEach((row, i) => {
+    const tr = body.insertRow(), th = node("th", inner ? String(i) : "+" + i);
+    th.scope = "row";
+    tr.append(th);
+    row.forEach((loss, j) => {
+      const rid = data.runs[i][j], diagonal = i === j;
+      const btn = node("button", loss.toFixed(4), diagonal ? "designated" : "");
+      const start = inner ? "Seed " + i : "Shift +" + i;
+      const score = start + " · target " + label(j) + " · " + loss.toFixed(6);
+      btn.setAttribute("aria-label", score + " nats per token, run " + rid + (diagonal ? ", diagonal" : ""));
+      btn.setAttribute("aria-pressed", "false");
+      btn.onclick = () => {
+        selectedCell?.setAttribute("aria-pressed", "false");
+        selectedCell = btn;
+        btn.setAttribute("aria-pressed", "true");
+        const link = node("a", "Run " + rid + " · " + (inner ? "E05.0" : "E06." + j) + " ↗");
+        link.href = "https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/results/" + encodeURIComponent(rid) + "/eval.json";
+        detail.replaceChildren(score + " · ", link);
+      };
+      tr.insertCell().append(btn);
+      if (!selectedCell) btn.click();
+    });
+  });
+  card.append(table, detail);
+  // Each panel has its own symmetric scale. Text preserves narrow intervals at phone widths.
+  const rows = [...data.targets.map(t => data.per_target[t]), data];
+  const extent = Math.max(...rows.flatMap(r => [r.low, r.delta, r.high]).map(Math.abs)) || 1;
+  const step = 10 ** (Math.floor(Math.log10(extent)) - 1);
+  const limit = Math.ceil(1.10 * extent / step) * step;
+  const pos = n => 50 + 50 * n / limit;
+  const signed = n => (n > 0 ? "+" : "") + number(n, 6);
+  card.append(node("strong", "Difference in nats per token"), node("p", "The dot shows the diagonal minus the mean of the other starts. The whisker shows its 95% story interval. Negative favors the diagonal.", "small"));
+  const ticks = node("div", null, "axis small");
+  for (const tick of [-limit, 0, limit]) ticks.append(node("span", signed(tick)));
+  card.append(ticks);
+  rows.forEach((r, i) => {
+    const direction = r.high < 0 ? "Lower" : r.low > 0 ? "Higher" : "Unclear";
+    const item = node("div", null, "margin " + direction.toLowerCase());
+    const line = node("div", null, "interval");
+    line.setAttribute("aria-hidden", "true");
+    const range = node("i"), point = node("b");
+    range.style.left = pos(r.low) + "%";
+    range.style.width = pos(r.high) - pos(r.low) + "%";
+    point.style.left = pos(r.delta) + "%";
+    line.append(range, point);
+    item.append(node("strong", i === 3 ? "Mean" : label(i)), line, node("span", direction),
+      node("div", signed(r.delta) + " · 95% [" + signed(r.low) + ", " + signed(r.high) + "]", "small"));
+    card.append(item);
+  });
+  card.append(node("p", number(data.stories) + " stories · " + number(data.tokens) + " scored tokens", "small"));
+  return card;
+}
+
 // Join continuations by their exact visible text. Array indices alone cannot guarantee alignment.
 const examplesOf = r => r.eval?.examples || r.train?.examples || [];
 function storyPanel(host, records, prompt, showAll = false) {
@@ -342,6 +423,7 @@ async function loadStudy() {
     $("seed").value = oldSeed;
     renderRuns();
     renderComparisons();
+    $("assignments").replaceChildren(assignmentCard("inner"), assignmentCard("outer"));
     renderStories();
     renderGallery();
   } catch (error) {

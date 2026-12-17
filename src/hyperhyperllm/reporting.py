@@ -50,6 +50,28 @@ def endpoint_table(endpoints):
     return "\n".join(rows)+"\n"
 
 
+def resource_ranges(runs):
+    """Distinguish peaks from stage means, and model footprint from device totals."""
+    lines=["## Measured resources", "",
+           "|Stage|Runs|Minutes|Mean GPU %|Tensor peak GiB|Device peak GiB|Mean CPU %|Process RAM peak GiB|",
+           "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for kind in ("train","eval"):
+        stages=[r[kind] for r in runs if kind in r]
+        if not stages:
+            continue
+        fields=[kind,str(len(stages)),f"{sum(s['seconds'] for s in stages)/60:.2f}"]
+        for field in ("gpu_pct","vram_gib","device_gib","cpu_pct","ram_gib"):
+            values=[s["hardware"][field] for s in stages if field in s["hardware"]]
+            digits=1 if field.endswith("pct") else 3
+            fields.append(f"{min(values):.{digits}f}–{max(values):.{digits}f}" if values else "—")
+        lines.append("|"+"|".join(fields)+"|")
+    lines.extend(["","Ranges span completed runs. GPU activity and device memory include other workloads. "
+                  "CPU is system-wide. Tensor peaks include allocations tracked by PyTorch. "
+                  "Recorded seconds omit environment startup, publication, review and discarded work. "
+                  "For an interrupted stage, the hardware measurements can cover only the latest process.",""])
+    return "\n".join(lines)+"\n"
+
+
 def costs(runs):
     """Board energy combines measured stages. No assumption about local electricity price."""
     stages=[r[k] for r in runs for k in ("train","eval") if k in r]
