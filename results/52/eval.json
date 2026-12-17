@@ -1,0 +1,261 @@
+{
+  "id": "52",
+  "nll": 3.081577901499327,
+  "ppl": 21.7927621129563,
+  "accuracy": 0.3376475144202352,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "161d1042ee73e54446f704bdcb0cb1088fe916fbb3cc386362aab6fb471b9879",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E03.0.npz": "c59579924c68a0d5234421151555530c6fa55fd123108e97b64d0bff801ee3d4",
+    "E04.0.npz": "6bd03ea867a9698938a27746dab2182dc3624441c98f20602ceb16ea3cc4a69a",
+    "E08.0.npz": "731855b73b1bffa51247ef8fa554ebb87bff6b935fa03ccf97148e8641d12485",
+    "E08.1.npz": "fd83ae874fcc77d863bb3e86edf39d8d732e3589eba3d0b4cc27cdf82f71b2d5"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom told her that she was a big, she saw a big, but she was too high.\n\nOne day, she saw a big, and she was a big, but she was too high. She was so excited and she couldn't find it. She asked her mom, \"What's that's acccessy, but it was too high. I'm so happy and said, \"I'm going to do it?\"\n\n",
+      "eos": false,
+      "repeated_trigram_fraction": 0.19148936170212771,
+      "train_8gram_fraction": 0.24719101123595505,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, but he was too high. He was so excited to see what was too high.\n\nTimmy was so excited to see what was too. He was so excited to see what was too. He was so excited and he wanted to play with his friends. He was so excited and he couldn't find the paper.\n\nAfter a big, Timmy saw a big, he saw a big, but he was too high",
+      "eos": false,
+      "repeated_trigram_fraction": 0.4148936170212766,
+      "train_8gram_fraction": 0.2247191011235955,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": " on her. She was so excited to play with her.\n\nOne day, the park was a big, and she was a big, and she wanted to go to the park. She was so excited and she couldn't find it. She was so excited and she couldn't find her.\n\nThe little girl was so excited and she couldn't find it. She was so excited and she couldn't find it. She was so excited and she couldn't find her",
+      "eos": false,
+      "repeated_trigram_fraction": 0.4893617021276596,
+      "train_8gram_fraction": 0.39325842696629215,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_2": {
+      "mean": -0.0005352910375222564,
+      "std": 0.1463319957256317
+    },
+    "level_3": {
+      "mean": -0.0016582685057073832,
+      "std": 0.22455286979675293
+    }
+  },
+  "endpoints": {
+    "E03.0": {
+      "nll": 3.081577901499327,
+      "accuracy": 0.3376475144202352,
+      "ppl": 21.7927621129563,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E03.0.npz",
+      "seconds": 0.7659999999996217
+    },
+    "E04.0": {
+      "nll": 7.410134488173262,
+      "accuracy": 0.0012585858997615311,
+      "ppl": 1652.6485936097672,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E04.0.npz",
+      "seconds": 0.4370000000017171
+    },
+    "E08.0": {
+      "nll": 3.0854629656707737,
+      "accuracy": 0.336781281209873,
+      "ppl": 21.87759307239756,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E08.0.npz",
+      "seconds": 0.625
+    },
+    "E08.1": {
+      "nll": 3.0839090320954785,
+      "accuracy": 0.33635326009416466,
+      "ppl": 21.843623146315686,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E08.1.npz",
+      "seconds": 0.7030000000013388
+    },
+    "E20.0": {
+      "traces": [
+        [
+          0.0013035999982093927,
+          0.5956437000022561
+        ],
+        [
+          0.0019881000007444527,
+          0.49546380000174395
+        ],
+        [
+          0.0010264000011375174,
+          0.4696122999994259
+        ],
+        [
+          0.0008183999998436775,
+          0.5204923999990569
+        ],
+        [
+          0.0008371999974770006,
+          0.4735075000025972
+        ],
+        [
+          0.0008997999975690618,
+          0.48247620000256575
+        ],
+        [
+          0.0012953000004927162,
+          0.6424321999984386
+        ],
+        [
+          0.0009500000014668331,
+          0.736134700000548
+        ],
+        [
+          0.0007612999979755841,
+          0.5169165000006615
+        ],
+        [
+          0.000896699999429984,
+          0.6321493000032206
+        ],
+        [
+          0.0009614000009605661,
+          0.45489530000122613
+        ],
+        [
+          0.0007839999998395797,
+          0.5286710000000312
+        ],
+        [
+          0.0009711999991850462,
+          0.47364720000041416
+        ],
+        [
+          0.0009534999990137294,
+          0.46352090000073076
+        ],
+        [
+          0.00105489999987185,
+          0.5301753000021563
+        ],
+        [
+          0.0009427000004507136,
+          0.5023293999984162
+        ],
+        [
+          0.0009143000024778303,
+          0.4749867999998969
+        ],
+        [
+          0.0010887000025832094,
+          0.4836950999997498
+        ],
+        [
+          0.0014271000000007916,
+          0.4883525000004738
+        ],
+        [
+          0.0008720000005268957,
+          0.5262484000013501
+        ],
+        [
+          0.001154800000222167,
+          0.4687193000027037
+        ],
+        [
+          0.0008464999991701916,
+          0.48850339999989956
+        ],
+        [
+          0.0022792999989178497,
+          0.6211355000014009
+        ],
+        [
+          0.001375800002278993,
+          0.6642489999976533
+        ],
+        [
+          0.0009030000001075678,
+          0.5329763000008825
+        ],
+        [
+          0.0008026000032259617,
+          0.6214027999994869
+        ],
+        [
+          0.0018483999992895406,
+          0.6742904000020644
+        ],
+        [
+          0.0017158999980892986,
+          0.5200188000017079
+        ],
+        [
+          0.0008201999989978503,
+          0.4691917000018293
+        ],
+        [
+          0.0009110999999393243,
+          0.5033215000003111
+        ],
+        [
+          0.0007796999998390675,
+          0.4994465999989188
+        ],
+        [
+          0.001219500001752749,
+          0.49288069999965956
+        ]
+      ],
+      "units": "seconds",
+      "columns": [
+        "materialization",
+        "96 forced tokens"
+      ],
+      "median": [
+        0.0009517500002402812,
+        0.5028254499993636
+      ],
+      "p95": [
+        0.0019112649999442509,
+        0.6687676299996383
+      ],
+      "tokens_per_second": 190.9211238216393,
+      "seconds": 18.90599999999904
+    }
+  },
+  "seconds": 27.875,
+  "hardware": {
+    "cpu_pct": 22.40667,
+    "ram_gib": 1.64198,
+    "vram_gib": 0.07539,
+    "reserved_gib": 0.10156,
+    "gpu_pct": 7.46667,
+    "device_gib": 2.4022,
+    "temp_c": 48,
+    "clock_mhz": 2481.26667,
+    "watts": 18.80827,
+    "board_kwh": 0.0001496223808333306
+  },
+  "finished": "2026-12-17T03:09:01+00:00"
+}

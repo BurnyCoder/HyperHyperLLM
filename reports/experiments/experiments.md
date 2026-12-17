@@ -2,7 +2,7 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
-**45/81 trained · 44 models evaluated · 97/199 scheduled evaluations completed.** 36 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 18.87 min and evaluation 13.50 min. Remaining training forecast 402–2226 min (6.70–37.10 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**45/81 trained · 45 models evaluated · 102/199 scheduled evaluations completed.** 36 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 18.87 min and evaluation 13.96 min. Remaining training forecast 402–2226 min (6.70–37.10 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -57,7 +57,7 @@
 |49|HHN ← 46,47,48|0|planned|—|—|—|—|—|—|—|—|
 |50|HHN ← 15,16,17|1|planned|—|—|—|—|—|—|—|—|
 |51|HHN ← 15,16,17|2|planned|—|—|—|—|—|—|—|—|
-|52|HyperHyperLLM static|0|trained|—|—|—|0.90|12.43|0.16|21.52|1.95|
+|52|HyperHyperLLM static|0|evaluated|3.082|21.793|0.338|0.90|12.43|0.16|21.52|1.95|
 |53|HyperLLM static|0|planned|—|—|—|—|—|—|—|—|
 |54|HyperHyperLLM static|1|planned|—|—|—|—|—|—|—|—|
 |55|HyperLLM static|1|planned|—|—|—|—|—|—|—|—|

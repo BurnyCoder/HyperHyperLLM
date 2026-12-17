@@ -2,9 +2,9 @@
 
 **Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**45/81 trained · 44 models evaluated · 97/199 scheduled evaluations completed.** 36 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 18.87 min and evaluation 13.50 min. Remaining training forecast 402–2226 min (6.70–37.10 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**45/81 trained · 45 models evaluated · 102/199 scheduled evaluations completed.** 36 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 18.87 min and evaluation 13.96 min. Remaining training forecast 402–2226 min (6.70–37.10 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.0113 kWh across 89 measured stages out of 89. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.0114 kWh across 90 measured stages out of 90. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
@@ -99,3 +99,11 @@ Suddenly, Lily&#x27;s mom came to the park. She was so excited to see the pet an
 John was very excited. He was so excited. He was so excited. He was so excited. He was so excited to belong. He was so excited. He was so excited. He was so excited.
 
 John was so excited. He was so excited. He was so excited. He was so excited. He was so excited.</pre>
+
+### 52 · HyperHyperLLM static
+
+<pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her →  mom told her that she was a big, she saw a big, but she was too high.
+
+One day, she saw a big, and she was a big, but she was too high. She was so excited and she couldn&#x27;t find it. She asked her mom, &quot;What&#x27;s that&#x27;s acccessy, but it was too high. I&#x27;m so happy and said, &quot;I&#x27;m going to do it?&quot;
+
+</pre>

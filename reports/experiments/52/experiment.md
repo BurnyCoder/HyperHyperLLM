@@ -16,7 +16,16 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|52|HyperHyperLLM static|0|trained|—|—|—|0.90|12.43|0.16|21.52|1.95|
+|52|HyperHyperLLM static|0|evaluated|3.082|21.793|0.338|0.90|12.43|0.16|21.52|1.95|
+
+[Endpoint metrics](../../../results/52/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E03.0|Static|—|196,252|3.08158|21.793|33.76%|0.77|
+|E04.0|Untrained|—|196,252|7.41013|1652.649|0.13%|0.44|
+|E08.0|Static noise on Network 2|—|196,252|3.08546|21.878|33.68%|0.62|
+|E08.1|Static noise on Network 3|—|196,252|3.08391|21.844|33.64%|0.70|
 
 **prompt**
 
@@ -55,3 +64,21 @@ After a big, Timmy saw a big, he saw a big, but he was too high</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre> on her. She was so excited to play with her.
+
+One day, the park was a big, and she was a big, and she wanted to go to the park. She was so excited and she couldn&#x27;t find it. She was so excited and she couldn&#x27;t find her.
+
+The little girl was so excited and she couldn&#x27;t find it. She was so excited and she couldn&#x27;t find it. She was so excited and she couldn&#x27;t find her</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>

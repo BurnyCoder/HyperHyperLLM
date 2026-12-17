@@ -18,9 +18,9 @@ The animation covers the first training seed and the initialization follow-up. U
 
 ## Live study record
 
-**45/81 trained · 44 models evaluated · 97/199 scheduled evaluations completed.** 36 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 18.87 min and evaluation 13.50 min. Remaining training forecast 402–2226 min (6.70–37.10 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**45/81 trained · 45 models evaluated · 102/199 scheduled evaluations completed.** 36 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 18.87 min and evaluation 13.96 min. Remaining training forecast 402–2226 min (6.70–37.10 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.0113 kWh across 89 measured stages out of 89. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.0114 kWh across 90 measured stages out of 90. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 ### Which model predicts the story best?
 
@@ -94,6 +94,12 @@ These are complete greedy samples on the first development story. The model pick
 <p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom said, &quot;I can I have to belong, you can&#x27;t being.&quot;<br><br>John was very excited. He was so excited. He was so excited. He was so excited. He was so excited to belong. He was so excited. He was so excited. He was so excited.<br><br>John was so excited. He was so excited. He was so excited. He was so excited. He was so excited.</p>
 
 [Full panel](results/18/eval.json) · Stopped at length limit
+
+### 52 · HyperHyperLLM static
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom told her that she was a big, she saw a big, but she was too high.<br><br>One day, she saw a big, and she was a big, but she was too high. She was so excited and she couldn&#x27;t find it. She asked her mom, &quot;What&#x27;s that&#x27;s acccessy, but it was too high. I&#x27;m so happy and said, &quot;I&#x27;m going to do it?&quot;<br><br></p>
+
+[Full panel](results/52/eval.json) · Stopped at length limit
 
 <details>
 <summary>Additional ablations and initialization controls</summary>
@@ -282,7 +288,7 @@ Run `uv run hyperhyperllm dashboard` in a second terminal. Reuse both paths to r
 |04|HyperLLM prompt|0|evaluated|3.037|20.845|0.343|0.78|23.04|0.36|20.28|2.18|
 |15|HN ← 02|0|evaluated|2.926|18.652|0.363|0.28|7.50|0.05|23.63|1.67|
 |18|HHN ← 15,16,17|0|evaluated|3.848|46.910|0.231|0.45|11.87|0.07|25.05|1.67|
-|52|HyperHyperLLM static|0|trained|—|—|—|0.90|12.43|0.16|21.52|1.95|
+|52|HyperHyperLLM static|0|evaluated|3.082|21.793|0.338|0.90|12.43|0.16|21.52|1.95|
 |53|HyperLLM static|0|planned|—|—|—|—|—|—|—|—|
 |60|HyperHyperLLM token|0|planned|—|—|—|—|—|—|—|—|
 |61|HyperLLM token|0|planned|—|—|—|—|—|—|—|—|
