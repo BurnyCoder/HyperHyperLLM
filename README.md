@@ -81,9 +81,9 @@ Select an experiment in the explorer to inspect its loss curve, settings, metric
 
 **82/82 trained · 82 models evaluated · 199/199 scheduled evaluations completed.** We also evaluated one additional model at a larger scale. Recorded training 593.03 min and evaluation 38.25 min. All runs used local hardware with no GPU rental fees.
 
-**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 63/65 trained · 63 evaluated · 0 failed.** Recorded training 58.55 min and evaluation 7.24 min.
+**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 65/65 trained · 65 evaluated · 0 failed.** Recorded training 61.89 min and evaluation 7.50 min.
 
-Sampled GPU board energy was 0.5019 kWh across 290 measured stages out of 290. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.5036 kWh across 294 measured stages out of 294. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 **The model learned to continue stories.** In the main prompt comparison on the [first training seed](reports/reviews/03-comparisons.md), the two-generator model guessed 33.81% of the next tokens correctly. Its perplexity, a measure of prediction error, was 3.79% higher than with one generator. Both directly trained models scored better. The greedy examples contain repetition and incoherent phrases.
 

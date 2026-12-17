@@ -8,7 +8,7 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 
 **82/82 trained · 82 models evaluated · 199/199 scheduled evaluations completed.** We also evaluated one additional model at a larger scale. Recorded training 593.03 min and evaluation 38.25 min. All runs used local hardware with no GPU rental fees.
 
-**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 63/65 trained · 63 evaluated · 0 failed.** Recorded training 58.55 min and evaluation 7.24 min.
+**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 65/65 trained · 65 evaluated · 0 failed.** Recorded training 61.89 min and evaluation 7.50 min.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -158,8 +158,8 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 |141|HyperLLM prompt dense LR 0.0005|0|evaluated|2.571|13.079|0.426|1.56|14.47|0.41|18.77|2.17|
 |142|HyperHyperLLM prompt dense LR 0.002|0|evaluated|2.385|10.858|0.460|1.80|24.24|1.04|21.05|2.18|
 |143|HyperLLM prompt dense LR 0.002|0|evaluated|2.385|10.857|0.458|1.62|14.24|0.41|18.74|2.17|
-|144|HyperHyperLLM prompt dense LR 0.004|0|planned|—|—|—|—|—|—|—|—|
-|145|HyperLLM prompt dense LR 0.004|0|planned|—|—|—|—|—|—|—|—|
+|144|HyperHyperLLM prompt dense LR 0.004|0|evaluated|2.353|10.521|0.465|1.76|24.17|1.04|21.14|2.18|
+|145|HyperLLM prompt dense LR 0.004|0|evaluated|2.338|10.358|0.467|1.58|13.38|0.41|23.80|2.17|
 |146|Direct Transformer · repeat of 02|0|evaluated|2.926|18.646|0.363|0.77|8.00|0.15|17.78|1.75|
 
 - [01 · HyperHyperLLM prompt](01/experiment.md) — Small development panel NLL from 7.420 to 3.071. Inspect held-out comparisons before interpreting this trajectory.
@@ -306,4 +306,6 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 - [141 · HyperLLM prompt dense LR 0.0005](141/experiment.md) — Small development panel NLL from 7.409 to 2.550. Inspect held-out comparisons before interpreting this trajectory.
 - [142 · HyperHyperLLM prompt dense LR 0.002](142/experiment.md) — Small development panel NLL from 7.439 to 2.319. Inspect held-out comparisons before interpreting this trajectory.
 - [143 · HyperLLM prompt dense LR 0.002](143/experiment.md) — Small development panel NLL from 7.409 to 2.365. Inspect held-out comparisons before interpreting this trajectory.
+- [144 · HyperHyperLLM prompt dense LR 0.004](144/experiment.md) — Small development panel NLL from 7.439 to 2.319. Inspect held-out comparisons before interpreting this trajectory.
+- [145 · HyperLLM prompt dense LR 0.004](145/experiment.md) — Small development panel NLL from 7.409 to 2.312. Inspect held-out comparisons before interpreting this trajectory.
 - [146 · Direct Transformer · repeat of 02](146/experiment.md) — Small development panel NLL from 7.496 to 2.933. Inspect held-out comparisons before interpreting this trajectory.
