@@ -2,7 +2,7 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
-**55/82 trained · 55 models evaluated · 132/199 scheduled evaluations completed.** 27 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 174.66 min and evaluation 22.19 min. Remaining training forecast 303–1691 min (5.05–28.18 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**56/82 trained · 55 models evaluated · 132/199 scheduled evaluations completed.** 26 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 175.35 min and evaluation 22.19 min. Remaining training forecast 302–1686 min (5.03–28.10 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -64,7 +64,7 @@
 |56|HyperHyperLLM static|2|planned|—|—|—|—|—|—|—|—|
 |57|HyperLLM static|2|planned|—|—|—|—|—|—|—|—|
 |58|HyperHyperLLM static LR 0.0005|0|evaluated|3.411|30.306|0.288|0.69|9.23|0.16|15.61|1.95|
-|59|HyperHyperLLM static LR 0.002|0|planned|—|—|—|—|—|—|—|—|
+|59|HyperHyperLLM static LR 0.002|0|trained|—|—|—|0.69|9.77|0.16|15.31|1.95|
 |60|HyperHyperLLM token|0|evaluated|3.006|20.208|0.356|74.37|40.07|0.55|22.48|2.20|
 |61|HyperLLM token|0|evaluated|2.959|19.279|0.362|69.03|23.06|0.38|22.33|2.20|
 |62|HyperHyperLLM token|1|planned|—|—|—|—|—|—|—|—|
@@ -133,6 +133,7 @@
 - [52 · HyperHyperLLM static](52/experiment.md) — Small development panel NLL from 7.420 to 3.074. Inspect held-out comparisons before interpreting this trajectory.
 - [53 · HyperLLM static](53/experiment.md) — Small development panel NLL from 7.420 to 3.041. Inspect held-out comparisons before interpreting this trajectory.
 - [58 · HyperHyperLLM static LR 0.0005](58/experiment.md) — Small development panel NLL from 7.420 to 3.414. Inspect held-out comparisons before interpreting this trajectory.
+- [59 · HyperHyperLLM static LR 0.002](59/experiment.md) — Small development panel NLL from 7.420 to 2.742. Inspect held-out comparisons before interpreting this trajectory.
 - [60 · HyperHyperLLM token](60/experiment.md) — Small development panel NLL from 7.420 to 3.023. Inspect held-out comparisons before interpreting this trajectory.
 - [61 · HyperLLM token](61/experiment.md) — Small development panel NLL from 7.420 to 2.953. Inspect held-out comparisons before interpreting this trajectory.
 - [68 · HyperHyperLLM prompt dense](68/experiment.md) — Small development panel NLL from 7.439 to 2.411. Inspect held-out comparisons before interpreting this trajectory.
