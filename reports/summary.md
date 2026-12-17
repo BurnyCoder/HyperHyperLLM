@@ -2,9 +2,9 @@
 
 **Prompt conditioning** — Across 3 matched training seeds, the loss with two generators was 0.0455 nats per token higher compared with one generator. The paired difference was +0.0455 (95% story interval +0.0435 to +0.0475). The result contradicts lower NLL with two generators. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**71/82 trained · 70 models evaluated · 165/199 scheduled evaluations completed.** 11 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 311.50 min and evaluation 26.65 min. Remaining training forecast 183–1019 min (3.05–16.98 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**71/82 trained · 71 models evaluated · 169/199 scheduled evaluations completed.** 11 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 311.50 min and evaluation 26.79 min. Remaining training forecast 183–1019 min (3.05–16.98 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.2540 kWh across 141 measured stages out of 141. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.2540 kWh across 142 measured stages out of 142. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|

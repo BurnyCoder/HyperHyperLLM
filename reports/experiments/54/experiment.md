@@ -16,7 +16,16 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|54|HyperHyperLLM static|1|trained|—|—|—|0.93|7.24|0.16|20.53|1.95|
+|54|HyperHyperLLM static|1|evaluated|3.037|20.837|0.347|0.93|7.24|0.16|20.53|1.95|
+
+[Endpoint metrics](../../../results/54/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E03.0|Static|—|196,252|3.03673|20.837|34.71%|0.70|
+|E04.0|Untrained|—|196,252|7.51073|1827.544|0.06%|0.39|
+|E08.0|Static noise on Network 2|—|196,252|3.04094|20.925|34.57%|0.58|
+|E08.1|Static noise on Network 3|—|196,252|3.03908|20.886|34.65%|0.70|
 
 **prompt**
 
@@ -57,3 +66,23 @@ Timmy was very happy and he</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre> and he was a big tree.
+
+One day, the little girl saw a big tree. She was very happy and started to play with. She was so excited and saw a big tree. She was so happy and she was very happy.
+
+The little girl was so excited. She was so excited and saw a big tree. She was so excited and she was very happy. She was so happy and she was very happy.
+
+The girl was so excited</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
