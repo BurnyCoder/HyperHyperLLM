@@ -23,7 +23,7 @@ def owner():
     remote=git("remote","get-url","--push","origin").removesuffix(".git")
     if remote!=BASE or git("branch","--show-current")!="main":
         raise RuntimeError("Publication requires the registered GitHub repository on main")
-    if git("status","--porcelain","--","src","tests","pyproject.toml","uv.lock","design.json"):
+    if git("status","--porcelain","--","src","tests","scripts","pyproject.toml","uv.lock","design.json"):
         raise RuntimeError("Commit implementation changes before releasing")
     if git("diff","--cached","--name-only"):
         raise RuntimeError("Unrelated staged changes present")
@@ -31,7 +31,7 @@ def owner():
 
 def paths():
     """Only public code, docs and measurement artifacts, no symlinks or hidden paths."""
-    for directory in ("src","tests","docs","reports","results"):
+    for directory in ("src","tests","scripts","docs","reports","results"):
         for path in sorted(Path(directory).rglob("*")):
             if (path.is_file() and path.suffix in ALLOWED and not path.is_symlink() and
                 not any(p.startswith((".","__")) for p in path.parts) and
@@ -63,6 +63,11 @@ def upload(rid=None):
           f"Source revision [{git('rev-parse','--short','HEAD')}]({BASE}/tree/{git('rev-parse','HEAD')}).",""]
     if not rows:
         card.append("Registered design, no trained weights yet.")
+    if release.get("initialization"):
+        card.extend(["**Reconstruction caveat.** Direct model A and the first code tables at both "
+                     "generator levels share initial random draws. Per-target results confound "
+                     "identity and initialization. [See the post hoc audit]("+BASE+
+                     "/blob/main/reports/reviews/04-reconstruction.md).",""])
     for row in rows:
         i=row["id"]
         e=row.get("eval",{})
@@ -85,10 +90,15 @@ def upload(rid=None):
         include(path,"study/"+path.as_posix())
     for r in rows:
         i=r["id"]
-        for file in ("model.safetensors","run.json","tokenizer.json"):
+        files=["model.safetensors","run.json","tokenizer.json"]
+        if i in {"02","06","10","15","16","17","18"}:
+            files.append("step-0.safetensors")
+        for file in files:
             src=DATA/file if file=="tokenizer.json" else HOME/"checkpoints"/i/file
             dst=f"runs/{i}/{file}"
             include(src,dst)
+            if file=="step-0.safetensors" and current[dst]!=r["train"]["checkpoints"]["0"]:
+                raise RuntimeError("Initial weights differ from their training record")
             if file=="model.safetensors" and current[dst]!=r["train"]["sha256"]:
                 raise RuntimeError("Checkpoint does not match the recorded digest")
     ref=api.create_commit(repo_id=REPO,operations=ops,commit_message=f"Publish {rid or 'initial'} study evidence and reproducibility files")

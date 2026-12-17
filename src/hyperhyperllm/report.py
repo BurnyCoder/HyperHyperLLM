@@ -151,6 +151,11 @@ def documentation(runs,comparisons,preservation,plots):
         inference+="\n\nFunctional preservation across known checkpoints — "+preservation["verdict"]+". See the [paired estimates](../results/analysis.json)."
     warning="\n\nNegative differences favor the first model. Intervals describe variation across stories conditional on the trained checkpoints. Single-seed results are preliminary. Accuracy is a fraction. GPU and CPU are sampled means. Memory is the measured peak, with VRAM from the PyTorch allocator.\n\n"
     body=headline(comparisons)+summary+costs(runs)+inference+warning
+    if (RESULTS/"initialization.json").exists():
+        body+=("**Reconstruction caveat** — A post hoc [initialization audit](../results/initialization.json) "
+               "found shared starting draws between source A and the first code tables at both levels. "
+               "A’s advantage cannot be attributed to model identity alone. See the "
+               "[reconstruction review](reviews/04-reconstruction.md).\n\n")
     (REPORTS/"progress.md").write_text("# Progress\n\n"+body+"\n".join(table)+"\n",encoding="utf-8")
     (REPORTS/"summary.md").write_text("# Findings\n\n"+body+"\n\n".join(examples)+"\n",encoding="utf-8")
     (exp/"experiments.md").write_text("# Experiments\n\n[Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)\n\n"+summary+"\n".join(table)+"\n\n"+"\n".join(notes)+"\n",encoding="utf-8")
@@ -160,7 +165,7 @@ def documentation(runs,comparisons,preservation,plots):
     panel="\n".join(table[:2]+[table[j+2] for j,r in enumerate(runs) if r["id"] in ("01","02","03","04","15","18","52","53","60","61","68","69")])
     imgs="\n\n".join(f"![{p['title']}](docs/{p['url']})" for p in plots)
     screen="\n\n![Explorer screenshot](docs/screenshot.png)" if (DOC/"screenshot.png").exists() else ""
-    section=(MARK+"\n## Live study record\n\n"+body.replace("../results/","results/")+panel+
+    section=(MARK+"\n## Live study record\n\n"+body.replace("../results/","results/").replace("(reviews/","(reports/reviews/")+panel+
         "\n\n[All runs](reports/progress.md) · [Experiment notes](reports/experiments/experiments.md) · [Held-out analysis](results/analysis.json)\n\n"+imgs+
         "\n\n"+"\n\n".join(examples)+"\n\n## Visual guide\n\n![Study overview](docs/social.png)\n\n![Research poster](docs/poster.png)"+screen+"\n")
     path.write_text(original+"\n\n"+section,encoding="utf-8")
@@ -173,7 +178,8 @@ def report():
     save(RESULTS/"analysis.json",dict(comparisons=comparisons,interventions=interventions,preservation=preservation))
     plots=figures(runs)
     study=dict(updated=now(),runs=runs,order=ORDER,profiles=DESIGN["profiles"],comparisons=comparisons,
-               preservation=preservation,interventions=interventions,figures=plots)
+               preservation=preservation,interventions=interventions,figures=plots,
+               initialization=read(RESULTS/"initialization.json"))
     save(DOC/"study.json",study)
     documentation(runs,comparisons,preservation,plots)
     render(study)

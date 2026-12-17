@@ -47,6 +47,7 @@ class _Page(Canvas):
         self.runs = {r["id"]: r for r in study["runs"]}
         self.comparisons = study.get("comparisons", [])
         self.preservation = study.get("preservation", {})
+        self.initialization = study.get("initialization")
         self.interventions = study.get("interventions", {})
         mandatory = [r for r in self.runs.values() if not r.get("large")]
         done = sum(r["status"] == "evaluated" for r in mandatory)
@@ -330,7 +331,8 @@ def _results(p):
             effect = "Δ " + _value(entry.get("delta"), "+.4f")
             bounds = f'[{_value(entry.get("low"), "+.4f")}, {_value(entry.get("high"), "+.4f")}]'
             n = len(entry.get("seeds", []))
-            p.label(238, 453+15*i, f'{effect}  {bounds}   ·   {n} seeds   ·   {entry["verdict"]}',
+            count = "1 seed" if n == 1 else f"{n} seeds"
+            p.label(238, 453+15*i, f'{effect}  {bounds}   ·   {count}   ·   {entry["verdict"]}',
                     9, width=326)
     else:
         p.body(456, "Paired effects pending. Each comparison requires both members of the pair. "
@@ -539,11 +541,19 @@ def _discussion(p):
            "to the generator pipeline. Decoder size and examples are matched, but optimized "
            "parameter counts and computation differ. A prompt swap tests dependence on the "
            "conditioning path. A change in loss alone cannot establish what it encodes.")
-    p.body(181, "Short synthetic stories and three seeds limit generalization. The staged model "
-           "can memorize known identities and may require more storage than its targets. "
-           "Follow-up studies should test all-Transformer chains, larger corpora, deeper "
-           "hierarchies, other modalities and pretrained open-weight and frontier baselines. "
-           "Report these additional comparisons separately from matched training [2].")
+    if p.initialization:
+        p.body(183, "A post hoc audit found shared initial random draws for source A and the first "
+               "code tables at both levels [15]. Target identity and initialization are confounded. "
+               "These reconstructions test known targets only. Short stories and few training seeds "
+               "limit generalization. See [2] for planned extensions.", size=9.6)
+        p.source(250, "Post hoc audit    /    Initial weight correspondence and reconstruction  ↗",
+                 REPO+"reports/reviews/04-reconstruction.md")
+    else:
+        p.body(181, "Short synthetic stories and three seeds limit generalization. The staged model "
+               "can memorize known identities and may require more storage than its targets. "
+               "Follow-up studies should test all-Transformer chains, larger corpora, deeper "
+               "hierarchies, other modalities and pretrained open-weight and frontier baselines. "
+               "Report these additional comparisons separately from matched training [2].")
     p.heading(278, "References and reproducibility")
     refs = [
         ("Preregistered hypotheses, exclusion rules and statistical plan", REPO+"reports/preregistration.md"),
