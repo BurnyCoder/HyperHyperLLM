@@ -2,7 +2,7 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
-**39/81 trained · 38 models evaluated · 88/199 scheduled evaluations completed.** 42 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 16.54 min and evaluation 12.23 min. Remaining training forecast 408–2256 min (6.80–37.60 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**39/81 trained · 39 models evaluated · 89/199 scheduled evaluations completed.** 42 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 16.54 min and evaluation 12.39 min. Remaining training forecast 408–2256 min (6.80–37.60 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -44,7 +44,7 @@
 |36|HN ← 10 chunk 64|0|evaluated|5.401|221.735|0.068|0.31|7.18|0.04|24.61|1.67|
 |37|HHN ← 34,35,36|0|evaluated|5.937|378.738|0.046|0.29|5.60|0.05|19.40|1.67|
 |38|HHN ← 15,16,17 chunk 64|0|evaluated|8.531|5068.290|0.001|0.28|7.30|0.05|18.56|1.67|
-|39|HHN ← 15|0|trained|—|—|—|0.33|9.09|0.05|24.62|1.67|
+|39|HHN ← 15|0|evaluated|2.949|19.078|0.359|0.33|9.09|0.05|24.62|1.67|
 |40|HHN ← 16|0|planned|—|—|—|—|—|—|—|—|
 |41|HHN ← 17|0|planned|—|—|—|—|—|—|—|—|
 |42|HHN ← 15,16|0|planned|—|—|—|—|—|—|—|—|
