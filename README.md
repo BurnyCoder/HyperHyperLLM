@@ -89,3 +89,5 @@ Negative differences favor the first model. Intervals describe variation across 
 ![Study overview](docs/social.png)
 
 ![Research poster](docs/poster.png)
+
+![Explorer screenshot](docs/screenshot.png)
