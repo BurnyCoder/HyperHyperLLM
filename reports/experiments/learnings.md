@@ -72,6 +72,7 @@
 - [68 · HyperHyperLLM prompt dense](68/experiment.md) — Small development panel NLL from 7.439 to 2.411. Inspect held-out comparisons before interpreting this trajectory.
 - [69 · HyperLLM prompt dense](69/experiment.md) — Small development panel NLL from 7.409 to 2.406. Inspect held-out comparisons before interpreting this trajectory.
 - [70 · HyperHyperLLM prompt dense](70/experiment.md) — Small development panel NLL from 7.442 to 2.443. Inspect held-out comparisons before interpreting this trajectory.
+- [71 · HyperLLM prompt dense](71/experiment.md) — Small development panel NLL from 7.428 to 2.384. Inspect held-out comparisons before interpreting this trajectory.
 - [74 · HN ← 02 code seed 1](74/experiment.md) — Regression objective from first logged 1.838480 to 0.004182. Weight error alone cannot establish functional preservation.
 - [75 · HN ← 06 code seed 1](75/experiment.md) — Regression objective from first logged 1.897858 to 0.000014. Weight error alone cannot establish functional preservation.
 - [76 · HN ← 10 code seed 1](76/experiment.md) — Regression objective from first logged 1.845989 to 0.004726. Weight error alone cannot establish functional preservation.
