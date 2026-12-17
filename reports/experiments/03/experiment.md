@@ -17,7 +17,14 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|03|Direct · matched|0|trained|—|—|—|0.82|11.17|0.15|18.59|1.78|
+|03|Direct · matched|0|evaluated|2.898|18.140|0.369|0.82|11.17|0.15|18.59|1.78|
+
+[Endpoint metrics](../../../results/03/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E02.0|Direct|—|196,252|2.89814|18.140|36.87%|0.58|
+|E04.0|Untrained|—|196,252|7.41013|1652.635|0.13%|0.48|
 
 **prompt**
 
@@ -54,3 +61,21 @@ Timmy was very happy and he wanted to play with his friends. He was very happy a
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>.
+
+One day, she saw a big, a little girl named Sue. She was so excited and she wanted to go to the park. She was so excited and she was so excited.
+
+She went to the park and saw a big, but she was too hat. She was so excited and she was so excited. She asked her mom, &quot;What&#x27;s wrong, I&#x27;m going to be a big, but it was too h</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>

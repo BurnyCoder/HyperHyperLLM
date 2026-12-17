@@ -16,6 +16,23 @@
       "minimum": 0.14867002982677502,
       "maximum": 0.14867002982677502,
       "negative": 0
+    },
+    {
+      "name": "Prompt vs matched",
+      "seeds": [
+        0
+      ],
+      "verdict": "preliminary",
+      "delta": 0.17616015392401171,
+      "low": 0.17184527000295818,
+      "high": 0.18038809736596328,
+      "values": [
+        0.17616015392401171
+      ],
+      "sd": null,
+      "minimum": 0.17616015392401171,
+      "maximum": 0.17616015392401171,
+      "negative": 0
     }
   ],
   "interventions": {

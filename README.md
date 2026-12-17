@@ -57,13 +57,14 @@ See [all individual plans and resource estimates](reports/runs.md). No paid GPU 
 <!-- live-report -->
 ## Live study record
 
-**3/73 trained · 2 models evaluated · 10/187 scheduled evaluations completed.** 70 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 2.70 min and evaluation 0.96 min. Remaining training forecast 437–2365 min (7.28–39.42 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**3/73 trained · 3 models evaluated · 13/187 scheduled evaluations completed.** 70 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 2.70 min and evaluation 1.36 min. Remaining training forecast 437–2365 min (7.28–39.42 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.0015 kWh across 5 measured stages out of 5. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.0016 kWh across 6 measured stages out of 6. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
 |Prompt vs direct|[0]|0.14867|[0.14432, 0.15298]|preliminary|
+|Prompt vs matched|[0]|0.17616|[0.17185, 0.18039]|preliminary|
 
 Negative differences favor the first model. Intervals describe variation across stories conditional on the trained checkpoints. Single-seed results are preliminary. Accuracy is a fraction. GPU and CPU are sampled means. Memory is the measured peak, with VRAM from the PyTorch allocator.
 
@@ -71,7 +72,7 @@ Negative differences favor the first model. Intervals describe variation across 
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 |01|HyperHyperLLM prompt|0|evaluated|3.074|21.635|0.338|1.06|28.30|0.53|17.09|2.19|
 |02|Direct Transformer|0|evaluated|2.926|18.646|0.363|0.81|10.23|0.15|20.14|1.78|
-|03|Direct · matched|0|trained|—|—|—|0.82|11.17|0.15|18.59|1.78|
+|03|Direct · matched|0|evaluated|2.898|18.140|0.369|0.82|11.17|0.15|18.59|1.78|
 |04|HyperLLM prompt|0|planned|—|—|—|—|—|—|—|—|
 |15|HN ← 02|0|planned|—|—|—|—|—|—|—|—|
 |18|HHN ← 15,16,17|0|planned|—|—|—|—|—|—|—|—|
@@ -105,6 +106,14 @@ After a big, she saw a big, she saw a big, but she was too big, but she was</pre
 Suddenly, Lily&#x27;s mom came to the park. She was so excited to see the pet and she was very happy. She was so excited to see the patch and she was very happy. She was so happy to the patch and she was very happy.
 
 A</pre>
+
+### 03 · Direct · matched
+
+<pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her →  mom said &quot;Hello, I can&#x27;t worry, but it was too high. I&#x27;m so happy.
+
+Suddenly, Lucy&#x27;s mom came to the park. She was so excited and she was very happy. She was so excited and she wanted to play with her. She was so excited and she wanted to play with her.
+
+She said, &quot;I&#x27;m going to be careful. It&#x27;s a big, but it was too h</pre>
 
 ## Visual guide
 
