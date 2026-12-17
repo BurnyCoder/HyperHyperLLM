@@ -27,9 +27,9 @@ The animation covers the first training seed and the initialization follow-up. U
 
 ## Live study record
 
-**60/82 trained · 59 models evaluated · 140/199 scheduled evaluations completed.** 22 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 304.87 min and evaluation 24.34 min. Remaining training forecast 198–1073 min (3.30–17.88 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**60/82 trained · 60 models evaluated · 142/199 scheduled evaluations completed.** 22 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 304.87 min and evaluation 24.46 min. Remaining training forecast 198–1073 min (3.30–17.88 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.2502 kWh across 119 measured stages out of 119. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.2502 kWh across 120 measured stages out of 120. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 ### Which model predicts the story best?
 
@@ -64,7 +64,7 @@ Sampled GPU board energy was 0.2502 kWh across 119 measured stages out of 119. T
 |Token|[0]|0.04710|[0.04324, 0.05089]|preliminary|
 |Dense|[0]|0.00514|[0.00101, 0.00928]|preliminary|
 |Prompt vs direct|[0, 1]|0.13201|[0.12895, 0.13509]|preliminary|
-|Prompt vs matched|[0]|0.17616|[0.17185, 0.18039]|preliminary|
+|Prompt vs matched|[0, 1]|0.17195|[0.16885, 0.17511]|preliminary|
 |Mean across schedules|[0]|0.04740|[0.04468, 0.05015]|preliminary|
 
 Negative differences favor the first model. Prompt compares two generators with one. The intervals measure uncertainty across stories conditional on the fitted models.
