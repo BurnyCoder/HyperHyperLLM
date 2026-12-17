@@ -21,7 +21,17 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|50|HHN ← 15,16,17|1|trained|—|—|—|0.43|12.14|0.07|25.71|1.67|
+|50|HHN ← 15,16,17|1|evaluated|4.033|56.411|0.208|0.43|12.14|0.07|25.71|1.67|
+
+[Endpoint metrics](../../../results/50/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E06.0|Recreated hierarchy|02|196,252|3.14435|23.205|31.92%|2.44|
+|E06.1|Recreated hierarchy|06|196,252|4.60601|100.084|14.79%|2.33|
+|E06.2|Recreated hierarchy|10|196,252|4.34764|77.296|15.72%|2.23|
+
+Aggregate perplexity is the geometric mean across target identities.
 
 **prompt**
 
@@ -60,3 +70,21 @@ Then, a little girl and the bregons. She was so happy. They had to see a p</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre> to be. One day, she was a bowm. She was so excited to be a breet to the breet.
+
+The little girl was so excited to belong. She was so happy to the little girl and saw a big, so she was a little girl. She was so happy to the little girl and said, &quot;Hello, little girl, little girl. I want to play with me?&quot;
+
+The little girl</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
