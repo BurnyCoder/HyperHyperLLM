@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T01:43:10+00:00",
+  "updated": "2026-12-17T01:43:36+00:00",
   "runs": [
     {
       "id": "01",
@@ -4670,7 +4670,7 @@
       "lr": 0.001,
       "profile": "D",
       "name": "Direct Transformer",
-      "status": "trained",
+      "status": "evaluated",
       "train": {
         "id": "06",
         "updates": 2048,
@@ -5571,6 +5571,106 @@
           "1024": "36237e11fc9f6fc96c740125f40d5a4efb628785649f9cbaced02fdfeec82507",
           "2048": "874b6f49ea14e8d2f992390519e08345215b3ce39af90a42d14529dcb7bc63e0"
         }
+      },
+      "eval": {
+        "id": "06",
+        "nll": 2.9176311819654117,
+        "ppl": 18.497418502929253,
+        "accuracy": 0.3639504310784094,
+        "lineage": {
+          "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+          "model": "874b6f49ea14e8d2f992390519e08345215b3ce39af90a42d14529dcb7bc63e0",
+          "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+          "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+          "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+        },
+        "scores": {
+          "E01.0.npz": "8ac19fab4a2363188c15501357ffcdc621f0e23ead6ac6c2c583a598ac17006e",
+          "E02.0.npz": "83798d1d66f00f37159a0ad8d5518c7800e50ae016bafcb93a125f774bf0a1a4",
+          "E04.0.npz": "fbaea220390d6f83429af532046f0da764576db887bf93f3751f0a3f553730da"
+        },
+        "examples": [
+          {
+            "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+            "output": " mom said, \"I'm going to be a big, but you can't be a bag of the pield. I'm going to be a big, but it was too hard.\n\nThen, the little girl was so excited to see what was. She wanted to play with her mom. She was so excited to see what was. She was a little girl. She was so excited to see what was.\n\nThe little girl was so happy",
+            "eos": false,
+            "repeated_trigram_fraction": 0.276595744680851,
+            "train_8gram_fraction": 0.2696629213483146,
+            "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+            "output": " saw a big, he saw a big, but he was too high. He was very sad and he wanted to play with his friends.\n\nTimmy was very happy and he wanted to play with his friends. He was so excited to his mom and he was very happy. He was so excited to his mom and he was very happy. He was so happy to his mom and he was very happy.\n\nTimmy was so happy to the park, he",
+            "eos": false,
+            "repeated_trigram_fraction": 0.4148936170212766,
+            "train_8gram_fraction": 0.25842696629213485,
+            "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+            "output": "ient. She was so excited to see what was.\n\nOne day she went to the park with her mom. She was so excited to see what was. She was a big, so she decided to go on the ground.\n\nThen, she saw a big, a big, mumboxed. She was so excited to see what was. She was a big, so she decided to go to the mister how to do.",
+            "eos": false,
+            "repeated_trigram_fraction": 0.3191489361702128,
+            "train_8gram_fraction": 0.29213483146067415,
+            "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+            "target_index": 0,
+            "length": 96
+          }
+        ],
+        "eos_rate": 0.0,
+        "weights": {
+          "level_3": {
+            "mean": -5.977972614346072e-05,
+            "std": 0.13413676619529724
+          }
+        },
+        "endpoints": {
+          "E01.0": {
+            "nll": 3.434366931346633,
+            "accuracy": 0.2280384403725822,
+            "ppl": 31.011773767972596,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E01.0.npz",
+            "seconds": 0.43699999999989814
+          },
+          "E02.0": {
+            "nll": 2.9176311819654117,
+            "accuracy": 0.3639504310784094,
+            "ppl": 18.497418502929253,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E02.0.npz",
+            "seconds": 0.4220000000004802
+          },
+          "E04.0": {
+            "nll": 7.529827582726328,
+            "accuracy": 0.0010547663208527811,
+            "ppl": 1862.7842996763713,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E04.0.npz",
+            "seconds": 0.35900000000037835
+          }
+        },
+        "seconds": 7.391000000001441,
+        "hardware": {
+          "cpu_pct": 11.56,
+          "ram_gib": 1.49054,
+          "vram_gib": 0.06757,
+          "reserved_gib": 0.09375,
+          "gpu_pct": 3.0,
+          "device_gib": 1.89349,
+          "temp_c": 49,
+          "clock_mhz": 1600.4,
+          "watts": 10.9834,
+          "board_kwh": 2.2921578611111138e-05
+        },
+        "finished": "2026-12-17T01:43:33+00:00"
       }
     },
     {
