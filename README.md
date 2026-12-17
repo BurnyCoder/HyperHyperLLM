@@ -18,9 +18,9 @@ The animation covers the first training seed and the initialization follow-up. U
 
 ## Live study record
 
-**44/81 trained · 44 models evaluated · 97/199 scheduled evaluations completed.** 37 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 17.97 min and evaluation 13.50 min. Remaining training forecast 403–2231 min (6.72–37.18 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**45/81 trained · 44 models evaluated · 97/199 scheduled evaluations completed.** 36 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 18.87 min and evaluation 13.50 min. Remaining training forecast 402–2226 min (6.70–37.10 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.0109 kWh across 88 measured stages out of 88. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.0113 kWh across 89 measured stages out of 89. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 ### Which model predicts the story best?
 
@@ -282,7 +282,7 @@ Run `uv run hyperhyperllm dashboard` in a second terminal. Reuse both paths to r
 |04|HyperLLM prompt|0|evaluated|3.037|20.845|0.343|0.78|23.04|0.36|20.28|2.18|
 |15|HN ← 02|0|evaluated|2.926|18.652|0.363|0.28|7.50|0.05|23.63|1.67|
 |18|HHN ← 15,16,17|0|evaluated|3.848|46.910|0.231|0.45|11.87|0.07|25.05|1.67|
-|52|HyperHyperLLM static|0|planned|—|—|—|—|—|—|—|—|
+|52|HyperHyperLLM static|0|trained|—|—|—|0.90|12.43|0.16|21.52|1.95|
 |53|HyperLLM static|0|planned|—|—|—|—|—|—|—|—|
 |60|HyperHyperLLM token|0|planned|—|—|—|—|—|—|—|—|
 |61|HyperLLM token|0|planned|—|—|—|—|—|—|—|—|
