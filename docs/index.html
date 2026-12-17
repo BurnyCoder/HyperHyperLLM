@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore a TinyStories experiment where one network generates the weights of another network that builds an entire language model.">
+  <meta name="description" content="On TinyStories, a second weight generator learned to predict text but increased loss against one generator and both direct Transformers. Compare the matched runs and read their stories.">
   <title>HyperHyperLLM · Hypercurious Lab</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%2316284c' d='M20 2 38 12 20 22 2 12Z'/%3E%3Cpath fill='%23f06947' d='M2 19 20 29 38 19V28L20 38 2 28Z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
@@ -32,11 +32,31 @@
   <main id="top" class="frame">
     <noscript>Enable JavaScript to load the results and explore the recorded runs. The research documents linked below also work without scripts.</noscript>
     <div class="intro">
-      <div>
+      <div class="summary-copy">
         <div class="eyebrow"><span class="dot"></span> Language modeling &nbsp; / &nbsp; TinyStories</div>
         <h1>HyperHyper<span>LLM</span></h1>
-        <p>Can a network learn to build a second network that builds a better language model? Follow every weight from a prompt to a story.</p>
+        <p id="verdict">Does a second weight generator improve next-token prediction?</p>
+        <p>One network reads a story opening and writes every weight of a second network. That network builds the entire Transformer that continues the story.</p>
+        <div class="intro-links">
+          <a class="link-button" href="#examples">Compare stories ↓</a>
+          <a href="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/paper.pdf">Read the paper ↗</a>
+        </div>
       </div>
+      <section id="main-result" hidden aria-labelledby="main-title">
+        <div class="switches">
+          <h2 id="main-title">Main prompt test</h2>
+          <div class="tabs" id="seed-tabs" role="group" aria-label="Training seed for main comparison"></div>
+        </div>
+        <table aria-label="Held-out TinyStories scores">
+          <thead><tr><th scope="col">Model</th><th scope="col">Loss ↓</th><th scope="col">Accuracy ↑</th></tr></thead>
+          <tbody id="main-scores"></tbody>
+        </table>
+        <p id="paired-result" aria-live="polite"></p>
+        <p class="small">Lower loss means more probability on the actual next tokens. The matched direct model started with HyperHyperLLM’s initial decoder weights.</p>
+      </section>
+    </div>
+    <div class="study-note">
+      <p>We held decoder size, training stories and learning rate fixed. Training time and parameter counts differed. <span id="sweep"></span> <a href="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/reviews/10-sensitivity.md">Learning-rate checks ↗</a> · <a href="#motion">Watch the experiment ↓</a></p>
       <aside class="snapshot" aria-label="Study progress">
         <div class="label" id="snapshot-label">Public snapshot</div>
         <div id="progress" role="status">Loading study records…</div>
@@ -168,6 +188,9 @@
       </div>
       <div class="research-grid">
         <div>
+          <h3>What worked?</h3>
+          <p>HyperHyperLLM learned to predict text and beat a <a href="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/results/02/eval.json">previous-token baseline</a> on the first seed. Rebuilding the weights at every token made predictions sensitive to the story. <a href="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/progress.md#token-conditioning-swaps">Swapping the generators’ inputs</a> hurt every tested pair.</p>
+          <p>Reconstructing already trained models twice failed the <a href="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/reviews/11-final.md">preservation test</a>. Shared starting values complicated the comparison.</p>
           <h3>The main test</h3>
           <p>Give each model the same story opening. Compare the probabilities it assigns to the words that actually follow. Lower negative log-likelihood means less surprise on held-out text. A fluent sample alone cannot settle the comparison.</p>
           <p>Models see matched targets. The number of learned parameters and the compute needed to produce those predictions can differ. The staged experiment tests reconstruction of known checkpoints, with no claim about unseen networks.</p>
@@ -176,6 +199,10 @@
         <div>
           <h3>Materials</h3>
           <ul class="links">
+            <li><a href="https://arxiv.org/abs/1609.09106">HyperNetworks · Ha et al. ↗</a></li>
+            <li><a href="https://people.idsia.ch/~juergen/fastweights/">Fast-weight memories · Jürgen Schmidhuber ↗</a></li>
+            <li><a href="https://arxiv.org/abs/2106.06295">Recurrent fast weight programmers · Irie et al. ↗</a></li>
+            <li><a href="https://arxiv.org/abs/2612.25075">Theta · Knyazev et al. ↗</a> <a href="https://weightspacelabs.ai/theta/">Weight Space Labs · Theta examples ↗</a></li>
             <li><a href="https://huggingface.co/collections/BurnyCoder/hyperhyperllm-6b2335577d950870b34590e2">Model collection ↗</a></li>
             <li><a href="https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/data">TinyStories dataset ↗</a></li>
             <li><a href="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/literature-review.md">Literature review ↗</a></li>

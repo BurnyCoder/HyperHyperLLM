@@ -2,6 +2,12 @@
 
 Run from the root of a clone. Use [uv](https://docs.astral.sh/uv/) with Python 3.12 and a CUDA 13.2-compatible NVIDIA driver on Windows or Linux for the [registered runs](../pyproject.toml). Small checks can run on CPU. The first sync downloads a large GPU wheel. To try a released model without training, run `uv sync --frozen` and skip to [generation from a release](#generation-from-a-release).
 
+## Read the comparison
+
+The [opening table](../README.md#results-across-three-training-seeds) compares the same decoder size and story exposure at the registered learning rate. In the [explorer](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/), select a seed to see an individual training run. The matched direct Transformer starts from the same decoder weights as HyperHyperLLM. Lower loss means the model assigned more probability to the actual next tokens.
+
+The [paired intervals](../results/analysis.json) describe uncertainty across test stories with the fitted models held fixed. The [learning-rate sweep](../reports/reviews/10-sensitivity.md) changed the ranking on the first seed. Only the two-generator models received this sweep. The [publication review](../reports/reviews/12-publication.md) explains how to check the headline against saved scores.
+
 ## Keep local records separate
 
 A clone includes published [measurements](../results/). The training and evaluation commands can reuse completed runs. Set both directories **before preparing data** so that a published record cannot stand in for local work. For a fresh clone, copy the example to persist these settings across terminals.

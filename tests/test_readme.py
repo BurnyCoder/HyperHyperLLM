@@ -1,7 +1,15 @@
 """Releases should preserve media, evidence, and full examples as the study grows."""
 from pathlib import Path
+import re
 
 from hyperhyperllm.readme import overview, examples, scorecard, render
+
+
+def test_published_relative_links_resolve_from_their_own_directory():
+    for source in (Path("README.md"), *Path("reports").rglob("*.md"), *Path("docs").rglob("*.md")):
+        for target in re.findall(r"\]\(([^)]+)\)", source.read_text(encoding="utf-8")):
+            if not target.startswith(("http", "#", "mailto:")):
+                assert (source.parent / target.split("#")[0]).exists(), (source, target)
 
 
 def test_incomplete_assignment_is_never_an_outcome():

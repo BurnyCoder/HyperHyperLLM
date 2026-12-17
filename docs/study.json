@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T14:15:45+00:00",
+  "updated": "2026-12-17T15:11:41+00:00",
   "runs": [
     {
       "id": "01",
@@ -118530,7 +118530,8 @@
       "sd": 0.00887179718192143,
       "minimum": 0.03718064570790887,
       "maximum": 0.05483883122698568,
-      "negative": 0
+      "negative": 0,
+      "label": "Favors one generator"
     },
     {
       "name": "Static",
@@ -118551,7 +118552,8 @@
       "sd": 0.009900053809856105,
       "minimum": 0.057925167923480056,
       "maximum": 0.07756969559505654,
-      "negative": 0
+      "negative": 0,
+      "label": "Favors one generator"
     },
     {
       "name": "Token",
@@ -118572,7 +118574,8 @@
       "sd": 0.00834727498814308,
       "minimum": 0.031116126856166233,
       "maximum": 0.04709742972093551,
-      "negative": 0
+      "negative": 0,
+      "label": "Favors one generator"
     },
     {
       "name": "Dense",
@@ -118593,7 +118596,8 @@
       "sd": 0.015765290200963084,
       "minimum": 0.0051435249206696594,
       "maximum": 0.03596181962828942,
-      "negative": 0
+      "negative": 0,
+      "label": "Favors one generator"
     },
     {
       "name": "Prompt vs direct",
@@ -118614,7 +118618,8 @@
       "sd": 0.023844859700380434,
       "minimum": 0.11534707881851548,
       "maximum": 0.16155373505433704,
-      "negative": 0
+      "negative": 0,
+      "label": "Favors direct"
     },
     {
       "name": "Prompt vs matched",
@@ -118635,7 +118640,8 @@
       "sd": 0.007041593602986004,
       "minimum": 0.16773714358681927,
       "maximum": 0.18172319703415973,
-      "negative": 0
+      "negative": 0,
+      "label": "Favors matched direct"
     },
     {
       "name": "Mean across schedules",
@@ -118656,7 +118662,8 @@
       "sd": 0.006542173935207603,
       "minimum": 0.04707401209246268,
       "maximum": 0.05856538350284233,
-      "negative": 0
+      "negative": 0,
+      "label": "Favors one generator"
     }
   ],
   "preservation": {
@@ -119032,6 +119039,86 @@
         }
       }
     }
+  },
+  "baseline": {
+    "arms": [
+      {
+        "key": "two",
+        "label": "HyperHyperLLM · two generators",
+        "ids": [
+          "01",
+          "05",
+          "09"
+        ],
+        "nll": 3.058779296656974,
+        "accuracy": 0.34148951348266515,
+        "minutes": 1.0230111111111,
+        "params": 279040
+      },
+      {
+        "key": "one",
+        "label": "HyperLLM · one generator",
+        "ids": [
+          "04",
+          "08",
+          "12"
+        ],
+        "nll": 3.0132715230889024,
+        "accuracy": 0.3494163966057246,
+        "minutes": 0.8710111111110563,
+        "params": 274944
+      },
+      {
+        "key": "direct",
+        "label": "Direct Transformer",
+        "ids": [
+          "02",
+          "06",
+          "10"
+        ],
+        "nll": 2.9169223487570983,
+        "accuracy": 0.3647402319466808,
+        "minutes": 0.7656222222222318,
+        "params": 229696
+      },
+      {
+        "key": "matched",
+        "label": "Direct · matched start",
+        "ids": [
+          "03",
+          "07",
+          "11"
+        ],
+        "nll": 2.8835724651419774,
+        "accuracy": 0.37225777741543187,
+        "minutes": 0.8218722222222217,
+        "params": 229696
+      }
+    ],
+    "verdict": "At the registered learning rate, all three neural baselines beat HyperHyperLLM on every seed.",
+    "primary": {
+      "name": "Prompt",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "verdict": "contradicts lower NLL",
+      "delta": 0.045507773568071654,
+      "low": 0.04350413808008417,
+      "high": 0.047528594703394475,
+      "values": [
+        0.03718064570790887,
+        0.05483883122698568,
+        0.0445038437693204
+      ],
+      "sd": 0.00887179718192143,
+      "minimum": 0.03718064570790887,
+      "maximum": 0.05483883122698568,
+      "negative": 0
+    },
+    "ppl_change": 0.04655914008104435,
+    "reversal": "On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.002 lowered its loss from 3.0743 to 2.7722. That beat all three baselines at their original settings. The baselines did not receive the same sweep."
   },
   "motion": true
 }

@@ -1,6 +1,10 @@
 # Findings
 
-**Prompt conditioning** — Across 3 matched training seeds, the loss with two generators was 0.0455 nats per token higher compared with one generator (95% paired story interval +0.0435 to +0.0475). The result contradicts lower NLL with two generators. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
+**Main prompt test. At the registered learning rate, all three neural baselines beat HyperHyperLLM on every seed.** The comparison includes one generator, a direct Transformer and a direct Transformer with matched starting weights. [Protocol](preregistration.md)
+
+On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.002 lowered its loss from 3.0743 to 2.7722. That beat all three baselines at their original settings. The baselines did not receive the same sweep. [Learning-rate comparison](reviews/10-sensitivity.md)
+
+**Prompt conditioning** — Across 3 matched training seeds, the loss with two generators was 0.0455 nats per token higher compared with one generator (95% paired story interval +0.0435 to +0.0475). The result favors one generator. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
 **82/82 trained · 82 models evaluated · 199/199 scheduled evaluations completed.** We also evaluated one additional model at a larger scale. Recorded training 593.03 min and evaluation 38.25 min. All runs used local hardware with no GPU rental fees.
 
@@ -25,13 +29,13 @@ Each row averages three fits with equal weight. Lower negative log likelihood (N
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
-|Prompt|[0, 1, 2]|0.04551|[0.04350, 0.04753]|contradicts lower NLL|
-|Static|[0, 1, 2]|0.06703|[0.06504, 0.06907]|contradicts lower NLL|
-|Token|[0, 1, 2]|0.04050|[0.03826, 0.04280]|contradicts lower NLL|
-|Dense|[0, 1, 2]|0.01863|[0.01622, 0.02096]|contradicts lower NLL|
-|Prompt vs direct|[0, 1, 2]|0.14186|[0.13925, 0.14452]|contradicts lower NLL|
-|Prompt vs matched|[0, 1, 2]|0.17521|[0.17245, 0.17796]|contradicts lower NLL|
-|Mean across schedules|[0, 1, 2]|0.05101|[0.04941, 0.05261]|contradicts lower NLL|
+|Prompt|[0, 1, 2]|+0.04551|[+0.04350, +0.04753]|Favors one generator|
+|Static|[0, 1, 2]|+0.06703|[+0.06504, +0.06907]|Favors one generator|
+|Token|[0, 1, 2]|+0.04050|[+0.03826, +0.04280]|Favors one generator|
+|Dense|[0, 1, 2]|+0.01863|[+0.01622, +0.02096]|Favors one generator|
+|Prompt vs direct|[0, 1, 2]|+0.14186|[+0.13925, +0.14452]|Favors direct|
+|Prompt vs matched|[0, 1, 2]|+0.17521|[+0.17245, +0.17796]|Favors matched direct|
+|Mean across schedules|[0, 1, 2]|+0.05101|[+0.04941, +0.05261]|Favors one generator|
 
 Functional preservation across known checkpoints — contradicted. See the [paired estimates](../results/analysis.json).
 

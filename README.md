@@ -1,25 +1,31 @@
 # HyperHyperLLM
 
-**Can a neural network learn to build a second network that builds a better storyteller?** Give HyperHyperLLM the opening of a short story. The first network writes every weight of a second network. That network writes every weight of a small Transformer, including the parts that read words and predict the next piece of text. The Transformer then continues the story.
+**At the registered learning rate, all three neural baselines beat HyperHyperLLM on every seed.** The [main test](reports/preregistration.md) asked whether adding a second weight generator helps a small Transformer predict the next token in a short English story. We compared it with one generator and two directly trained Transformers.
 
-We train the same small language model three ways in [PyTorch](https://pytorch.org/) — directly, with one generator and with two. All three learn from the [TinyStories dataset](https://huggingface.co/datasets/roneneldan/TinyStories), which [Eldan and Li](https://arxiv.org/abs/2305.07759) created to study how small language models learn to tell stories. A second experiment starts with trained storytellers and asks how faithfully two rounds of weight reconstruction can recover them.
+HyperHyperLLM reads a story opening and writes every weight of a second network. That network writes every weight of the Transformer that continues the story. We held the decoder size and training stories fixed. The number of parameters we trained and the time each model took differed.
 
-**Research behind the experiments**
+### Results across three training seeds
 
-- **Can a generator build another generator?** [HyperNetworks](https://arxiv.org/abs/1609.09106) showed how one network can write another’s weights. [Lutati and Wolf](https://proceedings.mlr.press/v139/lutati21a.html) used nested generators to design antenna arrays. [Liao, Liu and Tegmark](https://arxiv.org/abs/2312.03051) used them to build interpretable networks.
-- **When should the weights change?** In [Learning to Control Fast-Weight Memories](https://people.idsia.ch/~juergen/fastweights/) (1992), Jürgen Schmidhuber trained one network to update another’s weights as a sequence unfolds. [Irie, Schlag, Csordás and Schmidhuber](https://arxiv.org/abs/2106.06295) later tested hierarchical weight updates in language modeling. We compare fixed weights, weights generated from the opening, and weights regenerated before each new token.
-- **All at once or in chunks?** [Von Oswald et al.](https://arxiv.org/abs/1906.00695) describe both ways to produce a network’s weights. We compare their prediction quality and count how many parameters each generator needs.
-- **Does a reconstructed model still behave the same way?** [Schürholt et al.](https://arxiv.org/abs/2209.14733) show how a small average error can hide a poorly reconstructed layer. In [Theta: A Foundation Model of Neural Networks](https://arxiv.org/abs/2612.25075), Knyazev and colleagues train Transformers to encode and reconstruct neural network weights. The [Weight Space Labs examples](https://weightspacelabs.ai/theta/) illustrate why we check predictions alongside weight errors.
+|Prompt experiment|Loss ↓|Accuracy ↑|Parameters|Min/fit|Runs|
+|---|---:|---:|---:|---:|---|
+|HyperHyperLLM · two generators|3.0588|34.15%|279,040|1.02|[01](results/01/eval.json) · [05](results/05/eval.json) · [09](results/09/eval.json)|
+|HyperLLM · one generator|3.0133|34.94%|274,944|0.87|[04](results/04/eval.json) · [08](results/08/eval.json) · [12](results/12/eval.json)|
+|Direct Transformer|2.9169|36.47%|229,696|0.77|[02](results/02/eval.json) · [06](results/06/eval.json) · [10](results/10/eval.json)|
+|Direct · matched start|**2.8836**|**37.23%**|229,696|0.82|[03](results/03/eval.json) · [07](results/07/eval.json) · [11](results/11/eval.json)|
 
-**One generator predicted the next token better on all three seeds.** In the main prompt experiment, the geometric mean perplexity across seeds was 4.66% higher with two generators. Lower perplexity means the model assigned more probability to the actual story. The [paired analysis](results/analysis.json) tests next-token prediction. Story quality also depends on coherence over many sentences.
+**Lower loss is better.** It means the model gave more probability to the actual next tokens. Accuracy counts correct top guesses. Each row averages three runs with different random seeds. Parameters count the weights the optimizer updated. The matched direct model started with the same decoder weights as HyperHyperLLM.
 
-**The model learned to continue stories.** In the main prompt comparison on the [first training seed](reports/reviews/03-comparisons.md), the two-generator model guessed 33.81% of the next tokens correctly. Its perplexity, a measure of prediction error, was 3.79% higher than with one generator. Both directly trained models scored better. The greedy examples contain repetition and incoherent phrases.
+**The main comparison** was two generators against one. Adding the second changed loss by **+0.0455 nats per token** (95% paired story interval +0.0435 to +0.0475). Geometric mean perplexity was **4.66% higher**. The interval describes variation across test stories for these fitted models. [Paired analysis](results/analysis.json)
 
-**What changed when we generated all weights in one pass?** On the first seed, the two-generator model reached 44.77% accuracy and the one-generator model reached 44.97%. The two-generator model trained 13.4 times as many parameters as the larger chunked model, which reached 43.83%. The [comparison](reports/reviews/09-dense-and-scaling.md) explains why capacity matters here.
+**Did tuning change the ranking?** On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.002 lowered its loss from 3.0743 to 2.7722. That beat all three baselines at their original settings. The baselines did not receive the same sweep. [Learning-rate comparison](reports/reviews/10-sensitivity.md) · [Run 14](results/14/eval.json)
 
-**Starting weights mattered.** The [separate reconstruction experiment](reports/reviews/04-reconstruction.md) failed its test of preserving language quality. In a [follow-up](reports/reviews/05-initialization.md), each individual generator did best when it started with the same random numbers as its target. Moving the outer generator’s first block of starting values helped two targets and hurt the third.
+**What worked?** On the first seed, HyperHyperLLM beat the [bigram baseline](results/02/eval.json), which uses only the previous token (33.81% versus 22.80% accuracy). The generated stories still repeated phrases.
 
-[Interactive explorer](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/) · [Paper](reports/paper.pdf) · [Current comparisons](#live-study-record) · [Try a checkpoint](#getting-started) · [Released checkpoints](https://huggingface.co/BurnyCoder/HyperHyperLLM) · [Collection](https://huggingface.co/collections/BurnyCoder/hyperhyperllm-6b2335577d950870b34590e2)
+**Did the generated weights use context?** When the generators rebuilt weights for every token, [swapping their input between stories](reports/progress.md#token-conditioning-swaps) increased loss on every tested story pair. The decoder still saw the original text.
+
+**Could we rebuild trained models instead?** After two rounds of [weight reconstruction](#what-survives-reconstruction), the models failed the prespecified test for preserving prediction quality. Shared starting values helped explain some unusually close first-round fits.
+
+[Compare each seed](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/) · [Read the paper](reports/paper.pdf) · [See the same story continued by different models](#one-opening-different-continuations)
 
 [![Animated results showing prediction loss, initialization effects and the preservation threshold](docs/evidence.gif)](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/)
 
@@ -27,22 +33,36 @@ We train the same small language model three ways in [PyTorch](https://pytorch.o
 
 The animation covers the first training seed and the initialization follow-up. Use the interactive explorer to switch metrics or inspect a particular story.
 
+**Research behind the experiments**
+
+- **Why short stories?** We train from scratch in [PyTorch](https://pytorch.org/) on [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories), which [Eldan and Li](https://arxiv.org/abs/2305.07759) created to study how small language models learn to tell stories.
+- **Can a generator build another generator?** [HyperNetworks](https://arxiv.org/abs/1609.09106) showed how one network can write another’s weights. [Lutati and Wolf](https://proceedings.mlr.press/v139/lutati21a.html) used nested generators to design antenna arrays. [Liao, Liu and Tegmark](https://arxiv.org/abs/2312.03051) used them to build interpretable networks.
+- **When should the weights change?** In [Learning to Control Fast-Weight Memories](https://people.idsia.ch/~juergen/fastweights/) (1992), Jürgen Schmidhuber trained one network to update another’s weights as a sequence unfolds. [Irie, Schlag, Csordás and Schmidhuber](https://arxiv.org/abs/2106.06295) later tested hierarchical weight updates in language modeling. We compare fixed weights, weights generated from the opening, and weights regenerated before each new token.
+- **All at once or in chunks?** [Von Oswald et al.](https://arxiv.org/abs/1906.00695) describe both ways to produce a network’s weights. We compare their prediction quality and count how many parameters each generator needs.
+- **Does a reconstructed model still behave the same way?** [Schürholt et al.](https://arxiv.org/abs/2209.14733) show how a small average error can hide a poorly reconstructed layer. In [Theta: A Foundation Model of Neural Networks](https://arxiv.org/abs/2612.25075), Knyazev and colleagues train Transformers to encode and reconstruct neural network weights. The [Weight Space Labs examples](https://weightspacelabs.ai/theta/) illustrate why we check predictions alongside weight errors.
+
+[Interactive explorer](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/) · [Paper](reports/paper.pdf) · [Current comparisons](#live-study-record) · [Try a checkpoint](#getting-started) · [Released checkpoints](https://huggingface.co/BurnyCoder/HyperHyperLLM) · [Collection](https://huggingface.co/collections/BurnyCoder/hyperhyperllm-6b2335577d950870b34590e2)
+
+![A prompt generates a hypernetwork that generates the full Transformer](docs/architecture.svg)
+
 ## Live study record
 
 **82/82 trained · 82 models evaluated · 199/199 scheduled evaluations completed.** We also evaluated one additional model at a larger scale. Recorded training 593.03 min and evaluation 38.25 min. All runs used local hardware with no GPU rental fees.
 
 Sampled GPU board energy was 0.4699 kWh across 164 measured stages out of 164. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
-### Results across three training seeds
+**The model learned to continue stories.** In the main prompt comparison on the [first training seed](reports/reviews/03-comparisons.md), the two-generator model guessed 33.81% of the next tokens correctly. Its perplexity, a measure of prediction error, was 3.79% higher than with one generator. Both directly trained models scored better. The greedy examples contain repetition and incoherent phrases.
+
+**What changed when we generated all weights in one pass?** On the first seed, the two-generator model reached 44.77% accuracy and the one-generator model reached 44.97%. The two-generator model trained 13.4 times as many parameters as the larger chunked model, which reached 43.83%. The [comparison](reports/reviews/09-dense-and-scaling.md) explains why capacity matters here.
+
+**Starting weights mattered.** The [separate reconstruction experiment](reports/reviews/04-reconstruction.md) failed its test of preserving language quality. In a [follow-up](reports/reviews/05-initialization.md), each individual generator did best when it started with the same random numbers as its target. Moving the outer generator’s first block of starting values helped two targets and hurt the third.
+
+### Alternative methods across three training seeds
 
 Each row averages three fits with equal weight. Lower negative log likelihood (NLL) means the model assigned more probability to the actual next tokens. Accuracy counts correct top guesses. Parameter counts cover the weights updated by the optimizer. Training time is the mean per fit on this machine.
 
 |Model|Runs|Mean NLL ↓|Accuracy ↑|Optimized parameters|Training min|
 |---|---|---:|---:|---:|---:|
-|Prompt · two generators|[01](results/01/eval.json), [05](results/05/eval.json), [09](results/09/eval.json)|3.0588|34.15%|279,040|1.02|
-|Prompt · one generator|[04](results/04/eval.json), [08](results/08/eval.json), [12](results/12/eval.json)|3.0133|34.94%|274,944|0.87|
-|Direct|[02](results/02/eval.json), [06](results/06/eval.json), [10](results/10/eval.json)|2.9169|36.47%|229,696|0.77|
-|Direct · matched|[03](results/03/eval.json), [07](results/07/eval.json), [11](results/11/eval.json)|2.8836|37.23%|229,696|0.82|
 |Static · two generators|[52](results/52/eval.json), [54](results/54/eval.json), [56](results/56/eval.json)|3.0631|34.13%|237,888|0.87|
 |Static · one generator|[53](results/53/eval.json), [55](results/55/eval.json), [57](results/57/eval.json)|2.9960|35.19%|233,792|0.84|
 |Token · two generators|[60](results/60/eval.json), [62](results/62/eval.json), [64](results/64/eval.json)|2.9914|35.86%|279,040|75.09|
@@ -50,21 +70,21 @@ Each row averages three fits with equal weight. Lower negative log likelihood (N
 |Dense · two generators|[68](results/68/eval.json), [70](results/70/eval.json), [72](results/72/eval.json)|2.4502|44.69%|14,739,968|1.86|
 |Dense · one generator|[69](results/69/eval.json), [71](results/71/eval.json), [73](results/73/eval.json)|2.4316|45.08%|14,741,696|1.63|
 
-**Prompt conditioning** — Across 3 matched training seeds, the loss with two generators was 0.0455 nats per token higher compared with one generator (95% paired story interval +0.0435 to +0.0475). The result contradicts lower NLL with two generators. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
+**Prompt conditioning** — Across 3 matched training seeds, the loss with two generators was 0.0455 nats per token higher compared with one generator (95% paired story interval +0.0435 to +0.0475). The result favors one generator. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
-|Prompt|[0, 1, 2]|0.04551|[0.04350, 0.04753]|contradicts lower NLL|
-|Static|[0, 1, 2]|0.06703|[0.06504, 0.06907]|contradicts lower NLL|
-|Token|[0, 1, 2]|0.04050|[0.03826, 0.04280]|contradicts lower NLL|
-|Dense|[0, 1, 2]|0.01863|[0.01622, 0.02096]|contradicts lower NLL|
-|Prompt vs direct|[0, 1, 2]|0.14186|[0.13925, 0.14452]|contradicts lower NLL|
-|Prompt vs matched|[0, 1, 2]|0.17521|[0.17245, 0.17796]|contradicts lower NLL|
-|Mean across schedules|[0, 1, 2]|0.05101|[0.04941, 0.05261]|contradicts lower NLL|
+|Prompt|[0, 1, 2]|+0.04551|[+0.04350, +0.04753]|Favors one generator|
+|Static|[0, 1, 2]|+0.06703|[+0.06504, +0.06907]|Favors one generator|
+|Token|[0, 1, 2]|+0.04050|[+0.03826, +0.04280]|Favors one generator|
+|Dense|[0, 1, 2]|+0.01863|[+0.01622, +0.02096]|Favors one generator|
+|Prompt vs direct|[0, 1, 2]|+0.14186|[+0.13925, +0.14452]|Favors direct|
+|Prompt vs matched|[0, 1, 2]|+0.17521|[+0.17245, +0.17796]|Favors matched direct|
+|Mean across schedules|[0, 1, 2]|+0.05101|[+0.04941, +0.05261]|Favors one generator|
 
-Negative differences favor the first model. Prompt compares two generators with one. The intervals measure uncertainty across stories conditional on the fitted models.
+Each difference subtracts the named baseline’s loss from the two-generator loss. Positive values favor the baseline. Unless a direct model is named, the baseline has one generator. The intervals measure uncertainty across stories conditional on the fitted models.
 
-[Final review](reports/reviews/11-final.md) · [All runs](reports/progress.md) · [Held-out analysis](results/analysis.json) · [First comparison audit](reports/reviews/03-comparisons.md) · [Experiment notes](reports/experiments/experiments.md)
+[Final review](reports/reviews/11-final.md) · [Publication checks](reports/reviews/12-publication.md) · [All runs](reports/progress.md) · [Held-out analysis](results/analysis.json) · [First comparison audit](reports/reviews/03-comparisons.md) · [Experiment notes](reports/experiments/experiments.md)
 
 ### How do the models compare with controls on the first seed?
 
@@ -225,8 +245,6 @@ These are complete greedy samples on the first development story. The model pick
 
 Imagine giving each model the same unfinished story. One model uses the same storyteller every time. Another reads the opening and builds a storyteller for it. HyperHyperLLM takes an extra step. It first builds the network that will build the storyteller. We compare how well each predicts the same unseen words. There are many plausible endings, so we also show the text each one writes on its own.
 
-![A prompt generates a hypernetwork that generates the full Transformer](docs/architecture.svg)
-
 ### What changes during learning?
 
 A **weight** is a number that affects what a network does. A **hypernetwork** produces another network’s weights. During the main experiment, the first network reads the opening once. The storyteller uses its generated weights for the rest of that story. Prediction mistakes tell the first network how to change the weights it produces next time.
@@ -313,11 +331,19 @@ Mean difference [95% interval] **-0.074022 [-0.078560, -0.069475]**.
 
 ### Explore the experiments
 
+[![The main prompt comparison with controls for the three-seed mean and each individual seed](docs/overview.png)](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/)
+
+The earlier snapshot below shows the first four scores and how to read a paired comparison.
+
 [![Explorer screenshot with the first four held-out scores and signed paired effects](docs/screenshot.png)](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/)
 
 Select an experiment in the explorer to inspect its loss curve, settings, metrics and examples. The public site shows released results. The [local dashboard](http://127.0.0.1:8765/) shows the current step, recent prompts, uncut outputs and sampled hardware activity while a job runs.
 
 ## Getting started
+
+**What you can do here.** The command line prepares stories, trains the models, scores held-out continuations and generates text. The explorer compares predictions, weight samples, loss curves and measured costs. The local dashboard adds live progress. The reporting command rebuilds the public tables, plots, poster and paper from the saved evidence.
+
+**What happens when you run it?** Training starts with a story opening. The outer generator produces the inner generator, which produces the complete decoder. The decoder predicts the continuation, and the prediction error updates the outer generator. At generation time the same chain builds a decoder from your prompt. It then writes one token at a time until the end marker or length limit.
 
 Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/). Use Python 3.12 and a CUDA 13.2-compatible NVIDIA driver for the registered GPU setup. Small checks can run on CPU. The commands below use PowerShell. The [locked environment](uv.lock) includes PyTorch, NumPy, PyArrow, Hugging Face Tokenizers, safetensors, Matplotlib, ReportLab and pytest.
 
