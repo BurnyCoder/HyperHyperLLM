@@ -2,9 +2,9 @@
 
 **Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**36/81 trained · 35 models evaluated · 81/199 scheduled evaluations completed.** 45 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 15.63 min and evaluation 11.42 min. Remaining training forecast 411–2271 min (6.85–37.85 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**36/81 trained · 36 models evaluated · 82/199 scheduled evaluations completed.** 45 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 15.63 min and evaluation 11.58 min. Remaining training forecast 411–2271 min (6.85–37.85 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.0095 kWh across 71 measured stages out of 71. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.0095 kWh across 72 measured stages out of 72. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
@@ -53,13 +53,13 @@ Mean difference [95% interval] **-0.074022 [-0.078560, -0.069475]**.
 |Stage|Runs|Minutes|Mean GPU %|Tensor peak GiB|Device peak GiB|Mean CPU %|Process RAM peak GiB|
 |---|---:|---:|---:|---:|---:|---:|---:|
 |train|36|15.63|4.0–28.3|0.041–0.533|2.021–2.789|10.9–40.3|1.667–2.192|
-|eval|35|11.42|3.0–20.1|0.068–0.276|1.876–2.543|7.6–34.7|1.472–1.797|
+|eval|36|11.58|3.0–20.1|0.068–0.276|1.876–2.543|7.6–34.7|1.472–1.797|
 
 Ranges span completed runs. GPU activity and device memory include other workloads. CPU is system-wide. Tensor peaks include allocations tracked by PyTorch. Recorded seconds omit environment startup, publication, review and discarded work. For an interrupted stage, the hardware measurements can cover only the latest process.
 
 ## Remaining mandatory runs in order
 
-36 → 37 → 38 → 39 → 40 → 41 → 42 → 43 → 44 → 52 → 53 → 60 → 61 → 68 → 69 → 13 → 14 → 45 → 58 → 59 → 66 → 67 → 05 → 07 → 08 → 09 → 11 → 12 → 46 → 47 → 48 → 49 → 50 → 51 → 54 → 55 → 56 → 57 → 62 → 63 → 64 → 65 → 70 → 71 → 72 → 73
+37 → 38 → 39 → 40 → 41 → 42 → 43 → 44 → 52 → 53 → 60 → 61 → 68 → 69 → 13 → 14 → 45 → 58 → 59 → 66 → 67 → 05 → 07 → 08 → 09 → 11 → 12 → 46 → 47 → 48 → 49 → 50 → 51 → 54 → 55 → 56 → 57 → 62 → 63 → 64 → 65 → 70 → 71 → 72 → 73
 
 [Run definitions and forecasts](runs.md) · [Real-time local progress](http://127.0.0.1:8765/)
 
@@ -102,7 +102,7 @@ Ranges span completed runs. GPU activity and device memory include other workloa
 |33|HHN ← 15,16,17 width 128|0|evaluated|3.509|33.413|0.267|0.32|9.73|0.08|10.92|1.67|
 |34|HN ← 02 chunk 64|0|evaluated|5.217|184.289|0.075|0.25|4.67|0.04|12.98|1.67|
 |35|HN ← 06 chunk 64|0|evaluated|5.152|172.727|0.073|0.29|4.00|0.04|17.95|1.67|
-|36|HN ← 10 chunk 64|0|trained|—|—|—|0.31|7.18|0.04|24.61|1.67|
+|36|HN ← 10 chunk 64|0|evaluated|5.401|221.735|0.068|0.31|7.18|0.04|24.61|1.67|
 |37|HHN ← 34,35,36|0|planned|—|—|—|—|—|—|—|—|
 |38|HHN ← 15,16,17 chunk 64|0|planned|—|—|—|—|—|—|—|—|
 |39|HHN ← 15|0|planned|—|—|—|—|—|—|—|—|
