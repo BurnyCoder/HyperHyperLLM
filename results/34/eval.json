@@ -1,0 +1,146 @@
+{
+  "id": "34",
+  "nll": 5.216507218999579,
+  "ppl": 184.28937620808745,
+  "accuracy": 0.07533681185414672,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "52189e905a6858def7ec2c7d76b90474dc119df4c38d26b7a67d84a0de458790",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E05.0.npz": "f61ff10bc0980bf60b0d0df5c24a36d2861f3bdb6616db7e68bdd3d866216878"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " topal and herpal topen and herpal topen and herpal topen and herpal topen on aired. \n topal and topal and herpal towonesetennting and herpeten and herpeten and herpeten and herpeten and herpeten and herpeten and herpeten and herpet",
+      "eos": false,
+      "repeated_trigram_fraction": 0.648936170212766,
+      "train_8gram_fraction": 0.0,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": "ariting topen and her roomed. \n top and her roomed. \nped topal and herplepennting and herpeten and herpet. \nped. \npal and amireset. \nped. \nped towonesetenn thedg. \nped. \nped towonesetennered. \nped",
+      "eos": false,
+      "repeated_trigram_fraction": 0.3936170212765957,
+      "train_8gram_fraction": 0.0,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": ". \n home to top and plepen and herpeten and herpeten and herpeten and herpeten and herpeten and herpeten and herpeten and herpeten and herpeten and herpeten and herpeten and herpet. \nped. \nped topet. \nped topet. \nped topet.",
+      "eos": false,
+      "repeated_trigram_fraction": 0.7446808510638299,
+      "train_8gram_fraction": 0.0,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {},
+  "endpoints": {
+    "E05.0": {
+      "nll": 5.216507218999579,
+      "accuracy": 0.07533681185414672,
+      "ppl": 184.28937620808745,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E05.0.npz",
+      "original_id": "02",
+      "target_id": "02",
+      "target_error": {
+        "mse": 0.0039256876334548,
+        "normalized_mse": 0.2451024055480957,
+        "cosine": 0.8841489553451538,
+        "tensor_mse": [
+          0.0043885717168450356,
+          0.0007004154613241553,
+          0.003500227816402912,
+          0.0038748218212276697,
+          0.002553506987169385,
+          0.00047829007962718606,
+          0.0003771970805246383,
+          0.004244742449373007,
+          0.0004377405857667327,
+          0.0003360020346008241,
+          0.004022550769150257,
+          0.003788537811487913,
+          0.0037214569747447968,
+          0.0010711486684158444,
+          0.0003776234807446599,
+          0.004514258820563555,
+          0.0005903637502342463,
+          0.0030333332251757383,
+          0.005480855703353882
+        ]
+      },
+      "decoder_error": {
+        "mse": 0.0039256876334548,
+        "normalized_mse": 0.2451024055480957,
+        "cosine": 0.8841489553451538,
+        "tensor_mse": [
+          0.0043885717168450356,
+          0.0007004154613241553,
+          0.003500227816402912,
+          0.0038748218212276697,
+          0.002553506987169385,
+          0.00047829007962718606,
+          0.0003771970805246383,
+          0.004244742449373007,
+          0.0004377405857667327,
+          0.0003360020346008241,
+          0.004022550769150257,
+          0.003788537811487913,
+          0.0037214569747447968,
+          0.0010711486684158444,
+          0.0003776234807446599,
+          0.004514258820563555,
+          0.0005903637502342463,
+          0.0030333332251757383,
+          0.005480855703353882
+        ]
+      },
+      "vs_original": {
+        "02": {
+          "kl": 2.1836668160348367,
+          "agreement": 0.1148217597782443,
+          "delta_nll": 2.290873106234168
+        },
+        "06": {
+          "kl": 2.2720709335127793,
+          "agreement": 0.10921672135825368,
+          "delta_nll": 2.2988760053686357
+        },
+        "10": {
+          "kl": 2.282670141279611,
+          "agreement": 0.11057721704746958,
+          "delta_nll": 2.3090054950919887
+        }
+      },
+      "seconds": 1.9540000000015425
+    }
+  },
+  "seconds": 8.7029999999977,
+  "hardware": {
+    "cpu_pct": 7.64,
+    "ram_gib": 1.76915,
+    "vram_gib": 0.08705,
+    "reserved_gib": 0.14062,
+    "gpu_pct": 4.0,
+    "device_gib": 2.31019,
+    "temp_c": 47,
+    "clock_mhz": 1648.2,
+    "watts": 12.7336,
+    "board_kwh": 3.648152194444317e-05
+  },
+  "finished": "2026-12-17T02:44:14+00:00"
+}
