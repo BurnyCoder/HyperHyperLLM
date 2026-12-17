@@ -8,7 +8,7 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 
 **82/82 trained · 82 models evaluated · 199/199 scheduled evaluations completed.** We also evaluated one additional model at a larger scale. Recorded training 593.03 min and evaluation 38.25 min. All runs used local hardware with no GPU rental fees.
 
-**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 0/65 trained · 0 evaluated · 0 failed.** Recorded training 0.00 min and evaluation 0.00 min.
+**[Learning-rate tuning amendment](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md): 1/65 trained · 1 evaluated · 0 failed.** Recorded training 0.92 min and evaluation 0.13 min.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -96,7 +96,7 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 |L01|HyperHyperLLM prompt large|0|evaluated|2.520|12.432|0.438|5.24|32.74|0.64|24.75|2.12|
 |L02|HyperHyperLLM static large|0|not selected|—|—|—|—|—|—|—|—|
 |L03|HyperHyperLLM token large|0|not selected|—|—|—|—|—|—|—|—|
-|82|HyperHyperLLM prompt LR 0.002 · repeat of 14|0|planned|—|—|—|—|—|—|—|—|
+|82|HyperHyperLLM prompt LR 0.002 · repeat of 14|0|evaluated|2.772|15.994|0.389|0.92|29.48|0.53|16.72|2.15|
 |83|HyperLLM prompt LR 0.002|0|planned|—|—|—|—|—|—|—|—|
 |84|Direct Transformer LR 0.002|0|planned|—|—|—|—|—|—|—|—|
 |85|Direct · matched LR 0.002|0|planned|—|—|—|—|—|—|—|—|
@@ -244,3 +244,4 @@ On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.
 - [80 · HHN ← 15,16,17 code roll +1](80/experiment.md) — Regression objective from first logged 1.553496 to 0.004470. Weight error alone cannot establish functional preservation.
 - [81 · HHN ← 15,16,17 code roll +2](81/experiment.md) — Regression objective from first logged 1.551955 to 0.004667. Weight error alone cannot establish functional preservation.
 - [L01 · HyperHyperLLM prompt large](L01/experiment.md) — Small development panel NLL from 7.505 to 2.499. Inspect held-out comparisons before interpreting this trajectory.
+- [82 · HyperHyperLLM prompt LR 0.002 · repeat of 14](82/experiment.md) — Small development panel NLL from 7.420 to 2.742. Inspect held-out comparisons before interpreting this trajectory.

@@ -347,6 +347,11 @@
       "delta": 0.00022046520181683786,
       "low": -2.9348652267519416e-05,
       "high": 0.0004719924616729195
+    },
+    "82-E11.0": {
+      "delta": 0.0023852018247048474,
+      "low": 0.001926369825226828,
+      "high": 0.0028409528241560454
     }
   },
   "preservation": {
@@ -702,10 +707,10 @@
         "seed": 0,
         "lr": 0.002,
         "id": "82",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.7824202266836693,
+        "test": 2.7721970222170027,
+        "accuracy": 0.3889794753684039,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -1420,6 +1425,15 @@
     "arms": {},
     "contrasts": [],
     "hypotheses": {},
-    "checks": []
+    "checks": [
+      {
+        "id": "82",
+        "reference": "14",
+        "nll": 2.7721970222170027,
+        "reference_nll": 2.7721970222170027,
+        "difference": 0.0,
+        "holds": true
+      }
+    ]
   }
 }
