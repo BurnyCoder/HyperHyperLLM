@@ -294,11 +294,15 @@ function renderTuning() {
   $("tuning-panel").hidden = !tuning.cells;
   if (!tuning.cells) return;
   const done = tuning.cells.filter(c => c.status !== "pending").length;
+  const failed = tuning.cells.filter(c => c.status === "failed" || c.status === "no improvement").length;
+  const status = done < tuning.cells.length ? done + " / " + tuning.cells.length + " grid cells scored or failed"
+    : "All " + done + " grid cells scored; " + (failed ? failed + " failed" : "none failed");
   const arms = tuning.arms?.primary || {};
+  const edge = k => tuning.selection?.primary?.[k]?.edge ? " (grid edge)" : "";
   const rows = ["two", "one", "direct", "matched"].filter(k => arms[k]).map(k =>
-    node("div", arms[k].label + " · selected rate " + arms[k].lr + " · test NLL " + number(arms[k].test, 4) +
-      " (at 0.001: " + number(arms[k].registered_test, 4) + ")", "small"));
-  $("tuning").replaceChildren(node("p", done + " / " + tuning.cells.length + " grid cells scored or failed"),
+    node("div", arms[k].label + " · selected rate " + arms[k].lr + edge(k) + " · test NLL " +
+      number(arms[k].test, 4) + " (at 0.001: " + number(arms[k].registered_test, 4) + ")", "small"));
+  $("tuning").replaceChildren(node("p", status),
     ...rows, ...effectCards(tuning.contrasts || []));
 }
 
