@@ -1,6 +1,6 @@
 # Findings
 
-**1/73 trained · 1 models evaluated · 6/187 scheduled evaluations completed.** 72 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 1.06 min and evaluation 0.55 min. Remaining training forecast 439–2373 min (7.32–39.55 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**2/73 trained · 1 models evaluated · 6/187 scheduled evaluations completed.** 71 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 1.88 min and evaluation 0.55 min. Remaining training forecast 438–2369 min (7.30–39.48 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 Waiting for matched held-out scores.
 
