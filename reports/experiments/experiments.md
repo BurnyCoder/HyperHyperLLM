@@ -2,7 +2,7 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
-**28/81 trained · 27 models evaluated · 67/199 scheduled evaluations completed.** 53 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 13.31 min and evaluation 9.47 min. Remaining training forecast 419–2299 min (6.98–38.32 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**28/81 trained · 28 models evaluated · 70/199 scheduled evaluations completed.** 53 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 13.31 min and evaluation 9.90 min. Remaining training forecast 419–2299 min (6.98–38.32 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -33,7 +33,7 @@
 |25|HN ← 06 cosine|0|evaluated|2.965|19.392|0.353|0.39|6.69|0.05|21.09|1.86|
 |26|HN ← 10 cosine|0|evaluated|2.954|19.179|0.358|0.49|9.56|0.05|40.30|1.86|
 |27|HHN ← 24,25,26|0|evaluated|3.845|46.774|0.228|0.34|9.50|0.07|19.95|1.67|
-|28|HHN ← 15,16,17 cosine|0|trained|—|—|—|0.44|9.14|0.07|24.44|1.86|
+|28|HHN ← 15,16,17 cosine|0|evaluated|3.821|45.634|0.232|0.44|9.14|0.07|24.44|1.86|
 |29|HN ← 02 width 128|0|planned|—|—|—|—|—|—|—|—|
 |30|HN ← 06 width 128|0|planned|—|—|—|—|—|—|—|—|
 |31|HN ← 10 width 128|0|planned|—|—|—|—|—|—|—|—|

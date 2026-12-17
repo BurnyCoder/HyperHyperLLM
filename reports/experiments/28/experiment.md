@@ -22,7 +22,17 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|28|HHN ← 15,16,17 cosine|0|trained|—|—|—|0.44|9.14|0.07|24.44|1.86|
+|28|HHN ← 15,16,17 cosine|0|evaluated|3.821|45.634|0.232|0.44|9.14|0.07|24.44|1.86|
+
+[Endpoint metrics](../../../results/28/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E06.0|Recreated hierarchy|02|196,252|3.04705|21.053|33.83%|2.75|
+|E06.1|Recreated hierarchy|06|196,252|4.52020|91.854|14.67%|2.49|
+|E06.2|Recreated hierarchy|10|196,252|3.89470|49.141|21.12%|2.51|
+
+Aggregate perplexity is the geometric mean across target identities.
 
 **prompt**
 
@@ -57,3 +67,21 @@ Timmy was so excited to play with his friends. He was so excited to play with hi
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>ich. One day, a little girl was so excited to be a walk. The girl was so excited to be a walk and she saw a big patch.
+
+The little girl was so excited to the girl. She was so excited to be amazed. She was so excited to be amazed.
+
+The girl was so excited to be amazed. She was so excited to be amazed.</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
