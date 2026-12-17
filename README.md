@@ -18,9 +18,9 @@ The animation covers the first training seed and the initialization follow-up. U
 
 ## Live study record
 
-**46/81 trained · 45 models evaluated · 102/199 scheduled evaluations completed.** 35 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 19.75 min and evaluation 13.96 min. Remaining training forecast 401–2222 min (6.68–37.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**46/81 trained · 46 models evaluated · 105/199 scheduled evaluations completed.** 35 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 19.75 min and evaluation 14.42 min. Remaining training forecast 401–2222 min (6.68–37.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.0118 kWh across 91 measured stages out of 91. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.0120 kWh across 92 measured stages out of 92. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 ### Which model predicts the story best?
 
@@ -44,6 +44,7 @@ Sampled GPU board energy was 0.0118 kWh across 91 measured stages out of 91. Thi
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
 |Prompt|[0]|0.03718|[0.03359, 0.04084]|preliminary|
+|Static|[0]|0.05793|[0.05443, 0.06152]|preliminary|
 |Prompt vs direct|[0]|0.14867|[0.14432, 0.15298]|preliminary|
 |Prompt vs matched|[0]|0.17616|[0.17185, 0.18039]|preliminary|
 
@@ -100,6 +101,12 @@ These are complete greedy samples on the first development story. The model pick
 <p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom told her that she was a big, she saw a big, but she was too high.<br><br>One day, she saw a big, and she was a big, but she was too high. She was so excited and she couldn&#x27;t find it. She asked her mom, &quot;What&#x27;s that&#x27;s acccessy, but it was too high. I&#x27;m so happy and said, &quot;I&#x27;m going to do it?&quot;<br><br></p>
 
 [Full panel](results/52/eval.json) · Stopped at length limit
+
+### 53 · HyperLLM static
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom said, &quot;What&#x27;s myster!&quot;<br><br>Her mom smiled and said, &quot;What&#x27;s a big, I&#x27;m going to help you. I have to go to the store to go to the park. She was so excited to go to the store and the store.<br><br>Then, she saw a big, and said, &quot;I&#x27;m going to the store!&quot;<br><br>Thenglep, the creather</p>
+
+[Full panel](results/53/eval.json) · Stopped at length limit
 
 <details>
 <summary>Additional ablations and initialization controls</summary>
@@ -289,7 +296,7 @@ Run `uv run hyperhyperllm dashboard` in a second terminal. Reuse both paths to r
 |15|HN ← 02|0|evaluated|2.926|18.652|0.363|0.28|7.50|0.05|23.63|1.67|
 |18|HHN ← 15,16,17|0|evaluated|3.848|46.910|0.231|0.45|11.87|0.07|25.05|1.67|
 |52|HyperHyperLLM static|0|evaluated|3.082|21.793|0.338|0.90|12.43|0.16|21.52|1.95|
-|53|HyperLLM static|0|trained|—|—|—|0.87|13.74|0.15|23.16|1.95|
+|53|HyperLLM static|0|evaluated|3.024|20.566|0.345|0.87|13.74|0.15|23.16|1.95|
 |60|HyperHyperLLM token|0|planned|—|—|—|—|—|—|—|—|
 |61|HyperLLM token|0|planned|—|—|—|—|—|—|—|—|
 |68|HyperHyperLLM prompt dense|0|planned|—|—|—|—|—|—|—|—|

@@ -1,0 +1,237 @@
+{
+  "id": "53",
+  "nll": 3.0236527335758465,
+  "ppl": 20.566277782084086,
+  "accuracy": 0.3447659132136233,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "f85e38c37e4220a0dd945845b47aa36ad188b3b7be64217669c123f0ca1aa735",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E03.0.npz": "0d53bcead37eced7f96a9d9168923f28b0c8c610b51fe33e2852374f7dfb46af",
+    "E04.0.npz": "761c60bcd41a46ba3c3e22def32453230f201d3d3d248875c56c26ecf0facd43"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom said, \"What's myster!\"\n\nHer mom smiled and said, \"What's a big, I'm going to help you. I have to go to the store to go to the park. She was so excited to go to the store and the store.\n\nThen, she saw a big, and said, \"I'm going to the store!\"\n\nThenglep, the creather",
+      "eos": false,
+      "repeated_trigram_fraction": 0.2021276595744681,
+      "train_8gram_fraction": 0.2808988764044944,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, and he was a big, and he wanted to play with his friends.\n\nTimmy was very happy and saw a big bit. He was very happy and he was very happy. He was so excited to play with his friends. He was so excited and he was very happy.\n\nAs they were very happy and saw a big bit. He was very happy and he was very happy. He was so excited and he was very",
+      "eos": false,
+      "repeated_trigram_fraction": 0.4893617021276596,
+      "train_8gram_fraction": 0.24719101123595505,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": ". One day, she saw a big, a big dog named Lily's met. She wanted to play with her mom and she was so happy.\n\nAs they were so excited to play with her. She was so excited to make a big puppe. She was so excited and she was a big bit in the bitcess.\n\nSuddenly, a big dog named Lily's mom and said, \"I'm going to the",
+      "eos": false,
+      "repeated_trigram_fraction": 0.13829787234042556,
+      "train_8gram_fraction": 0.1348314606741573,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_3": {
+      "mean": 0.0013000695034861565,
+      "std": 0.18190470337867737
+    }
+  },
+  "endpoints": {
+    "E03.0": {
+      "nll": 3.0236527335758465,
+      "accuracy": 0.3447659132136233,
+      "ppl": 20.566277782084086,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E03.0.npz",
+      "seconds": 0.7190000000009604
+    },
+    "E04.0": {
+      "nll": 7.410126299549811,
+      "accuracy": 0.0012585858997615311,
+      "ppl": 1652.6350607481447,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E04.0.npz",
+      "seconds": 0.4220000000022992
+    },
+    "E20.0": {
+      "traces": [
+        [
+          0.0005707999989681412,
+          0.6010982000007061
+        ],
+        [
+          0.00036139999792794697,
+          0.5970558000008168
+        ],
+        [
+          0.0003986000010627322,
+          0.5688496000002488
+        ],
+        [
+          0.00039599999945494346,
+          0.5502754000008281
+        ],
+        [
+          0.0004048000009788666,
+          0.5147813000003225
+        ],
+        [
+          0.0007507999980589375,
+          0.5552409000010812
+        ],
+        [
+          0.00040889999945648015,
+          0.5162335999993957
+        ],
+        [
+          0.0004966999986208975,
+          0.5475165000025299
+        ],
+        [
+          0.00042969999776687473,
+          0.5029294000014488
+        ],
+        [
+          0.00039900000047055073,
+          0.6016945999981544
+        ],
+        [
+          0.0006929999981366564,
+          0.48538249999910477
+        ],
+        [
+          0.0005425000017567072,
+          0.49764199999845005
+        ],
+        [
+          0.0005798999991384335,
+          0.5010510000029171
+        ],
+        [
+          0.0007006999985605944,
+          0.5089358000004722
+        ],
+        [
+          0.0004625000001396984,
+          0.7232149000010395
+        ],
+        [
+          0.0004172000008111354,
+          0.5338181999977678
+        ],
+        [
+          0.00045540000064647757,
+          0.5489763999976276
+        ],
+        [
+          0.0004225000011501834,
+          0.5085732999978063
+        ],
+        [
+          0.00042860000030486844,
+          0.504535100000794
+        ],
+        [
+          0.000671199999487726,
+          0.565122899999551
+        ],
+        [
+          0.001223700000991812,
+          0.5884183000016492
+        ],
+        [
+          0.0005906999977014493,
+          0.5294797999995353
+        ],
+        [
+          0.00040520000038668513,
+          0.546273600000859
+        ],
+        [
+          0.0011572999974305276,
+          0.59031700000196
+        ],
+        [
+          0.0007742000016150996,
+          0.5783540000011271
+        ],
+        [
+          0.00042779999785125256,
+          0.5448833000009472
+        ],
+        [
+          0.00043510000250535086,
+          0.565264599998045
+        ],
+        [
+          0.000705899998138193,
+          0.5841505999997025
+        ],
+        [
+          0.00038279999716905877,
+          0.5550637000014831
+        ],
+        [
+          0.00042050000047311187,
+          0.49605719999817666
+        ],
+        [
+          0.0008377000012842473,
+          0.5293994999992719
+        ],
+        [
+          0.0011436000022513326,
+          0.5424394999972719
+        ]
+      ],
+      "units": "seconds",
+      "columns": [
+        "materialization",
+        "96 forced tokens"
+      ],
+      "median": [
+        0.000458950000393088,
+        0.5468950500016945
+      ],
+      "p95": [
+        0.0011497650000819703,
+        0.6013665799995579
+      ],
+      "tokens_per_second": 175.5364214755693,
+      "seconds": 19.4529999999977
+    }
+  },
+  "seconds": 27.21900000000096,
+  "hardware": {
+    "cpu_pct": 20.56667,
+    "ram_gib": 1.64228,
+    "vram_gib": 0.07188,
+    "reserved_gib": 0.09766,
+    "gpu_pct": 10.13333,
+    "device_gib": 2.36857,
+    "temp_c": 48,
+    "clock_mhz": 2414.4,
+    "watts": 18.733,
+    "board_kwh": 0.00014558503972221008
+  },
+  "finished": "2026-12-17T03:11:36+00:00"
+}

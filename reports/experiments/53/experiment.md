@@ -16,7 +16,14 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|53|HyperLLM static|0|trained|—|—|—|0.87|13.74|0.15|23.16|1.95|
+|53|HyperLLM static|0|evaluated|3.024|20.566|0.345|0.87|13.74|0.15|23.16|1.95|
+
+[Endpoint metrics](../../../results/53/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E03.0|Static|—|196,252|3.02365|20.566|34.48%|0.72|
+|E04.0|Untrained|—|196,252|7.41013|1652.635|0.13%|0.42|
 
 **prompt**
 
@@ -57,3 +64,21 @@ As they were very happy and saw a big bit. He was very happy and he was very hap
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>. One day, she saw a big, a big dog named Lily&#x27;s met. She wanted to play with her mom and she was so happy.
+
+As they were so excited to play with her. She was so excited to make a big puppe. She was so excited and she was a big bit in the bitcess.
+
+Suddenly, a big dog named Lily&#x27;s mom and said, &quot;I&#x27;m going to the</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>

@@ -18,6 +18,23 @@
       "negative": 0
     },
     {
+      "name": "Static",
+      "seeds": [
+        0
+      ],
+      "verdict": "preliminary",
+      "delta": 0.057925167923480056,
+      "low": 0.05442702999321584,
+      "high": 0.06151950789878137,
+      "values": [
+        0.057925167923480056
+      ],
+      "sd": null,
+      "minimum": 0.057925167923480056,
+      "maximum": 0.057925167923480056,
+      "negative": 0
+    },
+    {
       "name": "Prompt vs direct",
       "seeds": [
         0
