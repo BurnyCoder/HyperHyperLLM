@@ -25,9 +25,11 @@ def tuning_figure(plt, tuned):
     Cells above the axis limit are drawn at the edge with an upward marker so a poor rate
     cannot flatten the informative range. Failed fits are listed in the legend.
     """
+    grown = tuned.get("extension") or {}
+    source = grown or tuned  # the extension's cells include every registered grid cell
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.9), gridspec_kw=dict(width_ratios=(2, 1, 1)))
     for ax, fam in zip(axes, ("primary", "static", "dense"), strict=True):
-        cells = [c for c in tuned["cells"] if c["family"] == fam and c["dev"] is not None]
+        cells = [c for c in source["cells"] if c["family"] == fam and c["dev"] is not None]
         if not cells:
             ax.set_axis_off()
             continue
@@ -46,12 +48,19 @@ def tuning_figure(plt, tuned):
             pick = (tuned["selection"].get(fam) or {}).get(arm)
             if pick and pick.get("lr"):
                 ax.scatter([pick["lr"]], [pick["dev"]], s=150, facecolors="none", edgecolors=color, lw=1.8, zorder=4)
+            moved = (grown.get("selection", {}).get(fam) or {}).get(arm)
+            if moved and moved.get("lr") and pick and moved["lr"] != pick.get("lr"):
+                ax.scatter([moved["lr"]], [moved["dev"]], s=150, marker="s", facecolors="none",
+                           edgecolors=color, lw=1.8, zorder=4)
             clipped = [lr for lr, m in zip(rates, means, strict=True) if m > top]
             if clipped:
                 ax.scatter(clipped, [top] * len(clipped), marker="^", color=color, s=40, zorder=4)
-        failed = [c for c in tuned["cells"] if c["family"] == fam and c["status"] in ("failed", "no improvement")]
+        failed = [c for c in source["cells"] if c["family"] == fam and c["status"] in ("failed", "no improvement")]
         ax.set_xscale("log", base=2)
-        rates = sorted({c["lr"] for c in tuned["cells"] if c["family"] == fam})
+        rates = sorted({c["lr"] for c in source["cells"] if c["family"] == fam})
+        top_rate = max(tuned["grid"][fam])
+        if rates[-1] > top_rate:  # shade the registered extension beyond the original grid
+            ax.axvspan(top_rate * 2 ** .5, rates[-1] * 2 ** .5, color="0.5", alpha=.08, lw=0)
         ax.set_xticks(rates, [f"{r:g}" for r in rates], rotation=35, fontsize=8)
         ax.minorticks_off()
         ax.set_ylim(min(values) - .03, top)
@@ -354,14 +363,17 @@ def report():
     grown=extension()
     save(RESULTS/"analysis.json",dict(comparisons=comparisons,interventions=interventions,preservation=preservation,
                                     assignments=assignments,tuning=tuned,tuning_extension=grown))
+    if tuned and grown:
+        # Rendering reads the extension next to the grid it extends; analysis.json keeps them apart.
+        tuned = dict(tuned, extension=dict(grown, contrasts=[dict(c, label=comparison_label(c))
+                                                             for c in grown["contrasts"]]))
     plots=figures(runs, comparisons, tuned)
     display = [dict(c, label=comparison_label(c)) for c in comparisons]
     if tuned:
         tuned = dict(tuned, contrasts=[dict(c, label=comparison_label(c)) for c in tuned["contrasts"]])
     study=dict(updated=now(),runs=runs,order=ORDER,profiles=DESIGN["profiles"],comparisons=display,
                preservation=preservation,interventions=interventions,figures=plots,
-               initialization=read(RESULTS/"initialization.json"),assignments=assignments,tuning=tuned,
-               tuning_extension=grown)
+               initialization=read(RESULTS/"initialization.json"),assignments=assignments,tuning=tuned)
     study["baseline"]=baseline_summary({r["id"]:r for r in runs}, comparisons)
     study["motion"]=evidence_motion.render(study,DOC)
     save(DOC/"study.json",study)

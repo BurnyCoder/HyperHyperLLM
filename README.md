@@ -8,7 +8,7 @@ Take [Lucy’s story](#one-opening-different-continuations). She wants to watch 
 
 We trained the models on short English stories and tested them on stories they hadn’t seen. Training the storyteller directly worked best in the main test. A single AI that generates weights for the storyteller also beat HyperHyperLLM. That advantage held even when we [regenerated the storyteller’s weights at every prediction](#alternative-methods-across-three-training-seeds), which took much longer. When the generators read only the opening, the weights they produced barely depended on which story it was: [swapping openings between stories](#live-study-record) hardly changed the predictions.
 
-HyperHyperLLM pulled ahead in one trial when we [let it make larger changes as it learned](reports/reviews/10-sensitivity.md). So we [gave every model the same chance](#does-the-ranking-survive-equal-learning-rate-tuning): each tried the same learning rates, and we picked each model’s best setting on separate practice stories before testing. After this tuning, from best to worst, the order was the directly trained storyteller, then the directly trained storyteller that started from HyperHyperLLM’s weights, then the single generator, then HyperHyperLLM. The single generator still beat HyperHyperLLM.
+HyperHyperLLM pulled ahead in one trial when we [let it make larger changes as it learned](reports/reviews/10-sensitivity.md). So we [gave every model the same chance](#does-the-ranking-survive-equal-learning-rate-tuning): each tried the same learning rates, and we picked each model’s best setting on separate practice stories before testing. After this tuning, from best to worst, the order was the directly trained storyteller, then the directly trained storyteller that started from HyperHyperLLM’s weights, then the single generator, then HyperHyperLLM. The single generator still beat HyperHyperLLM. Several models had picked the highest learning rate we tried, so we [tried higher ones too](reports/amendment-tuning-extension.md). That did not change the order.
 
 We also tried [copying storytellers we had already trained](#what-survives-reconstruction). One copy came unusually close, mostly because it shared some starting values with the original, as a later check showed. When we taught another AI to recreate the copiers, every rebuilt storyteller made worse predictions than the original.
 
@@ -85,7 +85,32 @@ Static and dense arms were tuned on seed 0 only and are descriptive.
 |0.008|+0.0098, +0.0101, +0.0169|764/1024, 772/1024, 807/1024|
 |0.016|+0.0564, +0.0325, +0.0589|913/1024, 845/1024, 882/1024|
 
+#### Extending the grid upward
+
+Six arms selected the largest rate in their grid. A [second registration](reports/amendment-tuning-extension.md), written before its runs, doubled their rate once, and a second time only for arms that then selected the new rate. The two-generator arms already had a rate above their optimum and got no new runs. Runs 159, 161, 162, 164, 165, 167, 168 were not needed under the rung-2 rule.
+
+|Arm|Added rates (dev NLL, mean)|Selected rate: grid → extended|Test NLL: grid → extended|
+|---|---|---|---|
+|One generator|0.032 (2.4816)|0.016 → 0.016|2.3860 → **2.3860**|
+|Direct Transformer|0.032 (2.3724), 0.064 (2.9723)|0.016 → 0.032|2.3637 → **2.3654**|
+|Direct · matched start|0.032 (2.3831)|0.016 → 0.016|2.3691 → **2.3691**|
+|Static · one generator|0.032 (2.4770)|0.016 → 0.016|2.3737 → **2.3737**|
+|Dense · two generators|0.008 (2.3535), 0.016 (2.4160)|0.004 → 0.008|2.3534 → **2.3446**|
+|Dense · one generator|0.008 (2.3362), 0.016 (2.4052)|0.004 → 0.008|2.3377 → **2.3285**|
+
+|Extended comparison|Rates|Δ NLL|95% story interval|95% seed interval (t, df=2)|Verdict|
+|---|---|---:|---|---|---|
+|Extended prompt|0.008 vs 0.016|+0.08521|[+0.08280, +0.08761]|[+0.0687, +0.1017]|Favors one generator|
+|Extended prompt vs direct|0.008 vs 0.032|+0.10581|[+0.10318, +0.10835]|[+0.0865, +0.1251]|Favors direct|
+|Extended prompt vs matched|0.008 vs 0.016|+0.10219|[+0.09952, +0.10487]|[+0.0745, +0.1299]|Favors matched direct|
+
+**Predictions registered for the extension.** P1, all three verdicts still favor the comparator: **holds**. P2, no primary arm selects 0.064: **holds** (direct 0.032, matched 0.016, one 0.016, two 0.008). P3, both dense arms select at least 0.008: **holds** (one 0.008, two 0.008).
+
+[Review of the extension](reports/reviews/15-extension-review.md): the rung-2 decisions, the near-tie that moved the direct model and every number traced.
+
 ![Development loss against peak learning rate for every tuned arm](docs/tuning.png)
+
+Circles mark selections in the registered grid. Squares mark selections that moved after the extension, whose rates are shaded.
 
 [Adversarial review of the tuning](reports/reviews/14-tuning-review.md): registration timing, selection leakage, grid edges, the run 98 retry and every number traced.
 
@@ -137,7 +162,7 @@ Sampled GPU board energy was 0.5124 kWh across 328 measured stages out of 328. T
 
 **The model learned to continue stories.** In the main prompt comparison on the [first training seed](reports/reviews/03-comparisons.md), the two-generator model guessed 33.81% of the next tokens correctly. Its perplexity, a measure of prediction error, was 3.79% higher than with one generator. Both directly trained models scored better. The greedy examples contain repetition and incoherent phrases.
 
-**What changed when we generated all weights in one pass?** On the first seed, the two-generator model reached 44.77% accuracy and the one-generator model reached 44.97%. The two-generator model trained 13.4 times as many parameters as the larger chunked model, which reached 43.83%. The dense generators trained 64 times as many parameters as the direct model, but they still emitted a 229,696-weight decoder of the same shape. Swapping their prompts changed loss by at most +0.0008 nats per token, so the extra parameters did not produce a prompt-dependent decoder. Larger capacity therefore does not explain the gain by itself. [Equal learning-rate tuning](#does-the-ranking-survive-equal-learning-rate-tuning) showed that most of the gap came from the shared learning rate. The tuned direct model averaged 2.3637, below the dense one-generator model’s 2.4316 at the registered rate (prediction H3 held). The dense generators also preferred a higher rate. Tuned on the first seed, the one-generator dense model reached 2.3377 at 0.004, against 2.3628 for the direct model on that seed, both at the edge of their grids. [Dense comparison](reports/reviews/09-dense-and-scaling.md) · [Independent audit](reports/reviews/13-independent-audit.md)
+**What changed when we generated all weights in one pass?** On the first seed, the two-generator model reached 44.77% accuracy and the one-generator model reached 44.97%. The two-generator model trained 13.4 times as many parameters as the larger chunked model, which reached 43.83%. The dense generators trained 64 times as many parameters as the direct model, but they still emitted a 229,696-weight decoder of the same shape. Swapping their prompts changed loss by at most +0.0008 nats per token, so the extra parameters did not produce a prompt-dependent decoder. Larger capacity therefore does not explain the gain by itself. [Equal learning-rate tuning](#does-the-ranking-survive-equal-learning-rate-tuning) showed that most of the gap came from the shared learning rate. The tuned direct model averaged 2.3637, below the dense one-generator model’s 2.4316 at the registered rate (prediction H3 held). The dense generators also preferred a higher rate. Tuned on the first seed, the one-generator dense model reached 2.3285 at 0.008, against 2.3664 for the direct model on that seed. [Dense comparison](reports/reviews/09-dense-and-scaling.md) · [Independent audit](reports/reviews/13-independent-audit.md)
 
 **Starting weights mattered.** The [separate reconstruction experiment](reports/reviews/04-reconstruction.md) failed its test of preserving language quality. In a [follow-up](reports/reviews/05-initialization.md), each individual generator did best when it started with the same random numbers as its target. Moving the outer generator’s first block of starting values helped two targets and hurt the third.
 

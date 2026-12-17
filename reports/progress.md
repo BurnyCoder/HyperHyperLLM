@@ -87,7 +87,32 @@ Static and dense arms were tuned on seed 0 only and are descriptive.
 |0.008|+0.0098, +0.0101, +0.0169|764/1024, 772/1024, 807/1024|
 |0.016|+0.0564, +0.0325, +0.0589|913/1024, 845/1024, 882/1024|
 
+#### Extending the grid upward
+
+Six arms selected the largest rate in their grid. A [second registration](amendment-tuning-extension.md), written before its runs, doubled their rate once, and a second time only for arms that then selected the new rate. The two-generator arms already had a rate above their optimum and got no new runs. Runs 159, 161, 162, 164, 165, 167, 168 were not needed under the rung-2 rule.
+
+|Arm|Added rates (dev NLL, mean)|Selected rate: grid → extended|Test NLL: grid → extended|
+|---|---|---|---|
+|One generator|0.032 (2.4816)|0.016 → 0.016|2.3860 → **2.3860**|
+|Direct Transformer|0.032 (2.3724), 0.064 (2.9723)|0.016 → 0.032|2.3637 → **2.3654**|
+|Direct · matched start|0.032 (2.3831)|0.016 → 0.016|2.3691 → **2.3691**|
+|Static · one generator|0.032 (2.4770)|0.016 → 0.016|2.3737 → **2.3737**|
+|Dense · two generators|0.008 (2.3535), 0.016 (2.4160)|0.004 → 0.008|2.3534 → **2.3446**|
+|Dense · one generator|0.008 (2.3362), 0.016 (2.4052)|0.004 → 0.008|2.3377 → **2.3285**|
+
+|Extended comparison|Rates|Δ NLL|95% story interval|95% seed interval (t, df=2)|Verdict|
+|---|---|---:|---|---|---|
+|Extended prompt|0.008 vs 0.016|+0.08521|[+0.08280, +0.08761]|[+0.0687, +0.1017]|Favors one generator|
+|Extended prompt vs direct|0.008 vs 0.032|+0.10581|[+0.10318, +0.10835]|[+0.0865, +0.1251]|Favors direct|
+|Extended prompt vs matched|0.008 vs 0.016|+0.10219|[+0.09952, +0.10487]|[+0.0745, +0.1299]|Favors matched direct|
+
+**Predictions registered for the extension.** P1, all three verdicts still favor the comparator: **holds**. P2, no primary arm selects 0.064: **holds** (direct 0.032, matched 0.016, one 0.016, two 0.008). P3, both dense arms select at least 0.008: **holds** (one 0.008, two 0.008).
+
+[Review of the extension](reviews/15-extension-review.md): the rung-2 decisions, the near-tie that moved the direct model and every number traced.
+
 ![Development loss against peak learning rate for every tuned arm](../docs/tuning.png)
+
+Circles mark selections in the registered grid. Squares mark selections that moved after the extension, whose rates are shaded.
 
 [Adversarial review of the tuning](reviews/14-tuning-review.md): registration timing, selection leakage, grid edges, the run 98 retry and every number traced.
 

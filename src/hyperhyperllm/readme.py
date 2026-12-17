@@ -155,7 +155,20 @@ def plain_tuning(tuned):
     return (text + "So we [gave every model the same chance](#does-the-ranking-survive-equal-learning-rate-tuning): "
             "each tried the same learning rates, and we picked each model’s best setting on separate practice "
             f"stories before testing. After this tuning, from best to worst, the order was {ranked}. "
-            + depth)
+            + depth + _plain_extension(tuned, order))
+
+
+def _plain_extension(tuned, order):
+    """One plain sentence on the upward extension once all of its predictions are decided."""
+    grown = tuned.get("extension") or {}
+    main = grown.get("arms", {}).get("primary", {})
+    if not grown.get("hypotheses") or len(main) < 4:
+        return ""
+    after = sorted(main, key=lambda k: main[k]["test"])
+    same = "did not change" if after == order else "changed"
+    return (" Several models had picked the highest learning rate we tried, so we [tried higher ones too]"
+            f"(reports/amendment-tuning-extension.md). That {same} the order"
+            + ("." if after == order else ": " + ", then ".join(NAMES[k] for k in after) + "."))
 
 
 def _swap_growth(tuned):
@@ -204,11 +217,13 @@ def _dense_tuning(tuned):
                 "directly trained weight at the same learning rate, before counting updates to the prompt "
                 "encoder. The [learning-rate amendment](reports/amendment-tuning.md) tests this by tuning "
                 "every arm. ")
-    pick = tuned["selection"]["primary"]["direct"]["lr"]
-    direct0 = next(c["test"] for c in tuned["cells"]
+    # Seed-0 comparison at each arm's best rate: the extension's selections once it has decided them.
+    source = tuned["extension"] if (tuned.get("extension") or {}).get("hypotheses") else tuned
+    pick = source["selection"]["primary"]["direct"]["lr"]
+    direct0 = next(c["test"] for c in source["cells"]
                    if (c["family"], c["arm"], c["seed"], c["lr"]) == ("primary", "direct", 0, pick))
-    one = dense["one"]
-    edge = tuned["selection"]["dense"]["one"]["edge"] and tuned["selection"]["primary"]["direct"]["edge"]
+    one = source["arms"]["dense"]["one"]
+    edge = source["selection"]["dense"]["one"]["edge"] and source["selection"]["primary"]["direct"]["edge"]
     return (f"[Equal learning-rate tuning](#does-the-ranking-survive-equal-learning-rate-tuning) showed that most "
             f"of the gap came from the shared learning rate. The tuned direct model averaged "
             f"{h3['direct_tuned']:.4f}, below the dense one-generator model’s {h3['dense_one']:.4f} at the "

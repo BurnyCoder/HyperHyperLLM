@@ -471,8 +471,10 @@ def _tuning(p):
     y = p.body(100, "Every arm received the same search over peak learning rates "
                f"{', '.join(f'{x:g}' for x in t['grid']['primary'])} on seeds 0–2, with all other settings "
                "unchanged. Each arm's rate minimized mean NLL on 512 development stories. Test stories "
-               f"were scored once, after selection [20, 21]. {grid_status(t['cells'])} Circles mark selected "
-               "rates.", size=9.6)
+               f"were scored once, after selection [20, 21]. {grid_status(t['cells'])} "
+               + ("Circles mark selections in this grid; squares mark selections after the extension in "
+                  "Section 4.3, whose rates are shaded." if t.get("extension") else "Circles mark selected rates."),
+               size=9.6)
     image = Path("docs/tuning.png")
     if image.exists():
         from reportlab.lib.utils import ImageReader
@@ -522,7 +524,8 @@ def _tuning(p):
         if key.endswith("-E11.0"):
             swaps.setdefault(v["lr"], []).append(v["delta"])
     note = (f"The {_series(edge)} arm{'s' if len(edge) > 1 else ''} selected an edge of the grid; as "
-            "registered, no runs were added, so those arms may improve further. " if edge else "")
+            "registered, no runs were added here" + ("; Section 4.3 extends them. " if t.get("extension") else
+            ", so those arms may improve further. ") if edge else "")
     if swaps:
         lo, hi = min(swaps), max(swaps)
         note += (f"Exploratory: two-generator prompt swaps rose from {min(swaps[lo]):+.4f}–{max(swaps[lo]):+.4f} "
@@ -535,6 +538,94 @@ def _tuning(p):
     p.body(y + 6, note, size=9.3)
     p.source(713, "Amendment   /   Grid, selection rule and predictions registered before training  ↗",
              REPO+"reports/amendment-tuning.md")
+    p.showPage()
+
+
+def _key(means, lr):
+    """Rates are float keys in memory and string keys after a JSON round trip."""
+    return means[lr] if lr in means else means[str(lr)]
+
+
+def _extension_reading(t, g):
+    """What moved, by how much on development and test stories, and the remaining dense gap."""
+    parts = []
+    for arm in ("one", "direct", "matched"):
+        old, new = t["selection"]["primary"][arm], g["selection"]["primary"][arm]
+        if new["lr"] != old["lr"]:
+            margin = _key(new["means"], old["lr"]) - _key(new["means"], new["lr"])
+            before, after = t["arms"]["primary"][arm]["test"], g["arms"]["primary"][arm]["test"]
+            parts.append(f"The {ARM_NAMES[arm]} arm moved from {old['lr']:g} to {new['lr']:g} by a development "
+                         f"margin of {margin:.5f} nats, just past the 0.0001 tie rule; its test NLL changed by "
+                         f"{after - before:+.4f}, so the two rates are practically tied.")
+    dense = g["arms"].get("dense", {}).get("one")
+    pick = g["selection"]["primary"]["direct"]["lr"]
+    direct0 = next((c["test"] for c in g["cells"] if (c["family"], c["arm"], c["seed"], c["lr"]) ==
+                    ("primary", "direct", 0, pick)), None)
+    if dense and direct0 is not None:
+        parts.append(f"On seed 0, with both arms at interior optima, the dense one-generator model scored "
+                     f"{dense['test']:.4f} against {direct0:.4f} for direct ({direct0 - dense['test']:.4f} nats; "
+                     "one seed, no interval).")
+    return " ".join(parts)
+
+
+def _extension(p):
+    """Second registered amendment: the edge arms searched one doubling past their optimum."""
+    g = (p.tuning or {}).get("extension")
+    if not g:
+        return
+    t = p.tuning
+    p.header("Grid extension")
+    p.heading(76, "4.3    Extending the grid upward (second registered amendment)")
+    skipped = sorted((k for k, v in g.get("needed", {}).items() if v is False), key=int)
+    y = p.body(100, "Six arms selected the largest rate of Section 4.2. A second registration, pushed before "
+               "its runs, doubled each of their rates once and a second time only if the arm then selected "
+               "the new rate. Selection, bootstrap and seed intervals are unchanged. The two-generator arms "
+               "already had a rate above their optimum and received no new runs. "
+               + grid_status(g["cells"])
+               + (f" Runs {', '.join(skipped)} were not needed under the rung-2 rule." if skipped else ""),
+               size=9.6)
+    labels = ("Arm", "Grid rate", "Extended", "Grid test", "Extended test")
+    positions = (58, 330, 404, 480, 554)
+    rows = [(fam, arm) for fam in ("primary", "static", "dense") for arm in ("two", "one", "direct", "matched")
+            if any(c["family"] == fam and c["arm"] == arm and c["lr"] not in t["grid"][fam] for c in g["cells"])]
+    y += 6
+    for i, key in enumerate([None] + rows):
+        if key:
+            fam, arm = key
+            old, new = t["selection"][fam][arm], (g["selection"].get(fam) or {}).get(arm)
+            after = g["arms"].get(fam, {}).get(arm)
+            name = {"primary": "", "static": "Static · ", "dense": "Dense · "}[fam] + ARM_NAMES[arm]
+            name = name[0].upper() + name[1:]
+            cells = (name + (" (3 seeds)" if fam == "primary" else " (seed 0)"), f'{old["lr"]:g}',
+                     f'{new["lr"]:g}' + (" edge" if new["edge"] else "") if new else "pending",
+                     f'{t["arms"][fam][arm]["test"]:.4f}', f'{after["test"]:.4f}' if after else "pending")
+        else:
+            cells = labels
+        p.block(48, y, 516, 19, INK if not i else FAINT if i % 2 else WHITE)
+        for j, (x, cell) in enumerate(zip(positions, cells, strict=True)):
+            p.label(x, y+13, cell, 9, "Bold" if not i or j == 4 else "Sans", WHITE if not i else INK,
+                    (250, 60, 66, 66, 70)[j], right=j > 0)
+        y += 19
+    y += 14
+    for row in g.get("contrasts", []):
+        seed = row.get("seed_interval") or {}
+        y = p.body(y, f'{row["name"].replace("Tuned", "Extended")} ({row["lr"][0]:g} vs {row["lr"][1]:g}): '
+                   f'Δ = {row["delta"]:+.4f}, story interval [{row["low"]:+.4f}, {row["high"]:+.4f}], seed '
+                   f'interval [{seed.get("low", float("nan")):+.4f}, {seed.get("high", float("nan")):+.4f}]. '
+                   f'{comparison_label(row)}.', size=9.3, face="Sans")
+    h = g.get("hypotheses") or {}
+    if h:
+        word = lambda x: "holds" if x["holds"] else "falsified"
+        y = p.body(y + 6, f'Registered predictions. P1, all three verdicts still favor the comparator: '
+                   f'{word(h["P1"])}. P2, no primary arm selects 0.064: {word(h["P2"])} '
+                   f'({", ".join(f"{k} {v:g}" for k, v in h["P2"]["selected"].items())}). P3, both dense arms '
+                   f'select at least 0.008: {word(h["P3"])} '
+                   f'({", ".join(f"{k} {v:g}" for k, v in h["P3"]["selected"].items())}).', size=9.6)
+    y = p.body(y + 6, _extension_reading(t, g), size=9.6)
+    if y > 700:
+        raise ValueError(f"Extension page overflows (y = {y:.0f})")
+    p.source(713, "Amendment   /   Extension grid, rung-2 rule and predictions registered before training  ↗",
+             REPO+"reports/amendment-tuning-extension.md")
     p.showPage()
 
 
@@ -929,7 +1020,7 @@ def render(study):
     Path("reports").mkdir(exist_ok=True)
     Path("docs").mkdir(exist_ok=True)
     p = _Page("reports/paper.pdf", 792, study)
-    for section in (_intro, _methods, _protocol, _main_results, _tuning, _results, _samples, _appendix,
+    for section in (_intro, _methods, _protocol, _main_results, _tuning, _extension, _results, _samples, _appendix,
                     _estimates, _interventions, _controls, _assignment_results, _discussion):
         section(p)
     p.save()
