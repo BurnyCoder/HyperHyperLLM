@@ -19,7 +19,16 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|17|HN ← 10|0|trained|—|—|—|0.36|11.00|0.05|26.02|1.67|
+|17|HN ← 10|0|evaluated|2.960|19.290|0.356|0.36|11.00|0.05|26.02|1.67|
+
+[Endpoint metrics](../../../results/17/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E05.0|Recreated decoder|10|196,252|2.95957|19.290|35.57%|2.69|
+|E07.0|Untrained generator|10|196,252|7.41012|1652.617|0.13%|1.91|
+
+Aggregate perplexity is the geometric mean across target identities.
 
 **prompt**
 
@@ -62,3 +71,23 @@ Timmy was very sad. He was so excited, he saw a big tree</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>dy and he was very happy.
+
+One day, she saw a big, a big, and saw a big, and said, &quot;I&#x27;m going to be a big, but it was too high. It was a big, and it was very happy.
+
+The little girl was very excited. She was so excited! She was so excited!
+
+The little girl was so excited. She was so excited that she was very happy. She was so</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
