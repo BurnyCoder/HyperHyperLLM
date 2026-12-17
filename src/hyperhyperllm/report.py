@@ -49,7 +49,7 @@ def tuning_figure(plt, tuned):
             clipped = [lr for lr, m in zip(rates, means, strict=True) if m > top]
             if clipped:
                 ax.scatter(clipped, [top] * len(clipped), marker="^", color=color, s=40, zorder=4)
-        failed = [c for c in tuned["cells"] if c["family"] == fam and c["status"] == "failed"]
+        failed = [c for c in tuned["cells"] if c["family"] == fam and c["status"] in ("failed", "no improvement")]
         ax.set_xscale("log", base=2)
         rates = sorted({c["lr"] for c in tuned["cells"] if c["family"] == fam})
         ax.set_xticks(rates, [f"{r:g}" for r in rates], rotation=35, fontsize=8)
@@ -317,7 +317,9 @@ def documentation(runs,comparisons,preservation,plots,assignments,interventions,
     (REPORTS/"progress.md").write_text("# Progress\n\n"+body+resource_ranges(runs)+queue+"\n".join(table)+"\n",encoding="utf-8")
     (REPORTS/"summary.md").write_text("# Findings\n\n"+body+"\n\n".join(examples)+"\n",encoding="utf-8")
     (exp/"experiments.md").write_text("# Experiments\n\n[Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)\n\n"+lead("../")+summary+"\n".join(table)+"\n\n"+"\n".join(notes)+"\n",encoding="utf-8")
-    (exp/"learnings.md").write_text("# Observations by experiment\n\n[Methods and rationale](../standardized-methods-review.md)\n\n"+"\n".join(notes)+"\n",encoding="utf-8")
+    # Hand-written lessons (lessons.md) lead; generated per-run observations follow.
+    lessons=(exp/"lessons.md").read_text(encoding="utf-8").strip()+"\n\n" if (exp/"lessons.md").exists() else ""
+    (exp/"learnings.md").write_text("# Observations by experiment\n\n[Methods and rationale](../standardized-methods-review.md)\n\n"+lessons+"## Per-run observations\n\n"+"\n".join(notes)+"\n",encoding="utf-8")
     panel="\n".join(table[:2]+[table[j+2] for j,r in enumerate(runs)
         if r["id"] in ("01","02","03","04","15","18","52","53","60","61","68","69")
         or (r.get("large") and "train" in r)])

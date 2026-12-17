@@ -221,6 +221,12 @@ def cells():
         elif dev and _verified(r, data):
             ev = read(RESULTS / rid / "eval.json")
             cell.update(status="complete", test=ev["nll"], accuracy=ev["accuracy"])
+            # Registered rule: a fit whose monitored development loss never fell below its
+            # step-zero value made no development improvement and counts as +inf.
+            dev_curve = [h["dev_loss"] for h in (read(RESULTS / rid / "train.json") or {}).get("history", [])
+                         if "dev_loss" in h]
+            if len(dev_curve) > 1 and min(dev_curve[1:]) >= dev_curve[0]:
+                cell["status"] = "no improvement"
         else:
             cell["status"] = "pending"
         out.append(cell)
@@ -256,7 +262,8 @@ def tuning():
         return {}
     by = {}
     for c in grid:
-        dev = float("inf") if c["status"] == "failed" else c["dev"] if c["status"] == "complete" else None
+        dev = (float("inf") if c["status"] in ("failed", "no improvement")
+               else c["dev"] if c["status"] == "complete" else None)
         by.setdefault((c["family"], c["arm"]), {}).setdefault(c["lr"], {})[c["seed"]] = (dev, c)
     selection, arms = {}, {}
     for (fam, arm), rates in sorted(by.items()):
@@ -303,7 +310,7 @@ def tuning():
                        threshold=target, dense_one=float(np.mean(dense_one)), direct_registered=direct0,
                        direct_tuned=main["direct"]["test"], holds=main["direct"]["test"] <= target),
         }
-        done = [c for c in grid if c["family"] == "primary" and c["status"] == "complete"]
+        done = [c for c in grid if c["family"] == "primary" and c["test"] is not None]
         result["agreement"] = dict(cells=len(done), spearman=_spearman(
             [c["dev"] for c in done], [c["test"] for c in done]))
     for rid, r in RUNS.items():
@@ -313,6 +320,6 @@ def tuning():
                                          difference=a - b, holds=abs(a - b) <= .005))
     # Prompt swaps at other rates test whether context use depends on the step size.
     result["swaps"] = {f"{c['id']}-{label}": dict(intervention(c["id"], label), lr=c["lr"], seed=c["seed"])
-                       for c in grid if c["status"] == "complete" and c["arm"] == "two"
+                       for c in grid if c["test"] is not None and c["arm"] == "two"
                        for label in groups(RUNS[c["id"]]) if label[:3] in ("E11", "E23")}
     return result
