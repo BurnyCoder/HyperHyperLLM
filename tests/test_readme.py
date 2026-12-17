@@ -54,4 +54,7 @@ def test_paper_links_stay_in_the_introduction_after_regeneration():
                   "2209.14733", "2612.25075", "2305.07759"):
         assert f"(https://arxiv.org/abs/{paper})" in intro
     assert "(https://proceedings.mlr.press/v139/lutati21a.html)" in intro
+    assert "Jürgen Schmidhuber" in intro
+    assert "(https://people.idsia.ch/~juergen/fastweights/)" in intro
+    assert "[Theta: A Foundation Model of Neural Networks](https://arxiv.org/abs/2612.25075)" in intro
     assert "(https://weightspacelabs.ai/theta/)" in intro
