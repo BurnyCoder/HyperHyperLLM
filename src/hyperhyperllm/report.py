@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import numpy as np
 from .study import ROOT, DESIGN, RUNS, ORDER, RESULTS, name, read, save, now, groups, registered, unresolved
-from .analysis import ARM_LABELS, analyze, tuning
+from .analysis import ARM_LABELS, analyze, extension, needed, tuning
 from . import crossover, evidence_motion, readme
 from .reporting import (baseline_summary, comparison_label, completion, headline,
                         endpoint_table, costs, resource_ranges, seed_interval, seed_table,
@@ -166,6 +166,8 @@ def raw_rows():
                 row["status"]=status
         if unresolved(RESULTS/rid):
             row["status"]="failed"
+        elif r.get("extension")==2 and row["status"]=="planned" and needed(rid) is False:
+            row["status"]="not needed"  # reports/amendment-tuning-extension.md rung-2 rule
         yield row
 
 
@@ -227,7 +229,7 @@ def documentation(runs,comparisons,preservation,plots,assignments,interventions,
     e=sum(r["eval"]["seconds"] for r in done)
     summary=completion(len(train),len(chosen),len(done),num,planned,
                        any(r.get("large") for r in done),t,e,pending)
-    extra=[r for r in runs if not registered(r)]
+    extra=[r for r in runs if not registered(r) and not r.get("extension")]
     if extra:
         fits=[r for r in extra if "train" in r]
         scored=[r for r in extra if "eval" in r]
@@ -236,6 +238,14 @@ def documentation(runs,comparisons,preservation,plots,assignments,interventions,
                   f"{len(scored)} evaluated · {len(failed)} failed.** Recorded training "
                   f"{sum(r['train']['seconds'] for r in fits)/60:.2f} min and evaluation "
                   f"{sum(r['eval']['seconds'] for r in scored)/60:.2f} min.\n\n")
+    grown=[r for r in runs if r.get("extension")]
+    if any("train" in r for r in grown):
+        fits=[r for r in grown if "train" in r]
+        skipped=[r for r in grown if r["status"]=="not needed"]
+        summary+=(f"**[Grid extension]({AMENDMENT.replace('amendment-tuning.md','amendment-tuning-extension.md')}): "
+                  f"{len(fits)}/{len(grown)} trained · {len(skipped)} not needed under the rung-2 rule · "
+                  f"{sum(r['status']=='failed' for r in grown)} failed.** Recorded training "
+                  f"{sum(r['train']['seconds'] for r in fits)/60:.2f} min.\n\n")
     table=["|Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|",
            "|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     examples=[]
@@ -341,15 +351,17 @@ def report():
     comparisons,interventions,preservation=analyze()
     assignments=crossover.analyze()
     tuned=tuning()
+    grown=extension()
     save(RESULTS/"analysis.json",dict(comparisons=comparisons,interventions=interventions,preservation=preservation,
-                                    assignments=assignments,tuning=tuned))
+                                    assignments=assignments,tuning=tuned,tuning_extension=grown))
     plots=figures(runs, comparisons, tuned)
     display = [dict(c, label=comparison_label(c)) for c in comparisons]
     if tuned:
         tuned = dict(tuned, contrasts=[dict(c, label=comparison_label(c)) for c in tuned["contrasts"]])
     study=dict(updated=now(),runs=runs,order=ORDER,profiles=DESIGN["profiles"],comparisons=display,
                preservation=preservation,interventions=interventions,figures=plots,
-               initialization=read(RESULTS/"initialization.json"),assignments=assignments,tuning=tuned)
+               initialization=read(RESULTS/"initialization.json"),assignments=assignments,tuning=tuned,
+               tuning_extension=grown)
     study["baseline"]=baseline_summary({r["id"]:r for r in runs}, comparisons)
     study["motion"]=evidence_motion.render(study,DOC)
     save(DOC/"study.json",study)

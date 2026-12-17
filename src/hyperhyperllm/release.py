@@ -6,7 +6,7 @@ import subprocess
 import sys
 import time
 
-from .study import ROOT, HOME, LOGS, RESULTS, DATA, ORDER, RUNS, DESIGN, TUNING, read, save, now, name, groups, unresolved
+from .study import ROOT, HOME, LOGS, RESULTS, DATA, ORDER, RUNS, DESIGN, TUNING, EXTENSION, read, save, now, name, groups, unresolved
 
 REPO="BurnyCoder/HyperHyperLLM"
 BASE="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation"
@@ -267,6 +267,7 @@ def queue(until=None):
 
 
 TUNING_CAP=120*60  # GPU wall-clock seconds, reports/amendment-tuning.md stop rule.
+EXTENSION_CAP=45*60  # reports/amendment-tuning-extension.md stop rule, separate ledger.
 
 
 def _child(cmd, rid, ledger):
@@ -274,7 +275,7 @@ def _child(cmd, rid, ledger):
     start=time.monotonic()
     code=subprocess.run([sys.executable,"-m","hyperhyperllm.cli",cmd,"--run",rid]).returncode
     ledger["seconds"]+=time.monotonic()-start
-    save(LOGS/"tuning-budget.json",ledger)
+    save(LOGS/ledger["file"],{k:v for k,v in ledger.items() if k!="file"})
     return code
 
 
@@ -289,17 +290,24 @@ def _publish_rung(label):
             time.sleep(20*(attempt+1))
 
 
-def tune():
-    """Run the registered tuning grid serially, publishing once per learning-rate rung.
+def extend():
+    """Run the registered upward extension; rung-2 runs only where analysis.needed() requires."""
+    tune(EXTENSION, "extension-budget.json", EXTENSION_CAP)
+
+
+def tune(ids=TUNING, budget="tuning-budget.json", cap=TUNING_CAP):
+    """Run a registered tuning grid serially, publishing once per learning-rate rung.
 
     Divergence (exit code 3) is a result and is not retried. Other failures get one retry.
-    No selection happens here: analysis.tuning() applies the dev-only rule afterwards.
+    No selection happens here: analysis.tuning() applies the dev-only rule afterwards. The
+    only decision is the extension's registered rung-2 rule (analysis.needed).
     """
     owner()
     import filelock
+    from .analysis import needed
     LOGS.mkdir(exist_ok=True)
     with filelock.FileLock(str(LOGS/"tuning.lock"),timeout=0):
-        ledger=read(LOGS/"tuning-budget.json",{"seconds":0.,"started":now()})
+        ledger=dict(read(LOGS/budget,{"seconds":0.,"started":now()}),file=budget)
         from .analysis import family
         baseline=[rid for rid,r in RUNS.items() if not r.get("tuning") and family(r)]
         for rid in baseline:
@@ -308,13 +316,16 @@ def tune():
         if baseline:
             _publish_rung("baseline development scores")
         rung=None
-        for i,rid in enumerate(TUNING):
+        for i,rid in enumerate(ids):
             r=RUNS[rid]
             key=(r.get("tuning","check"),r["lr"])
-            if ledger["seconds"]>=TUNING_CAP:
+            if ledger["seconds"]>=cap:
                 print(f"GPU budget reached before {rid}. Remaining tuning runs are not started.",flush=True)
-                save(LOGS/"tuning-budget.json",dict(ledger,stopped_before=rid,at=now()))
+                save(LOGS/budget,{**{k:v for k,v in ledger.items() if k!="file"},"stopped_before":rid,"at":now()})
                 break
+            if r.get("extension")==2 and not needed(rid):
+                print(f"{rid} not needed: its arm did not select the rung-1 rate.",flush=True)
+                continue
             rung=key
             for stage,cmd in (("train","train"),("eval","evaluate"),("dev","dev")):
                 folder=RESULTS/rid
@@ -340,7 +351,7 @@ def tune():
                                          kind="diverged" if code==3 and stage=="train" else "error"))
                     save(folder/"failure.json",attempts)
                     break
-            following=TUNING[i+1] if i+1<len(TUNING) else None
+            following=ids[i+1] if i+1<len(ids) else None
             if following is None or (RUNS[following].get("tuning","check"),RUNS[following]["lr"])!=key:
                 _publish_rung(f"{key[0]} rate {key[1]}")
         save(LOGS/"queue.json",dict(stage="tuning complete",at=now(),gpu_minutes=ledger["seconds"]/60))

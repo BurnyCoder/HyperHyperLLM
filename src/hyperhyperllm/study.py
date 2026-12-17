@@ -20,6 +20,8 @@ ORDER = DESIGN["order"]
 # Learning-rate tuning amendment (reports/amendment-tuning.md). Kept out of ORDER so the
 # registered queue, its counts and its stopping rules stay exactly as preregistered.
 TUNING = DESIGN.get("tuning", [])
+# Upward grid extension (reports/amendment-tuning-extension.md), run after TUNING.
+EXTENSION = DESIGN.get("extension", [])
 
 
 def registered(r):

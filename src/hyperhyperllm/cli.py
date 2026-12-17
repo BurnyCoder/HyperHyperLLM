@@ -54,7 +54,7 @@ def main():
     sys.excepthook=record_exception
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("command",choices=["prepare","train","evaluate","generate","dashboard","report",
-                                     "staged","publish","queue","status","dev","tune"])
+                                     "staged","publish","queue","status","dev","tune","extend"])
     p.add_argument("action",nargs="?")
     p.add_argument("--run")
     p.add_argument("--model-id",type=int,default=0)
@@ -114,6 +114,9 @@ def main():
     elif a.command=="tune":
         from .release import tune
         tune()
+    elif a.command=="extend":
+        from .release import extend
+        extend()
     elif a.command=="train":
         from .train import train
         try:
