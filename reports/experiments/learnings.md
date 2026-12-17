@@ -140,4 +140,6 @@
 - [135 · HyperLLM static LR 0.008](135/experiment.md) — Small development panel NLL from 7.420 to 2.359. Inspect held-out comparisons before interpreting this trajectory.
 - [136 · HyperHyperLLM static LR 0.016](136/experiment.md) — Small development panel NLL from 7.420 to 2.540. Inspect held-out comparisons before interpreting this trajectory.
 - [137 · HyperLLM static LR 0.016](137/experiment.md) — Small development panel NLL from 7.420 to 2.355. Inspect held-out comparisons before interpreting this trajectory.
+- [138 · HyperHyperLLM prompt dense LR 0.00025](138/experiment.md) — Small development panel NLL from 7.439 to 2.884. Inspect held-out comparisons before interpreting this trajectory.
+- [139 · HyperLLM prompt dense LR 0.00025](139/experiment.md) — Small development panel NLL from 7.409 to 2.851. Inspect held-out comparisons before interpreting this trajectory.
 - [146 · Direct Transformer · repeat of 02](146/experiment.md) — Small development panel NLL from 7.496 to 2.933. Inspect held-out comparisons before interpreting this trajectory.
