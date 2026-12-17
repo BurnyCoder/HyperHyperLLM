@@ -34,7 +34,20 @@ def save(path, record):
     path.parent.mkdir(parents=True,exist_ok=True)
     temp = path.with_suffix(path.suffix+".tmp")
     temp.write_text(json.dumps(record,ensure_ascii=False,allow_nan=False,indent=2)+"\n",encoding="utf-8")
-    temp.replace(path)
+    # Windows readers may briefly deny rename until the file handle closes.
+    # https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-createfilea
+    for attempt in range(10):
+        try:
+            temp.replace(path)
+            return
+        except PermissionError:
+            if attempt==9:
+                # A missed live refresh can recover on the next step. Evidence must not be lost.
+                if path == LOGS/"live.json":
+                    print("Live dashboard is busy. Skipping one refresh.",flush=True)
+                    return
+                raise
+            time.sleep(min(.01*2**attempt,.25))
 
 
 def steps(run):

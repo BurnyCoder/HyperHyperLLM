@@ -46,6 +46,12 @@ def main():
     if hasattr(sys.stdout,"reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     logging.basicConfig(level=logging.INFO,format="%(asctime)s %(levelname)s %(message)s")
+    # Preserve the traceback locally if a subprocess fails between training log entries.
+    def record_exception(kind,error,tb):
+        import traceback
+        from .runtime import log
+        log("".join(traceback.format_exception(kind,error,tb)))
+    sys.excepthook=record_exception
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("command",choices=["prepare","train","evaluate","generate","dashboard","report",
                                      "staged","publish","queue","status"])

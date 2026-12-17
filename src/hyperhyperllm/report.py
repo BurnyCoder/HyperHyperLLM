@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 from .study import ROOT, DESIGN, RUNS, ORDER, RESULTS, name, read, save, now, groups
 from .analysis import analyze
+from .reporting import headline, endpoint_table, costs
 
 DOC=ROOT/"docs"
 REPORTS=ROOT/"reports"
@@ -123,7 +124,9 @@ def documentation(runs,comparisons,preservation,plots):
                f"[Training record](../../../results/{rid}/train.json) · [Observations](learnings.md)\n\n"
                f"\n```json\n{config}\n```\n\n"+"\n".join(table[:2]+[table[-1]])+"\n")
         if ev:
-            entry+=f"\n[Endpoint metrics](../../../results/{rid}/eval.json)\n"
+            entry+=f"\n[Endpoint metrics](../../../results/{rid}/eval.json)\n\n"+endpoint_table(ev["endpoints"])
+            if r["mode"]=="staged":
+                entry+="\nAggregate perplexity is the geometric mean across target identities.\n"
         history=tr["history"]
         if r["mode"]=="staged":
             observation=f"Regression objective from first logged {fmt(history[0]['loss'],6)} to {fmt(history[-1]['loss'],6)}. Weight error alone cannot establish functional preservation."
@@ -145,7 +148,7 @@ def documentation(runs,comparisons,preservation,plots):
     if preservation:
         inference+="\n\nFunctional preservation across known checkpoints — "+preservation["verdict"]+". See the [paired estimates](../results/analysis.json)."
     warning="\n\nNegative differences favor the first model. Intervals describe variation across stories conditional on the trained checkpoints. Single-seed results are preliminary. Accuracy is a fraction. GPU and CPU are sampled means. Memory is the measured peak, with VRAM from the PyTorch allocator.\n\n"
-    body=summary+inference+warning
+    body=headline(comparisons)+summary+costs(runs)+inference+warning
     (REPORTS/"progress.md").write_text("# Progress\n\n"+body+"\n".join(table)+"\n",encoding="utf-8")
     (REPORTS/"summary.md").write_text("# Findings\n\n"+body+"\n\n".join(examples)+"\n",encoding="utf-8")
     (exp/"experiments.md").write_text("# Experiments\n\n[Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)\n\n"+summary+"\n".join(table)+"\n\n"+"\n".join(notes)+"\n",encoding="utf-8")

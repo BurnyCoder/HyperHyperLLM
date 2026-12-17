@@ -38,6 +38,23 @@ def test_training_deadline(monkeypatch):
         study.check_budget()
 
 
+def test_live_reader_temporarily_blocks_rename(tmp_path,monkeypatch):
+    """Simulate a Windows dashboard poll colliding with an atomic update."""
+    path=tmp_path/"live.json"
+    study.save(path,{"step":1})
+    replace=study.Path.replace
+    reads=[]
+    def competing_reader(src,dst):
+        reads.append(study.read(dst))
+        if len(reads)<3:
+            raise PermissionError("open handle")
+        return replace(src,dst)
+    monkeypatch.setattr(study.Path,"replace",competing_reader)
+    study.save(path,{"step":2})
+    assert reads==[{"step":1}]*3
+    assert study.read(path)=={"step":2}
+
+
 def test_large_eligibility():
     from hyperhyperllm.release import eligible
     log=dict(history=[{"dev_loss":7.},{"dev_loss":4.}],hardware={"vram_gib":1.1},seconds=90)
