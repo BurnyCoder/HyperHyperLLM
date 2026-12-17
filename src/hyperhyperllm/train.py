@@ -1,5 +1,4 @@
 """Optimize only the registered root. Keep resumable state separate from public tensors."""
-import hashlib
 import math
 import random
 import time
@@ -11,9 +10,9 @@ from safetensors.torch import save_file
 
 from . import data
 from .model import decode, decoder_sizes, normalized_mse, reconstruction_precision
-from .networks import directory, make, targets, samples
+from .networks import directory, make, targets, samples,verify
 from .runtime import DEVICE, Monitor, log, live, sync
-from .study import DATA, RESULTS, name, now, save, steps
+from .study import DATA, RESULTS, name, now, save, steps, digest, manifest_digest, read, check_budget
 
 
 def schedule(step,total):
@@ -104,6 +103,7 @@ def train(r,micro=32):
     folder=directory(r)
     folder.mkdir(exist_ok=True,parents=True)
     if (out/"train.json").exists():
+        verify(r)
         log(f"{rid} already trained. Keeping previous checkpoint.")
         return
     budget=steps(r)
@@ -121,13 +121,18 @@ def train(r,micro=32):
         stream=torch.as_tensor(data.load(DATA,"train",r["seed"]),device=DEVICE,dtype=torch.long)
     dev=data.load(DATA,"dev")
     dv=torch.as_tensor(dev[:32],device=DEVICE,dtype=torch.long)
-    fingerprint=hashlib.sha256((DATA/"manifest.json").read_bytes()).hexdigest()
+    manifest=read(DATA/"manifest.json")
+    if manifest!=read(RESULTS/"data.json"):
+        raise ValueError("Data manifest changed since preparation")
+    fingerprint=manifest_digest(manifest)
+    parents={k:read(RESULTS/k/"train.json")["sha256" if "source_step" not in r else "checkpoints"]
+             for k in r.get("parents",[])}
     restart=folder/"restart.pt"
     state=dict(id=rid,step=0,history=[],elapsed=0.,units=0,manifest=fingerprint,config=r,
-               started=now(),micro=micro)
+               started=now(),micro=micro,parents=parents)
     if restart.exists():
         state=restore(restart,net,opt)
-        if state["config"]!=r or state["manifest"]!=fingerprint:
+        if state["config"]!=r or state["manifest"]!=fingerprint or state["parents"]!=parents:
             raise ValueError("Refusing to resume a different configuration or dataset")
         micro=min(micro,state["micro"])
     else:
@@ -151,6 +156,7 @@ def train(r,micro=32):
         last_log=time.monotonic()
         calibration=20 if r["mode"]=="token" else 100
         for step in range(previous+1,budget+1):
+            check_budget()
             opt.param_groups[0]["lr"]=r["lr"]*schedule(step,budget)
             trace=step in (1,calibration,budget) or step%256==0
             while True:
@@ -221,4 +227,5 @@ def train(r,micro=32):
         history=hist,hardware=hardware,device=torch.cuda.get_device_name() if DEVICE.type=="cuda" else "cpu",
         torch=str(torch.__version__),manifest=fingerprint,examples=examples,micro=micro,
         supervised_tokens=None if staged else state["units"],weights_fitted=state["units"] if staged else None,
-        sha256=hashlib.sha256((folder/"model.safetensors").read_bytes()).hexdigest()))
+        config=r,parents=parents,sha256=digest(folder/"model.safetensors"),
+        checkpoints={str(j):digest(folder/f"step-{j}.safetensors") for j in sorted({0,256,512,1024,2048,budget})}))

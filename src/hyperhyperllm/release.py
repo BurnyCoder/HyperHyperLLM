@@ -6,7 +6,7 @@ import subprocess
 import sys
 import time
 
-from .study import ROOT, HOME, LOGS, RESULTS, DATA, ORDER, RUNS, read, save, now, name, groups
+from .study import ROOT, HOME, LOGS, RESULTS, DATA, ORDER, RUNS, DESIGN, read, save, now, name, groups
 
 REPO="BurnyCoder/HyperHyperLLM"
 BASE="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation"
@@ -18,6 +18,8 @@ def git(*args):
 
 
 def owner():
+    if RESULTS!=ROOT/"results":
+        raise RuntimeError("Private reproductions cannot be published with this command")
     remote=git("remote","get-url","--push","origin").removesuffix(".git")
     if remote!=BASE or git("branch","--show-current")!="main":
         raise RuntimeError("Publication requires the registered GitHub repository on main")
@@ -111,9 +113,17 @@ def publish(rid=None):
     if git("ls-remote","origin","refs/heads/main").split()[0]!=git("rev-parse","HEAD"):
         raise RuntimeError("GitHub revision mismatch")
     upload(rid)
-    if rid:
+    if rid and not (RESULTS/rid/"failure.json").exists():
         status="eval" if (RESULTS/rid/"eval.json").exists() else "train"
         save(LOGS/f"{rid}-{status}.published.json",{"at":now(),"commit":git("rev-parse","HEAD")})
+
+
+def eligible(train,free,seconds):
+    """Conservative forecast at a quarter batch, allowing for a larger decoder and retiming."""
+    history=train["history"]
+    return (history[-1]["dev_loss"]<history[0]["dev_loss"]
+            and free>1+2*train["hardware"].get("vram_gib",float("inf"))
+            and seconds>max(1800,train["seconds"]*10))
 
 
 def choose_large():
@@ -121,13 +131,31 @@ def choose_large():
     decision=LOGS/"large.json"
     if decision.exists():
         return read(decision)["id"]
+    import torch
+    free=torch.cuda.mem_get_info()[0]/2**30 if torch.cuda.is_available() else 0
+    # Reserve twice the longest measured training + evaluation by profile, plus releases.
+    times={}
+    remaining=[]
+    for rid in ORDER:
+        if rid=="L":
+            continue
+        profile=RUNS[rid]["profile"]
+        ev=read(RESULTS/rid/"eval.json")
+        if ev:
+            seconds=read(RESULTS/rid/"train.json")["seconds"]+ev["seconds"]
+            times[profile]=max(times.get(profile,0),seconds)
+        else:
+            remaining.append(profile)
+    reserve=sum(180+2*times.get(p,60*DESIGN["profiles"][p][1]) for p in remaining)
+    seconds=read(LOGS/"budget.json")["deadline"]-time.time()-reserve
     choice=None
     for source,lid in (("01","L01"),("52","L02"),("60","L03")):
-        hist=read(RESULTS/source/"train.json")["history"]
-        if hist[-1]["dev_loss"] < hist[0]["dev_loss"]:
+        if eligible(read(RESULTS/source/"train.json"),free,seconds):
             choice=lid
             break
-    save(decision,{"id":choice,"at":now()})
+    record=dict(id=choice,at=now(),free_gib=free,reserve_seconds=reserve,usable_seconds=seconds)
+    save(decision,record)
+    save(RESULTS/"scaling.json",record)
     return choice
 
 
@@ -141,9 +169,6 @@ def queue(until=None):
         if not budget.exists():
             save(budget,{"deadline":time.time()+168*3600})
         for slot in ORDER:
-            if slot=="L" and time.time()+30*3600>=read(budget)["deadline"]:
-                if not (LOGS/"large.json").exists():
-                    save(LOGS/"large.json",{"id":None,"reason":"reserve mandatory runs"})
             rid=choose_large() if slot=="L" else slot
             if not rid:
                 continue
@@ -157,7 +182,25 @@ def queue(until=None):
                 save(LOGS/"queue.json",dict(id=rid,stage=stage,at=now()))
                 if not (RESULTS/rid/(stage+".json")).exists():
                     # Each process exits before the next, releasing all CUDA allocations.
-                    subprocess.run([sys.executable,"-m","hyperhyperllm.cli",cmd,"--run",rid],check=True)
+                    args=[sys.executable,"-m","hyperhyperllm.cli",cmd,"--run",rid]
+                    if slot=="L":
+                        args+=["--micro","8"]
+                    child=subprocess.run(args,env={**os.environ,"HH_DEADLINE":str(read(budget)["deadline"])})
+                    failure=RESULTS/rid/"failure.json"
+                    if child.returncode:
+                        live=read(LOGS/"live.json",{})
+                        info={k:live[k] for k in ("step","updates","elapsed","loss","accuracy")
+                              if k in live and live.get("id")==rid}
+                        attempts=read(failure,[])
+                        attempts.append(dict(id=rid,stage=stage,at=now(),code=child.returncode,
+                                             attempt=len(attempts)+1,**info))
+                        save(failure,attempts)
+                        save(LOGS/"queue.json",dict(id=rid,stage="failed",at=now()))
+                        publish(rid)
+                        child.check_returncode()
+                    if failure.exists():
+                        save(RESULTS/rid/(stage+"-attempts.json"),read(failure))
+                        failure.unlink()
                 if stage=="eval":
                     actual=read(RESULTS/rid/"eval.json")["endpoints"]
                     if set(actual)!=set(groups(RUNS[rid])):

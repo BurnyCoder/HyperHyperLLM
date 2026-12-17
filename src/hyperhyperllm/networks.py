@@ -3,7 +3,7 @@ from pathlib import Path
 import torch
 from torch.func import functional_call
 from safetensors.torch import load_file
-from .study import RUNS, HOME, DATA, read, steps
+from .study import RUNS, HOME, DATA, RESULTS, read, lineage, digest
 from .runtime import DEVICE, log
 from .model import Chain, Generator, decode, decoder_sizes
 from . import data
@@ -53,12 +53,29 @@ def directory(r):
     return HOME/"checkpoints"/r["id"]
 
 
+def verify(r,step=None):
+    """Require the original export, run settings and exact data manifest for local reuse."""
+    path=directory(r)
+    if not (path/"run.json").exists():
+        raise FileNotFoundError("Missing local checkpoint. Set HH_RESULTS to a fresh directory for reproduction or use --folder for a downloaded model.")
+    train=read(RESULTS/r["id"]/"train.json")
+    data=read(DATA/"manifest.json")
+    if not train or not data or data!=read(RESULTS/"data.json") or r!=read(path/"run.json"):
+        raise ValueError("Mismatched study manifest or local checkpoint configuration")
+    identity=lineage(data,train,r)
+    file=path/("model.safetensors" if step is None else f"step-{step}.safetensors")
+    expected=identity["model"] if step is None else train["checkpoints"][str(step)]
+    if digest(file)!=expected:
+        raise ValueError(f"Digest mismatch on {file.name}")
+    return identity
+
+
 def load(r,step=None,folder=None):
     """Read tensor-only exports. Restart pickles stay on the original machine."""
     path=Path(folder) if folder else directory(r)
     file=path/("model.safetensors" if step is None else f"step-{step}.safetensors")
-    if step==0 and not file.exists():
-        return make(r).eval()
+    if folder is None:
+        verify(r,step)
     net=make(r)
     net.load_state_dict(load_file(str(file),device=str(DEVICE)),strict=True)
     return net.eval()

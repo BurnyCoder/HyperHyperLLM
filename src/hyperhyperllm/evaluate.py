@@ -8,9 +8,9 @@ from torch.nn import functional as F
 
 from . import data
 from .model import VOCAB, decode, decoder_sizes, normalized_mse, reconstruction_precision
-from .networks import complete, load, materialize, targets
+from .networks import complete, load, materialize, targets, verify
 from .runtime import DEVICE, Monitor, log, sync
-from .study import DATA, RESULTS, RUNS, LOGS, groups, name, now, read, save
+from .study import DATA, RESULTS, RUNS, LOGS, groups, name, now, read, save, digest, check_budget
 
 
 def _scores(logits, truth):
@@ -211,6 +211,7 @@ def _measure(r, net, rows, label, folder, micro, reference, maps):
     use = _mask(rows[:, 32:], code)
     parts = []
     for start in range(0, len(rows), micro):
+        check_budget()
         batch = rows[start:start+micro]
         logits = _predict(r, net, batch, donor[start:start+micro], code, index, noise, fixed)
         parts.append(_scores(logits, batch[:, 32:]))
@@ -283,8 +284,12 @@ def evaluate(r, micro=32):
     """Publish a complete run atomically only after every scheduled endpoint succeeds."""
     rid = r["id"]
     folder = RESULTS / rid
+    identity = verify(r)
     if (folder / "eval.json").exists():
-        return read(folder / "eval.json")
+        previous = read(folder / "eval.json")
+        if previous["lineage"] != identity or any(digest(folder/f) != sha for f,sha in previous["scores"].items()):
+            raise ValueError("Archived scores do not correspond to this checkpoint and dataset")
+        return previous
     folder.mkdir(parents=True, exist_ok=True)
     monitor, start = Monitor(), time.monotonic()
     try:
@@ -301,6 +306,7 @@ def evaluate(r, micro=32):
             examples.extend(_examples(r, net, dev, j, corpus))
         main = []
         for label in groups(r):
+            check_budget()
             log(f"{rid} evaluating {label}")
             save(LOGS/"live.json",dict(id=rid,name=name(r),phase="evaluation",time=now(),
                 step=len(endpoints),updates=len(groups(r)),log=[f"Measuring {label}"],
@@ -325,7 +331,8 @@ def evaluate(r, micro=32):
         sync()
     finally:
         hardware = monitor.finish()
-    result = dict(id=rid, nll=nll, ppl=math.exp(nll), accuracy=accuracy,
+    result = dict(id=rid, nll=nll, ppl=math.exp(nll), accuracy=accuracy, lineage=identity,
+                  scores={f.name:digest(f) for f in folder.glob("*.npz")},
                   examples=examples, eos_rate=sum(e["eos"] for e in examples)/len(examples),
                   weights=stats, endpoints=endpoints, seconds=time.monotonic()-start,
                   hardware=hardware, finished=now())
