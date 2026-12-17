@@ -1,0 +1,42 @@
+# Methods and checks for a weight-generating language model
+
+**17 December 2026 · Research design before measurement**
+
+The cited sources supply precedents and implementation references. The exact data split, architecture, thresholds, training budget and execution order are project choices. The [preregistration](preregistration.md) governs statistical decisions. This document describes what to verify and why.
+
+## Separate generated tensors from learned parameters
+
+For the main model let a prompt determine the full inner generator weights, which in turn determine the decoder weights. Differentiating a scalar loss through those tensors uses ordinary reverse-mode [automatic differentiation](https://docs.pytorch.org/docs/stable/autograd.html). The optimizer receives the root parameters only. A gradient on the generated decoder does not establish that it reaches the root. Check both intermediate gradients and compare the root derivative against finite differences on a tiny, double-precision example, as recommended by [PyTorch gradcheck](https://docs.pytorch.org/docs/2.15/generated/torch.autograd.gradcheck.gradcheck.html).
+
+Use an ordered manifest of parameter names, shapes, offsets and sizes. Verify exact coverage and a round trip through flattening and unflattening. [PyTorch functional_call](https://docs.pytorch.org/docs/2.15/generated/torch.func.functional_call.html) with strict matching rejects missing or unexpected entries. When using explicit batched tensor algebra, compare against a standalone decoder on the same weights. Include token embeddings, output head and normalization gains in the comparison. Record any intentionally shared tensors. Constants such as positional frequencies do not require learned weights.
+
+[Chunked hypernetworks](https://hypnettorch.readthedocs.io/en/latest/hnets.html) reuse a map over blocks of weights. A full dense head emits the entire vector at once. These impose different capacity constraints. A dense head of input width \(h\) and output length \(P\) with no bias owns \(hP\) parameters. Processing fewer prompts at once limits activation memory without changing that head. Splitting a weight vector into shapes after prediction is distinct from conditioning prediction on the chunk index.
+
+[Chang, Flokas and Lipson, *Principled Weight Initialization for Hypernetworks*, §4](https://arxiv.org/pdf/2312.08399) derive scaling rules under explicit independence and variance assumptions. Those assumptions need not hold through two generators sharing a conditioning vector. Measure per-tensor scales, activation magnitudes and gradient norms at initialization and during training. Check agreement of matched initial decoder logits on multiple prompts. Call empirical calibration an adaptation unless the derivation's assumptions and parameterization are actually implemented.
+
+## Prevent information leakage
+
+1. Pin the [TinyStories revision](https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/data). Hash normalized stories, audit near matches and keep training separate from validation before learning the tokenizer. Document the matching rule and its limits. [Lee et al.](https://arxiv.org/abs/2107.06499) show why duplicate passages can bias language-model evaluation.
+2. Select development and test stories deterministically. Freeze identifiers and token boundaries. Use development for changes and keep comparative test scores out of tuning, following [Lones](https://arxiv.org/abs/2108.02497). Report any test-informed changes as post hoc.
+3. Give the generator only the allowed prefix. Feed the decoder the visible sequence shifted by one position. Mask prompt losses and padded targets. A causal decoder mask alone cannot protect against future words already encoded in generated weights. Mutate the suffix and verify that earlier outputs and generated parameters stay fixed.
+4. For per-token conditioning, recalculate the visible prefix under each new decoder. Compare batched execution against a serial reference. A cached representation produced by previous weights represents a different model. Distinguish teacher forcing, which supplies the true preceding words, from free generation, which supplies the model's own samples.
+
+## Measure behavior and reconstruction separately
+
+**Continuation loss** measures surprise on the real next tokens. For a story with valid continuation targets \(y_t\), record the sum of \(-\log p(y_t\mid x,y_{<t})\), the number of valid targets and the number predicted correctly. Retain all three to make denominators auditable. **Perplexity** is the exponential of average negative log-likelihood in natural units. Compute it from the designated aggregate loss. Averaging perplexities would apply a different weighting. Use identical tokenization and context, as explained in the [Hugging Face perplexity guide](https://huggingface.co/docs/transformers/en/perplexity).
+
+For the staged method, freeze each checkpoint before it becomes a supervised target. Record hashes. Estimate the scale of a parameter group over training target values, including the coordinates within a tensor. Estimating variance across a single checkpoint at each coordinate would give zero or undefined variance. Compare ordinary squared error with the [layer-normalized loss](https://arxiv.org/pdf/2209.14733#page=3). Treat ablations that change upstream targets as separate descendant chains.
+
+Compare the original and both reconstructed decoders on the same held-out inputs. For original distribution \(p\) and reconstruction \(q\), report the directional divergence \(\sum_v p_v(\log p_v-\log q_v)\) over the vocabulary, prediction agreement and the perplexity ratio. Use stable log probabilities. Compare each target against all model IDs. If a wrong ID matches as well as the correct one, similar language quality is insufficient evidence of identity preservation. [Theta](https://weightspacelabs.ai/theta/) illustrates why immediate task performance should be measured before any refinement.
+
+## Identify the source of uncertainty
+
+Pair models on the same stories. Resample whole stories together across all compared methods and seeds. A swap uses both stories, so resample the disjoint pair as one unit. The [SciPy bootstrap documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html) describes common resampling indices for paired data. Recompute the full statistic on each resample, including any token denominators, seed averaging and nonlinear transformations. For a relative perplexity change, use \(\exp(L_{\mathrm{reconstruction}}-L_{\mathrm{original}})-1\).
+
+The resulting interval describes story variation conditional on the trained checkpoints. Report training-seed variation separately, including every individual result and any failures. A small seed panel cannot establish stability across arbitrary training conditions. Label sensitivity experiments and post-hoc changes, and avoid using the most favorable setting to replace the primary contrast. These distinctions follow the [NeurIPS checklist on statistical uncertainty and compute](https://neurips.cc/public/guides/PaperChecklist), [Lipton and Steinhardt on scientific claims](https://arxiv.org/abs/1807.03341) and [Nanda on seeking disconfirming evidence](https://www.lesswrong.com/posts/cbBwwm4jW6AZctymL/my-research-process-key-mindsets-truth-seeking).
+
+## Reproducibility and compute
+
+Save optimizer, learning-rate schedule, step, data cursor and random generator states. Verify a resumed update against uninterrupted training in a specified environment. [PyTorch's reproducibility guidance](https://docs.pytorch.org/docs/2.15/notes/randomness.html) limits guarantees across releases, devices and platforms. Preserve source revision, configuration, library versions, hardware and corpus hashes with each experiment.
+
+Time after warm-up using [CUDA-aware timing](https://docs.pytorch.org/docs/2.15/notes/cuda.html). Report one-time weight generation separately from repeated decoding. Distinguish [device-wide utilization and memory](https://docs.nvidia.com/deploy/nvidia-smi/index.html) from process allocator peaks and [CPU use and resident memory](https://psutil.readthedocs.io/stable/). Board power integrated over time estimates GPU energy only. Keep original forecasts separate from measurements. Publish sanitized results and evidence, and keep unrestricted logs and credentials local.
