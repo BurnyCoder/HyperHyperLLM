@@ -51,6 +51,7 @@
 - [47 · HN ← 06](47/experiment.md) — Regression objective from first logged 1.836551 to 0.004697. Weight error alone cannot establish functional preservation.
 - [48 · HN ← 10](48/experiment.md) — Regression objective from first logged 1.842348 to 0.004343. Weight error alone cannot establish functional preservation.
 - [49 · HHN ← 46,47,48](49/experiment.md) — Regression objective from first logged 1.454601 to 0.002416. Weight error alone cannot establish functional preservation.
+- [50 · HHN ← 15,16,17](50/experiment.md) — Regression objective from first logged 1.554480 to 0.004446. Weight error alone cannot establish functional preservation.
 - [52 · HyperHyperLLM static](52/experiment.md) — Small development panel NLL from 7.420 to 3.074. Inspect held-out comparisons before interpreting this trajectory.
 - [53 · HyperLLM static](53/experiment.md) — Small development panel NLL from 7.420 to 3.041. Inspect held-out comparisons before interpreting this trajectory.
 - [58 · HyperHyperLLM static LR 0.0005](58/experiment.md) — Small development panel NLL from 7.420 to 3.414. Inspect held-out comparisons before interpreting this trajectory.

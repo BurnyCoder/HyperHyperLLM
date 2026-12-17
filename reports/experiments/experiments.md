@@ -2,7 +2,7 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
-**68/82 trained · 68 models evaluated · 159/199 scheduled evaluations completed.** 14 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 309.78 min and evaluation 25.84 min. Remaining training forecast 186–1034 min (3.10–17.23 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**69/82 trained · 68 models evaluated · 159/199 scheduled evaluations completed.** 13 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 310.21 min and evaluation 25.84 min. Remaining training forecast 185–1029 min (3.08–17.15 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -55,7 +55,7 @@
 |47|HN ← 06|11|evaluated|2.972|19.522|0.352|0.30|4.40|0.05|22.88|1.67|
 |48|HN ← 10|12|evaluated|2.953|19.169|0.357|0.29|5.00|0.05|19.05|1.67|
 |49|HHN ← 46,47,48|0|evaluated|3.891|48.970|0.212|0.43|10.86|0.07|22.14|1.67|
-|50|HHN ← 15,16,17|1|planned|—|—|—|—|—|—|—|—|
+|50|HHN ← 15,16,17|1|trained|—|—|—|0.43|12.14|0.07|25.71|1.67|
 |51|HHN ← 15,16,17|2|planned|—|—|—|—|—|—|—|—|
 |52|HyperHyperLLM static|0|evaluated|3.082|21.793|0.338|0.90|12.43|0.16|21.52|1.95|
 |53|HyperLLM static|0|evaluated|3.024|20.566|0.345|0.87|13.74|0.15|23.16|1.95|
@@ -140,6 +140,7 @@
 - [47 · HN ← 06](47/experiment.md) — Regression objective from first logged 1.836551 to 0.004697. Weight error alone cannot establish functional preservation.
 - [48 · HN ← 10](48/experiment.md) — Regression objective from first logged 1.842348 to 0.004343. Weight error alone cannot establish functional preservation.
 - [49 · HHN ← 46,47,48](49/experiment.md) — Regression objective from first logged 1.454601 to 0.002416. Weight error alone cannot establish functional preservation.
+- [50 · HHN ← 15,16,17](50/experiment.md) — Regression objective from first logged 1.554480 to 0.004446. Weight error alone cannot establish functional preservation.
 - [52 · HyperHyperLLM static](52/experiment.md) — Small development panel NLL from 7.420 to 3.074. Inspect held-out comparisons before interpreting this trajectory.
 - [53 · HyperLLM static](53/experiment.md) — Small development panel NLL from 7.420 to 3.041. Inspect held-out comparisons before interpreting this trajectory.
 - [58 · HyperHyperLLM static LR 0.0005](58/experiment.md) — Small development panel NLL from 7.420 to 3.414. Inspect held-out comparisons before interpreting this trajectory.
