@@ -41,7 +41,7 @@ Use uv, a local environment, private timestamped logs, local restart state and a
 
 ## Future work
 
-- [ ] Extend the learning-rate grid above 0.016 for the one-generator and direct arms, whose selected rates sat at the grid edge ([tuning review](reviews/14-tuning-review.md)).
+- [ ] *(Registered as the [grid extension](amendment-tuning-extension.md), runs 147–170.)* Extend the learning-rate grid above 0.016 for the one-generator and direct arms, whose selected rates sat at the grid edge ([tuning review](reviews/14-tuning-review.md)).
 - [ ] Tune the per-token arms, which were too slow for the 2-hour tuning budget.
 - [ ] Re-test the tuned comparison on a fresh test split, since the current test stories were reused for exploratory choices.
 - [ ] Test whether stronger prompt dependence (higher rates, longer prompts, prompt-only decoders) changes the depth ranking. Prompt-swap effects grew with the learning rate across the tuning grid.
