@@ -21,11 +21,21 @@ def overview(rows, comparisons, assignments, preservation):
         direction = "higher" if ratio > 0 else "lower" if ratio < 0 else "the same"
         direct = all(scores[i]["nll"] < scores["01"]["nll"] for i in ("02", "03"))
         finding = " Both directly trained models scored better." if direct else ""
-        lines.append(f"**The model learned to continue stories.** On the [first training seed](reports/reviews/03-comparisons.md), "
+        lines.append(f"**The model learned to continue stories.** In the main prompt comparison on the [first training seed](reports/reviews/03-comparisons.md), "
                      f"the two-generator model guessed {scores['01']['accuracy']:.2%} of the next tokens correctly. "
                      f"Its perplexity, a measure of prediction error, was {abs(ratio):.2%} {direction} than with one generator."
                      f"{finding} The greedy examples contain repetition and incoherent phrases. The [paired analysis](results/analysis.json) "
                      f"covers {len(pair['seeds'])} of the three planned training seeds.")
+    if all(rows.get(i, {}).get("eval") for i in ("68", "69", "L01")):
+        dense = rows["68"]
+        large = rows["L01"]
+        ratio = dense["train"]["params"] / large["train"]["params"]
+        lines.append(f"**What changed when we generated all weights in one pass?** On the first seed, "
+                     f"the two-generator model reached {dense['eval']['accuracy']:.2%} accuracy and the "
+                     f"one-generator model reached {rows['69']['eval']['accuracy']:.2%}. "
+                     f"The two-generator model trained {ratio:.1f} times as many parameters as the larger "
+                     f"chunked model, which reached {large['eval']['accuracy']:.2%}. "
+                     "The [comparison](reports/reviews/09-dense-and-scaling.md) explains why capacity matters here.")
     if preservation and assignments.get("inner") and assignments.get("outer"):
         verdict = "failed" if preservation["verdict"]=="contradicted" else preservation["verdict"]
         lines.append(f"**Starting weights mattered.** The [separate reconstruction experiment](reports/reviews/04-reconstruction.md) "
@@ -42,6 +52,15 @@ def scorecard(rows):
         ("04","E09.0","One generator · prompt"),
         ("02","E02.0","Direct Transformer"),
         ("03","E02.0","Direct · matched initial weights"),
+        ("52","E03.0","Two generators · static"),
+        ("53","E03.0","One generator · static"),
+        ("60","E16.0","Two generators · per token"),
+        ("61","E14.0","One generator · per token"),
+        ("L01","scale","Larger decoder · prompt, two generators"),
+        ("L02","scale","Larger decoder · static, two generators"),
+        ("L03","scale","Larger decoder · per token, two generators"),
+        ("68","E21.0","Two generators · dense prompt"),
+        ("69","E22.0","One generator · dense prompt"),
         ("02","E01.0","Bigram · uses the previous token"),
         ("01","E10.0","Untrained two-generator control"),
         ("01","E11.0","Two generators · swapped prompt"),
@@ -67,7 +86,7 @@ def examples(rows):
     """Always use the first stored development prompt, including failures and abrupt endings."""
     panels = []
     more = []
-    for rid in ("01","04","02","03","15","18","52","53","60","61","68","69",
+    for rid in ("01","04","02","03","15","18","52","53","60","61","L01","L02","L03","68","69",
                 "19","74","75","79","80","81"):
         row = rows.get(rid,{})
         items = row.get("eval",{}).get("examples",[])

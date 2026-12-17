@@ -24,6 +24,8 @@ We want to know whether the extra generation step helps. Using [PyTorch](https:/
 
 [All runs](reports/progress.md) · [Held-out analysis](results/analysis.json) · [First comparison audit](reports/reviews/03-comparisons.md) · [Experiment notes](reports/experiments/experiments.md)
 
+Read the first-seed reviews for [reconstruction ablations](reports/reviews/06-staged-ablations.md), [static generation](reports/reviews/07-static.md), [per-token generation](reports/reviews/08-per-token.md) and [dense generation and scaling](reports/reviews/09-dense-and-scaling.md).
+
 ### One opening, different continuations
 
 {{examples}}

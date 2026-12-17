@@ -166,7 +166,9 @@ def documentation(runs,comparisons,preservation,plots,assignments):
     (REPORTS/"summary.md").write_text("# Findings\n\n"+body+"\n\n".join(examples)+"\n",encoding="utf-8")
     (exp/"experiments.md").write_text("# Experiments\n\n[Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)\n\n"+summary+"\n".join(table)+"\n\n"+"\n".join(notes)+"\n",encoding="utf-8")
     (exp/"learnings.md").write_text("# Observations by experiment\n\n[Methods and rationale](../standardized-methods-review.md)\n\n"+"\n".join(notes)+"\n",encoding="utf-8")
-    panel="\n".join(table[:2]+[table[j+2] for j,r in enumerate(runs) if r["id"] in ("01","02","03","04","15","18","52","53","60","61","68","69")])
+    panel="\n".join(table[:2]+[table[j+2] for j,r in enumerate(runs)
+        if r["id"] in ("01","02","03","04","15","18","52","53","60","61","68","69")
+        or (r.get("large") and "train" in r)])
     contrast=("\n".join(contrasts) if comparisons else "Waiting for matched held-out scores.")
     contrast+="\n\nNegative differences favor the first model. Prompt compares two generators with one. "
     contrast+="The intervals measure uncertainty across stories conditional on the fitted models."

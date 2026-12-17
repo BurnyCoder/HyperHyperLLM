@@ -4,7 +4,9 @@
 
 We want to know whether the extra generation step helps. Using [PyTorch](https://pytorch.org/) and [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories), we train the same small language model three ways — directly, with one generator and with two. A second experiment starts with trained storytellers and asks how faithfully two rounds of weight reconstruction can recover them. The work builds on [HyperNetworks](https://arxiv.org/abs/1609.09106) and [HyperHyperNetworks](https://proceedings.mlr.press/v139/lutati21a.html).
 
-**The model learned to continue stories.** On the [first training seed](reports/reviews/03-comparisons.md), the two-generator model guessed 33.81% of the next tokens correctly. Its perplexity, a measure of prediction error, was 3.79% higher than with one generator. Both directly trained models scored better. The greedy examples contain repetition and incoherent phrases. The [paired analysis](results/analysis.json) covers 1 of the three planned training seeds.
+**The model learned to continue stories.** In the main prompt comparison on the [first training seed](reports/reviews/03-comparisons.md), the two-generator model guessed 33.81% of the next tokens correctly. Its perplexity, a measure of prediction error, was 3.79% higher than with one generator. Both directly trained models scored better. The greedy examples contain repetition and incoherent phrases. The [paired analysis](results/analysis.json) covers 1 of the three planned training seeds.
+
+**What changed when we generated all weights in one pass?** On the first seed, the two-generator model reached 44.77% accuracy and the one-generator model reached 44.97%. The two-generator model trained 13.4 times as many parameters as the larger chunked model, which reached 43.83%. The [comparison](reports/reviews/09-dense-and-scaling.md) explains why capacity matters here.
 
 **Starting weights mattered.** The [separate reconstruction experiment](reports/reviews/04-reconstruction.md) failed its test of preserving language quality. In a [follow-up](reports/reviews/05-initialization.md), each individual generator did best when it started with the same random numbers as its target. Moving the outer generator’s first block of starting values helped two targets and hurt the third.
 
@@ -32,6 +34,13 @@ Sampled GPU board energy was 0.1289 kWh across 102 measured stages out of 102. T
 |One generator · prompt|[04 · E09.0](results/04/eval.json)|3.037|20.845|34.27%|
 |Direct Transformer|[02 · E02.0](results/02/eval.json)|2.926|18.646|36.32%|
 |Direct · matched initial weights|[03 · E02.0](results/03/eval.json)|2.898|18.140|36.87%|
+|Two generators · static|[52 · E03.0](results/52/eval.json)|3.082|21.793|33.76%|
+|One generator · static|[53 · E03.0](results/53/eval.json)|3.024|20.566|34.48%|
+|Two generators · per token|[60 · E16.0](results/60/eval.json)|3.006|20.208|35.63%|
+|One generator · per token|[61 · E14.0](results/61/eval.json)|2.959|19.279|36.23%|
+|Larger decoder · prompt, two generators|[L01 · scale](results/L01/eval.json)|2.520|12.432|43.83%|
+|Two generators · dense prompt|[68 · E21.0](results/68/eval.json)|2.445|11.526|44.77%|
+|One generator · dense prompt|[69 · E22.0](results/69/eval.json)|2.439|11.467|44.97%|
 |Bigram · uses the previous token|[02 · E01.0](results/02/eval.json)|3.434|31.012|22.80%|
 |Untrained two-generator control|[01 · E10.0](results/01/eval.json)|7.410|1652.649|0.13%|
 |Two generators · swapped prompt|[01 · E11.0](results/01/eval.json)|3.076|21.667|33.82%|
@@ -54,6 +63,8 @@ Sampled GPU board energy was 0.1289 kWh across 102 measured stages out of 102. T
 Negative differences favor the first model. Prompt compares two generators with one. The intervals measure uncertainty across stories conditional on the fitted models.
 
 [All runs](reports/progress.md) · [Held-out analysis](results/analysis.json) · [First comparison audit](reports/reviews/03-comparisons.md) · [Experiment notes](reports/experiments/experiments.md)
+
+Read the first-seed reviews for [reconstruction ablations](reports/reviews/06-staged-ablations.md), [static generation](reports/reviews/07-static.md), [per-token generation](reports/reviews/08-per-token.md) and [dense generation and scaling](reports/reviews/09-dense-and-scaling.md).
 
 ### One opening, different continuations
 
@@ -122,6 +133,12 @@ These are complete greedy samples on the first development story. The model pick
 <p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom said, &quot;Hi, I can I have a big, butterfly. Inside, she was a big, butterfly.<br><br>She was so excited to see what was a big, butterfly. She was so excited to see what was. She said, &quot;I want to play with your toys. I&#x27;m going to the park, I have to help you.&quot;<br><br>Her mom said, &quot;I want</p>
 
 [Full panel](results/61/eval.json) · Stopped at length limit
+
+### L01 · HyperHyperLLM prompt large
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom said she could go on a bench.<br><br>One day, Lucy went to the park with her mom. She saw a big, red ball. She asked her mom, &quot;Mommy, can I have a bench?&quot; Her mom said, &quot;Yes, I can&#x27;t get a bench. I can&#x27;t be careful.&quot;<br><br>Lucy was so excited. She asked her mom, &quot;What&#x27;s a bench, you can you</p>
+
+[Full panel](results/L01/eval.json) · Stopped at length limit
 
 ### 68 · HyperHyperLLM prompt dense
 
@@ -332,6 +349,7 @@ Run `uv run hyperhyperllm dashboard` in a second terminal. Reuse both paths to r
 |61|HyperLLM token|0|evaluated|2.959|19.279|0.362|69.03|23.06|0.38|22.33|2.20|
 |68|HyperHyperLLM prompt dense|0|evaluated|2.445|11.526|0.448|2.01|22.44|1.04|17.62|2.22|
 |69|HyperLLM prompt dense|0|evaluated|2.439|11.467|0.450|1.66|10.06|0.41|10.91|2.20|
+|L01|HyperHyperLLM prompt large|0|evaluated|2.520|12.432|0.438|5.24|32.74|0.64|24.75|2.12|
 
 GPU and CPU are sampled means. GPU activity covers the device and CPU covers the system. VRAM is the peak tensor allocation tracked by PyTorch, and RAM is peak process-tree resident memory. Accuracy here is a fraction. The [restart record](reports/reviews/02-restart.md) explains the interruption in run 03 and partial hardware coverage. No paid GPU compute. Local logs and restart checkpoints are private.
 
