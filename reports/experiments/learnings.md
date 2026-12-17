@@ -183,3 +183,5 @@ These are hand-written. The [tuning review](../reviews/14-tuning-review.md) has 
 - [154 · Direct Transformer LR 0.032](154/experiment.md) — Small development panel NLL from 7.286 to 2.337. Inspect held-out comparisons before interpreting this trajectory.
 - [155 · Direct · matched LR 0.032](155/experiment.md) — Small development panel NLL from 7.403 to 2.337. Inspect held-out comparisons before interpreting this trajectory.
 - [156 · HyperLLM static LR 0.032](156/experiment.md) — Small development panel NLL from 7.420 to 2.440. Inspect held-out comparisons before interpreting this trajectory.
+- [157 · HyperHyperLLM prompt dense LR 0.008](157/experiment.md) — Small development panel NLL from 7.439 to 2.324. Inspect held-out comparisons before interpreting this trajectory.
+- [158 · HyperLLM prompt dense LR 0.008](158/experiment.md) — Small development panel NLL from 7.409 to 2.288. Inspect held-out comparisons before interpreting this trajectory.

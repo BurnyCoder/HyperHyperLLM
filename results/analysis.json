@@ -2035,7 +2035,8 @@
         0.001,
         0.002,
         0.004,
-        0.008
+        0.008,
+        0.016
       ]
     },
     "cells": [
@@ -3035,10 +3036,10 @@
         "seed": 0,
         "lr": 0.008,
         "id": "157",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.3534683185483636,
+        "test": 2.3446161265793855,
+        "accuracy": 0.46511627906976744,
+        "status": "complete"
       },
       {
         "family": "dense",
@@ -3046,10 +3047,10 @@
         "seed": 0,
         "lr": 0.008,
         "id": "158",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.3361566604805257,
+        "test": 2.3284569588076316,
+        "accuracy": 0.4673430079693455,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -3079,6 +3080,28 @@
         "seed": 2,
         "lr": 0.064,
         "id": "166",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "dense",
+        "arm": "two",
+        "seed": 0,
+        "lr": 0.016,
+        "id": "169",
+        "dev": null,
+        "test": null,
+        "accuracy": null,
+        "status": "pending"
+      },
+      {
+        "family": "dense",
+        "arm": "one",
+        "seed": 0,
+        "lr": 0.016,
+        "id": "170",
         "dev": null,
         "test": null,
         "accuracy": null,
@@ -3425,6 +3448,15 @@
         "units": 1024,
         "lr": 0.004,
         "seed": 0
+      },
+      "157-E23.0": {
+        "delta": 0.022686601063570008,
+        "low": 0.020885710016845034,
+        "high": 0.02455767748047835,
+        "raised": 805,
+        "units": 1024,
+        "lr": 0.008,
+        "seed": 0
       }
     },
     "needed": {
@@ -3438,8 +3470,8 @@
       "166": true,
       "167": false,
       "168": false,
-      "169": null,
-      "170": null
+      "169": true,
+      "170": true
     }
   }
 }
