@@ -1,0 +1,273 @@
+{
+  "id": "01",
+  "nll": 3.0743041541276823,
+  "ppl": 21.634822170784638,
+  "accuracy": 0.33814687238856167,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "2794cb4355bbe3afc56cf1d0f98131fff1a529521eaeab38af5e229664b6daf1",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E09.0.npz": "152eb40270c7d90224f6417bdd17ec98e39b1314d8a644c2a65e0cb6299a57cb",
+    "E10.0.npz": "6bd03ea867a9698938a27746dab2182dc3624441c98f20602ceb16ea3cc4a69a",
+    "E11.0.npz": "07df3b8e2ef21724502e4c781dbb32f5cddecf1121cd5917e1a273b30697dae6",
+    "E13.0.npz": "628b93c41f93de860ffd70a080edda88d157a8e6745497667c24e105e2a6f590",
+    "E13.1.npz": "92f946a5d42cf96ee2884921777db52fdf1c68d567de5f988f63c8d4495085fc"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom told her to play with her mom. She was so excited and she didn't know what to do.\n\nSuddenly, she heard a big, but she was too big and she was a big, but she was too big and she was a big and she had to go. She was so excited and she couldn't find it.\n\nAfter a big, she saw a big, she saw a big, but she was too big, but she was",
+      "eos": false,
+      "repeated_trigram_fraction": 0.35106382978723405,
+      "train_8gram_fraction": 0.25842696629213485,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, but he was too high. He was so excited to play with his friends.\n\nTimmy was so excited to play with his friends. He was so excited to play with his friends. He was so excited and he couldn't find it. He was so excited to see what he was.\n\nAt the mother said, \"I'm sorry, I can't be a big, I can't be a big, but it is",
+      "eos": false,
+      "repeated_trigram_fraction": 0.35106382978723405,
+      "train_8gram_fraction": 0.2696629213483146,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": ". She was so excited to her.\n\nOne day, the mum was so excited. She was so excited to her mom and said, \"I'm going to the store to play with the bath. It's a big, but it was too high and it was too.\n\nThe little girl was so excited. She was so excited to her mom and said, \"I'm going to the perfortant to the per",
+      "eos": false,
+      "repeated_trigram_fraction": 0.2978723404255319,
+      "train_8gram_fraction": 0.19101123595505617,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_2": {
+      "mean": -0.0006810089689679444,
+      "std": 0.14727827906608582,
+      "prompt_difference_rms": 0.00103098270483315
+    },
+    "level_3": {
+      "mean": -0.002013016492128372,
+      "std": 0.22928881645202637,
+      "prompt_difference_rms": 0.0038381521590054035
+    }
+  },
+  "endpoints": {
+    "E09.0": {
+      "nll": 3.0743041541276823,
+      "accuracy": 0.33814687238856167,
+      "ppl": 21.634822170784638,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E09.0.npz",
+      "seconds": 0.7189999999991414
+    },
+    "E10.0": {
+      "nll": 7.410134488173262,
+      "accuracy": 0.0012585858997615311,
+      "ppl": 1652.6485936097672,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E10.0.npz",
+      "seconds": 0.5159999999996217
+    },
+    "E11.0": {
+      "nll": 3.075799198537852,
+      "accuracy": 0.33821820924117973,
+      "ppl": 21.667191381410593,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E11.0.npz",
+      "seconds": 0.5780000000013388
+    },
+    "E13.0": {
+      "nll": 3.0783156099139166,
+      "accuracy": 0.33744879033079916,
+      "ppl": 21.721783607731847,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E13.0.npz",
+      "seconds": 0.7029999999995198
+    },
+    "E13.1": {
+      "nll": 3.076705209862139,
+      "accuracy": 0.3375456046307808,
+      "ppl": 21.686830997681575,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E13.1.npz",
+      "seconds": 0.8119999999998981
+    },
+    "E20.0": {
+      "traces": [
+        [
+          0.001471200001105899,
+          0.5797428999994736
+        ],
+        [
+          0.0015913000006548828,
+          0.6053140999993047
+        ],
+        [
+          0.0014983999990363372,
+          0.49912460000086867
+        ],
+        [
+          0.0029862999999750173,
+          0.6471884999991744
+        ],
+        [
+          0.002544799999668612,
+          0.5036548999996739
+        ],
+        [
+          0.0014554000008502044,
+          0.464316499999768
+        ],
+        [
+          0.001455300000088755,
+          0.5950549000008323
+        ],
+        [
+          0.001737499998853309,
+          0.46325660000002244
+        ],
+        [
+          0.0014893000006850343,
+          0.5079793999993854
+        ],
+        [
+          0.0019434000005276175,
+          0.45511029999943275
+        ],
+        [
+          0.0020875999998679617,
+          0.5057359999991604
+        ],
+        [
+          0.0017363999995723134,
+          0.5387828999992053
+        ],
+        [
+          0.0019315999998070765,
+          0.49172399999952177
+        ],
+        [
+          0.0012865999997302424,
+          0.6059323999998014
+        ],
+        [
+          0.0014909999990777578,
+          0.5685799000002589
+        ],
+        [
+          0.0019632999992609257,
+          0.4503649000016594
+        ],
+        [
+          0.0014072000012674835,
+          0.7271492999989277
+        ],
+        [
+          0.0019393000002310146,
+          0.6688319999993837
+        ],
+        [
+          0.003054599999813945,
+          0.5668949000009889
+        ],
+        [
+          0.0016642999999021413,
+          0.5844657000016014
+        ],
+        [
+          0.002221500000814558,
+          0.5378535999989253
+        ],
+        [
+          0.001742799999192357,
+          0.6530407999998715
+        ],
+        [
+          0.0017612999999983003,
+          0.4196970000011788
+        ],
+        [
+          0.001648600000407896,
+          0.5733717999992223
+        ],
+        [
+          0.002215000000433065,
+          0.5705485999988014
+        ],
+        [
+          0.001945500000147149,
+          0.5315198999996937
+        ],
+        [
+          0.0015958999993017642,
+          0.5408764999992854
+        ],
+        [
+          0.0020433999998203944,
+          0.4421904999999242
+        ],
+        [
+          0.0015227000003505964,
+          0.5127634000000398
+        ],
+        [
+          0.001514899999165209,
+          0.4806681000009121
+        ],
+        [
+          0.0020339000002422836,
+          0.4937380999999732
+        ],
+        [
+          0.00216780000118888,
+          0.4893862999997509
+        ]
+      ],
+      "units": "seconds",
+      "columns": [
+        "materialization",
+        "96 forced tokens"
+      ],
+      "median": [
+        0.001740149999022833,
+        0.5346867499993095
+      ],
+      "p95": [
+        0.002743474999806494,
+        0.660146839999652
+      ],
+      "tokens_per_second": 179.54437808702752,
+      "seconds": 22.75
+    }
+  },
+  "seconds": 32.79699999999866,
+  "hardware": {
+    "cpu_pct": 19.28235,
+    "ram_gib": 1.76399,
+    "vram_gib": 0.27611,
+    "reserved_gib": 0.33984,
+    "gpu_pct": 7.70588,
+    "device_gib": 2.37099,
+    "temp_c": 58,
+    "clock_mhz": 2233.05882,
+    "watts": 20.19694,
+    "board_kwh": 0.0001920108188889009
+  },
+  "finished": "2026-12-17T01:31:44+00:00"
+}

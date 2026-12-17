@@ -57,7 +57,7 @@ See [all individual plans and resource estimates](reports/runs.md). No paid GPU 
 <!-- live-report -->
 ## Live study record
 
-**1/73 trained · 0 models evaluated · 0/187 scheduled evaluations completed.** 72 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 1.06 min and evaluation 0.00 min. Remaining training forecast 439–2373 min (7.32–39.55 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**1/73 trained · 1 models evaluated · 6/187 scheduled evaluations completed.** 72 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 1.06 min and evaluation 0.55 min. Remaining training forecast 439–2373 min (7.32–39.55 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 Waiting for matched held-out scores.
 
@@ -65,7 +65,7 @@ Negative differences favor the first model. Intervals describe variation across 
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|01|HyperHyperLLM prompt|0|trained|—|—|—|1.06|28.30|0.53|17.09|2.19|
+|01|HyperHyperLLM prompt|0|evaluated|3.074|21.635|0.338|1.06|28.30|0.53|17.09|2.19|
 |02|Direct Transformer|0|planned|—|—|—|—|—|—|—|—|
 |03|Direct · matched|0|planned|—|—|—|—|—|—|—|—|
 |04|HyperLLM prompt|0|planned|—|—|—|—|—|—|—|—|
@@ -82,7 +82,17 @@ Negative differences favor the first model. Intervals describe variation across 
 
 ![Development loss on the same small panel](docs/training.png)
 
+![First-seed held-out scores · descriptive](docs/comparison.png)
 
+![Run 01 · weight samples](docs/maps-01.png)
+
+### 01 · HyperHyperLLM prompt
+
+<pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her →  mom told her to play with her mom. She was so excited and she didn&#x27;t know what to do.
+
+Suddenly, she heard a big, but she was too big and she was a big, but she was too big and she was a big and she had to go. She was so excited and she couldn&#x27;t find it.
+
+After a big, she saw a big, she saw a big, but she was too big, but she was</pre>
 
 ## Visual guide
 
