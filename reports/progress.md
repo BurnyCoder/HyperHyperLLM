@@ -48,6 +48,23 @@ Mean difference [95% interval] **-0.074022 [-0.078560, -0.069475]**.
 
 **Reconstruction caveat** — A post hoc [initialization audit](../results/initialization.json) found shared starting draws between source A and the first code tables at both levels. A’s advantage cannot be attributed to model identity alone. See the [reconstruction review](reviews/04-reconstruction.md).
 
+## Measured resources
+
+|Stage|Runs|Minutes|Mean GPU %|Tensor peak GiB|Device peak GiB|Mean CPU %|Process RAM peak GiB|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|train|18|9.34|7.5–28.3|0.045–0.533|2.021–2.789|17.1–33.0|1.667–2.192|
+|eval|18|7.16|3.0–20.1|0.068–0.276|1.876–2.371|11.6–29.0|1.472–1.797|
+
+Ranges span completed runs. GPU activity and device memory include other workloads. CPU is system-wide. Tensor peaks include allocations tracked by PyTorch. Recorded seconds omit environment startup, publication, review and discarded work. For an interrupted stage, the hardware measurements can cover only the latest process.
+
+## Remaining mandatory runs in order
+
+19 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 27 → 28 → 29 → 30 → 31 → 32 → 33 → 34 → 35 → 36 → 37 → 38 → 39 → 40 → 41 → 42 → 43 → 44 → 52 → 53 → 60 → 61 → 68 → 69 → 13 → 14 → 45 → 58 → 59 → 66 → 67 → 05 → 07 → 08 → 09 → 11 → 12 → 46 → 47 → 48 → 49 → 50 → 51 → 54 → 55 → 56 → 57 → 62 → 63 → 64 → 65 → 70 → 71 → 72 → 73
+
+[Run definitions and forecasts](runs.md) · [Real-time local progress](http://127.0.0.1:8765/)
+
+## Individual results
+
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 |01|HyperHyperLLM prompt|0|evaluated|3.074|21.635|0.338|1.06|28.30|0.53|17.09|2.19|
