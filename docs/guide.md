@@ -126,6 +126,17 @@ The [monitor](../src/hyperhyperllm/runtime.py) samples GPU activity across the d
 
 Development examples include excerpts from [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories/blob/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/README.md), by Ronen Eldan and Yuanzhi Li, under [CDLA-Sharing 1.0](https://cdla.dev/sharing-1-0/). Public checkpoints are experimental and may repeat or memorize material. Do not treat generated statements as facts.
 
+## Verify the staged initialization audit
+
+The [post hoc audit](../reports/reviews/04-reconstruction.md) compares stored initial code tables and decoder weights. These commands download the public tensors for the three original models, three hypernetworks and the final generator. They check SHA-256 digests and run only array arithmetic.
+
+```powershell
+uv run hf download BurnyCoder/HyperHyperLLM --include "runs/02/*" --include "runs/06/*" --include "runs/10/*" --include "runs/15/*" --include "runs/16/*" --include "runs/17/*" --include "runs/18/*" --local-dir .private/export
+uv run python scripts/initialization.py --checkpoints .private/export/runs --results results
+```
+
+The output replaces the tracked [diagnostic JSON](../results/initialization.json) using the same evidence. The association cannot identify the effect of initialization without a controlled intervention.
+
 ## Maintainer workflow
 
 The [release commands](../src/hyperhyperllm/release.py) `publish` and `queue` are owner-only. They require the repository's `results/` directory, authenticated GitHub and Hugging Face access, and the original study checkpoints. Keep the official release environment separate from the local reproduction settings. Commit and merge source changes before launching. The queue checks the project and branch, processes the registered order, saves a local publication marker for each milestone and retries interrupted work. Create `logs/PAUSE` to stop between stages. Delete that marker only when resuming intentionally. The public outputs are available without any keys. Credentials, full terminal traces and optimizer snapshots stay local.
