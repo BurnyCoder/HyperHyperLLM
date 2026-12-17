@@ -2,9 +2,9 @@
 
 **Prompt conditioning** — Across 2 matched training seeds, the loss with two generators was 0.0460 nats per token higher compared with one generator. The paired difference was +0.0460 (95% story interval +0.0435 to +0.0485). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**62/82 trained · 61 models evaluated · 144/199 scheduled evaluations completed.** 20 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 306.74 min and evaluation 24.58 min. Remaining training forecast 193–1058 min (3.22–17.63 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**62/82 trained · 62 models evaluated · 149/199 scheduled evaluations completed.** 20 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 306.74 min and evaluation 24.73 min. Remaining training forecast 193–1058 min (3.22–17.63 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.2515 kWh across 123 measured stages out of 123. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.2515 kWh across 124 measured stages out of 124. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
@@ -12,7 +12,7 @@ Sampled GPU board energy was 0.2515 kWh across 123 measured stages out of 123. T
 |Static|[0]|0.05793|[0.05443, 0.06152]|preliminary|
 |Token|[0]|0.04710|[0.04324, 0.05089]|preliminary|
 |Dense|[0]|0.00514|[0.00101, 0.00928]|preliminary|
-|Prompt vs direct|[0, 1]|0.13201|[0.12895, 0.13509]|preliminary|
+|Prompt vs direct|[0, 1, 2]|0.14186|[0.13925, 0.14452]|contradicts lower NLL|
 |Prompt vs matched|[0, 1]|0.17195|[0.16885, 0.17511]|preliminary|
 |Mean across schedules|[0]|0.04740|[0.04468, 0.05015]|preliminary|
 

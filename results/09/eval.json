@@ -1,0 +1,126 @@
+{
+  "id": "09",
+  "nll": 3.0690554750593124,
+  "ppl": 21.521565416691814,
+  "accuracy": 0.3394360312251595,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "daabaea1ab113ce5f23892dbe9f066e916ec0c45f8541558159f366c6c15d383",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E09.0.npz": "d22c74a1b5ca7a26b90f8877403d9a1b7babd29ee088a6d1fe4264b373685b07",
+    "E10.0.npz": "097d83e060ad93ffafaf7cd8073522e649f9f1157dae80e778497e40a0fcd556",
+    "E11.0.npz": "f8605557fe640068d9b2f2f258e5d08e91d4545129e49729b9b99e1876852932",
+    "E13.0.npz": "760247bd828bb8499c6943732ca28fbdc767d2d7bc5efa8fa199bd571e93da96",
+    "E13.1.npz": "ab24ad9d3f1f9f7f3a8610a023aaa6cb865e73a05e53683ca7f21f3b8ea1afec"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom said, \"I want to go to the park, I have a big tree.\"\n\nThe little girl was very excited. She said, \"I want to go to the bush, but she was too.\n\nThe little girl's mom said, \"I'm going to be careful, but it was too. I can't worry.\"\n\nThe little girl was so excited and said, \"I'm going to be careful, but it was",
+      "eos": false,
+      "repeated_trigram_fraction": 0.3191489361702128,
+      "train_8gram_fraction": 0.25842696629213485,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, but he was very excited. He wanted to play with his friends. He was very excited.\n\nTimmy's mom said, \"I want to go to the park, but he was too faster. I can't worry it?\"\n\nTimmy said, \"I want to go to the park, but he was too. He said, \"I want to go to the park!\"\n\nThe little boy said, \"I'm",
+      "eos": false,
+      "repeated_trigram_fraction": 0.3085106382978723,
+      "train_8gram_fraction": 0.4044943820224719,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": ". She was so excited to see what was a big, and she was very happy.\n\nOne day, she saw a big, so she decided to go to the park. She was so excited to see what was a big, but she couldn't find it. She was so excited to see what was a big, but she couldn't find it.\n\nThen, she was so excited to do. She wanted to go to the park. She was so",
+      "eos": false,
+      "repeated_trigram_fraction": 0.4042553191489362,
+      "train_8gram_fraction": 0.449438202247191,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_2": {
+      "mean": 0.0028500575572252274,
+      "std": 0.14883773028850555,
+      "prompt_difference_rms": 0.00161524408031255
+    },
+    "level_3": {
+      "mean": 0.006043031346052885,
+      "std": 0.23896384239196777,
+      "prompt_difference_rms": 0.006400226149708033
+    }
+  },
+  "endpoints": {
+    "E09.0": {
+      "nll": 3.0690554750593124,
+      "accuracy": 0.3394360312251595,
+      "ppl": 21.521565416691814,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E09.0.npz",
+      "seconds": 0.7030000000013388
+    },
+    "E10.0": {
+      "nll": 7.373068118148609,
+      "accuracy": 0.003184680920449218,
+      "ppl": 1592.512311190985,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E10.0.npz",
+      "seconds": 0.4690000000045984
+    },
+    "E11.0": {
+      "nll": 3.0715630937018874,
+      "accuracy": 0.3390589650041783,
+      "ppl": 21.57560101737259,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E11.0.npz",
+      "seconds": 0.4539999999979045
+    },
+    "E13.0": {
+      "nll": 3.0730009501360525,
+      "accuracy": 0.33828954609379774,
+      "ppl": 21.606645947844306,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E13.0.npz",
+      "seconds": 0.6100000000005821
+    },
+    "E13.1": {
+      "nll": 3.0709599758669706,
+      "accuracy": 0.33929335751992334,
+      "ppl": 21.562592310885737,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E13.1.npz",
+      "seconds": 0.8280000000013388
+    }
+  },
+  "seconds": 9.01600000000326,
+  "hardware": {
+    "cpu_pct": 16.98333,
+    "ram_gib": 1.73245,
+    "vram_gib": 0.27611,
+    "reserved_gib": 0.33984,
+    "gpu_pct": 19.5,
+    "device_gib": 2.18966,
+    "temp_c": 56,
+    "clock_mhz": 1922.33333,
+    "watts": 24.376,
+    "board_kwh": 5.7086793333364986e-05
+  },
+  "finished": "2026-12-17T08:39:15+00:00"
+}
