@@ -17,6 +17,7 @@ dependencies = [
     "nvidia-ml-py",
     "pillow",
     "filelock>=4.6.1",
+    "imageio-ffmpeg>=0.8.2",
 ]
 
 [dependency-groups]

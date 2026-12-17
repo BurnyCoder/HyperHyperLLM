@@ -1,0 +1,142 @@
+"""Assemble the public guide from a stable template and the measured study records."""
+import html
+import re
+
+from . import crossover
+from .reporting import headline
+from .study import ROOT
+
+SITE = "https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/"
+
+
+def overview(rows, comparisons, assignments, preservation):
+    """Distinguish the fixed seed-zero illustration from the primary multi-seed test."""
+    pair = next((p for p in comparisons if p["name"] == "Prompt"), None)
+    if not pair:
+        return "The paired prompt comparison is pending. The study tracks both prediction quality and training cost."
+    lines = []
+    if all(rows.get(i, {}).get("eval") for i in ("01", "02", "03", "04")):
+        scores = {i: rows[i]["eval"] for i in ("01", "02", "03", "04")}
+        ratio = scores["01"]["ppl"] / scores["04"]["ppl"] - 1
+        direction = "higher" if ratio > 0 else "lower" if ratio < 0 else "the same"
+        direct = all(scores[i]["nll"] < scores["01"]["nll"] for i in ("02", "03"))
+        finding = " Both directly trained models scored better." if direct else ""
+        lines.append(f"**The model learned to continue stories.** On the [first training seed](reports/reviews/03-comparisons.md), "
+                     f"the two-generator model guessed {scores['01']['accuracy']:.2%} of the next tokens correctly. "
+                     f"Its perplexity, a measure of prediction error, was {abs(ratio):.2%} {direction} than with one generator."
+                     f"{finding} The greedy examples contain repetition and incoherent phrases. The [paired analysis](results/analysis.json) "
+                     f"covers {len(pair['seeds'])} of the three planned training seeds.")
+    if preservation and assignments.get("inner") and assignments.get("outer"):
+        verdict = "failed" if preservation["verdict"]=="contradicted" else preservation["verdict"]
+        lines.append(f"**Starting weights mattered.** The [separate reconstruction experiment](reports/reviews/04-reconstruction.md) "
+                     f"{verdict} its test of preserving language quality. In a [follow-up](reports/reviews/05-initialization.md), "
+                     "each individual generator did best when it started with the same random numbers as its target. "
+                     "Moving the outer generator’s first block of starting values helped two targets and hurt the third.")
+    return "\n\n".join(lines) or "The initial comparison is available in the paired results below."
+
+
+def scorecard(rows):
+    """Show controls on the identical test panel and avoid aggregating unlike interventions."""
+    entries = [
+        ("01","E09.0","Two generators · prompt"),
+        ("04","E09.0","One generator · prompt"),
+        ("02","E02.0","Direct Transformer"),
+        ("03","E02.0","Direct · matched initial weights"),
+        ("02","E01.0","Bigram · uses the previous token"),
+        ("01","E10.0","Untrained two-generator control"),
+        ("01","E11.0","Two generators · swapped prompt"),
+        ("15","E05.0","Reconstruct A once"),
+        ("18","E06.0","Reconstruct A twice"),
+        ("19","E05.0","Reconstruct A once · plain squared error"),
+    ]
+    table = ["|Model or control|Run|NLL ↓|PPL ↓|Accuracy ↑|","|---|---|---:|---:|---:|"]
+    for rid,label,desc in entries:
+        metric = rows.get(rid,{}).get("eval",{}).get("endpoints",{}).get(label)
+        if metric:
+            table.append(f"|{desc}|[{rid} · {label}](results/{rid}/eval.json)|{metric['nll']:.3f}|"
+                         f"{metric['ppl']:.3f}|{metric['accuracy']:.2%}|")
+    return "\n".join(table) if len(table)>2 else "Held-out scores pending."
+
+
+def prose(value):
+    """Escape story text in an HTML paragraph that wraps on narrow displays."""
+    return html.escape(value).replace("\n","<br>")
+
+
+def examples(rows):
+    """Always use the first stored development prompt, including failures and abrupt endings."""
+    panels = []
+    more = []
+    for rid in ("01","04","02","03","15","18","52","53","60","61","68","69",
+                "19","74","75","79","80","81"):
+        row = rows.get(rid,{})
+        items = row.get("eval",{}).get("examples",[])
+        if not items:
+            continue
+        item = items[0]
+        if not panels:
+            panels.append("These are complete greedy samples on the first development story. The model picks its "
+                          "most likely next token each time. The recorded ending is one possible continuation. "
+                          "For multi-target reconstructions the example uses the first target.\n\n"
+                          f"<p><strong>TinyStories opening</strong><br>{prose(item['prompt'])}</p>\n\n"
+                          f"<p><strong>Reference continuation</strong><br>{prose(item['reference'])}</p>")
+        stop = "end marker" if item.get("eos") else "length limit"
+        label = f"### {rid} · {row['name']}"
+        content = (f"{label}\n\n<p><em>{prose(item['prompt'])}</em> → {prose(item['output'])}</p>\n\n"
+                   f"[Full panel](results/{rid}/eval.json) · Stopped at {stop}")
+        (more if rid in ("19","74","75","79","80","81") else panels).append(content)
+    if more:
+        panels.append("<details>\n<summary>Additional ablations and initialization controls</summary>\n\n"
+                      +"\n\n".join(more)+"\n\n</details>")
+    return "\n\n".join(panels) if panels else "Waiting for evaluated development examples."
+
+
+def stage_results(rows, preservation):
+    """Follow the original targets across the two rounds of weight generation."""
+    if not preservation:
+        return "Waiting for the three source decoders and the complete generated hierarchy."
+    table = ["The test asked whether each model’s perplexity would rise by at most 5%. "
+             "Each row follows one trained decoder through both rounds. Intervals use the same test stories "
+             "for the original and its reconstruction. [Preservation rule](reports/preregistration.md)", "",
+             "|Target|Original PPL|After one generator|After two|Final change [95% interval]|","|---|---:|---:|---:|---:|"]
+    for j,key in enumerate(("02","06","10")):
+        first = str(15+j)
+        if "eval" not in rows.get(first,{}):
+            continue
+        src = rows[key]["eval"]["ppl"]
+        hn = rows[first]["eval"]["ppl"]
+        hhn = rows["18"]["eval"]["endpoints"][f"E06.{j}"]["ppl"]
+        e = preservation[key]
+        table.append(f"|{chr(65+j)}|[{src:.3f}](results/{key}/eval.json)|[{hn:.3f}](results/{first}/eval.json)|"
+                     f"[{hhn:.3f}](results/18/eval.json)|{e['delta']:+.2%} [{e['low']:+.2%}, {e['high']:+.2%}]|")
+    table.extend(["",f"The original preservation prediction was **{preservation['verdict']}**. "
+                  "These generators were trained on the known checkpoints. Results do not establish "
+                  "reconstruction of an unseen model. [Reconstruction review](reports/reviews/04-reconstruction.md)"])
+    return "\n".join(table)
+
+
+def render(rows,comparisons,assignments,preservation,plots,progress,contrast,resources):
+    """One template owns the layout. Replace named slots once so model text stays literal."""
+    template=(ROOT/"templates/README.md.in").read_text(encoding="utf-8")
+    media = ""
+    if assignments.get("outer") and (ROOT/"docs/evidence.gif").exists():
+        media=(f"[![Animated results showing prediction loss, initialization effects and the preservation threshold]"
+               f"(docs/evidence.gif)]({SITE})\n\n[Watch the video]({SITE}evidence.mp4) · "
+               "[Download the MP4](docs/evidence.mp4) · [Animation](docs/evidence.gif) · "
+               "[Static charts](#visual-evidence)\n\n"
+               "The animation covers the first training seed and the initialization follow-up. "
+               "Use the interactive explorer to switch metrics or inspect a particular story.")
+    detail = crossover.markdown(assignments).replace("../results/","results/")
+    if assignments.get("inner"):
+        detail+=("\n**Why repeat the fits?** The [initialization audit](results/initialization.json) found "
+                 "shared random draws between A and both generators. We changed the starting values while "
+                 "keeping the targets and initial projections fixed. This is a post hoc test of these particular "
+                 "draws. [Independent review](reports/reviews/05-initialization.md) · "
+                 "[Audit script](scripts/audit_assignment.py)\n")
+    figures="\n\n".join(f"![{p['title']}](docs/{p['url']})" for p in plots)
+    slots=dict(overview=overview(rows,comparisons,assignments,preservation), motion=media,
+               progress=progress.strip(), scorecard=scorecard(rows),
+               contrast=(headline(comparisons)+contrast).strip(),
+               examples=examples(rows), preservation=stage_results(rows,preservation),
+               assignment=detail.strip(),plots=figures or "Charts pending.",resources=resources)
+    return re.sub(r"\{\{([a-z]+)\}\}",lambda m:slots[m[1]],template).rstrip()+"\n"

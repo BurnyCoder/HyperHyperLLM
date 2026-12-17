@@ -5,12 +5,11 @@ from pathlib import Path
 import numpy as np
 from .study import ROOT, DESIGN, RUNS, ORDER, RESULTS, name, read, save, now, groups, unresolved
 from .analysis import analyze
-from . import crossover
+from . import crossover, evidence_motion, readme
 from .reporting import headline, endpoint_table, costs, resource_ranges
 
 DOC=ROOT/"docs"
 REPORTS=ROOT/"reports"
-MARK="<!-- live-report -->"
 
 
 def figures(runs):
@@ -167,15 +166,13 @@ def documentation(runs,comparisons,preservation,plots,assignments):
     (REPORTS/"summary.md").write_text("# Findings\n\n"+body+"\n\n".join(examples)+"\n",encoding="utf-8")
     (exp/"experiments.md").write_text("# Experiments\n\n[Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)\n\n"+summary+"\n".join(table)+"\n\n"+"\n".join(notes)+"\n",encoding="utf-8")
     (exp/"learnings.md").write_text("# Observations by experiment\n\n[Methods and rationale](../standardized-methods-review.md)\n\n"+"\n".join(notes)+"\n",encoding="utf-8")
-    path=ROOT/"README.md"
-    original=path.read_text(encoding="utf-8").split(MARK)[0].rstrip()
     panel="\n".join(table[:2]+[table[j+2] for j,r in enumerate(runs) if r["id"] in ("01","02","03","04","15","18","52","53","60","61","68","69")])
-    imgs="\n\n".join(f"![{p['title']}](docs/{p['url']})" for p in plots)
-    screen="\n\n![Explorer screenshot](docs/screenshot.png)" if (DOC/"screenshot.png").exists() else ""
-    section=(MARK+"\n## Live study record\n\n"+body.replace("../results/","results/").replace("(reviews/","(reports/reviews/")+panel+
-        "\n\n[All runs](reports/progress.md) · [Experiment notes](reports/experiments/experiments.md) · [Held-out analysis](results/analysis.json)\n\n"+imgs+
-        "\n\n"+"\n\n".join(examples)+"\n\n## Visual guide\n\n![Study overview](docs/social.png)\n\n![Research poster](docs/poster.png)"+screen+"\n")
-    path.write_text(original+"\n\n"+section,encoding="utf-8")
+    contrast=("\n".join(contrasts) if comparisons else "Waiting for matched held-out scores.")
+    contrast+="\n\nNegative differences favor the first model. Prompt compares two generators with one. "
+    contrast+="The intervals measure uncertainty across stories conditional on the fitted models."
+    page=readme.render({r["id"]:r for r in runs}, comparisons, assignments, preservation,
+                       plots,summary+costs(runs),contrast,panel)
+    (ROOT/"README.md").write_text(page,encoding="utf-8")
 
 
 def report():
@@ -189,6 +186,7 @@ def report():
     study=dict(updated=now(),runs=runs,order=ORDER,profiles=DESIGN["profiles"],comparisons=comparisons,
                preservation=preservation,interventions=interventions,figures=plots,
                initialization=read(RESULTS/"initialization.json"),assignments=assignments)
+    study["motion"]=evidence_motion.render(study,DOC)
     save(DOC/"study.json",study)
     documentation(runs,comparisons,preservation,plots,assignments)
     render(study)

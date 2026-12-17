@@ -378,6 +378,7 @@ function renderStories() {
 }
 
 function renderGallery() {
+  $("motion").hidden = !study.motion;
   const figures = (study.figures || []).filter(f => {
     const url = new URL(f.url, location.href);
     return url.origin === location.origin && ["http:", "https:"].includes(url.protocol);

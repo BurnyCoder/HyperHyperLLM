@@ -1,71 +1,45 @@
 # HyperHyperLLM
 
-Can a network learn to build a second network that builds a language model? Here every weight in the last two networks is generated, including the word representations and output layer. The only optimizer in the main experiment updates the first network from the final story prediction errors.
+**Can a neural network learn to build a second network that builds a better storyteller?** Give HyperHyperLLM the opening of a short story. The first network writes every weight of a second network. That network writes every weight of a small Transformer, including the parts that read words and predict the next piece of text. The Transformer then continues the story.
 
-We compare this with training the same small decoder directly and with generating it in one step. A separate experiment freezes trained models and asks how much of their behavior survives two rounds of weight reconstruction. All hypotheses are open. This is a research study and the small models may produce incoherent text.
+We want to know whether the extra generation step helps. Using [PyTorch](https://pytorch.org/) and [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories), we train the same small language model three ways — directly, with one generator and with two. A second experiment starts with trained storytellers and asks how faithfully two rounds of weight reconstruction can recover them. The work builds on [HyperNetworks](https://arxiv.org/abs/1609.09106) and [HyperHyperNetworks](https://proceedings.mlr.press/v139/lutati21a.html).
 
-[Research plan and to-do list](reports/plan.md) · [Preregistration](reports/preregistration.md) · [Run matrix](reports/runs.md) · [Progress](reports/progress.md) · [Literature](reports/literature-review.md) · [Methods](reports/standardized-methods-review.md) · [Prior art](reports/state-of-the-art-review.md) · [Collection](https://huggingface.co/collections/BurnyCoder/hyperhyperllm-6b2335577d950870b34590e2)
+**The model learned to continue stories.** On the [first training seed](reports/reviews/03-comparisons.md), the two-generator model guessed 33.81% of the next tokens correctly. Its perplexity, a measure of prediction error, was 3.79% higher than with one generator. Both directly trained models scored better. The greedy examples contain repetition and incoherent phrases. The [paired analysis](results/analysis.json) covers 1 of the three planned training seeds.
 
-[Interactive explorer](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/) · [Paper](reports/paper.pdf) · [Install, train and reproduce](docs/guide.md) · [Released checkpoints](https://huggingface.co/BurnyCoder/HyperHyperLLM) · [Current comparisons](#live-study-record)
+**Starting weights mattered.** The [separate reconstruction experiment](reports/reviews/04-reconstruction.md) failed its test of preserving language quality. In a [follow-up](reports/reviews/05-initialization.md), each individual generator did best when it started with the same random numbers as its target. Moving the outer generator’s first block of starting values helped two targets and hurt the third.
 
-![A prompt generates a hypernetwork that generates the full Transformer](docs/architecture.svg)
+[Interactive explorer](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/) · [Paper](reports/paper.pdf) · [Current comparisons](#live-study-record) · [Try a checkpoint](#getting-started) · [Released checkpoints](https://huggingface.co/BurnyCoder/HyperHyperLLM) · [Collection](https://huggingface.co/collections/BurnyCoder/hyperhyperllm-6b2335577d950870b34590e2)
 
-## Getting started
+[![Animated results showing prediction loss, initialization effects and the preservation threshold](docs/evidence.gif)](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/)
 
-Use Python 3.12 and [uv](https://docs.astral.sh/uv/). For a fresh clone, run these commands in one PowerShell session at the repository root. They train and evaluate run 01, the prompt-conditioned model. The two private paths keep your checkpoints and scores separate from the published [results](results/) that ship with the clone.
+[Watch the video](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/evidence.mp4) · [Download the MP4](docs/evidence.mp4) · [Animation](docs/evidence.gif) · [Static charts](#visual-evidence)
 
-```powershell
-uv sync --frozen
-$env:HH_HOME = '.private/reproduction-state'
-$env:HH_RESULTS = '.private/reproduction'
-uv run pytest -q
-uv run hyperhyperllm prepare
-uv run hyperhyperllm train --run 01
-uv run hyperhyperllm evaluate --run 01
-uv run hyperhyperllm generate --run 01 --prompt "Once upon a time"
-uv run hyperhyperllm status
-```
+The animation covers the first training seed and the initialization follow-up. Use the interactive explorer to switch metrics or inspect a particular story.
 
-Reuse both settings to resume. To start a new reproduction, choose two unused directories. The [guide](docs/guide.md) covers the local dashboard, staged comparisons, data license and generation from a [released model](https://huggingface.co/BurnyCoder/HyperHyperLLM) without training.
-
-## How the study works
-
-A GRU reads the visible prompt. A nonlinear generator emits a full hypernetwork in parallel chunks. The generated hypernetwork emits a causal Transformer. Its continuation loss flows through both generation steps. We compare prompt, static, regenerated-per-token and single-vector dense generation. The staged variant instead fits known checkpoints by normalized squared error. The central claim concerns a paired loss difference across matched story windows. The [statistical protocol](reports/preregistration.md) separates training variability from uncertainty across stories.
-
-|Order|Registered runs|Question|
-|---|---|---|
-|Primary|01–04|Do two generators beat one or direct training?|
-|Reconstruction|06, 10, 15–18|Do the original models survive weight reconstruction?|
-|[Post hoc initialization checks](reports/amendment-initialization.md)|74–81|Does the reconstruction advantage move when only the starting codes change?|
-|Reconstruction ablations|19–44|How do the objective, generator architecture and number of targets affect fidelity?|
-|Alternatives|52–53, 60–61, optional L, 68–69|How do conditioning frequency, scaling and dense emission affect quality and cost?|
-|Delayed checks|13–14, 45, 58–59, 66–67|How sensitive are the findings to learning rate and duration?|
-|Final seeds|05, 07–09, 11–12, 46–51, 54–57, 62–65, 70–73|How much do outcomes vary across seeds?|
-
-See [all individual plans and resource estimates](reports/runs.md). No paid GPU compute. Local logs and restart checkpoints are private. Public results and figures will be derived from the run records.
-
-The [independent review](reports/reviews/05-initialization.md) found that matching initial random draws improved reconstruction for all three inner generators. In the outer generator, moving the first block helped two targets and hurt the third. The [original preservation test](reports/reviews/04-reconstruction.md) still failed.
-
-## Foundations
-
-[HyperNetworks](https://arxiv.org/abs/1609.09106), [HyperHyperNetworks](https://proceedings.mlr.press/v139/lutati21a.html), [recurrent fast weight programmers](https://arxiv.org/abs/2106.06295), [weight reconstruction](https://arxiv.org/abs/2209.14733), [Theta](https://arxiv.org/abs/2612.25075) and its [project page](https://weightspacelabs.ai/theta/) motivate the comparisons. We train from scratch using [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories). No external pretrained weights are used.
-
-## Future work
-
-- [ ] Use Transformers at all three levels.
-- [ ] Train bigger models with more data.
-- [ ] Generalize to n full weight generators.
-- [ ] Investigate other modalities.
-- [ ] Compare open-weight and frontier LLMs separately from matched training.
-
-<!-- live-report -->
 ## Live study record
-
-**Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
 **22/81 trained · 22 models evaluated · 58/199 scheduled evaluations completed.** 59 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 10.72 min and evaluation 8.08 min. Remaining training forecast 425–2323 min (7.08–38.72 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 Sampled GPU board energy was 0.0069 kWh across 44 measured stages out of 44. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+
+### Which model predicts the story best?
+
+**Accuracy** measures how often the top guess is right. **Negative log likelihood (NLL)** averages the negative log probability assigned to each actual next token, a word or part of a word. **Perplexity (PPL)** is the exponential of NLL. Lower loss and perplexity are better. These scores come from the first training seed. The seed determines the initial random weights and story order. Repeating training with another seed can change the ranking.
+
+|Model or control|Run|NLL ↓|PPL ↓|Accuracy ↑|
+|---|---|---:|---:|---:|
+|Two generators · prompt|[01 · E09.0](results/01/eval.json)|3.074|21.635|33.81%|
+|One generator · prompt|[04 · E09.0](results/04/eval.json)|3.037|20.845|34.27%|
+|Direct Transformer|[02 · E02.0](results/02/eval.json)|2.926|18.646|36.32%|
+|Direct · matched initial weights|[03 · E02.0](results/03/eval.json)|2.898|18.140|36.87%|
+|Bigram · uses the previous token|[02 · E01.0](results/02/eval.json)|3.434|31.012|22.80%|
+|Untrained two-generator control|[01 · E10.0](results/01/eval.json)|7.410|1652.649|0.13%|
+|Two generators · swapped prompt|[01 · E11.0](results/01/eval.json)|3.076|21.667|33.82%|
+|Reconstruct A once|[15 · E05.0](results/15/eval.json)|2.926|18.652|36.32%|
+|Reconstruct A twice|[18 · E06.0](results/18/eval.json)|3.057|21.271|33.67%|
+|Reconstruct A once · plain squared error|[19 · E05.0](results/19/eval.json)|2.927|18.668|36.32%|
+
+**Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
@@ -73,9 +47,130 @@ Sampled GPU board energy was 0.0069 kWh across 44 measured stages out of 44. Thi
 |Prompt vs direct|[0]|0.14867|[0.14432, 0.15298]|preliminary|
 |Prompt vs matched|[0]|0.17616|[0.17185, 0.18039]|preliminary|
 
-Functional preservation across known checkpoints — contradicted. See the [paired estimates](results/analysis.json).
+Negative differences favor the first model. Prompt compares two generators with one. The intervals measure uncertainty across stories conditional on the fitted models.
 
-Negative differences favor the first model. Intervals describe variation across stories conditional on the trained checkpoints. Single-seed results are preliminary. Accuracy is a fraction. GPU and CPU are sampled means. Memory is the measured peak, with VRAM from the PyTorch allocator.
+[All runs](reports/progress.md) · [Held-out analysis](results/analysis.json) · [First comparison audit](reports/reviews/03-comparisons.md) · [Experiment notes](reports/experiments/experiments.md)
+
+### One opening, different continuations
+
+These are complete greedy samples on the first development story. The model picks its most likely next token each time. The recorded ending is one possible continuation. For multi-target reconstructions the example uses the first target.
+
+<p><strong>TinyStories opening</strong><br>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</p>
+
+<p><strong>Reference continuation</strong><br> mommy said, &quot;Let&#x27;s go to the movies!&quot;<br><br>When they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, &quot;No, Lucy. That&#x27;s a movie screen. You can&#x27;t touch it.&quot;<br><br>But then something surprising</p>
+
+### 01 · HyperHyperLLM prompt
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom told her to play with her mom. She was so excited and she didn&#x27;t know what to do.<br><br>Suddenly, she heard a big, but she was too big and she was a big, but she was too big and she was a big and she had to go. She was so excited and she couldn&#x27;t find it.<br><br>After a big, she saw a big, she saw a big, but she was too big, but she was</p>
+
+[Full panel](results/01/eval.json) · Stopped at length limit
+
+### 04 · HyperLLM prompt
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom said, &quot;Hello, I can&#x27;t find your room.&quot;<br><br>Her mom smiled and said, &quot;I want to play with your toys.&quot;<br><br>Her mom smiled and said, &quot;I want to play with the perf. I want to play with the pet.&quot;<br><br>Max said, &quot;I want to play with the pet.&quot;<br><br>Then, the pull of the pull and said, &quot;I want</p>
+
+[Full panel](results/04/eval.json) · Stopped at length limit
+
+### 02 · Direct Transformer
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom said, &quot;I&#x27;m going to play with you. I want to play with her mom and play with her. It was a big, but it was too.<br><br>Suddenly, Lily&#x27;s mom came to the park. She was so excited to see the pet and she was very happy. She was so excited to see the patch and she was very happy. She was so happy to the patch and she was very happy.<br><br>A</p>
+
+[Full panel](results/02/eval.json) · Stopped at length limit
+
+### 03 · Direct · matched
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom said &quot;Hello, I can&#x27;t worry, but it was too high. I&#x27;m so happy.<br><br>Suddenly, Lucy&#x27;s mom came to the park. She was so excited and she was very happy. She was so excited and she wanted to play with her. She was so excited and she wanted to play with her.<br><br>She said, &quot;I&#x27;m going to be careful. It&#x27;s a big, but it was too h</p>
+
+[Full panel](results/03/eval.json) · Stopped at length limit
+
+### 15 · HN ← 02
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom said, &quot;I&#x27;m going to play with you. I want to play with her mom and play with her. It was a big, but it was too.<br><br>Suddenly, Lily&#x27;s mom came to the park. She was so excited to see the pet and she was very happy. She was so excited to see the patch and she was very happy. She was so excited to see the patch and she was very happy.<br><br></p>
+
+[Full panel](results/15/eval.json) · Stopped at length limit
+
+### 18 · HHN ← 15,16,17
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom said, &quot;I can I have to belong, you can&#x27;t being.&quot;<br><br>John was very excited. He was so excited. He was so excited. He was so excited. He was so excited to belong. He was so excited. He was so excited. He was so excited.<br><br>John was so excited. He was so excited. He was so excited. He was so excited. He was so excited.</p>
+
+[Full panel](results/18/eval.json) · Stopped at length limit
+
+<details>
+<summary>Additional ablations and initialization controls</summary>
+
+### 19 · HN ← 02 mse
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom came to the park, she saw a big, and saw a big, and she was very happy.<br><br>One day, Lily saw a big, and saw a big tree. She was so excited to see what was. She wanted to play with her friends. She was so excited to see what was.<br><br>Lily was playing with her mom and said, &quot;I&#x27;m sorry, I can I have a big, but you can&#x27;t belong. I</p>
+
+[Full panel](results/19/eval.json) · Stopped at length limit
+
+### 74 · HN ← 02 code seed 1
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom said, &quot;I&#x27;m going to go to the park.&quot;<br><br>One day, Lily saw a big bread. She was so happy to the park to the park. She was so happy to the park to the park. She was so happy to the park, but she was too. She asked her mom if she could not find it.<br><br>After playing, she saw a big, she saw a big breet. She was so happy to</p>
+
+[Full panel](results/74/eval.json) · Stopped at length limit
+
+### 75 · HN ← 06 code seed 1
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom said, &quot;I&#x27;m going to be a big, but you can&#x27;t be a bag of the pield. I&#x27;m going to be a big, but it was too hard.<br><br>Then, the little girl was so excited. She wanted to play with her mom. She was so excited to see what was. She was a little girl. She was so excited to see what was.<br><br>The little girl was so excited. She asked her</p>
+
+[Full panel](results/75/eval.json) · Stopped at length limit
+
+### 79 · HN ← 10 code seed 2
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom came to the park, she was very excited.<br><br>Suddenly, she saw a big, a little girl named Lily. She was so excited to see what she was. She was so excited to see what she was. She was so excited to see what she was.<br><br>Lily was so excited to see what she was. She wanted to play with her mom. She was so excited. She was so excited to see what she was. She was so excited</p>
+
+[Full panel](results/79/eval.json) · Stopped at length limit
+
+### 80 · HHN ← 15,16,17 code roll +1
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom came to her to her. One day, Lily was a big, she saw a big box in the ground. She said, &quot;I want to play with myst!&quot;. &quot;I am a big, Lily?&quot;<br><br>Her mommy replied, &quot;I want to play with myst!&quot;, Lily replied, &quot;I want to play with my toy?&quot; I&#x27;m sad. &quot;I&#x27;m going to play with myst!&quot; I have a</p>
+
+[Full panel](results/80/eval.json) · Stopped at length limit
+
+### 81 · HHN ← 15,16,17 code roll +2
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom said, &quot;I&#x27;m a big, it&#x27;s appycle and I want to play appopposty. It was a baking for a while, and the voice.<br><br>Suddenly, the voice and saw a big tree. It was apping and the cool. It was amazed and it was amazed. She was so excited to the pench and the p</p>
+
+[Full panel](results/81/eval.json) · Stopped at length limit
+
+</details>
+
+## How the story model works
+
+### In everyday language
+
+Imagine giving each model the same unfinished story. One model uses the same storyteller every time. Another reads the opening and builds a storyteller for it. HyperHyperLLM takes an extra step. It first builds the network that will build the storyteller. We compare how well each predicts the same unseen words. There are many plausible endings, so we also show the text each one writes on its own.
+
+![A prompt generates a hypernetwork that generates the full Transformer](docs/architecture.svg)
+
+### What changes during learning?
+
+A **weight** is a number that affects what a network does. A **hypernetwork** produces another network’s weights. During the main experiment, the first network reads the opening once. The storyteller uses its generated weights for the rest of that story. Prediction mistakes tell the first network how to change the weights it produces next time.
+
+During **separate training**, we reverse the order. We train storytellers first, save their weights, then teach a different hypernetwork to reproduce each saved model. Finally, one outer generator learns to reproduce those hypernetworks using a model ID. A close match between numbers can still produce different sentences. We therefore check the predictions as well as the weights.
+
+![Training from text and reconstruction from frozen weights, followed by matched evaluation](docs/study-pipeline.svg)
+
+### Technical specification
+
+- **Generation.** A gated recurrent unit (GRU) encodes the visible prompt. A nonlinear generator uses this representation to emit the inner generator’s complete parameter vector in parallel chunks. The inner generator maps its learned chunk codes to all the weights of a causal Transformer, including its token representations and output layer. Causal attention restricts each prediction to the preceding text. A chunk is a group of adjacent weights computed together. The [implementation](src/hyperhyperllm/model.py) binds every tensor through differentiable [functional calls](https://docs.pytorch.org/docs/stable/generated/torch.func.functional_call.html).
+- **Optimization.** In the main two-generator experiment, only Network 1 owns independently optimized parameters. The language loss propagates through the decoder and both generators by end-to-end backpropagation. AdamW updates the outer parameters. The intermediate vectors receive gradients and are regenerated on the next pass. The [separate training procedure](src/hyperhyperllm/train.py) instead freezes each target and minimizes weight reconstruction error normalized by tensor variance.
+- **Data.** The [loader](src/hyperhyperllm/data.py) checks the source hashes, screens for exact and near duplicates, fits byte-pair encoding on training text and creates disjoint training, development and test windows. The prompt precedes every scored target. We ignore padding, include real end markers and exclude synthetic endings at truncation. [Split commitments](results/data.json) document the exact windows.
+- **Evaluation.** The [harness](src/hyperhyperllm/evaluate.py) uses the true preceding text for next-token scores and each model's own preceding predictions for the displayed greedy examples. It checks swapped prompts, frozen initializations, noise, output distributions, memory and latency. A **paired story interval** measures uncertainty from which stories are sampled with the same trained models. It excludes variation from retraining. [Statistical protocol](reports/preregistration.md) · [Analysis code](src/hyperhyperllm/analysis.py)
+- **Scope.** We hold decoder size and story exposure fixed in the main comparison. Total optimized parameters, training work and the prompt pathway differ. The comparison tests this implementation of generator depth. It cannot establish that depth alone explains a difference. The [plan](reports/plan.md) gives tensor shapes, counts, objectives and stopping rules.
+
+## What survives reconstruction?
+
+The test asked whether each model’s perplexity would rise by at most 5%. Each row follows one trained decoder through both rounds. Intervals use the same test stories for the original and its reconstruction. [Preservation rule](reports/preregistration.md)
+
+|Target|Original PPL|After one generator|After two|Final change [95% interval]|
+|---|---:|---:|---:|---:|
+|A|[18.646](results/02/eval.json)|[18.652](results/15/eval.json)|[21.271](results/18/eval.json)|+14.08% [+13.80%, +14.35%]|
+|B|[18.497](results/06/eval.json)|[19.467](results/16/eval.json)|[98.700](results/18/eval.json)|+433.59% [+427.32%, +439.82%]|
+|C|[18.311](results/10/eval.json)|[19.290](results/17/eval.json)|[49.168](results/18/eval.json)|+168.52% [+166.54%, +170.51%]|
+
+The original preservation prediction was **contradicted**. These generators were trained on the known checkpoints. Results do not establish reconstruction of an unseen model. [Reconstruction review](reports/reviews/04-reconstruction.md)
 
 ## Code assignment crossover · descriptive post hoc analysis
 
@@ -107,7 +202,77 @@ Mean difference [95% interval] **-0.074022 [-0.078560, -0.069475]**.
 |Roll +2|[3.190241](results/81/E06.0.npz)|[4.728779](results/81/E06.1.npz)|**[4.783377](results/81/E06.2.npz)**|
 |Difference [95% interval]|-0.101470 [-0.104672, -0.098297]|-0.423973 [-0.432202, -0.415629]|+0.303376 [+0.291940, +0.314776]|
 
-**Reconstruction caveat** — A post hoc [initialization audit](results/initialization.json) found shared starting draws between source A and the first code tables at both levels. A’s advantage cannot be attributed to model identity alone. See the [reconstruction review](reports/reviews/04-reconstruction.md).
+**Why repeat the fits?** The [initialization audit](results/initialization.json) found shared random draws between A and both generators. We changed the starting values while keeping the targets and initial projections fixed. This is a post hoc test of these particular draws. [Independent review](reports/reviews/05-initialization.md) · [Audit script](scripts/audit_assignment.py)
+
+## Visual evidence
+
+![Development loss on the same small panel](docs/training.png)
+
+![Reconstruction error](docs/reconstruction.png)
+
+![First-seed held-out scores · descriptive](docs/comparison.png)
+
+![Run 01 · weight samples](docs/maps-01.png)
+
+![Run 18 · weight samples](docs/maps-18.png)
+
+### Project overview and conference poster
+
+[![One-image summary for X showing the generated networks and prompt comparison](docs/social.png)](docs/social.png)
+
+[![Conference poster with the architecture, score table and development curves](docs/poster.png)](docs/poster.png)
+
+### Explore the experiments
+
+[![Explorer screenshot with the first four held-out scores and signed paired effects](docs/screenshot.png)](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/)
+
+Select an experiment in the explorer to inspect its loss curve, settings, metrics and examples. The public site shows released results. The [local dashboard](http://127.0.0.1:8765/) shows the current step, recent prompts, uncut outputs and sampled hardware activity while a job runs.
+
+## Getting started
+
+Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/). Use Python 3.12 and a CUDA 13.2-compatible NVIDIA driver for the registered GPU setup. Small checks can run on CPU. The commands below use PowerShell. The [locked environment](uv.lock) includes PyTorch, NumPy, PyArrow, Hugging Face Tokenizers, safetensors, Matplotlib, ReportLab and pytest.
+
+```powershell
+git clone https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation.git
+Set-Location HyperHyperLLM-hyperhypernetwork-for-language-generation
+uv sync --frozen
+```
+
+**Generate from a released checkpoint.** Download the root, configuration and tokenizer. The root synthesizes the other networks when you run it. The default chooses the highest-probability token. For sampling, add `--temperature 0.8 --top-k 40 --sample-seed 7`.
+
+```powershell
+uv run hf download BurnyCoder/HyperHyperLLM --include "runs/01/*" --local-dir .private/export
+uv run hyperhyperllm generate --folder .private/export/runs/01 --prompt "Once upon a time"
+```
+
+**Train from scratch.** From the repository root, keep these two private paths in the same session. They isolate your model and scores from the published [results](results/) in a new clone. Preparation downloads the pinned source shards and builds the tokenizer and windows. Training saves restart state. Evaluation scores held-out continuations. Generation prints the story and saves the full text in a private timestamped log.
+
+```powershell
+$env:HH_HOME = '.private/reproduction-state'
+$env:HH_RESULTS = '.private/reproduction'
+uv run pytest -q
+uv run hyperhyperllm prepare
+uv run hyperhyperllm train --run 01
+uv run hyperhyperllm evaluate --run 01
+uv run hyperhyperllm generate --run 01 --prompt "Once upon a time"
+uv run hyperhyperllm status
+```
+
+Run `uv run hyperhyperllm dashboard` in a second terminal. Reuse both paths to resume, or choose two unused directories to start fresh. The [installation and reproduction guide](docs/guide.md) covers the optional `.env`, shared caches, staged training, dense and per-token variants, microbatching, data license and offline evidence checks.
+
+**Rebuild the study.** In a separate clean checkout, leave the two overrides unset to read published measurements. Run `uv run hyperhyperllm report` to regenerate the README, reports, paper, charts and explorer data. This changes tracked files. The [README template](templates/README.md.in) and [rendering code](src/hyperhyperllm/readme.py) keep future releases in the same format.
+
+## Run matrix and resources
+
+|Order|Run IDs|What changes|
+|---|---|---|
+|Primary|01–04|Two generators, direct, matched direct and one generator. The matched direct model starts from the initial generated decoder.|
+|Reconstruction|06, 10, 15–18|Two more trained originals, then three separate generators and a shared generator trained on their weights.|
+|[Post hoc initialization checks](reports/amendment-initialization.md)|74–81|Change only the starting codes or their assignment to targets.|
+|Reconstruction ablations|19–44|Change one design choice at a time, including the objective, generator width, chunk size and number of targets.|
+|Alternatives|52–53, 60–61, optional L, 68–69|Static weights, per-token regeneration of both networks, an optional larger decoder and dense emission of each vector in one pass without chunk indices.|
+|Delayed checks|13–14, 45, 58–59, 66–67|Vary learning rate and compare training durations.|
+|Final seeds|05, 07–09, 11–12, 46–51, 54–57, 62–65, 70–73|Repeat with different starts to measure training variation.|
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -124,74 +289,20 @@ Mean difference [95% interval] **-0.074022 [-0.078560, -0.069475]**.
 |68|HyperHyperLLM prompt dense|0|planned|—|—|—|—|—|—|—|—|
 |69|HyperLLM prompt dense|0|planned|—|—|—|—|—|—|—|—|
 
-[All runs](reports/progress.md) · [Experiment notes](reports/experiments/experiments.md) · [Held-out analysis](results/analysis.json)
+GPU and CPU are sampled means. GPU activity covers the device and CPU covers the system. VRAM is the peak tensor allocation tracked by PyTorch, and RAM is peak process-tree resident memory. Accuracy here is a fraction. The [restart record](reports/reviews/02-restart.md) explains the interruption in run 03 and partial hardware coverage. No paid GPU compute. Local logs and restart checkpoints are private.
 
-![Development loss on the same small panel](docs/training.png)
+[Run matrix](reports/runs.md) · [Progress](reports/progress.md) · [Preregistration](reports/preregistration.md) · [Research plan and to-do list](reports/plan.md) · [All configurations](design.json)
 
-![Reconstruction error](docs/reconstruction.png)
+## Foundations and contribution
 
-![First-seed held-out scores · descriptive](docs/comparison.png)
+The study tests complete nested weight generation on short stories, including matched direct and single-generator controls, paired interventions and separate weight reconstruction. It makes no priority claim for the broader idea. [Recurrent fast weight programmers](https://arxiv.org/abs/2106.06295) provide related hierarchical mechanisms. [Weight reconstruction](https://arxiv.org/abs/2209.14733), [Theta](https://arxiv.org/abs/2612.25075) and its [project page](https://weightspacelabs.ai/theta/) motivate direct checks of predictions as well as parameter error. All story models here train from scratch.
 
-![Run 01 · weight samples](docs/maps-01.png)
+[Literature](reports/literature-review.md) · [Methods](reports/standardized-methods-review.md) · [Prior art](reports/state-of-the-art-review.md) · [Paper](reports/paper.pdf) · [Independent reviews](reports/reviews/)
 
-![Run 18 · weight samples](docs/maps-18.png)
+## Future work
 
-### 01 · HyperHyperLLM prompt
-
-<pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her →  mom told her to play with her mom. She was so excited and she didn&#x27;t know what to do.
-
-Suddenly, she heard a big, but she was too big and she was a big, but she was too big and she was a big and she had to go. She was so excited and she couldn&#x27;t find it.
-
-After a big, she saw a big, she saw a big, but she was too big, but she was</pre>
-
-### 02 · Direct Transformer
-
-<pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her →  mom said, &quot;I&#x27;m going to play with you. I want to play with her mom and play with her. It was a big, but it was too.
-
-Suddenly, Lily&#x27;s mom came to the park. She was so excited to see the pet and she was very happy. She was so excited to see the patch and she was very happy. She was so happy to the patch and she was very happy.
-
-A</pre>
-
-### 03 · Direct · matched
-
-<pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her →  mom said &quot;Hello, I can&#x27;t worry, but it was too high. I&#x27;m so happy.
-
-Suddenly, Lucy&#x27;s mom came to the park. She was so excited and she was very happy. She was so excited and she wanted to play with her. She was so excited and she wanted to play with her.
-
-She said, &quot;I&#x27;m going to be careful. It&#x27;s a big, but it was too h</pre>
-
-### 04 · HyperLLM prompt
-
-<pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her →  mom said, &quot;Hello, I can&#x27;t find your room.&quot;
-
-Her mom smiled and said, &quot;I want to play with your toys.&quot;
-
-Her mom smiled and said, &quot;I want to play with the perf. I want to play with the pet.&quot;
-
-Max said, &quot;I want to play with the pet.&quot;
-
-Then, the pull of the pull and said, &quot;I want</pre>
-
-### 15 · HN ← 02
-
-<pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her →  mom said, &quot;I&#x27;m going to play with you. I want to play with her mom and play with her. It was a big, but it was too.
-
-Suddenly, Lily&#x27;s mom came to the park. She was so excited to see the pet and she was very happy. She was so excited to see the patch and she was very happy. She was so excited to see the patch and she was very happy.
-
-</pre>
-
-### 18 · HHN ← 15,16,17
-
-<pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her →  mom said, &quot;I can I have to belong, you can&#x27;t being.&quot;
-
-John was very excited. He was so excited. He was so excited. He was so excited. He was so excited to belong. He was so excited. He was so excited. He was so excited.
-
-John was so excited. He was so excited. He was so excited. He was so excited. He was so excited.</pre>
-
-## Visual guide
-
-![Study overview](docs/social.png)
-
-![Research poster](docs/poster.png)
-
-![Explorer screenshot](docs/screenshot.png)
+- [ ] Use Transformers at all three levels.
+- [ ] Train bigger models with more data.
+- [ ] Generalize to n full weight generators.
+- [ ] Investigate other modalities.
+- [ ] Compare open-weight and frontier LLMs separately from matched training.
