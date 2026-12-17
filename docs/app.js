@@ -371,12 +371,14 @@ async function monitor() {
     $("live-chart").hidden = evaluating;
     if (!evaluating) chart($("live-chart"), event.history || []);
     const samples = $("live-examples");
+    const expanded = [...samples.querySelectorAll("details")].map(d => d.open);
     const items = (event.examples || []).map(example => {
       const block = node("div");
       storyPanel(block, [{...event, eval:{examples:[example]}}], example.prompt, true);
       return block;
     });
     samples.replaceChildren(...items);
+    samples.querySelectorAll("details").forEach((d,i) => { d.open = expanded[i] ?? d.open; });
     const log = $("log"), tail = log.scrollTop + log.clientHeight >= log.scrollHeight - 10;
     log.textContent = (event.log || []).join("\n");
     if (tail) log.scrollTop = log.scrollHeight;
