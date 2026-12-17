@@ -1,0 +1,42 @@
+{
+  "post_hoc": true,
+  "shared_hypernetwork_initialization": true,
+  "targets": [
+    {
+      "direct": "02",
+      "hypernetwork": "15",
+      "outer_index": 0,
+      "direct_coordinates": 229696,
+      "direct_matches_after_affine": 229696,
+      "initial_codes_vs_standardized_initial_direct_r": 0.9999999999999969,
+      "initial_codes_vs_trained_direct_r": 0.7371079156924774,
+      "outer_prefix_matches_initial_codes": 229696,
+      "outer_coordinates_per_identity": 233792,
+      "initial_outer_codes_vs_trained_hypernetwork_r": 0.5777893014336725
+    },
+    {
+      "direct": "06",
+      "hypernetwork": "16",
+      "outer_index": 1,
+      "direct_coordinates": 229696,
+      "direct_matches_after_affine": 0,
+      "initial_codes_vs_standardized_initial_direct_r": 0.0028404595242487404,
+      "initial_codes_vs_trained_direct_r": 0.0006474798192206006,
+      "outer_prefix_matches_initial_codes": 0,
+      "outer_coordinates_per_identity": 233792,
+      "initial_outer_codes_vs_trained_hypernetwork_r": -0.002236096930200516
+    },
+    {
+      "direct": "10",
+      "hypernetwork": "17",
+      "outer_index": 2,
+      "direct_coordinates": 229696,
+      "direct_matches_after_affine": 0,
+      "initial_codes_vs_standardized_initial_direct_r": -0.0007914598642768721,
+      "initial_codes_vs_trained_direct_r": 0.000369088259846385,
+      "outer_prefix_matches_initial_codes": 0,
+      "outer_coordinates_per_identity": 233792,
+      "initial_outer_codes_vs_trained_hypernetwork_r": 0.0027004472986444186
+    }
+  ]
+}
