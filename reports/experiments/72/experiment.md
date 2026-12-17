@@ -17,7 +17,14 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|72|HyperHyperLLM prompt dense|2|trained|—|—|—|1.74|23.62|1.04|8.38|2.21|
+|72|HyperHyperLLM prompt dense|2|evaluated|2.444|11.522|0.448|1.74|23.62|1.04|8.38|2.21|
+
+[Endpoint metrics](../../../results/72/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E21.0|Dense, two generators|—|196,252|2.44424|11.522|44.83%|0.66|
+|E23.0|Swapped prompt|—|196,252|2.44446|11.524|44.82%|0.39|
 
 **prompt**
 
@@ -56,3 +63,21 @@ Timmy said, &quot;I want to play with</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>ients and paper.
+
+One day, she was walking in the garden, she saw a big, shiny paper. She was so excited and she ran to the paper. She was so excited and she ran to the paper.
+
+The little girl was so excited and she ran to the paper. She was so excited and she ran to the paper. She was so excited and she ran to her mom</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
