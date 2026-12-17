@@ -1,0 +1,80 @@
+{
+  "id": "84",
+  "nll": 2.661198413142612,
+  "ppl": 14.313432229649028,
+  "accuracy": 0.4099677965065324,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "83f12cda14328381ef43be247146fad872258f1f55a1899239a1e614055cc5ac",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E02.0.npz": "61f7653a34177f5ace54d76f090e7a42a2d26bfcfd041fb196bb751450e49118"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom came to the park and said, \"I'm sorry, Lily. I want to play with you.\"\n\nHer mom said, \"I'm sorry, Lily. I want to play with your toys. I want to play with your toys.\"\n\nLily was sad and said, \"I want to play with it. I want to play with your toys.\"\n\nLily was very excited. She said, \"I'm sorry, but you can't be",
+      "eos": false,
+      "repeated_trigram_fraction": 0.42553191489361697,
+      "train_8gram_fraction": 0.3595505617977528,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, shiny pile of the path. He wanted to play with his friends, but he was too small.\n\nTimmy's mom said, \"I'm sorry, Timmy. You can't play with it?\"\n\nTimmy said, \"I'm sorry, but you can't belong. I will be careful.\"\n\nTimmy was sad and said, \"I'm sorry, Timmy. You can't play with it?\"",
+      "eos": false,
+      "repeated_trigram_fraction": 0.24468085106382975,
+      "train_8gram_fraction": 0.47191011235955055,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "ients. One day, she was playing in the garden and she was very excited. She was so excited to see what was inside.\n\nThe little girl was so excited to see what was inside. She was so excited and she was so excited. She was so excited that she was so excited. She was so excited that she was so excited.\n\nThe little girl was so excited. She was so excited that she was so excited. She was so excited",
+      "eos": false,
+      "repeated_trigram_fraction": 0.5425531914893618,
+      "train_8gram_fraction": 0.4606741573033708,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_3": {
+      "mean": 0.0003157197788823396,
+      "std": 0.14448677003383636
+    }
+  },
+  "endpoints": {
+    "E02.0": {
+      "nll": 2.661198413142612,
+      "accuracy": 0.4099677965065324,
+      "ppl": 14.313432229649028,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E02.0.npz",
+      "seconds": 0.6089999999967404
+    }
+  },
+  "seconds": 6.26600000000326,
+  "hardware": {
+    "cpu_pct": 14.2,
+    "ram_gib": 1.44152,
+    "vram_gib": 0.0658,
+    "reserved_gib": 0.0918,
+    "gpu_pct": 2.75,
+    "device_gib": 2.27282,
+    "temp_c": 50,
+    "clock_mhz": 1340.25,
+    "watts": 9.70775,
+    "board_kwh": 2.0014218333334866e-05
+  },
+  "finished": "2026-12-17T16:37:35+00:00"
+}
