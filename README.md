@@ -44,6 +44,8 @@ A GRU reads the visible prompt. A nonlinear generator emits a full hypernetwork 
 
 See [all individual plans and resource estimates](reports/runs.md). No paid GPU compute. Local logs and restart checkpoints are private. Public results and figures will be derived from the run records.
 
+The [independent review](reports/reviews/05-initialization.md) found that matching initial random draws improved reconstruction for all three inner generators. In the outer generator, moving the first block helped two targets and hurt the third. The [original preservation test](reports/reviews/04-reconstruction.md) still failed.
+
 ## Foundations
 
 [HyperNetworks](https://arxiv.org/abs/1609.09106), [HyperHyperNetworks](https://proceedings.mlr.press/v139/lutati21a.html), [recurrent fast weight programmers](https://arxiv.org/abs/2106.06295), [weight reconstruction](https://arxiv.org/abs/2209.14733), [Theta](https://arxiv.org/abs/2612.25075) and its [project page](https://weightspacelabs.ai/theta/) motivate the comparisons. We train from scratch using [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories). No external pretrained weights are used.

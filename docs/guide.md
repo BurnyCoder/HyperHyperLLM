@@ -137,6 +137,13 @@ uv run python scripts/initialization.py --checkpoints .private/export/runs --res
 
 The output replaces the tracked [diagnostic JSON](../results/initialization.json) using the same evidence. The association cannot identify the effect of initialization without a controlled intervention.
 
+To reproduce the [independent assignment review](../reports/reviews/05-initialization.md), download the additional controls after the preceding seven models. The audit checks digests, code values, projections and the two independent calculations of the paired intervals.
+
+```powershell
+uv run hf download BurnyCoder/HyperHyperLLM --include "runs/7[4-9]/*" --include "runs/8[01]/*" --local-dir .private/export
+uv run python scripts/audit_assignment.py --checkpoints .private/export/runs
+```
+
 ## Maintainer workflow
 
 The [release commands](../src/hyperhyperllm/release.py) `publish` and `queue` are owner-only. They require the repository's `results/` directory, authenticated GitHub and Hugging Face access, and the original study checkpoints. Keep the official release environment separate from the local reproduction settings. Commit and merge source changes before launching. The queue checks the project and branch, processes the registered order, saves a local publication marker for each milestone and retries interrupted work. Create `logs/PAUSE` to stop between stages. Delete that marker only when resuming intentionally. The public outputs are available without any keys. Credentials, full terminal traces and optimizer snapshots stay local.

@@ -111,6 +111,39 @@ pre { max-height: 320px; background: #101c37; color: white; padding: 18px; borde
 .interval::before { content: ""; position: absolute; left: 50%; height: 100%; border-left: 1px dashed var(--text) }
 .interval i, .interval b { position: absolute; background: var(--teal); top: 10px; height: 4px }
 .interval b { top: 5px; height: 14px; width: 14px; border-radius: 50%; transform: translateX(-50%) }
+/* Fixed column headers identify frozen targets. Emphasis encodes assignment, never score rank. */
+#assignments { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit,minmax(min(100%,405px),1fr)); margin: 18px 0 }
+.assignment { --gutter: 55px; border-top: 1px solid var(--rule); padding-top: 16px; min-width: 0 }
+.assignment h4 { margin: 0; font-size: 1.1rem; letter-spacing: -.025em }
+.assignment table { width: 100%; table-layout: fixed; border-spacing: 4px; font-size: .85rem }
+.assignment th { text-align: center; padding: 3px 0; color: var(--text) }
+.assignment th:first-child { width: 16% }
+.assignment td { padding: 0 }
+.assignment button { width: 100%; min-height: 42px; border-radius: 6px; background: #edf2f6; font: .9rem var(--mono) }
+.assignment .designated { font-weight: 700; background: #e7e2ff; color: #3b2e80 }
+.assignment button:hover, .assignment button[aria-pressed=true] { box-shadow: inset 0 0 0 2px #6354b0 }
+.assignment output { display: block; min-height: 32px; text-align: center; margin: 4px 0 12px }
+.assignment output a { white-space: nowrap }
+.axis, .margin { font-size: .81rem; font-variant-numeric: tabular-nums }
+.axis { display: flex; justify-content: space-between; margin-inline: var(--gutter); position: relative; font-family: var(--mono) }
+.axis span:nth-child(2) { position: absolute; left: 50%; transform: translateX(-50%) }
+.margin { display: grid; grid-template-columns: var(--gutter) minmax(0,1fr) var(--gutter); align-items: center; padding: 4px 0; row-gap: 2px; --direction: var(--text) }
+.margin.lower { --direction: var(--teal) }
+.margin.higher { --direction: #a63b1e }
+.margin > span { text-align: right; color: var(--direction); font-weight: 600 }
+.margin .interval { margin: 0; height: 20px }
+.margin .interval i, .margin .interval b { background: var(--direction) }
+/* The interval sits below its estimate so a narrow interval remains visible. */
+.margin .interval b { width: 8px; height: 8px; top: 2px }
+.margin .interval i { top: 14px; height: 2px }
+.margin .interval i::before, .margin .interval i::after { content: ""; position: absolute; width: 1px; height: 6px; top: -2px; left: 0; background: var(--direction) }
+.margin .interval i::after { left: 100% }
+.margin .small { grid-column: 1 / -1; text-align: center }
+.margin:last-of-type { border-top: 1px solid var(--rule); margin-top: 5px; padding-top: 9px }
+@media (max-width: 420px) {
+  .assignment button { font-size: .78rem }
+  .assignment table { font-size: .78rem; border-spacing: 3px }
+}
 .gallery, .samples, .research-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin-top: 18px }
 .gallery figure { margin: 0 }
 .gallery img { max-width: 100%; display: block }

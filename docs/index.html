@@ -134,6 +134,12 @@
         <div id="comparisons"></div>
         <div id="preservation"></div>
         <p class="small">In the reconstruction experiment, source A and both generators share some initial random draws. This makes identity and initialization hard to separate. <a href="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/reviews/04-reconstruction.md">Post hoc audit ↗</a></p>
+        <section id="initialization" aria-labelledby="init-heading">
+          <h3 id="init-heading">Does the initial code affect reconstruction?</h3>
+          <p>Each column keeps the target model fixed. Compare the <strong>bold diagonal</strong> with the other two starts in that column. Each cell shows held-out negative log-likelihood in nats per token. Select a cell to inspect its score and source.</p>
+          <div id="assignments"></div>
+          <p class="small">Each chart has its own scale. The mean weights targets equally. “Unclear” means the interval includes zero. This post hoc analysis reuses previously inspected stories. Unadjusted 95% paired bootstrap intervals describe story variation for these fitted models. They exclude uncertainty from training and choosing the comparison. <a href="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-initialization.md">Study amendment ↗</a></p>
+        </section>
         <p class="small">This section uses the complete published contrasts. The run filters above apply only to individual run scores. <a href="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/preregistration.md">Statistical protocol ↗</a></p>
       </div>
       <div id="figures" hidden>

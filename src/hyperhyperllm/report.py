@@ -6,7 +6,7 @@ import numpy as np
 from .study import ROOT, DESIGN, RUNS, ORDER, RESULTS, name, read, save, now, groups, unresolved
 from .analysis import analyze
 from . import crossover
-from .reporting import headline, endpoint_table, costs
+from .reporting import headline, endpoint_table, costs, resource_ranges
 
 DOC=ROOT/"docs"
 REPORTS=ROOT/"reports"
@@ -158,7 +158,12 @@ def documentation(runs,comparisons,preservation,plots,assignments):
                "found shared starting draws between source A and the first code tables at both levels. "
                "A’s advantage cannot be attributed to model identity alone. See the "
                "[reconstruction review](reviews/04-reconstruction.md).\n\n")
-    (REPORTS/"progress.md").write_text("# Progress\n\n"+body+"\n".join(table)+"\n",encoding="utf-8")
+    waiting=[rid for rid in ORDER if rid!="L" and rid not in {r["id"] for r in done}]
+    upcoming=" → ".join(waiting) or "No mandatory runs remaining"
+    queue=("## Remaining mandatory runs in order\n\n"+upcoming+
+           "\n\n[Run definitions and forecasts](runs.md) · [Real-time local progress](http://127.0.0.1:8765/)"
+           "\n\n## Individual results\n\n")
+    (REPORTS/"progress.md").write_text("# Progress\n\n"+body+resource_ranges(runs)+queue+"\n".join(table)+"\n",encoding="utf-8")
     (REPORTS/"summary.md").write_text("# Findings\n\n"+body+"\n\n".join(examples)+"\n",encoding="utf-8")
     (exp/"experiments.md").write_text("# Experiments\n\n[Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)\n\n"+summary+"\n".join(table)+"\n\n"+"\n".join(notes)+"\n",encoding="utf-8")
     (exp/"learnings.md").write_text("# Observations by experiment\n\n[Methods and rationale](../standardized-methods-review.md)\n\n"+"\n".join(notes)+"\n",encoding="utf-8")
