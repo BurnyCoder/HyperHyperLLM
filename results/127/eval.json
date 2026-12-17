@@ -1,0 +1,81 @@
+{
+  "id": "127",
+  "nll": 2.3892660629979843,
+  "ppl": 10.905487064647481,
+  "accuracy": 0.45612274015041887,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "b66b60ea26f8ed27b346fa8efef6d85d0499e4e73a51e0a41ce1fc82ba906eaf",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E09.0.npz": "19ca92be33b0307ae7273b3e35e1edd28e00c3480d12d741419f67da8b329366"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom said she was going to the store.\n\nLucy was so excited that she wanted to go to the park. She asked her mom if she could go to the park. Her mom said yes, but she was too scared.\n\nLucy was very excited and she started to cry. She asked her mom if she could have a special phone. Her mom said yes, but she was too scared.\n\nWhen she got to the",
+      "eos": false,
+      "repeated_trigram_fraction": 0.276595744680851,
+      "train_8gram_fraction": 0.4606741573033708,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, red ball in the park. He wanted to play with it.\n\nTimmy's friend, Timmy, came over to play. Timmy was sad and didn't know what to do. He asked his friend, \"Can I play with me?\" His friend said, \"Yes, I can't play with me?\"\n\nTimmy said, \"Yes, I can't find the ball?\" His friend said, \"Yes, I can help you",
+      "eos": false,
+      "repeated_trigram_fraction": 0.19148936170212771,
+      "train_8gram_fraction": 0.5393258426966292,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "ients and the party. One day, she was walking in the park when she saw a big, beautiful flower. She was so excited! She wanted to see what was inside, so she asked her mom if she could have a special place.\n\nThe little girl was so excited that she wanted to go to the park. She asked her mom if she could go to the park.\n\nThe little girl was so excited to see the park",
+      "eos": false,
+      "repeated_trigram_fraction": 0.15957446808510634,
+      "train_8gram_fraction": 0.6404494382022472,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_3": {
+      "mean": -0.023509208112955093,
+      "std": 0.4296002686023712,
+      "prompt_difference_rms": 0.010631843470036983
+    }
+  },
+  "endpoints": {
+    "E09.0": {
+      "nll": 2.3892660629979843,
+      "accuracy": 0.45612274015041887,
+      "ppl": 10.905487064647481,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E09.0.npz",
+      "seconds": 0.6560000000026776
+    }
+  },
+  "seconds": 6.312999999994645,
+  "hardware": {
+    "cpu_pct": 17.4,
+    "ram_gib": 1.72499,
+    "vram_gib": 0.18958,
+    "reserved_gib": 0.23828,
+    "gpu_pct": 10.5,
+    "device_gib": 2.65621,
+    "temp_c": 56,
+    "clock_mhz": 1837.25,
+    "watts": 11.1945,
+    "board_kwh": 2.2452232777780644e-05
+  },
+  "finished": "2026-12-17T17:37:37+00:00"
+}
