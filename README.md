@@ -1,5 +1,19 @@
 # HyperHyperLLM
 
+## In plain English
+
+We taught one AI to build a second AI that builds a third to write stories. **The system learned to continue stories, but simpler models predicted what came next more accurately in our [main test](#results-across-three-training-seeds).**
+
+Take [Lucy’s story](#one-opening-different-continuations). She wants to watch a movie, but there’s no TV at home. The first AI reads that opening and generates all the numbers that control the second AI. The second does the same for the storyteller. The storyteller writes “mom told her to play with her mom” and soon starts repeating itself.
+
+We trained the models on short English stories and tested them on stories they hadn’t seen. Training the storyteller directly worked best in the main test. Having just one AI build it also beat HyperHyperLLM. That advantage held even when we [rebuilt the storyteller at every prediction](#alternative-methods-across-three-training-seeds), which took much longer.
+
+HyperHyperLLM pulled ahead in one trial when we [let it make larger changes as it learned](reports/reviews/10-sensitivity.md). We don’t yet know which model would win if we gave the simpler models the same chance to improve.
+
+We also tried [copying storytellers we had already trained](#what-survives-reconstruction). One copy came unusually close, partly because it shared some starting values with the original. When we taught another AI to recreate the copiers, every rebuilt storyteller made worse predictions than the original.
+
+---
+
 **At the registered learning rate, all three neural baselines beat HyperHyperLLM on every seed.** The [main test](reports/preregistration.md) asked whether adding a second weight generator helps a small Transformer predict the next token in a short English story. We compared it with one generator and two directly trained Transformers.
 
 HyperHyperLLM reads a story opening and writes every weight of a second network. That network writes every weight of the Transformer that continues the story. We held the decoder size and training stories fixed. The number of parameters we trained and the time each model took differed.
