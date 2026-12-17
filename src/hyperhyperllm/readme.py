@@ -81,7 +81,7 @@ def opening(result, rows, preservation, interventions=None, tuned=None):
     return "\n\n".join(lines)
 
 
-def overview(rows, comparisons, assignments, preservation, interventions=None, *, show_primary=True):
+def overview(rows, comparisons, assignments, preservation, interventions=None, *, show_primary=True, tuned=None):
     """Distinguish the fixed seed-zero illustration from the primary multi-seed test."""
     interventions = interventions or {}
     pair = next((p for p in comparisons if p["name"] == "Prompt"), None)
@@ -119,7 +119,7 @@ def overview(rows, comparisons, assignments, preservation, interventions=None, *
                      f"one-generator model reached {rows['69']['eval']['accuracy']:.2%}. "
                      f"The two-generator model trained {ratio:.1f} times as many parameters as the larger "
                      f"chunked model, which reached {large['eval']['accuracy']:.2%}. "
-                     + _dense_caveat(rows, interventions))
+                     + _dense_caveat(rows, interventions, tuned))
     if preservation and assignments.get("inner") and assignments.get("outer"):
         verdict = "failed" if preservation["verdict"]=="contradicted" else preservation["verdict"]
         lines.append(f"**Starting weights mattered.** The [separate reconstruction experiment](reports/reviews/04-reconstruction.md) "
@@ -178,7 +178,7 @@ def _share(swap):
     return f"{low:,}–{high:,} of {units:,}" if low != high else f"{low:,} of {units:,}"
 
 
-def _dense_caveat(rows, interventions):
+def _dense_caveat(rows, interventions, tuned=None):
     """Keep the parameter count separate from the size of the decoder that makes predictions."""
     swap = swap_range(interventions, "E23")
     # The direct model optimizes exactly the decoder, so its count is the decoder size.
@@ -189,13 +189,33 @@ def _dense_caveat(rows, interventions):
     if swap:
         text += (f"Swapping their prompts changed loss by at most {swap['high']:+.4f} nats per token, "
                  "so the extra parameters did not produce a prompt-dependent decoder. ")
-    return text + ("Larger capacity therefore does not explain the gain by itself. One untested explanation "
-                   "is optimization: with Adam, the output projection alone can move a weight emitted by the "
-                   "one-generator dense model up to eight times further per step than a directly trained "
-                   "weight at the same learning rate, before counting updates to the prompt encoder. The "
-                   "[learning-rate amendment](reports/amendment-tuning.md) tests this by tuning every arm. "
-                   "[Dense comparison](reports/reviews/09-dense-and-scaling.md) · "
+    text += "Larger capacity therefore does not explain the gain by itself. " + _dense_tuning(tuned)
+    return text + ("[Dense comparison](reports/reviews/09-dense-and-scaling.md) · "
                    "[Independent audit](reports/reviews/13-independent-audit.md)")
+
+
+def _dense_tuning(tuned):
+    """Before tuning: the untested optimization explanation. After: what equal tuning showed."""
+    h3 = (tuned or {}).get("hypotheses", {}).get("H3")
+    dense = (tuned or {}).get("arms", {}).get("dense", {})
+    if not h3 or "one" not in dense:
+        return ("One untested explanation is optimization: with Adam, the output projection alone can move a "
+                "weight emitted by the one-generator dense model up to eight times further per step than a "
+                "directly trained weight at the same learning rate, before counting updates to the prompt "
+                "encoder. The [learning-rate amendment](reports/amendment-tuning.md) tests this by tuning "
+                "every arm. ")
+    pick = tuned["selection"]["primary"]["direct"]["lr"]
+    direct0 = next(c["test"] for c in tuned["cells"]
+                   if (c["family"], c["arm"], c["seed"], c["lr"]) == ("primary", "direct", 0, pick))
+    one = dense["one"]
+    edge = tuned["selection"]["dense"]["one"]["edge"] and tuned["selection"]["primary"]["direct"]["edge"]
+    return (f"[Equal learning-rate tuning](#does-the-ranking-survive-equal-learning-rate-tuning) showed that most "
+            f"of the gap came from the shared learning rate. The tuned direct model averaged "
+            f"{h3['direct_tuned']:.4f}, below the dense one-generator model’s {h3['dense_one']:.4f} at the "
+            f"registered rate (prediction H3 {'held' if h3['holds'] else 'failed'}). The dense generators also "
+            f"preferred a higher rate. Tuned on the first seed, the one-generator dense model reached "
+            f"{one['test']:.4f} at {one['lr']:g}, against {direct0:.4f} for the direct model on that seed"
+            + (", both at the edge of their grids" if edge else "") + ". ")
 
 
 def scorecard(rows):
@@ -309,7 +329,7 @@ def render(rows,comparisons,assignments,preservation,plots,progress,contrast,res
     figures="\n\n".join(f"![{p['title']}](docs/{p['url']})" for p in plots)
     result = baseline_summary(rows, comparisons)
     slots=dict(opening=opening(result, rows, preservation, interventions, tuned),
-               overview=overview(rows,comparisons,assignments,preservation,interventions,show_primary=not result), motion=media,
+               overview=overview(rows,comparisons,assignments,preservation,interventions,show_primary=not result,tuned=tuned), motion=media,
                progress=progress.strip(), seeds=seed_table(rows, comparisons, include_main=not result).strip(), scorecard=scorecard(rows),
                contrast=(headline(comparisons)+contrast).strip(),
                examples=examples(rows), preservation=stage_results(rows,preservation),

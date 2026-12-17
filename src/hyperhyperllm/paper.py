@@ -17,7 +17,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
-from .reporting import ARM_NAMES, _series, comparison_label, swap_range
+from .reporting import ARM_NAMES, _series, comparison_label, grid_status, swap_range
 
 BASE = "https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation"
 REPO = BASE + "/blob/main/"
@@ -437,6 +437,16 @@ def _main_results(p):
     p.showPage()
 
 
+def _dense_sentence(p):
+    """Adam bounds steps in the optimized parameters, not in the decoder weights they produce [19]."""
+    h3 = p.tuning.get("hypotheses", {}).get("H3")
+    base = "Adam bounds steps in the optimized parameters, not in the decoder weights they produce [19]"
+    if not h3:
+        return base + ", so a shared rate gives each parameterization a different effective step size. "
+    return base + (f". Tuned direct decoders ({h3['direct_tuned']:.4f}) beat the dense one-generator model at "
+                   f"the registered rate ({h3['dense_one']:.4f}; H3). ")
+
+
 def _tuned_sentence(p):
     """One abstract sentence for the registered tuning amendment, once its contrasts exist."""
     rows = {c["name"]: c for c in p.tuning.get("contrasts", [])}
@@ -458,12 +468,11 @@ def _tuning(p):
         return
     p.header("Learning-rate tuning")
     p.heading(76, "4.2    Equal learning-rate tuning (registered amendment)")
-    done = sum(c["status"] != "pending" for c in t["cells"])
     y = p.body(100, "Every arm received the same search over peak learning rates "
                f"{', '.join(f'{x:g}' for x in t['grid']['primary'])} on seeds 0–2, with all other settings "
                "unchanged. Each arm's rate minimized mean NLL on 512 development stories. Test stories "
-               f"were scored once, after selection [20, 21]. {done} of {len(t['cells'])} grid cells are "
-               "scored or failed. Circles mark selected rates.", size=9.6)
+               f"were scored once, after selection [20, 21]. {grid_status(t['cells'])} Circles mark selected "
+               "rates.", size=9.6)
     image = Path("docs/tuning.png")
     if image.exists():
         from reportlab.lib.utils import ImageReader
@@ -517,8 +526,12 @@ def _tuning(p):
     if swaps:
         lo, hi = min(swaps), max(swaps)
         note += (f"Exploratory: two-generator prompt swaps rose from {min(swaps[lo]):+.4f}–{max(swaps[lo]):+.4f} "
-                 f"at {lo:g} to {min(swaps[hi]):+.4f}–{max(swaps[hi]):+.4f} at {hi:g}, so prompt use grows with "
-                 "the step size.")
+                 f"at {lo:g} to {min(swaps[hi]):+.4f}–{max(swaps[hi]):+.4f} at {hi:g}, so prompt use grew with "
+                 "the learning rate. ")
+    side = [f"{ARM_NAMES[arm]} {fam} {a['lr']:g} → {a['test']:.4f}" + (" (edge)" if t["selection"][fam][arm]["edge"] else "")
+            for fam in ("static", "dense") for arm, a in t["arms"].get(fam, {}).items()]
+    if side:
+        note += "Seed 0, descriptive: " + "; ".join(side) + "."
     p.body(y + 6, note, size=9.3)
     p.source(713, "Amendment   /   Grid, selection rule and predictions registered before training  ↗",
              REPO+"reports/amendment-tuning.md")
@@ -800,14 +813,15 @@ def _discussion(p):
     p.heading(76, "5    Discussion, limitations and conclusion")
     if p.preservation.get("verdict") == "contradicted" and all(
             r["seeds"] == [0, 1, 2] and r["minimum"] > 0 for r in p.comparisons) and len(p.comparisons) == 7:
-        y = p.body(98, _headline(p) + " This holds at the registered rate, which every arm shared "
-                   "without per-arm tuning [20, 21]. One generator also won every alternative depth "
-                   "comparison. Prompt swaps barely changed loss, unlike per-token swaps (Appendix C). "
-                   "Dense decoders have the direct model’s size; under Adam the one-generator dense output "
-                   "projection alone can move each decoder weight up to eight times further per step [19]. "
-                   "Weight decay acts on different "
-                   "raw parameters in each arm, and the sensitivity runs reused the test set. These "
-                   "confounds prevent attributing the gaps to depth alone.", size=9.6)
+        tuned = {c["name"]: c for c in p.tuning.get("contrasts", [])}.get("Tuned prompt")
+        held = (" It also held after equal learning-rate tuning on development stories (Section 4.2) [20, 21]."
+                if tuned and tuned["verdict"] == "contradicts lower NLL" else
+                " This holds at the registered rate, which every arm shared without per-arm tuning [20, 21].")
+        y = p.body(98, _headline(p) + held + " One generator also won every alternative depth comparison. "
+                   "Prompt swaps barely changed loss at the registered rate, unlike per-token swaps (Appendix C). "
+                   "Dense decoders have the direct model’s size. " + _dense_sentence(p) + "Weight decay acts "
+                   "on different raw parameters in each arm, and the sensitivity runs reused the test set. "
+                   "These confounds prevent attributing the gaps to depth alone.", size=9.6)
     else:
         y = p.body(98, _finding(p) + " Decoder size and examples are matched, but optimized "
                    "parameter counts and computation differ. A prompt swap tests dependence on the "
@@ -854,8 +868,8 @@ def _discussion(p):
         if not url.startswith("https"):
             title += "   ·   arXiv " + url
             url = "https://arxiv.org/abs/" + url
-        p.source(y+8+14.5*i, f"[{i:02d}]   {title}  ↗", url)
-    y = p.body(y+8+14.5*len(refs)+16, "Use uv sync --frozen to restore dependencies and uv run "
+        p.source(y+8+14*i, f"[{i:02d}]   {title}  ↗", url)
+    y = p.body(y+8+14*len(refs)+16, "Use uv sync --frozen to restore dependencies and uv run "
                "hyperhyperllm report to rebuild every table and graphic from archived results.", size=9.4)
     p.heading(y + 16, "AI statement")
     y = p.body(y + 38, "Codex wrote the original codebase and paper. Claude Code (Anthropic) performed the "
@@ -863,7 +877,7 @@ def _discussion(p):
            "paper. Human cleanup and rewriting are in progress. A human provided the exact "
            "specifications that both executed.", size=9.5)
     if y > 742:
-        raise ValueError("Discussion page overflows its footer")
+        raise ValueError(f"Discussion page overflows its footer (y = {y:.0f})")
     p.showPage()
 
 

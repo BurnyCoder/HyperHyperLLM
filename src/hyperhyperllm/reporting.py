@@ -241,6 +241,15 @@ def costs(runs):
 ARM_NAMES = {"two": "two-generator", "one": "one-generator", "direct": "direct", "matched": "matched direct"}
 
 
+def grid_status(cells):
+    """'All 80 grid cells were scored; none failed.' once complete, else the running count."""
+    failed = sum(c["status"] in ("failed", "no improvement") for c in cells)
+    done = sum(c["status"] != "pending" for c in cells)
+    if done < len(cells):
+        return f"{done}/{len(cells)} grid cells are scored or failed."
+    return f"All {len(cells)} grid cells were scored; " + (f"{failed} failed." if failed else "none failed.")
+
+
 def _series(words):
     """'a', 'a and b', 'a, b and c'."""
     return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
@@ -280,7 +289,7 @@ def tuning_section(tuned, base="results", amendment="reports/amendment-tuning.md
             f"The [registered amendment]({amendment}) gives every arm the same search: peak learning rates "
             f"{', '.join(_rate(x) for x in tuned['grid']['primary'])} on seeds 0–2. Each arm's rate was chosen "
             "by mean NLL on 512 development stories. The test stories were scored once, after the choice. "
-            f"**{done}/{len(cells)} grid cells are scored or failed.**\n")
+            f"**{grid_status(cells)}**\n")
     main = tuned["arms"].get("primary", {})
     if {"two", "one", "direct", "matched"} - set(main):
         return head + "\nThe tuned comparison appears when every primary cell is scored.\n"
@@ -334,5 +343,9 @@ def tuning_section(tuned, base="results", amendment="reports/amendment-tuning.md
                   "|Arm (seed 0)|Selected rate|Test NLL tuned|Test NLL at 0.001|Run|", "|---|---:|---:|---:|---|", *side]
     lines += swap_by_rate(tuned.get("swaps", {}))
     lines += ["", f"![Development loss against peak learning rate for every tuned arm]({figure})", ""]
+    if all(c["status"] != "pending" for c in cells):
+        review = amendment.replace("amendment-tuning.md", "reviews/14-tuning-review.md")
+        lines += [f"[Adversarial review of the tuning]({review}): registration timing, selection leakage, "
+                  "grid edges, the run 98 retry and every number traced.", ""]
     return "\n".join(lines)
 
