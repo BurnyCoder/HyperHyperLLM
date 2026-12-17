@@ -537,10 +537,10 @@
         "seed": 0,
         "lr": 0.001,
         "id": "02",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.940782195980894,
+        "test": 2.925634124300908,
+        "accuracy": 0.3632268715732833,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -548,10 +548,10 @@
         "seed": 0,
         "lr": 0.001,
         "id": "03",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.910441368502456,
+        "test": 2.8981440002036707,
+        "accuracy": 0.368740191182765,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -559,10 +559,10 @@
         "seed": 0,
         "lr": 0.001,
         "id": "04",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 3.052725471050181,
+        "test": 3.0371235084197736,
+        "accuracy": 0.3427226219350631,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -570,10 +570,10 @@
         "seed": 1,
         "lr": 0.001,
         "id": "05",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 3.038145020827973,
+        "test": 3.032978260783927,
+        "accuracy": 0.3468856368342743,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -581,10 +581,10 @@
         "seed": 1,
         "lr": 0.001,
         "id": "06",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.9256395217483253,
+        "test": 2.9176311819654117,
+        "accuracy": 0.3639504310784094,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -592,10 +592,10 @@
         "seed": 1,
         "lr": 0.001,
         "id": "07",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.876977370491084,
+        "test": 2.8652411171971077,
+        "accuracy": 0.37553757413937183,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -603,10 +603,10 @@
         "seed": 1,
         "lr": 0.001,
         "id": "08",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.985783737110745,
+        "test": 2.9781394295569417,
+        "accuracy": 0.3575657827690928,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -614,10 +614,10 @@
         "seed": 2,
         "lr": 0.001,
         "id": "09",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 3.0867925723137275,
+        "test": 3.0690554750593124,
+        "accuracy": 0.3394360312251595,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -625,10 +625,10 @@
         "seed": 2,
         "lr": 0.001,
         "id": "10",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.920181549271688,
+        "test": 2.9075017400049754,
+        "accuracy": 0.36704339318834966,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -636,10 +636,10 @@
         "seed": 2,
         "lr": 0.001,
         "id": "11",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.901306105554146,
+        "test": 2.8873322780251534,
+        "accuracy": 0.37249556692415875,
+        "status": "complete"
       },
       {
         "family": "primary",
@@ -647,10 +647,10 @@
         "seed": 2,
         "lr": 0.001,
         "id": "12",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 3.0411235292663537,
+        "test": 3.0245516312899925,
+        "accuracy": 0.347960785113018,
+        "status": "complete"
       },
       {
         "family": "static",
@@ -658,10 +658,10 @@
         "seed": 0,
         "lr": 0.001,
         "id": "52",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 3.0916554179072233,
+        "test": 3.081577901499327,
+        "accuracy": 0.3376475144202352,
+        "status": "complete"
       },
       {
         "family": "static",
@@ -669,10 +669,10 @@
         "seed": 0,
         "lr": 0.001,
         "id": "53",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 3.036620756113393,
+        "test": 3.0236527335758465,
+        "accuracy": 0.3447659132136233,
+        "status": "complete"
       },
       {
         "family": "dense",
@@ -680,10 +680,10 @@
         "seed": 0,
         "lr": 0.001,
         "id": "68",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.4530230151908623,
+        "test": 2.4446165026792026,
+        "accuracy": 0.44772537349937835,
+        "status": "complete"
       },
       {
         "family": "dense",
@@ -691,10 +691,10 @@
         "seed": 0,
         "lr": 0.001,
         "id": "69",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.452939754268356,
+        "test": 2.439472977758533,
+        "accuracy": 0.4497228053726841,
+        "status": "complete"
       },
       {
         "family": "primary",
