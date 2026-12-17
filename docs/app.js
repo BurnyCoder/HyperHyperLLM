@@ -302,8 +302,16 @@ function renderTuning() {
   const rows = ["two", "one", "direct", "matched"].filter(k => arms[k]).map(k =>
     node("div", arms[k].label + " · selected rate " + arms[k].lr + edge(k) + " · test NLL " +
       number(arms[k].test, 4) + " (at 0.001: " + number(arms[k].registered_test, 4) + ")", "small"));
+  // Registered upward extension (reports/amendment-tuning-extension.md), shown beside the grid it extends.
+  const grown = tuning.extension || {};
+  const grownArms = grown.arms?.primary || {};
+  const moved = ["one", "direct", "matched"].filter(k => grownArms[k]).map(k =>
+    node("div", grownArms[k].label + " · extended selection " + grownArms[k].lr +
+      (grown.selection?.primary?.[k]?.edge ? " (grid edge)" : "") + " · test NLL " + number(grownArms[k].test, 4), "small"));
+  const extension = grown.cells ? [node("h3", "Extended grid"), ...moved,
+    ...effectCards((grown.contrasts || []).map(c => ({...c, name: c.name.replace("Tuned", "Extended")})))] : [];
   $("tuning").replaceChildren(node("p", status),
-    ...rows, ...effectCards(tuning.contrasts || []));
+    ...rows, ...effectCards(tuning.contrasts || []), ...extension);
 }
 
 function effectCards(contrasts) {

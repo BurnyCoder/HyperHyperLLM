@@ -279,6 +279,62 @@ def swap_by_rate(swaps):
     return lines
 
 
+FAMILY_NAMES = {"primary": "", "static": "Static · ", "dense": "Dense · "}
+
+
+def extension_section(grown, tuned, base, amendment):
+    """Markdown lines for the registered upward grid extension (runs 147-170)."""
+    if not grown:
+        return []
+    added = {}
+    for c in grown["cells"]:
+        if c["lr"] not in tuned["grid"][c["family"]]:
+            added.setdefault((c["family"], c["arm"]), set()).add(c["lr"])
+    pending = sum(c["status"] == "pending" for c in grown["cells"])
+    skipped = sorted((k for k, v in grown.get("needed", {}).items() if v is False), key=int)
+    lines = ["", "#### Extending the grid upward", "",
+             f"Six arms selected the largest rate in their grid. A [second registration]({amendment}), written "
+             "before its runs, doubled their rate once, and a second time only for arms that then selected "
+             "the new rate. The two-generator arms already had a rate above their optimum and got no new runs. "
+             + (f"{pending} extension cells are still pending. " if pending else "")
+             + (f"Runs {', '.join(skipped)} were not needed under the rung-2 rule." if skipped else ""), "",
+             "|Arm|Added rates (dev NLL, mean)|Selected rate: grid → extended|Test NLL: grid → extended|",
+             "|---|---|---|---|"]
+    for fam in ("primary", "static", "dense"):
+        for arm in ("two", "one", "direct", "matched"):
+            if (fam, arm) not in added:
+                continue
+            pick, old = grown["selection"][fam].get(arm), tuned["selection"][fam][arm]
+            means = (pick or {}).get("means", {})
+            rates = ", ".join(f"{_rate(lr)} ({means[str(lr)] if str(lr) in means else means.get(lr, float('nan')):.4f})"
+                              for lr in sorted(added[(fam, arm)]))
+            new_arm = grown["arms"].get(fam, {}).get(arm)
+            after = (f"{_rate(pick['lr'])}{' (grid edge)' if pick['edge'] else ''}" if pick else "pending")
+            test = (f"{tuned['arms'][fam][arm]['test']:.4f} → **{new_arm['test']:.4f}**" if new_arm else "pending")
+            lines.append(f"|{FAMILY_NAMES[fam]}{ARM_LABELS_TEXT[arm]}|{rates}|{_rate(old['lr'])} → {after}|{test}|")
+    if grown.get("contrasts"):
+        lines += ["", "|Extended comparison|Rates|Δ NLL|95% story interval|95% seed interval (t, df=2)|Verdict|",
+                  "|---|---|---:|---|---|---|"]
+        for row in grown["contrasts"]:
+            lines.append(f"|{row['name'].replace('Tuned', 'Extended')}|{_rate(row['lr'][0])} vs {_rate(row['lr'][1])}|"
+                         f"{row['delta']:+.5f}|[{row['low']:+.5f}, {row['high']:+.5f}]|{seed_interval(row)}|"
+                         f"{comparison_label(row)}|")
+    hyp = grown.get("hypotheses") or {}
+    if hyp:
+        verdict = lambda h: "**holds**" if h["holds"] else "**falsified**"
+        lines += ["", "**Predictions registered for the extension.** "
+                  f"P1, all three verdicts still favor the comparator: {verdict(hyp['P1'])}. "
+                  f"P2, no primary arm selects 0.064: {verdict(hyp['P2'])} "
+                  f"({', '.join(f'{k} {_rate(v)}' for k, v in hyp['P2']['selected'].items())}). "
+                  f"P3, both dense arms select at least 0.008: {verdict(hyp['P3'])} "
+                  f"({', '.join(f'{k} {_rate(v)}' for k, v in hyp['P3']['selected'].items())})."]
+    return lines
+
+
+ARM_LABELS_TEXT = {"two": "Two generators", "one": "One generator", "direct": "Direct Transformer",
+                   "matched": "Direct · matched start"}
+
+
 def tuning_section(tuned, base="results", amendment="reports/amendment-tuning.md", figure="docs/tuning.png"):
     """Markdown for the learning-rate tuning amendment, generated only from analysis.json."""
     if not tuned:
@@ -342,7 +398,12 @@ def tuning_section(tuned, base="results", amendment="reports/amendment-tuning.md
         lines += ["", "Static and dense arms were tuned on seed 0 only and are descriptive.", "",
                   "|Arm (seed 0)|Selected rate|Test NLL tuned|Test NLL at 0.001|Run|", "|---|---:|---:|---:|---|", *side]
     lines += swap_by_rate(tuned.get("swaps", {}))
+    lines += extension_section(tuned.get("extension"), tuned, base,
+                               amendment.replace("amendment-tuning.md", "amendment-tuning-extension.md"))
     lines += ["", f"![Development loss against peak learning rate for every tuned arm]({figure})", ""]
+    if tuned.get("extension"):
+        lines += ["Circles mark selections in the registered grid. Squares mark selections that moved after the "
+                  "extension, whose rates are shaded.", ""]
     if all(c["status"] != "pending" for c in cells):
         review = amendment.replace("amendment-tuning.md", "reviews/14-tuning-review.md")
         lines += [f"[Adversarial review of the tuning]({review}): registration timing, selection leakage, "

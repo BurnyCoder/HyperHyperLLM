@@ -65,3 +65,25 @@ def test_plain_paragraph_follows_the_tuned_verdict():
     assert "The single generator still beat HyperHyperLLM." in text
     assert text.index("the directly trained storyteller that started") < text.index("HyperHyperLLM.")
     assert "could no longer be told apart" in plain_tuning(_tuned("inconclusive"))
+
+
+def test_extension_section_reports_moves_skips_and_predictions():
+    """reports/amendment-tuning-extension.md: added rates, selections before and after, P1-P3."""
+    from hyperhyperllm.reporting import extension_section
+    tuned = _tuned()
+    tuned["selection"]["primary"]["direct"] = dict(lr=.016, dev=2.37, edge=True)
+    row = dict(_tuned()["contrasts"][0], lr=[.004, .032])
+    grown = dict(cells=[dict(family="primary", arm="direct", lr=.032, seed=s, status="complete") for s in (0, 1, 2)],
+                 needed={"160": False, "163": False},
+                 selection=dict(primary=dict(direct=dict(lr=.032, dev=2.36, edge=False,
+                                                         means={"0.016": 2.37, "0.032": 2.36}))),
+                 arms=dict(primary=dict(direct=dict(tuned["arms"]["primary"]["direct"], lr=.032, test=2.35))),
+                 contrasts=[row],
+                 hypotheses=dict(P1=dict(holds=True), P2=dict(selected={"direct": .032}, holds=True),
+                                 P3=dict(selected={"one": .004}, holds=False)))
+    text = "\n".join(extension_section(grown, tuned, "results", "reports/amendment-tuning-extension.md"))
+    assert "|Direct Transformer|0.032 (2.3600)|0.016 → 0.032|2.5000 → **2.3500**|" in text
+    assert "Runs 160, 163 were not needed under the rung-2 rule." in text
+    assert "|Extended prompt|0.004 vs 0.032|" in text
+    assert "P3, both dense arms select at least 0.008: **falsified** (one 0.004)." in text
+    assert extension_section({}, tuned, "results", "x") == []
