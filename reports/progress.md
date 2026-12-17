@@ -2,9 +2,9 @@
 
 **Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**8/73 trained · 8 models evaluated · 28/187 scheduled evaluations completed.** 65 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 5.65 min and evaluation 3.04 min. Remaining training forecast 431–2345 min (7.18–39.08 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**9/73 trained · 8 models evaluated · 28/187 scheduled evaluations completed.** 64 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 6.00 min and evaluation 3.04 min. Remaining training forecast 430–2342 min (7.17–39.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.0035 kWh across 16 measured stages out of 16. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.0036 kWh across 17 measured stages out of 17. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
@@ -32,7 +32,7 @@ Negative differences favor the first model. Intervals describe variation across 
 |14|HyperHyperLLM prompt LR 0.002|0|planned|—|—|—|—|—|—|—|—|
 |15|HN ← 02|0|evaluated|2.926|18.652|0.363|0.28|7.50|0.05|23.63|1.67|
 |16|HN ← 06|0|evaluated|2.969|19.467|0.353|0.40|10.62|0.05|22.95|1.67|
-|17|HN ← 10|0|planned|—|—|—|—|—|—|—|—|
+|17|HN ← 10|0|trained|—|—|—|0.36|11.00|0.05|26.02|1.67|
 |18|HHN ← 15,16,17|0|planned|—|—|—|—|—|—|—|—|
 |19|HN ← 02 mse|0|planned|—|—|—|—|—|—|—|—|
 |20|HN ← 06 mse|0|planned|—|—|—|—|—|—|—|—|

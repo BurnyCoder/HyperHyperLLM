@@ -2,7 +2,7 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
-**8/73 trained · 8 models evaluated · 28/187 scheduled evaluations completed.** 65 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 5.65 min and evaluation 3.04 min. Remaining training forecast 431–2345 min (7.18–39.08 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**9/73 trained · 8 models evaluated · 28/187 scheduled evaluations completed.** 64 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 6.00 min and evaluation 3.04 min. Remaining training forecast 430–2342 min (7.17–39.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -22,7 +22,7 @@
 |14|HyperHyperLLM prompt LR 0.002|0|planned|—|—|—|—|—|—|—|—|
 |15|HN ← 02|0|evaluated|2.926|18.652|0.363|0.28|7.50|0.05|23.63|1.67|
 |16|HN ← 06|0|evaluated|2.969|19.467|0.353|0.40|10.62|0.05|22.95|1.67|
-|17|HN ← 10|0|planned|—|—|—|—|—|—|—|—|
+|17|HN ← 10|0|trained|—|—|—|0.36|11.00|0.05|26.02|1.67|
 |18|HHN ← 15,16,17|0|planned|—|—|—|—|—|—|—|—|
 |19|HN ← 02 mse|0|planned|—|—|—|—|—|—|—|—|
 |20|HN ← 06 mse|0|planned|—|—|—|—|—|—|—|—|
@@ -91,3 +91,4 @@
 - [10 · Direct Transformer](10/experiment.md) — Small development panel NLL from 7.286 to 2.894. Inspect held-out comparisons before interpreting this trajectory.
 - [15 · HN ← 02](15/experiment.md) — Regression objective from first logged 1.884810 to 0.000020. Weight error alone cannot establish functional preservation.
 - [16 · HN ← 06](16/experiment.md) — Regression objective from first logged 1.841378 to 0.004525. Weight error alone cannot establish functional preservation.
+- [17 · HN ← 10](17/experiment.md) — Regression objective from first logged 1.844569 to 0.004330. Weight error alone cannot establish functional preservation.
