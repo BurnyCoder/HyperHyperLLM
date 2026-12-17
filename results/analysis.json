@@ -1334,10 +1334,10 @@
         "seed": 0,
         "lr": 0.008,
         "id": "134",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.486318276517754,
+        "test": 2.4772460674225316,
+        "accuracy": 0.440612070195463,
+        "status": "complete"
       },
       {
         "family": "static",
@@ -1345,10 +1345,10 @@
         "seed": 0,
         "lr": 0.008,
         "id": "135",
-        "dev": null,
-        "test": null,
-        "accuracy": null,
-        "status": "pending"
+        "dev": 2.39752273983622,
+        "test": 2.390984287959461,
+        "accuracy": 0.4558373927399466,
+        "status": "complete"
       },
       {
         "family": "static",
