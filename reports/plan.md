@@ -41,6 +41,11 @@ Use uv, a local environment, private timestamped logs, local restart state and a
 
 ## Future work
 
+- [ ] Extend the learning-rate grid above 0.016 for the one-generator and direct arms, whose selected rates sat at the grid edge ([tuning review](reviews/14-tuning-review.md)).
+- [ ] Tune the per-token arms, which were too slow for the 2-hour tuning budget.
+- [ ] Re-test the tuned comparison on a fresh test split, since the current test stories were reused for exploratory choices.
+- [ ] Test whether stronger prompt dependence (higher rates, longer prompts, prompt-only decoders) changes the depth ranking. Prompt-swap effects grew with the learning rate across the tuning grid.
+- [ ] Tune more than the peak learning rate (warm-up, weight decay, batch size) with equal budgets per arm, following [Dodge et al.](https://arxiv.org/abs/1909.03004).
 - [ ] Try Transformers at every network level, preserving complete weight generation.
 - [ ] Train bigger models on more diverse data and longer contexts.
 - [ ] Study n-hypernetworks for arbitrary n, from a direct model at n=0 to n consecutive complete generators, using both training strategies.

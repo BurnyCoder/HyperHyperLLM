@@ -4,13 +4,13 @@ import math
 import re
 
 from . import crossover
-from .reporting import baseline_summary, headline, main_table, seed_table, swap_range
+from .reporting import baseline_summary, headline, main_table, seed_table, swap_range, tuning_section
 from .study import ROOT
 
 SITE = "https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/"
 
 
-def opening(result, rows, preservation, interventions=None):
+def opening(result, rows, preservation, interventions=None, tuned=None):
     """Lead with the registered test, keeping the bigram and separate fits in scope."""
     interventions = interventions or {}
     if not result:
@@ -46,7 +46,11 @@ def opening(result, rows, preservation, interventions=None):
                      f"{max(start):.4f} nats per token. Effects of the main comparison’s size can therefore "
                      "arise from initialization alone. [Independent audit](reports/reviews/13-independent-audit.md)")
     if result.get("reversal"):
-        lines.append("**Did tuning change the ranking?** " + result["reversal"] +
+        tuned_rows = (tuned or {}).get("contrasts", [])
+        after = (" When every model received the same learning-rate search on development stories, all three "
+                 "baselines again beat HyperHyperLLM ([equal tuning](#does-the-ranking-survive-equal-learning-rate-tuning))."
+                 if len(tuned_rows) == 3 and all(c["verdict"] == "contradicts lower NLL" for c in tuned_rows) else "")
+        lines.append("**Did tuning change the ranking?** " + result["reversal"] + after +
                      " [Learning-rate comparison](reports/reviews/10-sensitivity.md) · [Run 14](results/14/eval.json)")
     bigram = rows["02"]["eval"].get("endpoints", {}).get("E01.0")
     if bigram and rows["01"]["eval"]["nll"] < bigram["nll"]:
@@ -66,9 +70,9 @@ def opening(result, rows, preservation, interventions=None):
             f"{prompt['high']:+.4f} nats per token, raising it on {min(prompt['raised'])/prompt['units']:.0%}–"
             f"{max(prompt['raised'])/prompt['units']:.0%} of pairs"
             + (f" (dense generators: at most {dense['high']:+.4f})" if dense else "") +
-            ". So the prompt-conditioned decoders were nearly the same for every story, and the main "
-            "comparison is between differently parameterized, almost static decoders. "
-            "The decoder still saw the original text in every swap.")
+            ". So at the registered learning rate the prompt-conditioned decoders were nearly the same for "
+            "every story, and the main comparison is between differently parameterized, almost static "
+            "decoders. The decoder still saw the original text in every swap." + _swap_growth(tuned))
     if preservation.get("verdict") == "contradicted":
         lines.append("**Could we rebuild trained models instead?** After two rounds of [weight reconstruction]"
                      "(#what-survives-reconstruction), the models failed the prespecified test for preserving "
@@ -77,7 +81,7 @@ def opening(result, rows, preservation, interventions=None):
     return "\n\n".join(lines)
 
 
-def overview(rows, comparisons, assignments, preservation, interventions=None, *, show_primary=True):
+def overview(rows, comparisons, assignments, preservation, interventions=None, *, show_primary=True, tuned=None):
     """Distinguish the fixed seed-zero illustration from the primary multi-seed test."""
     interventions = interventions or {}
     pair = next((p for p in comparisons if p["name"] == "Prompt"), None)
@@ -115,7 +119,7 @@ def overview(rows, comparisons, assignments, preservation, interventions=None, *
                      f"one-generator model reached {rows['69']['eval']['accuracy']:.2%}. "
                      f"The two-generator model trained {ratio:.1f} times as many parameters as the larger "
                      f"chunked model, which reached {large['eval']['accuracy']:.2%}. "
-                     + _dense_caveat(rows, interventions))
+                     + _dense_caveat(rows, interventions, tuned))
     if preservation and assignments.get("inner") and assignments.get("outer"):
         verdict = "failed" if preservation["verdict"]=="contradicted" else preservation["verdict"]
         lines.append(f"**Starting weights mattered.** The [separate reconstruction experiment](reports/reviews/04-reconstruction.md) "
@@ -123,6 +127,47 @@ def overview(rows, comparisons, assignments, preservation, interventions=None, *
                      "each individual generator did best when it started with the same random numbers as its target. "
                      "Moving the outer generator’s first block of starting values helped two targets and hurt the third.")
     return "\n\n".join(lines) or "The initial comparison is available in the paired results below."
+
+
+NAMES = {"two": "HyperHyperLLM", "one": "the single generator", "direct": "the directly trained storyteller",
+         "matched": "the directly trained storyteller that started from HyperHyperLLM’s weights"}
+
+
+def plain_tuning(tuned):
+    """Plain-English paragraph on the tuning amendment, from the analysis record only."""
+    text = ("HyperHyperLLM pulled ahead in one trial when we [let it make larger changes as it learned]"
+            "(reports/reviews/10-sensitivity.md). ")
+    main = (tuned or {}).get("arms", {}).get("primary", {})
+    contrasts = {c["name"]: c for c in (tuned or {}).get("contrasts", [])}
+    if len(main) < 4 or "Tuned prompt" not in contrasts:
+        return text + ("We don’t yet know which model would win if we gave the simpler models the same chance "
+                       "to improve. We are [testing that](reports/amendment-tuning.md) by tuning every model’s "
+                       "learning rate on separate development stories.")
+    order = sorted(main, key=lambda k: main[k]["test"])
+    ranked = ", then ".join(NAMES[k] for k in order)
+    primary = contrasts["Tuned prompt"]
+    if primary["verdict"] == "contradicts lower NLL":
+        depth = "The single generator still beat HyperHyperLLM."
+    elif primary["verdict"] == "supports lower NLL":
+        depth = "With tuning, HyperHyperLLM beat the single generator."
+    else:
+        depth = "HyperHyperLLM and the single generator could no longer be told apart."
+    return (text + "So we [gave every model the same chance](#does-the-ranking-survive-equal-learning-rate-tuning): "
+            "each tried the same learning rates, and we picked each model’s best setting on separate practice "
+            f"stories before testing. After this tuning, from best to worst, the order was {ranked}. "
+            + depth)
+
+
+def _swap_growth(tuned):
+    """How the two-generator prompt swap changes at the rate the tuning selected."""
+    pick = ((tuned or {}).get("selection", {}).get("primary") or {}).get("two")
+    swaps = [v for k, v in (tuned or {}).get("swaps", {}).items()
+             if k.endswith("-E11.0") and pick and v["lr"] == pick["lr"]]
+    if not swaps:
+        return ""
+    return (f" Prompt use grew with the learning rate: at the two-generator model’s tuned rate ({pick['lr']:g}) "
+            f"the swap raised loss by {min(v['delta'] for v in swaps):+.4f} to {max(v['delta'] for v in swaps):+.4f}. "
+            "[By rate](#does-the-ranking-survive-equal-learning-rate-tuning)")
 
 
 def _share(swap):
@@ -133,7 +178,7 @@ def _share(swap):
     return f"{low:,}–{high:,} of {units:,}" if low != high else f"{low:,} of {units:,}"
 
 
-def _dense_caveat(rows, interventions):
+def _dense_caveat(rows, interventions, tuned=None):
     """Keep the parameter count separate from the size of the decoder that makes predictions."""
     swap = swap_range(interventions, "E23")
     # The direct model optimizes exactly the decoder, so its count is the decoder size.
@@ -144,13 +189,33 @@ def _dense_caveat(rows, interventions):
     if swap:
         text += (f"Swapping their prompts changed loss by at most {swap['high']:+.4f} nats per token, "
                  "so the extra parameters did not produce a prompt-dependent decoder. ")
-    return text + ("Larger capacity therefore does not explain the gain by itself. One untested explanation "
-                   "is optimization: with Adam, the output projection alone can move a weight emitted by the "
-                   "one-generator dense model up to eight times further per step than a directly trained "
-                   "weight at the same learning rate, before counting updates to the prompt encoder. The "
-                   "[learning-rate amendment](reports/amendment-tuning.md) tests this by tuning every arm. "
-                   "[Dense comparison](reports/reviews/09-dense-and-scaling.md) · "
+    text += "Larger capacity therefore does not explain the gain by itself. " + _dense_tuning(tuned)
+    return text + ("[Dense comparison](reports/reviews/09-dense-and-scaling.md) · "
                    "[Independent audit](reports/reviews/13-independent-audit.md)")
+
+
+def _dense_tuning(tuned):
+    """Before tuning: the untested optimization explanation. After: what equal tuning showed."""
+    h3 = (tuned or {}).get("hypotheses", {}).get("H3")
+    dense = (tuned or {}).get("arms", {}).get("dense", {})
+    if not h3 or "one" not in dense:
+        return ("One untested explanation is optimization: with Adam, the output projection alone can move a "
+                "weight emitted by the one-generator dense model up to eight times further per step than a "
+                "directly trained weight at the same learning rate, before counting updates to the prompt "
+                "encoder. The [learning-rate amendment](reports/amendment-tuning.md) tests this by tuning "
+                "every arm. ")
+    pick = tuned["selection"]["primary"]["direct"]["lr"]
+    direct0 = next(c["test"] for c in tuned["cells"]
+                   if (c["family"], c["arm"], c["seed"], c["lr"]) == ("primary", "direct", 0, pick))
+    one = dense["one"]
+    edge = tuned["selection"]["dense"]["one"]["edge"] and tuned["selection"]["primary"]["direct"]["edge"]
+    return (f"[Equal learning-rate tuning](#does-the-ranking-survive-equal-learning-rate-tuning) showed that most "
+            f"of the gap came from the shared learning rate. The tuned direct model averaged "
+            f"{h3['direct_tuned']:.4f}, below the dense one-generator model’s {h3['dense_one']:.4f} at the "
+            f"registered rate (prediction H3 {'held' if h3['holds'] else 'failed'}). The dense generators also "
+            f"preferred a higher rate. Tuned on the first seed, the one-generator dense model reached "
+            f"{one['test']:.4f} at {one['lr']:g}, against {direct0:.4f} for the direct model on that seed"
+            + (", both at the edge of their grids" if edge else "") + ". ")
 
 
 def scorecard(rows):
@@ -242,7 +307,7 @@ def stage_results(rows, preservation):
     return "\n".join(table)
 
 
-def render(rows,comparisons,assignments,preservation,plots,progress,contrast,resources,interventions=None):
+def render(rows,comparisons,assignments,preservation,plots,progress,contrast,resources,interventions=None,tuned=None):
     """One template owns the layout. Replace named slots once so model text stays literal."""
     interventions = interventions or {}
     template=(ROOT/"templates/README.md.in").read_text(encoding="utf-8")
@@ -263,10 +328,11 @@ def render(rows,comparisons,assignments,preservation,plots,progress,contrast,res
                  "[Audit script](scripts/audit_assignment.py)\n")
     figures="\n\n".join(f"![{p['title']}](docs/{p['url']})" for p in plots)
     result = baseline_summary(rows, comparisons)
-    slots=dict(opening=opening(result, rows, preservation, interventions),
-               overview=overview(rows,comparisons,assignments,preservation,interventions,show_primary=not result), motion=media,
+    slots=dict(opening=opening(result, rows, preservation, interventions, tuned),
+               overview=overview(rows,comparisons,assignments,preservation,interventions,show_primary=not result,tuned=tuned), motion=media,
                progress=progress.strip(), seeds=seed_table(rows, comparisons, include_main=not result).strip(), scorecard=scorecard(rows),
                contrast=(headline(comparisons)+contrast).strip(),
                examples=examples(rows), preservation=stage_results(rows,preservation),
-               assignment=detail.strip(),plots=figures or "Charts pending.",resources=resources)
+               assignment=detail.strip(),plots=figures or "Charts pending.",resources=resources,
+               plain=plain_tuning(tuned), tuning=tuning_section(tuned or {}).strip())
     return re.sub(r"\{\{([a-z]+)\}\}",lambda m:slots[m[1]],template).rstrip()+"\n"

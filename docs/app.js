@@ -283,10 +283,29 @@ function renderComparisons() {
     }
   }
   const contrasts = study.comparisons || [];
+  renderTuning();
   if (!contrasts.length) return $("comparisons").replaceChildren(empty("Paired comparisons will appear when matching scores are available."));
-  const extent = Math.max(...contrasts.flatMap(c => [c.delta, c.low, c.high]).filter(finite).map(Math.abs)) || 1;
+  $("comparisons").replaceChildren(...effectCards(contrasts));
+}
+
+// The registered amendment: selected rates and the tuned contrasts, from study.tuning only.
+function renderTuning() {
+  const tuning = study.tuning || {};
+  $("tuning-panel").hidden = !tuning.cells;
+  if (!tuning.cells) return;
+  const done = tuning.cells.filter(c => c.status !== "pending").length;
+  const arms = tuning.arms?.primary || {};
+  const rows = ["two", "one", "direct", "matched"].filter(k => arms[k]).map(k =>
+    node("div", arms[k].label + " · selected rate " + arms[k].lr + " · test NLL " + number(arms[k].test, 4) +
+      " (at 0.001: " + number(arms[k].registered_test, 4) + ")", "small"));
+  $("tuning").replaceChildren(node("p", done + " / " + tuning.cells.length + " grid cells scored or failed"),
+    ...rows, ...effectCards(tuning.contrasts || []));
+}
+
+function effectCards(contrasts) {
+  const extent = Math.max(...contrasts.flatMap(c => [c.delta, c.low, c.high, c.seed_interval?.low, c.seed_interval?.high]).filter(finite).map(Math.abs)) || 1;
   const pos = n => 50 + 47 * n / extent;
-  $("comparisons").replaceChildren(...contrasts.map(c => {
+  return contrasts.map(c => {
     const card = node("div", null, "effect");
     card.append(node("strong", c.name), node("p", c.label || c.verdict || "Pending"));
     if ([c.delta, c.low, c.high].every(finite)) {
@@ -303,8 +322,10 @@ function renderComparisons() {
       card.append(node("div", differences.join(" · "), "small"));
       if (finite(c.sd)) card.append(node("div", "Sample SD across seeds " + number(c.sd, 5), "small"));
     }
+    const seed = c.seed_interval;
+    if (seed && finite(seed.low)) card.append(node("div", "95% seed interval (t, df = 2) [" + number(seed.low, 4) + ", " + number(seed.high, 4) + "]" + (seed.low <= 0 && seed.high >= 0 ? " · includes zero" : ""), "small"));
     return card;
-  }));
+  });
 }
 
 // The two grids use different assignments. Keep their losses and paired estimates from

@@ -17,7 +17,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
-from .reporting import swap_range
+from .reporting import ARM_NAMES, _series, comparison_label, grid_status, swap_range
 
 BASE = "https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation"
 REPO = BASE + "/blob/main/"
@@ -54,6 +54,7 @@ class _Page(Canvas):
         self.initialization = study.get("initialization")
         self.assignments = study.get("assignments",{})
         self.interventions = study.get("interventions", {})
+        self.tuning = study.get("tuning") or {}
         mandatory = [r for r in self.runs.values() if not r.get("large") and not r.get("tuning")
                      and "check" not in r]
         done = sum(r["status"] == "evaluated" for r in mandatory)
@@ -203,29 +204,32 @@ def _intro(p):
     p.label(48, 113, TITLE, 15, "Serif", INK, 516)
     p.label(48, 140, BYLINE, 10.1, color=MUTED)
     p.heading(176, "Abstract")
-    p.body(198, _headline(p) + " We compared held-out TinyStories loss at the registered "
-           "learning rate [1, 2]. The first network reads a prompt and writes every weight of a "
-           "second network, which writes every weight of a Transformer. " + _finding(p)
-           + " Story intervals hold these fits fixed. Compute and trainable parameter counts differ. "
-           + _context(p) + _staged(p), size=9.8)
-    _chain(p, 316)
-    p.body(437, "Figure 1. The two weight vectors are differentiable outputs. The decoder also "
+    y = p.body(198, _headline(p) + " We compared held-out TinyStories loss at the registered "
+               "learning rate [1, 2]. The first network reads a prompt and writes every weight of a "
+               "second network, which writes every weight of a Transformer. " + _finding(p)
+               + " Story intervals hold these fits fixed. Compute and trainable parameter counts differ. "
+               + _context(p) + _tuned_sentence(p) + " " + _staged(p), size=9.3)
+    # Everything below the abstract moves down when the data-derived abstract runs long.
+    d = max(0, y + 6 - 316)
+    _chain(p, 316 + d)
+    p.body(437 + d, "Figure 1. The two weight vectors are differentiable outputs. The decoder also "
            "receives the visible text. Each forward pass in training rebuilds both vectors.",
            size=9, face="Sans", color=MUTED)
-    p.heading(493, "1    Motivation and related work")
-    p.body(516, "An ordinary decoder learns a single set of weights. A hypernetwork can generate "
-           "weights as a function of its input [3]. Nesting generators has precedents in "
-           "hyperhypernetworks [4, 17] and recursive classifier generation [5]. Schmidhuber’s "
-           "fast weights [16] led to preliminary hierarchical fast-weight language models [6]. Here we test "
-           "two complete generations, "
-           "including the word representations and final projection, under matched decoder size "
-           "and story exposure. We make no priority claim for the broader idea.")
-    p.body(620, "Our staged experiment fits known weights with layer-wise normalization [7]. "
-           "Theta pretrains autoencoders on weights from many models [8, 9]. "
-           "A close match between flattened parameters need not guarantee similar predictions. "
-           "Conversely, neuron permutations can preserve behavior while changing a tensor [10]. "
-           "We therefore pair reconstruction error with held-out probability comparisons.")
-    p.source(714, "Study record   /   Preregistration, hypotheses and analysis rules  ↗", REPO+"reports/preregistration.md")
+    p.heading(486 + d, "1    Motivation and related work")
+    y = p.body(509 + d, "An ordinary decoder learns a single set of weights. A hypernetwork can generate "
+               "weights as a function of its input [3]. Nesting generators has precedents in "
+               "hyperhypernetworks [4, 17] and recursive classifier generation [5]. Schmidhuber’s "
+               "fast weights [16] led to preliminary hierarchical fast-weight language models [6]. Here we "
+               "test two complete generations, including the word representations and final projection, "
+               "under matched decoder size and story exposure. We make no priority claim for the broader idea.")
+    y = p.body(y + 8, "Our staged experiment fits known weights with layer-wise normalization [7]. "
+               "Theta pretrains autoencoders on weights from many models [8, 9]. "
+               "A close match between flattened parameters need not guarantee similar predictions. "
+               "Conversely, neuron permutations can preserve behavior while changing a tensor [10]. "
+               "We therefore pair reconstruction error with held-out probability comparisons.")
+    if y + 14 > 740:
+        raise ValueError("First page overflows its footer")
+    p.source(y + 14, "Study record   /   Preregistration, hypotheses and analysis rules  ↗", REPO+"reports/preregistration.md")
     p.showPage()
 
 
@@ -418,16 +422,119 @@ def _main_results(p):
         bigram = _score(p, "02").get("endpoints", {}).get("E01.0", {}).get("nll")
         control = (f' The default prompt model beat the bigram control (NLL {bigram:.4f}, Appendix D).'
                    if bigram is not None and bigram > _score(p, "01")["nll"] else "")
+        later = (" Section 4.2 tunes every arm, choosing rates on development stories."
+                 if p.tuning.get("contrasts") else " The ranking at equal tuning budgets remains unknown.")
         p.body(598, f'At seed 0, doubling the peak rate from {p.runs["01"]["lr"]} to '
                f'{p.runs["14"]["lr"]} lowered two-generator NLL to {a:.4f} (run 14), below the '
-               "three default neural baselines. Only the two-generator model received this sweep. "
-               "The ranking at equal tuning budgets remains unknown." + control)
+               "three default neural baselines. Only the two-generator model received this sweep, "
+               "scored on the test stories." + later + control)
     else:
         p.body(598, "Compare runs 01, 13 and 14 at seed zero. A balanced sweep would also tune "
                "the direct and single-generator models, selecting settings on development data.")
     p.source(665, "Learning-rate sensitivity   /   All settings and seed-zero contrasts  ↗", REPO+"reports/reviews/10-sensitivity.md")
     p.source(689, "Interactive study   /   Inspect the runs and story continuations  ↗", SITE)
     p.source(713, "Video   /   Initial results, code draws and the preservation threshold  ↗", SITE+"evidence.mp4")
+    p.showPage()
+
+
+def _dense_sentence(p):
+    """Adam bounds steps in the optimized parameters, not in the decoder weights they produce [19]."""
+    h3 = p.tuning.get("hypotheses", {}).get("H3")
+    base = "Adam bounds steps in the optimized parameters, not in the decoder weights they produce [19]"
+    if not h3:
+        return base + ", so a shared rate gives each parameterization a different effective step size. "
+    return base + (f". Tuned direct decoders ({h3['direct_tuned']:.4f}) beat the dense one-generator model at "
+                   f"the registered rate ({h3['dense_one']:.4f}; H3). ")
+
+
+def _tuned_sentence(p):
+    """One abstract sentence for the registered tuning amendment, once its contrasts exist."""
+    rows = {c["name"]: c for c in p.tuning.get("contrasts", [])}
+    h2 = p.tuning.get("hypotheses", {}).get("H2")
+    if "Tuned prompt" not in rows or not h2:
+        return ""
+    r = rows["Tuned prompt"]
+    side = ("one generator still won" if r["verdict"] == "contradicts lower NLL" else
+            "two generators won" if r["verdict"] == "supports lower NLL" else "the depth contrast was inconclusive")
+    return (f" With every arm's learning rate tuned on development stories, {side} (Δ = {r['delta']:+.4f}, "
+            f"[{r['low']:+.4f}, {r['high']:+.4f}]) and the arm spread fell from {h2['registered']:.3f} to "
+            f"{h2['tuned']:.3f} nats.")
+
+
+def _tuning(p):
+    """Registered learning-rate amendment: selection on development stories, one test scoring."""
+    t = p.tuning
+    if not t:
+        return
+    p.header("Learning-rate tuning")
+    p.heading(76, "4.2    Equal learning-rate tuning (registered amendment)")
+    y = p.body(100, "Every arm received the same search over peak learning rates "
+               f"{', '.join(f'{x:g}' for x in t['grid']['primary'])} on seeds 0–2, with all other settings "
+               "unchanged. Each arm's rate minimized mean NLL on 512 development stories. Test stories "
+               f"were scored once, after selection [20, 21]. {grid_status(t['cells'])} Circles mark selected "
+               "rates.", size=9.6)
+    image = Path("docs/tuning.png")
+    if image.exists():
+        from reportlab.lib.utils import ImageReader
+        reader = ImageReader(str(image))
+        w, h = reader.getSize()
+        height = 516 * h / w
+        p.drawImage(reader, 48, p.height - y - 6 - height, 516, height)
+        y += height + 20
+    main = t.get("arms", {}).get("primary", {})
+    if len(main) < 4 or not t.get("contrasts"):
+        p.body(y, "The tuned comparison appears when every primary cell is scored.", size=9.6)
+        p.showPage()
+        return
+    labels = ("Arm", "Rate", "Dev NLL", "Test tuned", "Test at 0.001")
+    positions = (58, 330, 404, 480, 554)
+    for i, key in enumerate((None, "two", "one", "direct", "matched")):
+        arm = main.get(key)
+        cells = labels if not key else (arm["label"], f'{arm["lr"]:g}', f'{t["selection"]["primary"][key]["dev"]:.4f}',
+                                        f'{arm["test"]:.4f}', f'{arm["registered_test"]:.4f}')
+        p.block(48, y, 516, 19, INK if not i else FAINT if i % 2 else WHITE)
+        for j, (x, cell) in enumerate(zip(positions, cells, strict=True)):
+            p.label(x, y+13, cell, 9, "Bold" if not i or j == 3 else "Sans", WHITE if not i else INK,
+                    (250, 60, 66, 66, 70)[j], right=j > 0)
+        y += 19
+    y += 14
+    for row in t["contrasts"]:
+        seed = row.get("seed_interval") or {}
+        y = p.body(y, f'{row["name"]} ({row["lr"][0]:g} vs {row["lr"][1]:g}): Δ = {row["delta"]:+.4f}, '
+                   f'story interval [{row["low"]:+.4f}, {row["high"]:+.4f}], seed interval '
+                   f'[{seed.get("low", float("nan")):+.4f}, {seed.get("high", float("nan")):+.4f}]. '
+                   f'{comparison_label(row)}.', size=9.3, face="Sans")
+    h = t["hypotheses"]
+    word = lambda x: "holds" if x["holds"] else "falsified"
+    y = p.body(y + 6, f'Prespecified predictions. H1, every arm selects a rate above 0.001: {word(h["H1"])}. '
+               f'H2, the arm spread shrinks from {h["H2"]["registered"]:.4f}: {word(h["H2"])} '
+               f'({h["H2"]["tuned"]:.4f}). H3, tuned direct reaches ≤ {h["H3"]["threshold"]:.4f}: '
+               f'{word(h["H3"])} ({h["H3"]["direct_tuned"]:.4f}).', size=9.6)
+    checks = "; ".join(f'run {c["id"]} vs {c["reference"]} ' + ("identical test NLL" if c["difference"] == 0
+                       else f'Δ {c["difference"]:+.4f}') for c in t["checks"])
+    agree = t.get("agreement") or {}
+    y = p.body(y + 6, f"Repeat checks: {checks}. Development and test NLL rank the {agree.get('cells', 0)} "
+               f"primary cells with Spearman ρ = {agree.get('spearman', float('nan')):.3f}.", size=9.3,
+               face="Sans", color=MUTED)
+    edge = [ARM_NAMES[k] for k in ("two", "one", "direct", "matched") if t["selection"]["primary"][k]["edge"]]
+    swaps = {}
+    for key, v in t.get("swaps", {}).items():
+        if key.endswith("-E11.0"):
+            swaps.setdefault(v["lr"], []).append(v["delta"])
+    note = (f"The {_series(edge)} arm{'s' if len(edge) > 1 else ''} selected an edge of the grid; as "
+            "registered, no runs were added, so those arms may improve further. " if edge else "")
+    if swaps:
+        lo, hi = min(swaps), max(swaps)
+        note += (f"Exploratory: two-generator prompt swaps rose from {min(swaps[lo]):+.4f}–{max(swaps[lo]):+.4f} "
+                 f"at {lo:g} to {min(swaps[hi]):+.4f}–{max(swaps[hi]):+.4f} at {hi:g}, so prompt use grew with "
+                 "the learning rate. ")
+    side = [f"{ARM_NAMES[arm]} {fam} {a['lr']:g} → {a['test']:.4f}" + (" (edge)" if t["selection"][fam][arm]["edge"] else "")
+            for fam in ("static", "dense") for arm, a in t["arms"].get(fam, {}).items()]
+    if side:
+        note += "Seed 0, descriptive: " + "; ".join(side) + "."
+    p.body(y + 6, note, size=9.3)
+    p.source(713, "Amendment   /   Grid, selection rule and predictions registered before training  ↗",
+             REPO+"reports/amendment-tuning.md")
     p.showPage()
 
 
@@ -706,14 +813,15 @@ def _discussion(p):
     p.heading(76, "5    Discussion, limitations and conclusion")
     if p.preservation.get("verdict") == "contradicted" and all(
             r["seeds"] == [0, 1, 2] and r["minimum"] > 0 for r in p.comparisons) and len(p.comparisons) == 7:
-        y = p.body(98, _headline(p) + " This holds at the registered rate, which every arm shared "
-                   "without per-arm tuning [20, 21]. One generator also won every alternative depth "
-                   "comparison. Prompt swaps barely changed loss, unlike per-token swaps (Appendix C). "
-                   "Dense decoders have the direct model’s size; under Adam the one-generator dense output "
-                   "projection alone can move each decoder weight up to eight times further per step [19]. "
-                   "Weight decay acts on different "
-                   "raw parameters in each arm, and the sensitivity runs reused the test set. These "
-                   "confounds prevent attributing the gaps to depth alone.", size=9.6)
+        tuned = {c["name"]: c for c in p.tuning.get("contrasts", [])}.get("Tuned prompt")
+        held = (" It also held after equal learning-rate tuning on development stories (Section 4.2) [20, 21]."
+                if tuned and tuned["verdict"] == "contradicts lower NLL" else
+                " This holds at the registered rate, which every arm shared without per-arm tuning [20, 21].")
+        y = p.body(98, _headline(p) + held + " One generator also won every alternative depth comparison. "
+                   "Prompt swaps barely changed loss at the registered rate, unlike per-token swaps (Appendix C). "
+                   "Dense decoders have the direct model’s size. " + _dense_sentence(p) + "Weight decay acts "
+                   "on different raw parameters in each arm, and the sensitivity runs reused the test set. "
+                   "These confounds prevent attributing the gaps to depth alone.", size=9.6)
     else:
         y = p.body(98, _finding(p) + " Decoder size and examples are matched, but optimized "
                    "parameter counts and computation differ. A prompt swap tests dependence on the "
@@ -760,8 +868,8 @@ def _discussion(p):
         if not url.startswith("https"):
             title += "   ·   arXiv " + url
             url = "https://arxiv.org/abs/" + url
-        p.source(y+8+14.5*i, f"[{i:02d}]   {title}  ↗", url)
-    y = p.body(y+8+14.5*len(refs)+16, "Use uv sync --frozen to restore dependencies and uv run "
+        p.source(y+8+14*i, f"[{i:02d}]   {title}  ↗", url)
+    y = p.body(y+8+14*len(refs)+16, "Use uv sync --frozen to restore dependencies and uv run "
                "hyperhyperllm report to rebuild every table and graphic from archived results.", size=9.4)
     p.heading(y + 16, "AI statement")
     y = p.body(y + 38, "Codex wrote the original codebase and paper. Claude Code (Anthropic) performed the "
@@ -769,7 +877,7 @@ def _discussion(p):
            "paper. Human cleanup and rewriting are in progress. A human provided the exact "
            "specifications that both executed.", size=9.5)
     if y > 742:
-        raise ValueError("Discussion page overflows its footer")
+        raise ValueError(f"Discussion page overflows its footer (y = {y:.0f})")
     p.showPage()
 
 
@@ -821,7 +929,7 @@ def render(study):
     Path("reports").mkdir(exist_ok=True)
     Path("docs").mkdir(exist_ok=True)
     p = _Page("reports/paper.pdf", 792, study)
-    for section in (_intro, _methods, _protocol, _main_results, _results, _samples, _appendix,
+    for section in (_intro, _methods, _protocol, _main_results, _tuning, _results, _samples, _appendix,
                     _estimates, _interventions, _controls, _assignment_results, _discussion):
         section(p)
     p.save()
