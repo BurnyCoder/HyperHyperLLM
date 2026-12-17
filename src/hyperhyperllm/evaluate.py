@@ -10,7 +10,7 @@ from . import data
 from .model import VOCAB, decode, decoder_sizes, normalized_mse, reconstruction_precision
 from .networks import complete, load, materialize, targets, verify
 from .runtime import DEVICE, Monitor, log, sync
-from .study import DATA, RESULTS, RUNS, LOGS, groups, name, now, read, save, digest, check_budget
+from .study import DATA, RESULTS, RUNS, LOGS, groups, name, now, primary, read, save, digest, check_budget
 
 
 def _scores(logits, truth):
@@ -340,4 +340,43 @@ def evaluate(r, micro=32):
     save(LOGS/"live.json",dict(id=rid,name=name(r),phase="evaluation",time=now(),
          step=len(endpoints),updates=len(endpoints),log=["Evaluation complete"],
          examples=examples,hardware=hardware,elapsed=result["seconds"],accuracy=accuracy,loss=nll))
+    return result
+
+
+@torch.no_grad()
+def development(r, micro=32):
+    """Score the primary endpoint on all 512 development stories, for selection only.
+
+    Learning-rate selection (reports/amendment-tuning.md) must never read test scores.
+    The story totals go to results/<id>/dev/, outside the eval.json score manifest, so
+    registered evaluation records and their digests stay unchanged.
+    """
+    rid = r["id"]
+    folder = RESULTS / rid / "dev"
+    record = RESULTS / rid / "dev.json"
+    identity = verify(r)
+    manifest = read(DATA / "manifest.json")
+    if record.exists():
+        previous = read(record)
+        if (previous["model"] != identity["model"]
+                or previous["windows"] != manifest["splits"]["dev"]["sha256"]
+                or any(digest(folder / f) != sha for f, sha in previous["scores"].items())):
+            raise ValueError("Archived development scores do not match this checkpoint")
+        return previous
+    folder.mkdir(parents=True, exist_ok=True)
+    start = time.monotonic()
+    net = load(r)
+    rows = torch.as_tensor(data.load(DATA, "dev"), device=DEVICE, dtype=torch.long)
+    label = primary(r)
+    # Same masks, decoding path and token weighting as the held-out primary endpoint.
+    metric, _ = _measure(r, net, rows, label, folder, micro, None, {})
+    sync()
+    result = dict(id=rid, label=label, nll=metric["nll"], accuracy=metric["accuracy"],
+                  tokens=metric["tokens"], stories=metric["stories"], model=identity["model"],
+                  windows=manifest["splits"]["dev"]["sha256"],
+                  stories_sha256=manifest["splits"]["dev"]["story_ids_sha256"],
+                  scores={metric["scores"]: digest(folder / metric["scores"])},
+                  seconds=time.monotonic() - start, finished=now())
+    save(record, result)
+    log(f"{rid} development {label} nll={result['nll']:.5f} on {result['stories']} stories")
     return result

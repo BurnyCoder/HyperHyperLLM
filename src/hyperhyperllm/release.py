@@ -6,7 +6,7 @@ import subprocess
 import sys
 import time
 
-from .study import ROOT, HOME, LOGS, RESULTS, DATA, ORDER, RUNS, DESIGN, read, save, now, name, groups, unresolved
+from .study import ROOT, HOME, LOGS, RESULTS, DATA, ORDER, RUNS, DESIGN, TUNING, read, save, now, name, groups, unresolved
 
 REPO="BurnyCoder/HyperHyperLLM"
 BASE="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation"
@@ -132,7 +132,7 @@ def upload(rid=None):
     print(ref.commit_url,flush=True)
 
 
-def publish(rid=None):
+def publish(rid=None, message=None):
     owner()
     from .report import report
     report()
@@ -141,7 +141,7 @@ def publish(rid=None):
         git("add","--",*public[i:i+100])
     if git("diff","--cached","--name-only"):
         phase="evaluation" if rid and (RESULTS/rid/"eval.json").exists() else "training"
-        git("commit","-m",f"Publish run {rid} {phase} record and regenerate study" if rid else "Refresh study materials")
+        git("commit","-m",message or (f"Publish run {rid} {phase} record and regenerate study" if rid else "Refresh study materials"))
     git("push","origin","main")
     if git("ls-remote","origin","refs/heads/main").split()[0]!=git("rev-parse","HEAD"):
         raise RuntimeError("GitHub revision mismatch")
@@ -247,3 +247,83 @@ def queue(until=None):
             if rid==until or (slot=="L" and until=="L"):
                 return
         save(LOGS/"queue.json",dict(stage="complete",at=now()))
+
+
+TUNING_CAP=120*60  # GPU wall-clock seconds, reports/amendment-tuning.md stop rule.
+
+
+def _child(cmd, rid, ledger):
+    """Run one stage in a fresh process and charge its wall-clock time to the GPU budget."""
+    start=time.monotonic()
+    code=subprocess.run([sys.executable,"-m","hyperhyperllm.cli",cmd,"--run",rid]).returncode
+    ledger["seconds"]+=time.monotonic()-start
+    save(LOGS/"tuning-budget.json",ledger)
+    return code
+
+
+def _publish_rung(label):
+    for attempt in range(4):
+        try:
+            publish(message=f"Publish learning-rate tuning {label} and regenerate study")
+            return
+        except Exception:
+            if attempt==3:
+                raise
+            time.sleep(20*(attempt+1))
+
+
+def tune():
+    """Run the registered tuning grid serially, publishing once per learning-rate rung.
+
+    Divergence (exit code 3) is a result and is not retried. Other failures get one retry.
+    No selection happens here: analysis.tuning() applies the dev-only rule afterwards.
+    """
+    owner()
+    import filelock
+    LOGS.mkdir(exist_ok=True)
+    with filelock.FileLock(str(LOGS/"tuning.lock"),timeout=0):
+        ledger=read(LOGS/"tuning-budget.json",{"seconds":0.,"started":now()})
+        from .analysis import family
+        baseline=[rid for rid,r in RUNS.items() if not r.get("tuning") and family(r)]
+        for rid in baseline:
+            if not (RESULTS/rid/"dev.json").exists() and _child("dev",rid,ledger):
+                raise RuntimeError(f"Development scoring failed for registered run {rid}")
+        if baseline:
+            _publish_rung("baseline development scores")
+        rung=None
+        for i,rid in enumerate(TUNING):
+            r=RUNS[rid]
+            key=(r.get("tuning","check"),r["lr"])
+            if ledger["seconds"]>=TUNING_CAP:
+                print(f"GPU budget reached before {rid}. Remaining tuning runs are not started.",flush=True)
+                save(LOGS/"tuning-budget.json",dict(ledger,stopped_before=rid,at=now()))
+                break
+            rung=key
+            for stage,cmd in (("train","train"),("eval","evaluate"),("dev","dev")):
+                folder=RESULTS/rid
+                if (folder/(stage+".json")).exists():
+                    continue
+                attempts=read(folder/"failure.json",[])
+                if attempts and attempts[-1].get("kind")=="diverged":
+                    break
+                if sum(a["stage"]==stage for a in attempts)>=2:
+                    break
+                save(LOGS/"queue.json",dict(id=rid,stage=stage,at=now(),tuning=True))
+                code=_child(cmd,rid,ledger)
+                if code==0:
+                    continue
+                attempts.append(dict(id=rid,stage=stage,at=now(),code=code,attempt=len(attempts)+1,
+                                     kind="diverged" if code==3 and stage=="train" else "error"))
+                save(folder/"failure.json",attempts)
+                if code==3 or sum(a["stage"]==stage for a in attempts)>=2:
+                    break
+                code=_child(cmd,rid,ledger)
+                if code:
+                    attempts.append(dict(id=rid,stage=stage,at=now(),code=code,attempt=len(attempts)+1,
+                                         kind="diverged" if code==3 and stage=="train" else "error"))
+                    save(folder/"failure.json",attempts)
+                    break
+            following=TUNING[i+1] if i+1<len(TUNING) else None
+            if following is None or (RUNS[following].get("tuning","check"),RUNS[following]["lr"])!=key:
+                _publish_rung(f"{key[0]} rate {key[1]}")
+        save(LOGS/"queue.json",dict(stage="tuning complete",at=now(),gpu_minutes=ledger["seconds"]/60))

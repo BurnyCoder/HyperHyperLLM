@@ -52,7 +52,8 @@ class _Page(Canvas):
         self.initialization = study.get("initialization")
         self.assignments = study.get("assignments",{})
         self.interventions = study.get("interventions", {})
-        mandatory = [r for r in self.runs.values() if not r.get("large")]
+        mandatory = [r for r in self.runs.values() if not r.get("large") and not r.get("tuning")
+                     and "check" not in r]
         done = sum(r["status"] == "evaluated" for r in mandatory)
         self.progress = f"{done} of {len(mandatory)} mandatory runs evaluated"
 
