@@ -2,7 +2,7 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
-**62/82 trained · 62 models evaluated · 149/199 scheduled evaluations completed.** 20 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 306.74 min and evaluation 24.73 min. Remaining training forecast 193–1058 min (3.22–17.63 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**63/82 trained · 62 models evaluated · 149/199 scheduled evaluations completed.** 19 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 307.56 min and evaluation 24.73 min. Remaining training forecast 192–1054 min (3.20–17.57 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -16,7 +16,7 @@
 |08|HyperLLM prompt|1|evaluated|2.978|19.651|0.358|0.93|18.66|0.36|21.51|2.18|
 |09|HyperHyperLLM prompt|2|evaluated|3.069|21.522|0.339|0.95|28.33|0.53|19.32|2.18|
 |10|Direct Transformer|2|evaluated|2.908|18.311|0.367|0.78|12.16|0.15|23.90|1.78|
-|11|Direct · matched|2|planned|—|—|—|—|—|—|—|—|
+|11|Direct · matched|2|trained|—|—|—|0.82|7.23|0.15|19.58|1.78|
 |12|HyperLLM prompt|2|planned|—|—|—|—|—|—|—|—|
 |13|HyperHyperLLM prompt LR 0.0005|0|evaluated|3.422|30.630|0.286|0.82|36.96|0.53|17.35|2.18|
 |14|HyperHyperLLM prompt LR 0.002|0|evaluated|2.772|15.994|0.389|0.79|36.44|0.53|14.98|2.18|
@@ -101,6 +101,7 @@
 - [08 · HyperLLM prompt](08/experiment.md) — Small development panel NLL from 7.508 to 2.956. Inspect held-out comparisons before interpreting this trajectory.
 - [09 · HyperHyperLLM prompt](09/experiment.md) — Small development panel NLL from 7.403 to 3.072. Inspect held-out comparisons before interpreting this trajectory.
 - [10 · Direct Transformer](10/experiment.md) — Small development panel NLL from 7.286 to 2.894. Inspect held-out comparisons before interpreting this trajectory.
+- [11 · Direct · matched](11/experiment.md) — Small development panel NLL from 7.403 to 2.901. Inspect held-out comparisons before interpreting this trajectory.
 - [13 · HyperHyperLLM prompt LR 0.0005](13/experiment.md) — Small development panel NLL from 7.420 to 3.425. Inspect held-out comparisons before interpreting this trajectory.
 - [14 · HyperHyperLLM prompt LR 0.002](14/experiment.md) — Small development panel NLL from 7.420 to 2.742. Inspect held-out comparisons before interpreting this trajectory.
 - [15 · HN ← 02](15/experiment.md) — Regression objective from first logged 1.884810 to 0.000020. Weight error alone cannot establish functional preservation.
