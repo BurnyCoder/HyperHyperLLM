@@ -2,7 +2,7 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
-**5/73 trained · 5 models evaluated · 19/187 scheduled evaluations completed.** 68 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 4.18 min and evaluation 1.90 min. Remaining training forecast 434–2355 min (7.23–39.25 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**6/73 trained · 5 models evaluated · 19/187 scheduled evaluations completed.** 67 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 4.96 min and evaluation 1.90 min. Remaining training forecast 433–2351 min (7.22–39.18 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -15,7 +15,7 @@
 |07|Direct · matched|1|planned|—|—|—|—|—|—|—|—|
 |08|HyperLLM prompt|1|planned|—|—|—|—|—|—|—|—|
 |09|HyperHyperLLM prompt|2|planned|—|—|—|—|—|—|—|—|
-|10|Direct Transformer|2|planned|—|—|—|—|—|—|—|—|
+|10|Direct Transformer|2|trained|—|—|—|0.78|12.16|0.15|23.90|1.78|
 |11|Direct · matched|2|planned|—|—|—|—|—|—|—|—|
 |12|HyperLLM prompt|2|planned|—|—|—|—|—|—|—|—|
 |13|HyperHyperLLM prompt LR 0.0005|0|planned|—|—|—|—|—|—|—|—|
@@ -88,3 +88,4 @@
 - [03 · Direct · matched](03/experiment.md) — Small development panel NLL from 7.420 to 2.919. Inspect held-out comparisons before interpreting this trajectory.
 - [04 · HyperLLM prompt](04/experiment.md) — Small development panel NLL from 7.420 to 3.067. Inspect held-out comparisons before interpreting this trajectory.
 - [06 · Direct Transformer](06/experiment.md) — Small development panel NLL from 7.503 to 2.919. Inspect held-out comparisons before interpreting this trajectory.
+- [10 · Direct Transformer](10/experiment.md) — Small development panel NLL from 7.286 to 2.894. Inspect held-out comparisons before interpreting this trajectory.
