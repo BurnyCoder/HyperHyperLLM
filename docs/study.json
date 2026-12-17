@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T02:54:27+00:00",
+  "updated": "2026-12-17T02:55:05+00:00",
   "runs": [
     {
       "id": "01",
@@ -43499,7 +43499,7 @@
         "17"
       ],
       "name": "HHN ← 17",
-      "status": "trained",
+      "status": "evaluated",
       "train": {
         "id": "41",
         "updates": 4096,
@@ -44604,6 +44604,165 @@
           "2048": "561ad068c46d7e68c8e8158741ebfe5d88ef6c5e4af3136c4d6ba9689e85cf83",
           "4096": "802806b21188cb87c024b0eada76348354761d57b13b7d4828571e7e66bd09da"
         }
+      },
+      "eval": {
+        "id": "41",
+        "nll": 3.8098756420636715,
+        "ppl": 45.14482440002593,
+        "accuracy": 0.21004117155493957,
+        "lineage": {
+          "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+          "model": "802806b21188cb87c024b0eada76348354761d57b13b7d4828571e7e66bd09da",
+          "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+          "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+          "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+        },
+        "scores": {
+          "E06.0.npz": "7c292ff11a4117683a4032912858515032973b9c0fea5251d3491d312d576b83"
+        },
+        "examples": [
+          {
+            "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+            "output": " mom went to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go",
+            "eos": false,
+            "repeated_trigram_fraction": 0.9574468085106383,
+            "train_8gram_fraction": 0.0,
+            "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+            "output": " saw that he would he would hear to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go",
+            "eos": false,
+            "repeated_trigram_fraction": 0.9042553191489362,
+            "train_8gram_fraction": 0.0,
+            "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+            "output": "ich, but he would not to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to go to",
+            "eos": false,
+            "repeated_trigram_fraction": 0.9042553191489362,
+            "train_8gram_fraction": 0.0,
+            "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+            "target_index": 0,
+            "length": 96
+          }
+        ],
+        "eos_rate": 0.0,
+        "weights": {},
+        "endpoints": {
+          "E06.0": {
+            "nll": 3.8098756420636715,
+            "accuracy": 0.21004117155493957,
+            "ppl": 45.14482440002593,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E06.0.npz",
+            "original_id": "10",
+            "target_id": "17",
+            "target_error": {
+              "mse": 4.655627708416432e-05,
+              "normalized_mse": 0.0012984873028472066,
+              "cosine": 0.9993264079093933,
+              "tensor_mse": [
+                4.256987449480221e-05,
+                0.00036708114203065634,
+                0.0001731317024677992
+              ]
+            },
+            "decoder_error": {
+              "mse": 0.001053075073286891,
+              "normalized_mse": 0.06504786759614944,
+              "cosine": 0.9710723161697388,
+              "tensor_mse": [
+                0.0011357631301507354,
+                0.0002698298485483974,
+                0.0007819641614332795,
+                0.0007689617341384292,
+                0.0006660204380750656,
+                0.00014247343642637134,
+                6.707797001581639e-05,
+                0.001092633930966258,
+                0.00010428886889712885,
+                8.118578989524394e-05,
+                0.0011240323074162006,
+                0.0010761324083432555,
+                0.0011299026664346457,
+                0.0002930772607214749,
+                0.00012358097592368722,
+                0.0012477152049541473,
+                0.00017312361160293221,
+                0.0009389749611727893,
+                0.0015253445599228144
+              ]
+            },
+            "vs_one_stage": {
+              "mse": 0.0009821902494877577,
+              "normalized_mse": 0.06097161024808884,
+              "cosine": 0.9729795455932617,
+              "tensor_mse": [
+                0.0010638858657330275,
+                0.0002565511385910213,
+                0.0007348186336457729,
+                0.000709730084054172,
+                0.0006378320977091789,
+                0.00013682557619176805,
+                6.49402936687693e-05,
+                0.0010244407458230853,
+                9.613063593860716e-05,
+                6.0501100961118937e-05,
+                0.0010508685372769833,
+                0.0010134123731404543,
+                0.0010839541209861636,
+                0.00027394387871026993,
+                9.226072870660573e-05,
+                0.0011718953028321266,
+                0.0001577080984134227,
+                0.0007665790035389364,
+                0.0014122334541752934
+              ],
+              "kl": 0.8378502094086939,
+              "agreement": 0.34985630719686933,
+              "delta_nll": 0.8503075548594645
+            },
+            "vs_original": {
+              "02": {
+                "kl": 1.101531731752654,
+                "agreement": 0.3137649552616024,
+                "delta_nll": 0.8842415292982602
+              },
+              "06": {
+                "kl": 1.0999684403096848,
+                "agreement": 0.31268980698285875,
+                "delta_nll": 0.8922444284327278
+              },
+              "10": {
+                "kl": 0.8529375469441872,
+                "agreement": 0.34393025294009744,
+                "delta_nll": 0.9023739181560808
+              }
+            },
+            "seconds": 3.187000000001717
+          }
+        },
+        "seconds": 7.796999999998661,
+        "hardware": {
+          "cpu_pct": 13.98,
+          "ram_gib": 1.7691,
+          "vram_gib": 0.08837,
+          "reserved_gib": 0.14062,
+          "gpu_pct": 9.6,
+          "device_gib": 2.4801,
+          "temp_c": 48,
+          "clock_mhz": 2096.8,
+          "watts": 16.668,
+          "board_kwh": 4.024440027778807e-05
+        },
+        "finished": "2026-12-17T02:54:54+00:00"
       }
     },
     {
