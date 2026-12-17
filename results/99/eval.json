@@ -1,0 +1,81 @@
+{
+  "id": "99",
+  "nll": 2.505335105921349,
+  "ppl": 12.247662542436867,
+  "accuracy": 0.4384515826590302,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "3bc9b09c37901378a41ebdb421a8b1c113f8e00905667e9d1334e55703a766d9",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E09.0.npz": "dcd8f85a4d73f85f39b4a5e6d7540ebf67a7e604828f1e4c9eed985e30f6b9ab"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom said, \"I want to go to the park, but I have to be careful. I want to play with it?\"\n\nLucy was so excited and said, \"I'm going to the park. I'm going to the park.\"\n\nLucy was so excited and said, \"I'm going to the park. I'm going to the park.\"\n\nLucy was so excited and said, \"I'm going to the park. I'm",
+      "eos": false,
+      "repeated_trigram_fraction": 0.5212765957446808,
+      "train_8gram_fraction": 0.2247191011235955,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, red ball. He wanted to play with it, but he was too high. He wanted to play with his friends.\n\nTimmy was very happy and he wanted to play with his friends. He asked his friend, \"Can I play with it?\"\n\nTimmy said, \"Yes, I can't play with it.\"\n\nTimmy was sad and said, \"I want to play with me?\" Timmy said, \"I",
+      "eos": false,
+      "repeated_trigram_fraction": 0.21276595744680848,
+      "train_8gram_fraction": 0.5842696629213483,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "ients, and the bowls. One day, she saw a big, red balloon and a big dog. She was very happy and wanted to play with it.\n\nThe little girl was very happy and said, \"I'm going to the bowl and I can't play with it.\"\n\nThe little girl was so excited and said, \"I'm going to the bath. I'm going to the bath",
+      "eos": false,
+      "repeated_trigram_fraction": 0.23404255319148937,
+      "train_8gram_fraction": 0.4606741573033708,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_3": {
+      "mean": -0.002053621457889676,
+      "std": 0.24683025479316711,
+      "prompt_difference_rms": 0.004996380303055048
+    }
+  },
+  "endpoints": {
+    "E09.0": {
+      "nll": 2.505335105921349,
+      "accuracy": 0.4384515826590302,
+      "ppl": 12.247662542436867,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E09.0.npz",
+      "seconds": 0.6410000000032596
+    }
+  },
+  "seconds": 6.35899999999674,
+  "hardware": {
+    "cpu_pct": 15.625,
+    "ram_gib": 1.72522,
+    "vram_gib": 0.18958,
+    "reserved_gib": 0.23828,
+    "gpu_pct": 6.75,
+    "device_gib": 2.49901,
+    "temp_c": 56,
+    "clock_mhz": 1546.75,
+    "watts": 9.47675,
+    "board_kwh": 2.033392444444511e-05
+  },
+  "finished": "2026-12-17T16:58:03+00:00"
+}

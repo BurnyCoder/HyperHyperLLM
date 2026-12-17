@@ -1,0 +1,96 @@
+{
+  "id": "102",
+  "nll": 2.5573020572129015,
+  "ppl": 12.900964257440718,
+  "accuracy": 0.4264364184823594,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "9a246c3a54b02cd82f2748f75905f88ba21921fe4c4fa53ca8f7e901ef91564b",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E09.0.npz": "86dce804ee530952ac07699be1f684ff88df9f5b097e39bd06e7b0280ca0df72",
+    "E11.0.npz": "b96712029cda210514bbd55cbe8e6bd0014d2b1c5a67762ff3203cdbac706363"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mommy said, \"Mommy, can I have to do something special.\"\n\nLucy was so excited to have a big puppy and she was very happy. She asked her mom if she could have a puppy.\n\n\"I'm going to the puppy,\" said her mom.\n\n\"I'm going to be careful. I'm going to be careful. I'm going to be careful. I'm so happy.",
+      "eos": false,
+      "repeated_trigram_fraction": 0.24468085106382975,
+      "train_8gram_fraction": 0.23595505617977527,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, shiny messy. He wanted to play with his friends and play with his friends.\n\nTimmy's mom said, \"Mommy, can I have a party. I want to play with it?\"\n\nTimmy said, \"Yes, I can't find it.\"\n\nTimmy said, \"Yes, I can't find it.\"\n\nTimmy said, \"I want to play with it?\"\n\nTim",
+      "eos": false,
+      "repeated_trigram_fraction": 0.35106382978723405,
+      "train_8gram_fraction": 0.4606741573033708,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "ients and make a special paper. She would be fun to play with her mom and dad.\n\nOne day, Mr. She was so excited to see the puppy and she was very happy. She was so excited to see the puppy and she was so excited. She was so excited to see the puppy and she was so excited.\n\nWhen she got to the puppy, she saw",
+      "eos": false,
+      "repeated_trigram_fraction": 0.36170212765957444,
+      "train_8gram_fraction": 0.34831460674157305,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_2": {
+      "mean": 0.004458120558410883,
+      "std": 0.17329321801662445,
+      "prompt_difference_rms": 0.0028805381152778864
+    },
+    "level_3": {
+      "mean": 0.002146621700376272,
+      "std": 0.2834063470363617,
+      "prompt_difference_rms": 0.011386989615857601
+    }
+  },
+  "endpoints": {
+    "E09.0": {
+      "nll": 2.5573020572129015,
+      "accuracy": 0.4264364184823594,
+      "ppl": 12.900964257440718,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E09.0.npz",
+      "seconds": 0.7810000000026776
+    },
+    "E11.0": {
+      "nll": 2.564442326940619,
+      "accuracy": 0.42533579275625216,
+      "ppl": 12.993410273965358,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E11.0.npz",
+      "seconds": 0.5309999999881256
+    }
+  },
+  "seconds": 7.75,
+  "hardware": {
+    "cpu_pct": 20.48,
+    "ram_gib": 1.72657,
+    "vram_gib": 0.2222,
+    "reserved_gib": 0.27344,
+    "gpu_pct": 5.2,
+    "device_gib": 2.91168,
+    "temp_c": 57,
+    "clock_mhz": 1609.4,
+    "watts": 15.6322,
+    "board_kwh": 3.350986555551334e-05
+  },
+  "finished": "2026-12-17T17:01:49+00:00"
+}

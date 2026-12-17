@@ -1,0 +1,116 @@
+{
+  "id": "141",
+  "nll": 2.5710330070277108,
+  "ppl": 13.079328503099585,
+  "accuracy": 0.4263141267350142,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "ca97cea1a7339275e08d3424c72c8e50588a0c5b92d11dc7c2b04648b030876c",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E22.0.npz": "419bdbc02f203da2d4f439596cad9af1235012543fa62ad4da0ce6628f655652"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom said, \"Mommy, can I have a big bit. I can't go to the park. I can't find it. Inside, it's not afraid of the park.\n\nSuddenly, Lucy saw a big, a big, red ball. It was a big, soft and a big, a big, apple. It was a big, soft and accidentally crabled",
+      "eos": false,
+      "repeated_trigram_fraction": 0.19148936170212771,
+      "train_8gram_fraction": 0.12359550561797752,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, red ball. He wanted to play with it, but he was too big and wanted to play with it.\n\nTimmy was very happy and said, \"I'm sorry, Timmy. I want to play with you?\"\n\nTimmy said, \"Yes, I can't worry, Timmy. I want to play with you.\"\n\nTimmy was sad and wanted to play with the ball. He said, \"I want to play",
+      "eos": false,
+      "repeated_trigram_fraction": 0.25531914893617025,
+      "train_8gram_fraction": 0.4606741573033708,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "ients and the kids. One day, she decided to go to the park with her friends.\n\nThen, the kids, the kids, and the kids. She was so excited to go to the park. She was so excited to see what it was.\n\nThen, she saw a big, a little girl named Lily. She was so excited and wanted to play with her. She asked her mom,",
+      "eos": false,
+      "repeated_trigram_fraction": 0.25531914893617025,
+      "train_8gram_fraction": 0.4943820224719101,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_3": {
+      "mean": 8.861051901476458e-05,
+      "std": 0.17162783443927765,
+      "prompt_difference_rms": 0.0026610137429088354,
+      "singular_values": [
+        2.235388090940248,
+        2.133725534915755,
+        2.0500812191966187,
+        1.5808497134412225,
+        1.3582626376987121,
+        1.0977283369464783,
+        1.0599932041284412,
+        0.9650269343554393,
+        0.9029776484444135,
+        0.7445732387980476,
+        0.711904312524273,
+        0.589968484153081,
+        0.5595963705290066,
+        0.534604231479445,
+        0.43302522238179597,
+        0.418422629015234,
+        0.38318867959405506,
+        0.26685444056045254,
+        0.2376282980044314,
+        0.22007366272039924,
+        0.20287923833146765,
+        0.17552658858689332,
+        0.1432899107219195,
+        0.1234718406841551,
+        0.08664821594372718,
+        0.07964668785951956,
+        0.056442487827711475,
+        0.04238263487895434,
+        0.0363817985306679,
+        0.017815673742936314,
+        0.007991686868940624,
+        1.2455074079801669e-06
+      ],
+      "participation_ratio": 7.985985238972366
+    }
+  },
+  "endpoints": {
+    "E22.0": {
+      "nll": 2.5710330070277108,
+      "accuracy": 0.4263141267350142,
+      "ppl": 13.079328503099585,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E22.0.npz",
+      "seconds": 0.7189999999973224
+    }
+  },
+  "seconds": 7.719000000011874,
+  "hardware": {
+    "cpu_pct": 20.98,
+    "ram_gib": 1.89975,
+    "vram_gib": 0.15295,
+    "reserved_gib": 0.1875,
+    "gpu_pct": 5.2,
+    "device_gib": 2.33246,
+    "temp_c": 52,
+    "clock_mhz": 1647.0,
+    "watts": 9.685,
+    "board_kwh": 2.20901208333294e-05
+  },
+  "finished": "2026-12-17T18:10:10+00:00"
+}

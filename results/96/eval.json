@@ -1,0 +1,80 @@
+{
+  "id": "96",
+  "nll": 2.485781254192532,
+  "ppl": 12.010499843789889,
+  "accuracy": 0.43932800684833784,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "61fa2f6fd15096edd0836f1eff1cdd7afa1262d02302a7d7f2016f6088240e6a",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E02.0.npz": "1eb4d9f259925e8e318b30aeda6895c8ce525f26a3f4075d15f886fb97bf8d83"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mommy came to her. She was so excited to see the store.\n\nShe asked her mommy, \"What's that?\" Her mommy said, \"I'm going to the store.\"\n\nHer mom said, \"I'm sorry, Lily. I can't be afraid. I will help you. I will help you. I want to play with it.\n\nLater that day, Lily's mommy told her to be",
+      "eos": false,
+      "repeated_trigram_fraction": 0.1063829787234043,
+      "train_8gram_fraction": 0.4157303370786517,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " went to the park with his friends. He saw a big, apple and wanted to play with it.\n\nTimmy was very happy and said, \"Hi, I can't play with you?\" His mom said, \"Yes, but be careful. I want to play with it.\"\n\nTimmy was sad and didn't know what to do. He was so excited to see the store. He was so happy and he ran to the st",
+      "eos": false,
+      "repeated_trigram_fraction": 0.08510638297872342,
+      "train_8gram_fraction": 0.4606741573033708,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "ibles and the bowls.\n\nOne day, the bunny was walking in the bowl of the bow. She was so excited to see what was inside, so she decided to go to the bowl of the bow.\n\nThen, the bows were so happy and she started to cry. She was so excited to see the bowl and the bowling. She was so excited to",
+      "eos": false,
+      "repeated_trigram_fraction": 0.2872340425531915,
+      "train_8gram_fraction": 0.24719101123595505,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_3": {
+      "mean": 0.0005041283438913524,
+      "std": 0.16781668365001678
+    }
+  },
+  "endpoints": {
+    "E02.0": {
+      "nll": 2.485781254192532,
+      "accuracy": 0.43932800684833784,
+      "ppl": 12.010499843789889,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E02.0.npz",
+      "seconds": 0.6100000000005821
+    }
+  },
+  "seconds": 5.828000000008615,
+  "hardware": {
+    "cpu_pct": 7.775,
+    "ram_gib": 1.4418,
+    "vram_gib": 0.0658,
+    "reserved_gib": 0.0918,
+    "gpu_pct": 1.5,
+    "device_gib": 2.35558,
+    "temp_c": 51,
+    "clock_mhz": 1273.0,
+    "watts": 8.61975,
+    "board_kwh": 1.715463027776362e-05
+  },
+  "finished": "2026-12-17T16:53:52+00:00"
+}

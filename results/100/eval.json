@@ -1,0 +1,80 @@
+{
+  "id": "100",
+  "nll": 2.4675293145176616,
+  "ppl": 11.793273357948234,
+  "accuracy": 0.4432464382528586,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "1ea0d06f3100911ab3f691e0cb1f3ff1b4fb443523faea5f4097c07d73d676ad",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E02.0.npz": "28545f7df9e0bafc40128c2397c629c811b5f969fef879253024a89d351eefa5"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom said she was going to her mom. She was so excited to see her a special party.\n\nWhen she got home, she was very excited. She was so excited to see the parents. She was so excited! She was so excited and started to cry.\n\nWhen she got home, she saw a big, she was very excited. She was so excited! She was so excited! She was so excited! She was so excited",
+      "eos": false,
+      "repeated_trigram_fraction": 0.42553191489361697,
+      "train_8gram_fraction": 0.21348314606741572,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " saw a big, red ball. He wanted to play with it, but he was too high.\n\nTimmy asked his friend, a little boy named Tim. \"Why are you sad?\"\n\nTimmy said, \"Yes, I can't play with it.\"\n\nTimmy said, \"I want to play with you, but you want to play with it?\"\n\nTimmy said, \"Yes, I can't play with it",
+      "eos": false,
+      "repeated_trigram_fraction": 0.276595744680851,
+      "train_8gram_fraction": 0.5168539325842697,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "ients and paints. One day, she was walking in the park, she saw a big, red ball. She was so excited and wanted to play with it.\n\nThe little girl was so excited to see what was inside. She was so excited to see what was inside. She was so excited to see what was inside. She was so excited! She was so excited and ran to the park.\n\nThe little girl was so excited to",
+      "eos": false,
+      "repeated_trigram_fraction": 0.37234042553191493,
+      "train_8gram_fraction": 0.5730337078651685,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {
+    "level_3": {
+      "mean": -8.423912368016317e-05,
+      "std": 0.16823095083236694
+    }
+  },
+  "endpoints": {
+    "E02.0": {
+      "nll": 2.4675293145176616,
+      "accuracy": 0.4432464382528586,
+      "ppl": 11.793273357948234,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E02.0.npz",
+      "seconds": 0.5620000000053551
+    }
+  },
+  "seconds": 5.561999999990803,
+  "hardware": {
+    "cpu_pct": 14.45,
+    "ram_gib": 1.4413,
+    "vram_gib": 0.0658,
+    "reserved_gib": 0.0918,
+    "gpu_pct": 2.75,
+    "device_gib": 2.35601,
+    "temp_c": 53,
+    "clock_mhz": 1335.0,
+    "watts": 9.2055,
+    "board_kwh": 1.7388534166701818e-05
+  },
+  "finished": "2026-12-17T16:59:15+00:00"
+}
