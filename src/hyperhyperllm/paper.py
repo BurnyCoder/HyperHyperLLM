@@ -48,6 +48,7 @@ class _Page(Canvas):
         self.comparisons = study.get("comparisons", [])
         self.preservation = study.get("preservation", {})
         self.initialization = study.get("initialization")
+        self.assignments = study.get("assignments",{})
         self.interventions = study.get("interventions", {})
         mandatory = [r for r in self.runs.values() if not r.get("large")]
         done = sum(r["status"] == "evaluated" for r in mandatory)
@@ -534,6 +535,45 @@ def _controls(p):
     p.showPage()
 
 
+def _assignment_results(p):
+    """Keep the explanatory experiment separate from the initial predictions."""
+    p.header("Appendix E   /   Initialization sensitivity")
+    p.heading(76,"E    Does the advantage move with the initial codes?")
+    p.body(99,"This follow-up was designed after observing the staged results. Each cell gives "
+           "held-out negative log likelihood in nats per token. Columns hold the same targets "
+           "fixed. Only starting code values change between rows. Projection weights stay fixed.")
+    for kind,top in (("inner",177),("outer",421)):
+        inner=kind=="inner"
+        p.heading(top,"E.1    Hypernetwork code seed" if inner else "E.2    Outer code block assignment")
+        p.body(top+21, "The diagonal uses the same Gaussian draws as the source decoder, before "
+               "scaling. The three columns correspond to the same frozen decoders as in Appendix D."
+               if inner else "A cyclic shift assigns the first code block to the diagonal target. "
+               "All three trained hypernetworks started from identical codes, so no target has a unique match.",
+               size=9.4)
+        grid=p.assignments.get(kind)
+        if not grid:
+            p.label(48,top+90,"Pending all nine conditions",10,color=MUTED)
+            continue
+        p.block(48,top+58,516,21,INK)
+        p.label(60,top+72,"Code seed" if inner else "Shift",9,"Bold",WHITE)
+        for col,t in enumerate(grid["targets"]):
+            p.label(290+col*126,top+72,"Target "+t,9,"Bold",WHITE,right=True)
+        for i,row in enumerate(grid["nll_grid"]):
+            y=top+96+21*i
+            p.label(60,y,str(i),10,"Bold")
+            for col,value in enumerate(row):
+                p.label(290+col*126,y,f"{value:.5f}",10,"Bold" if col==i else "Sans",
+                        TEAL if col==i else INK,right=True)
+        p.label(48,top+171,f"Mean difference {grid['delta']:+.5f}     /     95% story interval "
+                f"[{grid['low']:+.5f}, {grid['high']:+.5f}]",10,"Bold")
+    p.body(637,"Differences subtract the average of the other two entries in a column from the "
+           "highlighted diagonal entry, then average equally across columns. Negative values favor "
+           "the diagonal. Both intervals are descriptive and condition on the trained checkpoints.",
+           size=9.5)
+    p.source(709,"Post hoc protocol and timing estimates  ↗",REPO+"reports/amendment-initialization.md")
+    p.showPage()
+
+
 def _discussion(p):
     p.header("Discussion and references")
     p.heading(76, "5    Discussion, limitations and conclusion")
@@ -632,7 +672,7 @@ def render(study):
     Path("docs").mkdir(exist_ok=True)
     p = _Page("reports/paper.pdf", 792, study)
     for section in (_intro, _methods, _protocol, _results, _samples, _appendix,
-                    _estimates, _interventions, _controls, _discussion):
+                    _estimates, _interventions, _controls, _assignment_results, _discussion):
         section(p)
     p.save()
     _graphic(study, True)

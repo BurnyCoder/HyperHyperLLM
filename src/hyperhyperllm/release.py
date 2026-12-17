@@ -91,7 +91,7 @@ def upload(rid=None):
     for r in rows:
         i=r["id"]
         files=["model.safetensors","run.json","tokenizer.json"]
-        if i in {"02","06","10","15","16","17","18"}:
+        if i in {"02","06","10","15","16","17","18"} or "code_seed" in r or "code_roll" in r:
             files.append("step-0.safetensors")
         for file in files:
             src=DATA/file if file=="tokenizer.json" else HOME/"checkpoints"/i/file
