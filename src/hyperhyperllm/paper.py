@@ -709,8 +709,9 @@ def _discussion(p):
         y = p.body(98, _headline(p) + " This holds at the registered rate, which every arm shared "
                    "without per-arm tuning [20, 21]. One generator also won every alternative depth "
                    "comparison. Prompt swaps barely changed loss, unlike per-token swaps (Appendix C). "
-                   "Dense decoders have the direct model’s size; under Adam a one-generator dense decoder "
-                   "weight can move up to eight times further per step [19]. Weight decay acts on different "
+                   "Dense decoders have the direct model’s size; under Adam the one-generator dense output "
+                   "projection alone can move each decoder weight up to eight times further per step [19]. "
+                   "Weight decay acts on different "
                    "raw parameters in each arm, and the sensitivity runs reused the test set. These "
                    "confounds prevent attributing the gaps to depth alone.", size=9.6)
     else:

@@ -63,11 +63,16 @@ def main():
     print(f"    matched-seed minus original: {np.round(diag - [nll(t) for t in inner['targets']], 4).tolist()}")
     print(f"    mismatched minus matched (per target): {np.round(off - diag[:, None], 4).tolist()}")
 
-    print("F3  Adam step bound for the one-generator dense model (decoder = center + scale * W h)")
+    # Output-projection term only: h is held fixed. The prompt encoder (embedding, GRU,
+    # condition projection) also trains, so h moves too and adds scale * (W + dW) * dh,
+    # which this calculation does not bound.
+    print("F3  Output-projection step term for the one-generator dense model (decoder = center + scale * W h),"
+          " h held fixed")
     _, scale = _decoder_stats(False)
     width = 64  # RMS-normalized hidden width, so ||h||_1 <= sqrt(64) * ||h||_2 = 64
-    print(f"    max emission scale {float(scale.max()):.4f}; bound per step {float(scale.max()) * width:.1f} * lr"
-          f" (direct: about 1 * lr, Kingma & Ba 2015, sec. 2.1)")
+    print(f"    max emission scale {float(scale.max()):.4f}; |scale * dW * h| per step <= "
+          f"{float(scale.max()) * width:.1f} * lr (direct: about 1 * lr, Kingma & Ba 2015, sec. 2.1);"
+          " encoder updates that move h are not included")
     for rid in ("02", "04", "01", "68", "69"):
         print(f"    run {rid}: optimized parameters "
               f"{json.loads((RESULTS / rid / 'train.json').read_text())['params']:,}")
