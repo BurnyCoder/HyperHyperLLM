@@ -4,20 +4,65 @@ import math
 import re
 
 from . import crossover
-from .reporting import headline, seed_table
+from .reporting import baseline_summary, headline, main_table, seed_table
 from .study import ROOT
 
 SITE = "https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/"
 
 
-def overview(rows, comparisons, assignments, preservation):
+def opening(result, rows, preservation):
+    """Lead with the registered test, keeping the bigram and separate fits in scope."""
+    if not result:
+        return "The full comparison with one generator and both direct models is pending."
+    pair = result["primary"]
+    ratio = result["ppl_change"]
+    change = f"{abs(ratio):.2%} {'higher' if ratio > 0 else 'lower'}" if ratio else "unchanged"
+    lines = [
+        f"**{result['verdict']}** The [main test](reports/preregistration.md) asked whether adding "
+        "a second weight generator helps a small Transformer predict the next token in a short English "
+        "story. We compared it with one generator and two directly trained Transformers.",
+        "HyperHyperLLM reads a story opening and writes every weight of a second network. That network "
+        "writes every weight of the Transformer that continues the story. We held the decoder size and "
+        "training stories fixed. The number of parameters we trained and the time each model took differed.",
+        "### Results across three training seeds",
+        main_table(result),
+        "**Lower loss is better.** It means the model gave more probability to the actual next tokens. "
+        "Accuracy counts correct top guesses. Each row averages three runs with different random seeds. "
+        "Parameters count the weights the optimizer updated. The matched direct model started with the "
+        "same decoder weights as HyperHyperLLM.",
+        f"**The main comparison** was two generators against one. Adding the second changed loss by "
+        f"**{pair['delta']:+.4f} nats per token** (95% paired story interval {pair['low']:+.4f} to "
+        f"{pair['high']:+.4f}). Geometric mean perplexity was **{change}**. The interval describes "
+        "variation across test stories for these fitted models. [Paired analysis](results/analysis.json)",
+    ]
+    if result.get("reversal"):
+        lines.append("**Did tuning change the ranking?** " + result["reversal"] +
+                     " [Learning-rate comparison](reports/reviews/10-sensitivity.md) · [Run 14](results/14/eval.json)")
+    bigram = rows["02"]["eval"].get("endpoints", {}).get("E01.0")
+    if bigram and rows["01"]["eval"]["nll"] < bigram["nll"]:
+        lines.append(f"**What worked?** On the first seed, HyperHyperLLM beat the [bigram baseline]"
+                     f"(results/02/eval.json), which uses only the previous token "
+                     f"({rows['01']['eval']['accuracy']:.2%} versus {bigram['accuracy']:.2%} accuracy). "
+                     "The generated stories still repeated phrases.")
+    if all("E18.0" in rows.get(i, {}).get("eval", {}).get("endpoints", {}) for i in ("60", "62", "64")):
+        lines.append("**Did the generated weights use context?** When the generators rebuilt weights for "
+                     "every token, [swapping their input between stories](reports/progress.md#token-conditioning-swaps) "
+                     "increased loss on every tested story pair. The decoder still saw the original text.")
+    if preservation.get("verdict") == "contradicted":
+        lines.append("**Could we rebuild trained models instead?** After two rounds of [weight reconstruction]"
+                     "(#what-survives-reconstruction), the models failed the prespecified test for preserving "
+                     "prediction quality. Shared starting values helped explain some unusually close first-round fits.")
+    return "\n\n".join(lines)
+
+
+def overview(rows, comparisons, assignments, preservation, *, show_primary=True):
     """Distinguish the fixed seed-zero illustration from the primary multi-seed test."""
     pair = next((p for p in comparisons if p["name"] == "Prompt"), None)
     if not pair:
         return "The paired prompt comparison is pending. The study tracks both prediction quality and training cost."
     lines = []
     complete = pair["seeds"] == [0, 1, 2]
-    if complete:
+    if complete and show_primary:
         ratio = math.expm1(pair["delta"])
         change = f"{abs(ratio):.2%} {'higher' if ratio > 0 else 'lower'}" if ratio else "unchanged"
         same = all(v > 0 for v in pair["values"])
@@ -165,8 +210,10 @@ def render(rows,comparisons,assignments,preservation,plots,progress,contrast,res
                  "draws. [Independent review](reports/reviews/05-initialization.md) · "
                  "[Audit script](scripts/audit_assignment.py)\n")
     figures="\n\n".join(f"![{p['title']}](docs/{p['url']})" for p in plots)
-    slots=dict(overview=overview(rows,comparisons,assignments,preservation), motion=media,
-               progress=progress.strip(), seeds=seed_table(rows, comparisons).strip(), scorecard=scorecard(rows),
+    result = baseline_summary(rows, comparisons)
+    slots=dict(opening=opening(result, rows, preservation),
+               overview=overview(rows,comparisons,assignments,preservation,show_primary=not result), motion=media,
+               progress=progress.strip(), seeds=seed_table(rows, comparisons, include_main=not result).strip(), scorecard=scorecard(rows),
                contrast=(headline(comparisons)+contrast).strip(),
                examples=examples(rows), preservation=stage_results(rows,preservation),
                assignment=detail.strip(),plots=figures or "Charts pending.",resources=resources)

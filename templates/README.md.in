@@ -1,31 +1,34 @@
 # HyperHyperLLM
 
-**Can a neural network learn to build a second network that builds a better storyteller?** Give HyperHyperLLM the opening of a short story. The first network writes every weight of a second network. That network writes every weight of a small Transformer, including the parts that read words and predict the next piece of text. The Transformer then continues the story.
+{{opening}}
 
-We train the same small language model three ways in [PyTorch](https://pytorch.org/) — directly, with one generator and with two. All three learn from the [TinyStories dataset](https://huggingface.co/datasets/roneneldan/TinyStories), which [Eldan and Li](https://arxiv.org/abs/2305.07759) created to study how small language models learn to tell stories. A second experiment starts with trained storytellers and asks how faithfully two rounds of weight reconstruction can recover them.
+[Compare each seed](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/) · [Read the paper](reports/paper.pdf) · [See the same story continued by different models](#one-opening-different-continuations)
+
+{{motion}}
 
 **Research behind the experiments**
 
+- **Why short stories?** We train from scratch in [PyTorch](https://pytorch.org/) on [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories), which [Eldan and Li](https://arxiv.org/abs/2305.07759) created to study how small language models learn to tell stories.
 - **Can a generator build another generator?** [HyperNetworks](https://arxiv.org/abs/1609.09106) showed how one network can write another’s weights. [Lutati and Wolf](https://proceedings.mlr.press/v139/lutati21a.html) used nested generators to design antenna arrays. [Liao, Liu and Tegmark](https://arxiv.org/abs/2312.03051) used them to build interpretable networks.
 - **When should the weights change?** In [Learning to Control Fast-Weight Memories](https://people.idsia.ch/~juergen/fastweights/) (1992), Jürgen Schmidhuber trained one network to update another’s weights as a sequence unfolds. [Irie, Schlag, Csordás and Schmidhuber](https://arxiv.org/abs/2106.06295) later tested hierarchical weight updates in language modeling. We compare fixed weights, weights generated from the opening, and weights regenerated before each new token.
 - **All at once or in chunks?** [Von Oswald et al.](https://arxiv.org/abs/1906.00695) describe both ways to produce a network’s weights. We compare their prediction quality and count how many parameters each generator needs.
 - **Does a reconstructed model still behave the same way?** [Schürholt et al.](https://arxiv.org/abs/2209.14733) show how a small average error can hide a poorly reconstructed layer. In [Theta: A Foundation Model of Neural Networks](https://arxiv.org/abs/2612.25075), Knyazev and colleagues train Transformers to encode and reconstruct neural network weights. The [Weight Space Labs examples](https://weightspacelabs.ai/theta/) illustrate why we check predictions alongside weight errors.
 
-{{overview}}
-
 [Interactive explorer](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/) · [Paper](reports/paper.pdf) · [Current comparisons](#live-study-record) · [Try a checkpoint](#getting-started) · [Released checkpoints](https://huggingface.co/BurnyCoder/HyperHyperLLM) · [Collection](https://huggingface.co/collections/BurnyCoder/hyperhyperllm-6b2335577d950870b34590e2)
 
-{{motion}}
+![A prompt generates a hypernetwork that generates the full Transformer](docs/architecture.svg)
 
 ## Live study record
 
 {{progress}}
 
+{{overview}}
+
 {{seeds}}
 
 {{contrast}}
 
-[Final review](reports/reviews/11-final.md) · [All runs](reports/progress.md) · [Held-out analysis](results/analysis.json) · [First comparison audit](reports/reviews/03-comparisons.md) · [Experiment notes](reports/experiments/experiments.md)
+[Final review](reports/reviews/11-final.md) · [Publication checks](reports/reviews/12-publication.md) · [All runs](reports/progress.md) · [Held-out analysis](results/analysis.json) · [First comparison audit](reports/reviews/03-comparisons.md) · [Experiment notes](reports/experiments/experiments.md)
 
 ### How do the models compare with controls on the first seed?
 
@@ -44,8 +47,6 @@ Read the first-seed reviews for [reconstruction ablations](reports/reviews/06-st
 ### In everyday language
 
 Imagine giving each model the same unfinished story. One model uses the same storyteller every time. Another reads the opening and builds a storyteller for it. HyperHyperLLM takes an extra step. It first builds the network that will build the storyteller. We compare how well each predicts the same unseen words. There are many plausible endings, so we also show the text each one writes on its own.
-
-![A prompt generates a hypernetwork that generates the full Transformer](docs/architecture.svg)
 
 ### What changes during learning?
 
@@ -81,11 +82,19 @@ During **separate training**, we reverse the order. We train storytellers first,
 
 ### Explore the experiments
 
+[![The main prompt comparison with controls for the three-seed mean and each individual seed](docs/overview.png)](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/)
+
+The earlier snapshot below shows the first four scores and how to read a paired comparison.
+
 [![Explorer screenshot with the first four held-out scores and signed paired effects](docs/screenshot.png)](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/)
 
 Select an experiment in the explorer to inspect its loss curve, settings, metrics and examples. The public site shows released results. The [local dashboard](http://127.0.0.1:8765/) shows the current step, recent prompts, uncut outputs and sampled hardware activity while a job runs.
 
 ## Getting started
+
+**What you can do here.** The command line prepares stories, trains the models, scores held-out continuations and generates text. The explorer compares predictions, weight samples, loss curves and measured costs. The local dashboard adds live progress. The reporting command rebuilds the public tables, plots, poster and paper from the saved evidence.
+
+**What happens when you run it?** Training starts with a story opening. The outer generator produces the inner generator, which produces the complete decoder. The decoder predicts the continuation, and the prediction error updates the outer generator. At generation time the same chain builds a decoder from your prompt. It then writes one token at a time until the end marker or length limit.
 
 Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/). Use Python 3.12 and a CUDA 13.2-compatible NVIDIA driver for the registered GPU setup. Small checks can run on CPU. The commands below use PowerShell. The [locked environment](uv.lock) includes PyTorch, NumPy, PyArrow, Hugging Face Tokenizers, safetensors, Matplotlib, ReportLab and pytest.
 

@@ -6,7 +6,8 @@ import numpy as np
 from .study import ROOT, DESIGN, RUNS, ORDER, RESULTS, name, read, save, now, groups, unresolved
 from .analysis import analyze
 from . import crossover, evidence_motion, readme
-from .reporting import completion, headline, endpoint_table, costs, resource_ranges, seed_table
+from .reporting import (baseline_summary, comparison_label, completion, headline,
+                        endpoint_table, costs, resource_ranges, seed_table)
 
 DOC=ROOT/"docs"
 REPORTS=ROOT/"reports"
@@ -204,13 +205,24 @@ def documentation(runs,comparisons,preservation,plots,assignments):
         notes.append(f"- [{rid} · {r['name']}]({rid}/experiment.md) — {observation}")
     contrasts=["|Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|","|---|---|---:|---|---|"]
     for row in comparisons:
-        contrasts.append(f"|{row['name']}|{row['seeds']}|{row['delta']:.5f}|[{row['low']:.5f}, {row['high']:.5f}]|{row['verdict']}|")
+        contrasts.append(f"|{row['name']}|{row['seeds']}|{row['delta']:+.5f}|[{row['low']:+.5f}, {row['high']:+.5f}]|{comparison_label(row)}|")
     inference="\n".join(contrasts) if comparisons else "Waiting for matched held-out scores."
     if preservation:
         inference+="\n\nFunctional preservation across known checkpoints — "+preservation["verdict"]+". See the [paired estimates](../results/analysis.json)."
     warning="\n\nNegative differences favor the first model. Intervals describe variation across stories conditional on the trained checkpoints. Single-seed results are preliminary. Accuracy is a fraction. GPU and CPU are sampled means. Memory is the measured peak, with VRAM from the PyTorch allocator.\n\n"
     by_id={r["id"]:r for r in runs}
-    body=headline(comparisons)+summary+costs(runs)+seed_table(by_id, comparisons, "../results")+inference+warning
+    result = baseline_summary(by_id, comparisons)
+    def lead(prefix=""):
+        if not result:
+            return ""
+        text = ("**Main prompt test. " + result["verdict"] + "** The comparison includes "
+                "one generator, a direct Transformer and a direct Transformer with matched starting weights. "
+                f"[Protocol]({prefix}preregistration.md)\n\n")
+        if result.get("reversal"):
+            text += result["reversal"] + f" [Learning-rate comparison]({prefix}reviews/10-sensitivity.md)\n\n"
+        return text
+
+    body=lead()+headline(comparisons)+summary+costs(runs)+seed_table(by_id, comparisons, "../results")+inference+warning
     if len(done)==len(chosen) and len(comparisons)==7 and all(r["seeds"]==[0,1,2] for r in comparisons):
         body+="[Final review and limitations](reviews/11-final.md)\n\n"
         body+=seed_details(by_id, comparisons)
@@ -227,13 +239,14 @@ def documentation(runs,comparisons,preservation,plots,assignments):
            "\n\n## Individual results\n\n")
     (REPORTS/"progress.md").write_text("# Progress\n\n"+body+resource_ranges(runs)+queue+"\n".join(table)+"\n",encoding="utf-8")
     (REPORTS/"summary.md").write_text("# Findings\n\n"+body+"\n\n".join(examples)+"\n",encoding="utf-8")
-    (exp/"experiments.md").write_text("# Experiments\n\n[Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)\n\n"+summary+"\n".join(table)+"\n\n"+"\n".join(notes)+"\n",encoding="utf-8")
+    (exp/"experiments.md").write_text("# Experiments\n\n[Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)\n\n"+lead("../")+summary+"\n".join(table)+"\n\n"+"\n".join(notes)+"\n",encoding="utf-8")
     (exp/"learnings.md").write_text("# Observations by experiment\n\n[Methods and rationale](../standardized-methods-review.md)\n\n"+"\n".join(notes)+"\n",encoding="utf-8")
     panel="\n".join(table[:2]+[table[j+2] for j,r in enumerate(runs)
         if r["id"] in ("01","02","03","04","15","18","52","53","60","61","68","69")
         or (r.get("large") and "train" in r)])
     contrast=("\n".join(contrasts) if comparisons else "Waiting for matched held-out scores.")
-    contrast+="\n\nNegative differences favor the first model. Prompt compares two generators with one. "
+    contrast+="\n\nEach difference subtracts the named baseline’s loss from the two-generator loss. "
+    contrast+="Positive values favor the baseline. Unless a direct model is named, the baseline has one generator. "
     contrast+="The intervals measure uncertainty across stories conditional on the fitted models."
     page=readme.render(by_id, comparisons, assignments, preservation,
                        plots,summary+costs(runs),contrast,panel)
@@ -248,9 +261,11 @@ def report():
     save(RESULTS/"analysis.json",dict(comparisons=comparisons,interventions=interventions,preservation=preservation,
                                     assignments=assignments))
     plots=figures(runs, comparisons)
-    study=dict(updated=now(),runs=runs,order=ORDER,profiles=DESIGN["profiles"],comparisons=comparisons,
+    display = [dict(c, label=comparison_label(c)) for c in comparisons]
+    study=dict(updated=now(),runs=runs,order=ORDER,profiles=DESIGN["profiles"],comparisons=display,
                preservation=preservation,interventions=interventions,figures=plots,
                initialization=read(RESULTS/"initialization.json"),assignments=assignments)
+    study["baseline"]=baseline_summary({r["id"]:r for r in runs}, comparisons)
     study["motion"]=evidence_motion.render(study,DOC)
     save(DOC/"study.json",study)
     documentation(runs,comparisons,preservation,plots,assignments)

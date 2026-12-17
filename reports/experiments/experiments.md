@@ -2,6 +2,10 @@
 
 [Design and definitions](../plan.md) · [Registered objectives](../preregistration.md)
 
+**Main prompt test. At the registered learning rate, all three neural baselines beat HyperHyperLLM on every seed.** The comparison includes one generator, a direct Transformer and a direct Transformer with matched starting weights. [Protocol](../preregistration.md)
+
+On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.002 lowered its loss from 3.0743 to 2.7722. That beat all three baselines at their original settings. The baselines did not receive the same sweep. [Learning-rate comparison](../reviews/10-sensitivity.md)
+
 **82/82 trained · 82 models evaluated · 199/199 scheduled evaluations completed.** We also evaluated one additional model at a larger scale. Recorded training 593.03 min and evaluation 38.25 min. All runs used local hardware with no GPU rental fees.
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|

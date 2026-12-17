@@ -225,6 +225,54 @@ function renderBars(filtered) {
   }));
 }
 
+// The main comparison stays fixed when visitors filter exploratory runs below.
+function renderBaseline() {
+  const result = study.baseline;
+  $("sweep").textContent = result?.reversal || "";
+  $("main-result").hidden = !result?.arms?.length;
+  if ($("main-result").hidden) {
+    $("verdict").textContent = "The complete comparison with all neural baselines is pending.";
+    return;
+  }
+  $("verdict").textContent = result.verdict;
+  const pair = result.primary;
+  const labels = ["Mean", ...pair.seeds.map(s => "Seed " + s)];
+  const controls = labels.map((label, index) => {
+    const button = node("button", label);
+    button.onclick = () => showScores(index);
+    return button;
+  });
+  $("seed-tabs").replaceChildren(...controls);
+  function showScores(index) {
+    controls.forEach((b, i) => b.setAttribute("aria-pressed", String(i === index)));
+    const arms = result.arms.map(arm => {
+      const score = index ? runs.find(r => r.id === arm.ids[index-1]).eval : arm;
+      return {arm, score};
+    });
+    const lowest = Math.min(...arms.map(r => r.score.nll));
+    const bestAccuracy = Math.max(...arms.map(r => r.score.accuracy));
+    $("main-scores").replaceChildren(...arms.map(({arm, score}) => {
+      const row = node("tr", null, arm.key);
+      const model = node("th", arm.label);
+      model.scope = "row";
+      const loss = node("td", score.nll.toFixed(4));
+      const accuracy = node("td", (score.accuracy * 100).toFixed(2) + "%");
+      if (score.nll === lowest) loss.className = "best";
+      if (score.accuracy === bestAccuracy) accuracy.className = "best";
+      row.append(model, loss, accuracy);
+      return row;
+    }));
+    const delta = index ? pair.values[index-1] : pair.delta;
+    const effect = Math.abs(delta).toFixed(4) + " nats per token" + (delta > 0 ? " higher" : " lower");
+    const interval = index ? "" : " The 95% paired story interval spans " +
+      pair.low.toFixed(4) + " to " + pair.high.toFixed(4) + " nats per token.";
+    $("paired-result").textContent = (index ? labels[index] : "Three-seed mean") +
+      (delta ? " · Loss was " + effect + " with two generators than with one." :
+        " · Both models had the same loss.") + interval;
+  }
+  showScores(0);
+}
+
 function renderComparisons() {
   const preservation = study.preservation || {};
   $("preservation").replaceChildren();
@@ -240,7 +288,7 @@ function renderComparisons() {
   const pos = n => 50 + 47 * n / extent;
   $("comparisons").replaceChildren(...contrasts.map(c => {
     const card = node("div", null, "effect");
-    card.append(node("strong", c.name), node("p", c.verdict || "Pending"));
+    card.append(node("strong", c.name), node("p", c.label || c.verdict || "Pending"));
     if ([c.delta, c.low, c.high].every(finite)) {
       const line = node("div", null, "interval");
       const interval = node("i"), center = node("b");
@@ -373,11 +421,15 @@ function storyPanel(host, records, prompt, showAll = false) {
 }
 function renderStories() {
   const previous = prompts[$("example").selectedIndex];
-  prompts = [...new Set(runs.flatMap(r => examplesOf(r).map(e => e.prompt)).filter(p => typeof p === "string"))];
+  // Default to the registered first-seed pair. Keep every other run selectable.
+  const pair = study.baseline?.arms?.slice(0, 2).map(a => a.ids[0]) || [];
+  const priority = r => pair.includes(r.id) ? pair.indexOf(r.id) : pair.length;
+  const records = [...runs].sort((a, b) => priority(a) - priority(b));
+  prompts = [...new Set(records.flatMap(r => examplesOf(r).map(e => e.prompt)).filter(p => typeof p === "string"))];
   $("select-example").hidden = !prompts.length;
   $("example").replaceChildren(...prompts.map((p,i) => new Option("Story " + (i+1), i)));
   $("example").selectedIndex = Math.max(0, prompts.indexOf(previous));
-  $("example").onchange = () => storyPanel($("stories"), runs, prompts[$("example").selectedIndex]);
+  $("example").onchange = () => storyPanel($("stories"), records, prompts[$("example").selectedIndex]);
   $("example").onchange();
 }
 
@@ -426,6 +478,7 @@ async function loadStudy() {
     const seeds = [...new Set(runs.map(r => r.seed))].sort((a,b)=>a-b);
     $("seed").replaceChildren(new Option("All seeds", ""), ...seeds.map(s => new Option("Seed " + s, s)));
     $("seed").value = oldSeed;
+    renderBaseline();
     renderRuns();
     renderComparisons();
     $("assignments").replaceChildren(assignmentCard("inner"), assignmentCard("outer"));

@@ -63,7 +63,18 @@ def upload(rid=None):
     release=read(ROOT/"docs/study.json")
     rows=[r for r in release["runs"] if "train" in r]
     card=["---","language:","- en","datasets:","- roneneldan/TinyStories","tags:",
-          "- hypernetwork","- text-generation","- pytorch","---","# HyperHyperLLM","",
+          "- hypernetwork","- text-generation","- pytorch","---","# HyperHyperLLM",""]
+    if result := release.get("baseline"):
+        from .reporting import main_table
+        card.extend([f"**Main prompt test. {result['verdict']}**",
+                     "", main_table(result, BASE+"/blob/main/results"), "",
+                     "Lower loss is better. Accuracy counts correct next-token predictions. "
+                     "Each row averages three training seeds. The decoder size and stories match. "
+                     "The optimized parameter count and training time differ.", "",
+                     result.get("reversal", ""),
+                     f"[Registered comparison]({BASE}/blob/main/reports/preregistration.md) · "
+                     f"[Learning-rate caveat]({BASE}/blob/main/reports/reviews/10-sensitivity.md)", ""])
+    card.extend([
           "A research collection of full weight generators for short English stories. "
           "Only the optimized root is stored, along with a byte-level tokenizer and the run configuration. "
           "Direct controls store the decoder. Models can repeat text or produce incoherent continuations.",
@@ -73,7 +84,7 @@ def upload(rid=None):
           "For each released ID, use the repository CLI with the downloaded runs/ID folder. "
           "No remote code is required. Inference for staged models requires only the selected final root. "
           "Metrics are held-out averages. Single-seed outcomes are preliminary.","",
-          f"Source revision [{git('rev-parse','--short','HEAD')}]({BASE}/tree/{git('rev-parse','HEAD')}).",""]
+          f"Source revision [{git('rev-parse','--short','HEAD')}]({BASE}/tree/{git('rev-parse','HEAD')}).",""])
     if not rows:
         card.append("Registered design, no trained weights yet.")
     if release.get("comparisons"):
