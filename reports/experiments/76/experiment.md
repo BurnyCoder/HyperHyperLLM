@@ -20,7 +20,15 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|76|HN ← 10 code seed 1|0|trained|—|—|—|0.31|10.18|0.05|20.79|1.67|
+|76|HN ← 10 code seed 1|0|evaluated|2.962|19.328|0.354|0.31|10.18|0.05|20.79|1.67|
+
+[Endpoint metrics](../../../results/76/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E05.0|Recreated decoder|10|196,252|2.96157|19.328|35.44%|2.47|
+
+Aggregate perplexity is the geometric mean across target identities.
 
 **prompt**
 
@@ -57,3 +65,17 @@ Timmy was scared, he saw a big, and he was so excited. He was so excited to see 
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>dy and she was so excited. One day she was walking, she saw a big, a big, a big, a big, a big, a big, a big, a big, a big, a big, a big, a big, a big, a big, a little bird. The bird was scared and said, &quot;I&#x27;m a big, little girl. I&#x27;m a little girl. It was a big, and the bird came to the bird.</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>

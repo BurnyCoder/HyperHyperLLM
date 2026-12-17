@@ -1,0 +1,146 @@
+{
+  "id": "76",
+  "nll": 2.9615694880421457,
+  "ppl": 19.328283472126856,
+  "accuracy": 0.3544422477223162,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "7ee383a12386ea882cf1d470c49ef21d58d6559bf8fb27a9b1d9886d01e3cf6d",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E05.0.npz": "729b7dffdbc4bba99526ccd99e3349c5ecebd10241bbb45d27bc70c00f4c0de6"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " mom came to the puppy. She was so excited to see what she was.\n\nShe asked her mom, \"I'm going to the paint. I'm going to the paint of the perfect, so she said, \"I'm going to the paint. I'm going to the paint. I'm going to the paint of the perfect, so she was so excited.",
+      "eos": false,
+      "repeated_trigram_fraction": 0.44680851063829785,
+      "train_8gram_fraction": 0.10112359550561797,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " was playing with his friends, he was playing with his friends. Timmy was very excited and he was very happy and he was very happy.\n\nTimmy was very excited and he was walking, but he was too he had to be a big, but he was too he was very happy. He was so excited to see what he was.\n\nTimmy was scared, he saw a big, and he was so excited. He was so excited to see what he",
+      "eos": false,
+      "repeated_trigram_fraction": 0.32978723404255317,
+      "train_8gram_fraction": 0.10112359550561797,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "dy and she was so excited. One day she was walking, she saw a big, a big, a big, a big, a big, a big, a big, a big, a big, a big, a big, a big, a big, a big, a little bird. The bird was scared and said, \"I'm a big, little girl. I'm a little girl. It was a big, and the bird came to the bird.",
+      "eos": false,
+      "repeated_trigram_fraction": 0.43617021276595747,
+      "train_8gram_fraction": 0.07865168539325842,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {},
+  "endpoints": {
+    "E05.0": {
+      "nll": 2.9615694880421457,
+      "accuracy": 0.3544422477223162,
+      "ppl": 19.328283472126856,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E05.0.npz",
+      "original_id": "10",
+      "target_id": "10",
+      "target_error": {
+        "mse": 7.449451368302107e-05,
+        "normalized_mse": 0.0047257160767912865,
+        "cosine": 0.9979304671287537,
+        "tensor_mse": [
+          6.916395068401471e-05,
+          8.497011731378734e-05,
+          5.6426419178023934e-05,
+          5.8497022109804675e-05,
+          4.972702663508244e-05,
+          6.322311492112931e-06,
+          1.2890266589238308e-05,
+          7.151103636715561e-05,
+          8.942844942794181e-06,
+          4.226104647386819e-05,
+          5.86850474064704e-05,
+          7.149743032641709e-05,
+          6.676185148535296e-05,
+          1.85742446774384e-05,
+          3.346223820699379e-05,
+          7.745702168904245e-05,
+          1.7698992451187223e-05,
+          0.00028330981149338186,
+          0.00012342625996097922
+        ]
+      },
+      "decoder_error": {
+        "mse": 7.449451368302107e-05,
+        "normalized_mse": 0.0047257160767912865,
+        "cosine": 0.9979304671287537,
+        "tensor_mse": [
+          6.916395068401471e-05,
+          8.497011731378734e-05,
+          5.6426419178023934e-05,
+          5.8497022109804675e-05,
+          4.972702663508244e-05,
+          6.322311492112931e-06,
+          1.2890266589238308e-05,
+          7.151103636715561e-05,
+          8.942844942794181e-06,
+          4.226104647386819e-05,
+          5.86850474064704e-05,
+          7.149743032641709e-05,
+          6.676185148535296e-05,
+          1.85742446774384e-05,
+          3.346223820699379e-05,
+          7.745702168904245e-05,
+          1.7698992451187223e-05,
+          0.00028330981149338186,
+          0.00012342625996097922
+        ]
+      },
+      "vs_original": {
+        "02": {
+          "kl": 0.45386402324582203,
+          "agreement": 0.6262662291339706,
+          "delta_nll": 0.035935375276734405
+        },
+        "06": {
+          "kl": 0.449912036376142,
+          "agreement": 0.6290177934492387,
+          "delta_nll": 0.043938274411202016
+        },
+        "10": {
+          "kl": 0.05116435576308418,
+          "agreement": 0.8176782911766505,
+          "delta_nll": 0.05406776413455505
+        }
+      },
+      "seconds": 2.4689999999991414
+    }
+  },
+  "seconds": 9.75,
+  "hardware": {
+    "cpu_pct": 20.25,
+    "ram_gib": 1.76882,
+    "vram_gib": 0.08747,
+    "reserved_gib": 0.14062,
+    "gpu_pct": 15.16667,
+    "device_gib": 2.05573,
+    "temp_c": 49,
+    "clock_mhz": 2129.66667,
+    "watts": 17.742,
+    "board_kwh": 4.809446666666012e-05
+  },
+  "finished": "2026-12-17T02:03:32+00:00"
+}
