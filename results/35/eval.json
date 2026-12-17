@@ -1,0 +1,146 @@
+{
+  "id": "35",
+  "nll": 5.151711818623876,
+  "ppl": 172.7269145375221,
+  "accuracy": 0.07251391068626052,
+  "lineage": {
+    "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+    "model": "28edb6d7344b1d17756e416fee18929bcda5196968a00e8c260d021c23e18af4",
+    "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+    "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+    "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+  },
+  "scores": {
+    "E05.0.npz": "21042f733a8a2a4d137c74320090ee9608dd2289d209c3f6a774205aa641c41d"
+  },
+  "examples": [
+    {
+      "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+      "output": " ap. Lily had to prese to prese to prese to prese to prese to prese to preseas and saidsss and saidsss and saidsss and saidsss and saidsss and saidsss and saidsss and saidsss and saidsss and saidsss and saidss",
+      "eos": false,
+      "repeated_trigram_fraction": 0.8085106382978724,
+      "train_8gram_fraction": 0.0,
+      "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+      "output": " a ping, the mot and mot the apri a pres and mot the mot and the ap. Lily and said sher. Lily and said sher. Lily and said sher. Lily had to ping, the mot and said sher. Lily had to pres and said sher. Lily had to ping and said sher. Lily had to pres and said sher. Lily had to",
+      "eos": false,
+      "repeated_trigram_fraction": 0.5957446808510638,
+      "train_8gram_fraction": 0.0,
+      "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+      "target_index": 0,
+      "length": 96
+    },
+    {
+      "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+      "output": "s and the apeds and the ap. Lily and said sher. Lily and said sher. Lily and said sher. Lily and said sher. Lily and said sher. Lily and said sher. Lily and said sher. Lily and said sher. Lily and said sher. Lily and said sher. Mom and said sher. Mom and said sher. Mom and said sher. Mom and said sher.",
+      "eos": false,
+      "repeated_trigram_fraction": 0.8191489361702128,
+      "train_8gram_fraction": 0.0,
+      "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+      "target_index": 0,
+      "length": 96
+    }
+  ],
+  "eos_rate": 0.0,
+  "weights": {},
+  "endpoints": {
+    "E05.0": {
+      "nll": 5.151711818623876,
+      "accuracy": 0.07251391068626052,
+      "ppl": 172.7269145375221,
+      "tokens": 196252,
+      "stories": 2048,
+      "scores": "E05.0.npz",
+      "original_id": "06",
+      "target_id": "06",
+      "target_error": {
+        "mse": 0.003925928380340338,
+        "normalized_mse": 0.24626052379608154,
+        "cosine": 0.8841967582702637,
+        "tensor_mse": [
+          0.004418455995619297,
+          0.00057365617249161,
+          0.00313641969114542,
+          0.003196287201717496,
+          0.0023754648864269257,
+          0.0004861050401814282,
+          0.0003601781791076064,
+          0.004162997473031282,
+          0.000447578146122396,
+          0.00028647188446484506,
+          0.003811661619693041,
+          0.003876911709085107,
+          0.0038440085481852293,
+          0.0011043294798582792,
+          0.000600283732637763,
+          0.004778037779033184,
+          0.0006528716185130179,
+          0.00155284209176898,
+          0.005463346838951111
+        ]
+      },
+      "decoder_error": {
+        "mse": 0.003925928380340338,
+        "normalized_mse": 0.24626052379608154,
+        "cosine": 0.8841967582702637,
+        "tensor_mse": [
+          0.004418455995619297,
+          0.00057365617249161,
+          0.00313641969114542,
+          0.003196287201717496,
+          0.0023754648864269257,
+          0.0004861050401814282,
+          0.0003601781791076064,
+          0.004162997473031282,
+          0.000447578146122396,
+          0.00028647188446484506,
+          0.003811661619693041,
+          0.003876911709085107,
+          0.0038440085481852293,
+          0.0011043294798582792,
+          0.000600283732637763,
+          0.004778037779033184,
+          0.0006528716185130179,
+          0.00155284209176898,
+          0.005463346838951111
+        ]
+      },
+      "vs_original": {
+        "02": {
+          "kl": 2.2049990926645013,
+          "agreement": 0.10646006155351283,
+          "delta_nll": 2.2260777058584647
+        },
+        "06": {
+          "kl": 2.1379432050772094,
+          "agreement": 0.11079122760532377,
+          "delta_nll": 2.2340806049929323
+        },
+        "10": {
+          "kl": 2.2162945413454387,
+          "agreement": 0.10776960234800155,
+          "delta_nll": 2.2442100947162853
+        }
+      },
+      "seconds": 2.4690000000009604
+    }
+  },
+  "seconds": 9.90599999999904,
+  "hardware": {
+    "cpu_pct": 16.7,
+    "ram_gib": 1.76919,
+    "vram_gib": 0.08705,
+    "reserved_gib": 0.14062,
+    "gpu_pct": 4.83333,
+    "device_gib": 2.27973,
+    "temp_c": 47,
+    "clock_mhz": 1982.33333,
+    "watts": 12.95467,
+    "board_kwh": 3.817789749998412e-05
+  },
+  "finished": "2026-12-17T02:45:43+00:00"
+}
