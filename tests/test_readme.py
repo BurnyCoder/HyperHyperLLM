@@ -45,3 +45,13 @@ def test_unresolved_template_keys_and_missing_content():
     assert doc.index("## Live study record") < doc.index("## Getting started")
     assert doc.count("- [ ]")==5
     assert "architecture.svg" in doc and "study-pipeline.svg" in doc
+
+
+def test_paper_links_stay_in_the_introduction_after_regeneration():
+    doc = render({}, [], {"inner": {}, "outer": {}}, {}, [], "costs", "pairs", "resource table")
+    intro = doc.split("[Interactive explorer]", 1)[0]
+    for paper in ("1609.09106", "2312.03051", "2106.06295", "1906.00695",
+                  "2209.14733", "2612.25075", "2305.07759"):
+        assert f"(https://arxiv.org/abs/{paper})" in intro
+    assert "(https://proceedings.mlr.press/v139/lutati21a.html)" in intro
+    assert "(https://weightspacelabs.ai/theta/)" in intro

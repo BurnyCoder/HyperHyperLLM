@@ -2,7 +2,14 @@
 
 **Can a neural network learn to build a second network that builds a better storyteller?** Give HyperHyperLLM the opening of a short story. The first network writes every weight of a second network. That network writes every weight of a small Transformer, including the parts that read words and predict the next piece of text. The Transformer then continues the story.
 
-We want to know whether the extra generation step helps. Using [PyTorch](https://pytorch.org/) and [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories), we train the same small language model three ways — directly, with one generator and with two. A second experiment starts with trained storytellers and asks how faithfully two rounds of weight reconstruction can recover them. The work builds on [HyperNetworks](https://arxiv.org/abs/1609.09106) and [HyperHyperNetworks](https://proceedings.mlr.press/v139/lutati21a.html).
+We train the same small language model three ways in [PyTorch](https://pytorch.org/) — directly, with one generator and with two. All three learn from the [TinyStories dataset](https://huggingface.co/datasets/roneneldan/TinyStories), which [Eldan and Li](https://arxiv.org/abs/2305.07759) created to study how small language models learn to tell stories. A second experiment starts with trained storytellers and asks how faithfully two rounds of weight reconstruction can recover them.
+
+**Research behind the experiments**
+
+- **Can a generator build another generator?** [HyperNetworks](https://arxiv.org/abs/1609.09106) showed how one network can write another’s weights. [Lutati and Wolf](https://proceedings.mlr.press/v139/lutati21a.html) used nested generators to design antenna arrays. [Liao, Liu and Tegmark](https://arxiv.org/abs/2312.03051) used them to build interpretable networks.
+- **When should the weights change?** [Irie et al.](https://arxiv.org/abs/2106.06295) tested hierarchical weight updates in language modeling. We compare fixed weights, weights generated from the opening, and weights regenerated before each new token.
+- **All at once or in chunks?** [Von Oswald et al.](https://arxiv.org/abs/1906.00695) describe both ways to produce a network’s weights. We compare their prediction quality and count how many parameters each generator needs.
+- **Does a reconstructed model still behave the same way?** [Schürholt et al.](https://arxiv.org/abs/2209.14733) show how a small average error can hide a poorly reconstructed layer. [Theta](https://arxiv.org/abs/2612.25075) and its [reconstruction examples](https://weightspacelabs.ai/theta/) motivate checking predictions alongside weight errors.
 
 **The model learned to continue stories.** In the main prompt comparison on the [first training seed](reports/reviews/03-comparisons.md), the two-generator model guessed 33.81% of the next tokens correctly. Its perplexity, a measure of prediction error, was 3.79% higher than with one generator. Both directly trained models scored better. The greedy examples contain repetition and incoherent phrases. The [paired analysis](results/analysis.json) covers 1 of the three planned training seeds.
 
