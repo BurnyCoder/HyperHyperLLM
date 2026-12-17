@@ -304,7 +304,9 @@ function renderGallery() {
   $("figures").hidden = !figures.length;
   $("gallery").replaceChildren(...figures.map(f => {
     const figure = node("figure", null, "panel"), anchor = node("a"), image = node("img");
-    anchor.href = image.src = f.url;
+    const url = new URL(f.url, location.href);
+    url.searchParams.set("v", study.updated);
+    anchor.href = image.src = url.href;
     image.alt = f.title;
     image.loading = "lazy";
     anchor.append(image);

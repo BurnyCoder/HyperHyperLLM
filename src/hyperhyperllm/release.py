@@ -6,7 +6,7 @@ import subprocess
 import sys
 import time
 
-from .study import ROOT, HOME, LOGS, RESULTS, DATA, ORDER, RUNS, DESIGN, read, save, now, name, groups
+from .study import ROOT, HOME, LOGS, RESULTS, DATA, ORDER, RUNS, DESIGN, read, save, now, name, groups, unresolved
 
 REPO="BurnyCoder/HyperHyperLLM"
 BASE="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation"
@@ -113,7 +113,7 @@ def publish(rid=None):
     if git("ls-remote","origin","refs/heads/main").split()[0]!=git("rev-parse","HEAD"):
         raise RuntimeError("GitHub revision mismatch")
     upload(rid)
-    if rid and not (RESULTS/rid/"failure.json").exists():
+    if rid and not unresolved(RESULTS/rid):
         status="eval" if (RESULTS/rid/"eval.json").exists() else "train"
         save(LOGS/f"{rid}-{status}.published.json",{"at":now(),"commit":git("rev-parse","HEAD")})
 
@@ -198,9 +198,6 @@ def queue(until=None):
                         save(LOGS/"queue.json",dict(id=rid,stage="failed",at=now()))
                         publish(rid)
                         child.check_returncode()
-                    if failure.exists():
-                        save(RESULTS/rid/(stage+"-attempts.json"),read(failure))
-                        failure.unlink()
                 if stage=="eval":
                     actual=read(RESULTS/rid/"eval.json")["endpoints"]
                     if set(actual)!=set(groups(RUNS[rid])):

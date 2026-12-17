@@ -81,6 +81,12 @@ def check_budget():
         raise TimeoutError("Local experiment budget reached")
 
 
+def unresolved(folder):
+    """Keep the original failure record after recovery without marking later success failed."""
+    attempts=read(folder/"failure.json",[])
+    return bool(attempts and not (folder/(attempts[-1]["stage"]+".json")).is_file())
+
+
 def name(r):
     if r["mode"]=="staged":
         kind = "HN" if r["levels"]==1 else "HHN"

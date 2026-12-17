@@ -3,7 +3,7 @@ import html
 import json
 from pathlib import Path
 import numpy as np
-from .study import ROOT, DESIGN, RUNS, ORDER, RESULTS, name, read, save, now, groups
+from .study import ROOT, DESIGN, RUNS, ORDER, RESULTS, name, read, save, now, groups, unresolved
 from .analysis import analyze
 from .reporting import headline, endpoint_table, costs
 
@@ -80,7 +80,7 @@ def raw_rows():
             if value:
                 row[k]=value
                 row["status"]=status
-        if (RESULTS/rid/"failure.json").exists() and "eval" not in row:
+        if unresolved(RESULTS/rid):
             row["status"]="failed"
         yield row
 
@@ -128,6 +128,8 @@ def documentation(runs,comparisons,preservation,plots):
             if r["mode"]=="staged":
                 entry+="\nAggregate perplexity is the geometric mean across target identities.\n"
         history=tr["history"]
+        if (RESULTS/rid/"failure.json").exists():
+            entry+=f"\n[Earlier interrupted attempt](../../../results/{rid}/failure.json). Resource samples cover the latest process only.\n"
         if r["mode"]=="staged":
             observation=f"Regression objective from first logged {fmt(history[0]['loss'],6)} to {fmt(history[-1]['loss'],6)}. Weight error alone cannot establish functional preservation."
         else:
