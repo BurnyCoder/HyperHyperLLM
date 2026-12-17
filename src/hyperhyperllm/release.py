@@ -86,6 +86,11 @@ def upload(rid=None):
                      result.get("reversal", ""), "", _context(release.get("interventions", {})),
                      f"[Registered comparison]({BASE}/blob/main/reports/preregistration.md) · "
                      f"[Learning-rate caveat]({BASE}/blob/main/reports/reviews/10-sensitivity.md)", ""])
+    if release.get("tuning"):
+        from .reporting import tuning_section
+        raw = BASE.replace("https://github.com/", "https://raw.githubusercontent.com/") + "/main/docs/tuning.png"
+        card.extend([tuning_section(release["tuning"], BASE+"/blob/main/results",
+                                    BASE+"/blob/main/reports/amendment-tuning.md", raw), ""])
     card.extend([
           "A research collection of full weight generators for short English stories. "
           "Only the optimized root is stored, along with a byte-level tokenizer and the run configuration. "

@@ -135,8 +135,10 @@ def comparison_label(row):
     established across training seeds.
     """
     if row["verdict"] == "contradicts lower NLL":
-        comparator = {"Prompt vs matched": "matched direct", "Prompt vs direct": "direct"}.get(
-            row["name"], "one generator")
+        # Registered names and their tuned counterparts ("Tuned prompt vs direct", ...).
+        name = row["name"]
+        comparator = ("matched direct" if name.endswith("vs matched") else
+                      "direct" if name.endswith("vs direct") else "one generator")
         label = "Favors " + comparator
     elif row["verdict"] == "supports lower NLL":
         label = "Favors two generators"
@@ -234,3 +236,75 @@ def costs(runs):
     return (f"Sampled GPU board energy was {sum(energy):.4f} kWh across {len(energy)} measured "
             f"stages out of {len(stages)}. This includes other GPU activity and excludes the rest "
             "of the computer. Power before a process restart may be missing.\n\n")
+
+
+def _rate(lr):
+    """Print learning rates without float noise (0.002, 0.00025)."""
+    return f"{lr:g}"
+
+
+def tuning_section(tuned, base="results", amendment="reports/amendment-tuning.md", figure="docs/tuning.png"):
+    """Markdown for the learning-rate tuning amendment, generated only from analysis.json."""
+    if not tuned:
+        return ""
+    cells = tuned["cells"]
+    done = sum(c["status"] != "pending" for c in cells)
+    head = ("### Does the ranking survive equal learning-rate tuning?\n\n"
+            f"The [registered amendment]({amendment}) gives every arm the same search: peak learning rates "
+            f"{', '.join(_rate(x) for x in tuned['grid']['primary'])} on seeds 0–2. Each arm's rate was chosen "
+            "by mean NLL on 512 development stories. The test stories were scored once, after the choice. "
+            f"**{done}/{len(cells)} grid cells are scored or failed.**\n")
+    main = tuned["arms"].get("primary", {})
+    if {"two", "one", "direct", "matched"} - set(main):
+        return head + "\nThe tuned comparison appears when every primary cell is scored.\n"
+    lines = [head,
+             "|Arm|Selected rate|Dev NLL (mean)|Test NLL tuned|Test NLL at 0.001|Runs|",
+             "|---|---:|---:|---:|---:|---|"]
+    for key in ("two", "one", "direct", "matched"):
+        arm, pick = main[key], tuned["selection"]["primary"][key]
+        edge = " (grid edge)" if pick["edge"] else ""
+        links = ", ".join(f"[{i}]({base}/{i}/eval.json)" for i in arm["ids"])
+        lines.append(f"|{arm['label']}|{_rate(arm['lr'])}{edge}|{pick['dev']:.4f}|**{arm['test']:.4f}**|"
+                     f"{arm['registered_test']:.4f}|{links}|")
+    lines += ["", "|Tuned comparison|Rates|Δ NLL|95% story interval|95% seed interval (t, df=2)|Verdict|",
+              "|---|---|---:|---|---|---|"]
+    for row in tuned["contrasts"]:
+        lines.append(f"|{row['name']}|{_rate(row['lr'][0])} vs {_rate(row['lr'][1])}|{row['delta']:+.5f}|"
+                     f"[{row['low']:+.5f}, {row['high']:+.5f}]|{seed_interval(row)}|{comparison_label(row)}|")
+    lines += ["", "Positive differences favor the comparator, as in the registered table. "
+              "Selection used development stories only.", ""]
+    hyp = tuned["hypotheses"]
+    verdict = lambda h: "**holds**" if h["holds"] else "**falsified**"
+    lines.append("**Prespecified predictions.** "
+                 f"H1, every arm selects a rate above 0.001: {verdict(hyp['H1'])} "
+                 f"({', '.join(f'{k} {_rate(v)}' for k, v in hyp['H1']['selected'].items())}). "
+                 f"H2, the spread of arm test NLL shrinks: {verdict(hyp['H2'])} "
+                 f"({hyp['H2']['registered']:.4f} at 0.001 → {hyp['H2']['tuned']:.4f} tuned). "
+                 f"H3, tuned direct reaches ≤ {hyp['H3']['threshold']:.4f}, half-way to the dense one-generator "
+                 f"mean {hyp['H3']['dense_one']:.4f}: {verdict(hyp['H3'])} (tuned direct "
+                 f"{hyp['H3']['direct_tuned']:.4f}).")
+    checks = "; ".join(f"run {c['id']} vs {c['reference']} Δ {c['difference']:+.4f}"
+                       + ("" if c["holds"] else " (outside ±0.005)") for c in tuned["checks"])
+    agree = tuned.get("agreement")
+    lines.append("")
+    lines.append(f"**Checks.** Repeated configurations: {checks or 'pending'}. "
+                 + (f"Development and test NLL rank the {agree['cells']} primary cells with Spearman "
+                    f"ρ = {agree['spearman']:.3f}." if agree else ""))
+    side = []
+    for fam in ("static", "dense"):
+        for key, arm in sorted(tuned["arms"].get(fam, {}).items(), reverse=True):
+            pick = tuned["selection"][fam][key]
+            side.append(f"|{fam.capitalize()} · {'two' if key == 'two' else 'one'} generator"
+                        f"{'s' if key == 'two' else ''}|{_rate(arm['lr'])}{' (grid edge)' if pick['edge'] else ''}|"
+                        f"{arm['test']:.4f}|{arm['registered_test']:.4f}|{arm['ids'][0]}|")
+    if side:
+        lines += ["", "Static and dense arms were tuned on seed 0 only and are descriptive.", "",
+                  "|Arm (seed 0)|Selected rate|Test NLL tuned|Test NLL at 0.001|Run|", "|---|---:|---:|---:|---|", *side]
+    swaps = tuned.get("swaps", {})
+    if swaps:
+        high = max(v["delta"] for v in swaps.values())
+        lines += ["", f"Prompt swaps at every rate changed loss by at most {high:+.4f} nats per token "
+                  f"({len(swaps)} two-generator fits)."]
+    lines += ["", f"![Development loss against peak learning rate for every tuned arm]({figure})", ""]
+    return "\n".join(lines)
+

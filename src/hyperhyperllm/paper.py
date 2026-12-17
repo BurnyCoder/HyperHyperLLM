@@ -17,7 +17,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
-from .reporting import swap_range
+from .reporting import comparison_label, swap_range
 
 BASE = "https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation"
 REPO = BASE + "/blob/main/"
@@ -54,6 +54,7 @@ class _Page(Canvas):
         self.initialization = study.get("initialization")
         self.assignments = study.get("assignments",{})
         self.interventions = study.get("interventions", {})
+        self.tuning = study.get("tuning") or {}
         mandatory = [r for r in self.runs.values() if not r.get("large") and not r.get("tuning")
                      and "check" not in r]
         done = sum(r["status"] == "evaluated" for r in mandatory)
@@ -418,16 +419,78 @@ def _main_results(p):
         bigram = _score(p, "02").get("endpoints", {}).get("E01.0", {}).get("nll")
         control = (f' The default prompt model beat the bigram control (NLL {bigram:.4f}, Appendix D).'
                    if bigram is not None and bigram > _score(p, "01")["nll"] else "")
+        later = (" Section 4.2 tunes every arm, choosing rates on development stories."
+                 if p.tuning.get("contrasts") else " The ranking at equal tuning budgets remains unknown.")
         p.body(598, f'At seed 0, doubling the peak rate from {p.runs["01"]["lr"]} to '
                f'{p.runs["14"]["lr"]} lowered two-generator NLL to {a:.4f} (run 14), below the '
-               "three default neural baselines. Only the two-generator model received this sweep. "
-               "The ranking at equal tuning budgets remains unknown." + control)
+               "three default neural baselines. Only the two-generator model received this sweep, "
+               "scored on the test stories." + later + control)
     else:
         p.body(598, "Compare runs 01, 13 and 14 at seed zero. A balanced sweep would also tune "
                "the direct and single-generator models, selecting settings on development data.")
     p.source(665, "Learning-rate sensitivity   /   All settings and seed-zero contrasts  ↗", REPO+"reports/reviews/10-sensitivity.md")
     p.source(689, "Interactive study   /   Inspect the runs and story continuations  ↗", SITE)
     p.source(713, "Video   /   Initial results, code draws and the preservation threshold  ↗", SITE+"evidence.mp4")
+    p.showPage()
+
+
+def _tuning(p):
+    """Registered learning-rate amendment: selection on development stories, one test scoring."""
+    t = p.tuning
+    if not t:
+        return
+    p.header("Learning-rate tuning")
+    p.heading(76, "4.2    Equal learning-rate tuning (registered amendment)")
+    done = sum(c["status"] != "pending" for c in t["cells"])
+    y = p.body(100, "Every arm received the same search over peak learning rates "
+               f"{', '.join(f'{x:g}' for x in t['grid']['primary'])} on seeds 0–2, with all other settings "
+               "unchanged. Each arm's rate minimized mean NLL on 512 development stories. Test stories "
+               f"were scored once, after selection [20, 21]. {done} of {len(t['cells'])} grid cells are "
+               "scored or failed. Circles mark selected rates.", size=9.6)
+    image = Path("docs/tuning.png")
+    if image.exists():
+        from reportlab.lib.utils import ImageReader
+        reader = ImageReader(str(image))
+        w, h = reader.getSize()
+        height = 516 * h / w
+        p.drawImage(reader, 48, p.height - y - 6 - height, 516, height)
+        y += height + 20
+    main = t.get("arms", {}).get("primary", {})
+    if len(main) < 4 or not t.get("contrasts"):
+        p.body(y, "The tuned comparison appears when every primary cell is scored.", size=9.6)
+        p.showPage()
+        return
+    labels = ("Arm", "Rate", "Dev NLL", "Test tuned", "Test at 0.001")
+    positions = (58, 330, 404, 480, 554)
+    for i, key in enumerate((None, "two", "one", "direct", "matched")):
+        arm = main.get(key)
+        cells = labels if not key else (arm["label"], f'{arm["lr"]:g}', f'{t["selection"]["primary"][key]["dev"]:.4f}',
+                                        f'{arm["test"]:.4f}', f'{arm["registered_test"]:.4f}')
+        p.block(48, y, 516, 19, INK if not i else FAINT if i % 2 else WHITE)
+        for j, (x, cell) in enumerate(zip(positions, cells, strict=True)):
+            p.label(x, y+13, cell, 9, "Bold" if not i or j == 3 else "Sans", WHITE if not i else INK,
+                    (250, 60, 66, 66, 70)[j], right=j > 0)
+        y += 19
+    y += 14
+    for row in t["contrasts"]:
+        seed = row.get("seed_interval") or {}
+        y = p.body(y, f'{row["name"]} ({row["lr"][0]:g} vs {row["lr"][1]:g}): Δ = {row["delta"]:+.4f}, '
+                   f'story interval [{row["low"]:+.4f}, {row["high"]:+.4f}], seed interval '
+                   f'[{seed.get("low", float("nan")):+.4f}, {seed.get("high", float("nan")):+.4f}]. '
+                   f'{comparison_label(row)}.', size=9.3, face="Sans")
+    h = t["hypotheses"]
+    word = lambda x: "holds" if x["holds"] else "falsified"
+    y = p.body(y + 6, f'Prespecified predictions. H1, every arm selects a rate above 0.001: {word(h["H1"])}. '
+               f'H2, the arm spread shrinks from {h["H2"]["registered"]:.4f}: {word(h["H2"])} '
+               f'({h["H2"]["tuned"]:.4f}). H3, tuned direct reaches ≤ {h["H3"]["threshold"]:.4f}: '
+               f'{word(h["H3"])} ({h["H3"]["direct_tuned"]:.4f}).', size=9.6)
+    checks = "; ".join(f'run {c["id"]} vs {c["reference"]} Δ {c["difference"]:+.4f}' for c in t["checks"])
+    agree = t.get("agreement") or {}
+    p.body(y + 6, f"Repeat checks: {checks}. Development and test NLL rank the {agree.get('cells', 0)} "
+           f"primary cells with Spearman ρ = {agree.get('spearman', float('nan')):.3f}.", size=9.3,
+           face="Sans", color=MUTED)
+    p.source(713, "Amendment   /   Grid, selection rule and predictions registered before training  ↗",
+             REPO+"reports/amendment-tuning.md")
     p.showPage()
 
 
@@ -820,7 +883,7 @@ def render(study):
     Path("reports").mkdir(exist_ok=True)
     Path("docs").mkdir(exist_ok=True)
     p = _Page("reports/paper.pdf", 792, study)
-    for section in (_intro, _methods, _protocol, _main_results, _results, _samples, _appendix,
+    for section in (_intro, _methods, _protocol, _main_results, _tuning, _results, _samples, _appendix,
                     _estimates, _interventions, _controls, _assignment_results, _discussion):
         section(p)
     p.save()

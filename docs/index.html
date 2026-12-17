@@ -152,6 +152,11 @@
         <h3>Paired effects</h3>
         <p>A negative loss difference favors two generators over the named baseline. Unless specified, the baseline has one generator. Each interval describes uncertainty across stories for these fitted checkpoints. Training seeds are a separate source of variation.</p>
         <div id="comparisons"></div>
+        <section id="tuning-panel" hidden aria-labelledby="tuning-heading">
+          <h3 id="tuning-heading">Does the ranking survive equal learning-rate tuning?</h3>
+          <p>Every primary arm tried the same peak learning rates on three seeds. Each arm’s rate was chosen on 512 development stories, then scored once on the test stories. Dashed text gives the seed-level interval, which includes training variation. <a href="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md">Registered amendment ↗</a></p>
+          <div id="tuning"></div>
+        </section>
         <div id="preservation"></div>
         <p class="small">In the reconstruction experiment, source A and both generators share some initial random draws. This makes identity and initialization hard to separate. <a href="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/reviews/04-reconstruction.md">Post hoc audit ↗</a></p>
         <section id="initialization" aria-labelledby="init-heading">

@@ -27,3 +27,41 @@ def test_swap_range_reads_only_the_named_endpoint():
     assert swap_range(rows, "E23") is None
     # Records written before the audit lack counts and must not produce a sentence.
     assert swap_range({"01-E11.0": dict(delta=.001)}, "E11") is None
+
+
+def _tuned(verdict="contradicts lower NLL"):
+    """A complete primary family with made-up but internally consistent numbers."""
+    from hyperhyperllm.analysis import ARM_LABELS
+    lrs = {"two": .004, "one": .004, "direct": .008, "matched": .008}
+    tests = {"two": 2.60, "one": 2.55, "direct": 2.50, "matched": 2.49}
+    arms = {k: dict(label=ARM_LABELS[k], lr=lrs[k], ids=["90", "91", "92"], test=tests[k],
+                    registered_test=3.0, registered_ids=["01", "05", "09"]) for k in lrs}
+    row = dict(name="Tuned prompt", seeds=[0, 1, 2], verdict=verdict, delta=.05, low=.04, high=.06,
+               values=[.04, .05, .06], lr=[.004, .004], seed_interval=dict(low=.025, high=.075))
+    return dict(grid=dict(primary=[.001, .002, .004, .008, .016], static=[], dense=[]),
+                cells=[dict(status="complete")] * 60 + [dict(status="pending")] * 20,
+                selection=dict(primary={k: dict(lr=lrs[k], dev=tests[k] + .01, edge=k in ("direct", "matched"))
+                                        for k in lrs}),
+                arms=dict(primary=arms), contrasts=[row], checks=[],
+                hypotheses=dict(H1=dict(selected=lrs, holds=True), H2=dict(registered=.175, tuned=.11, holds=True),
+                                H3=dict(threshold=2.674, dense_one=2.43, direct_tuned=2.50, holds=True)),
+                agreement=dict(cells=60, spearman=.99))
+
+
+def test_tuning_section_reports_every_arm_and_flags_edge_rates():
+    from hyperhyperllm.reporting import tuning_section
+    text = tuning_section(_tuned())
+    assert "**60/80 grid cells are scored or failed.**" in text
+    assert "|Direct Transformer|0.008 (grid edge)|2.5100|**2.5000**|3.0000|" in text
+    assert "|Tuned prompt|0.004 vs 0.004|+0.05000|[+0.04000, +0.06000]|[+0.0250, +0.0750]|Favors one generator|" in text
+    assert "H3" in text and "**holds**" in text
+    assert tuning_section({}) == ""
+
+
+def test_plain_paragraph_follows_the_tuned_verdict():
+    from hyperhyperllm.readme import plain_tuning
+    assert "don’t yet know" in plain_tuning({})
+    text = plain_tuning(_tuned())
+    assert "The single generator still beat HyperHyperLLM." in text
+    assert text.index("the directly trained storyteller that started") < text.index("HyperHyperLLM.")
+    assert "could no longer be told apart" in plain_tuning(_tuned("inconclusive"))

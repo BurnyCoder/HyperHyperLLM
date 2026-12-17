@@ -4,7 +4,7 @@ import math
 import re
 
 from . import crossover
-from .reporting import baseline_summary, headline, main_table, seed_table, swap_range
+from .reporting import baseline_summary, headline, main_table, seed_table, swap_range, tuning_section
 from .study import ROOT
 
 SITE = "https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/"
@@ -125,6 +125,35 @@ def overview(rows, comparisons, assignments, preservation, interventions=None, *
     return "\n\n".join(lines) or "The initial comparison is available in the paired results below."
 
 
+NAMES = {"two": "HyperHyperLLM", "one": "the single generator", "direct": "the directly trained storyteller",
+         "matched": "the directly trained storyteller that started from HyperHyperLLM’s weights"}
+
+
+def plain_tuning(tuned):
+    """Plain-English paragraph on the tuning amendment, from the analysis record only."""
+    text = ("HyperHyperLLM pulled ahead in one trial when we [let it make larger changes as it learned]"
+            "(reports/reviews/10-sensitivity.md). ")
+    main = (tuned or {}).get("arms", {}).get("primary", {})
+    contrasts = {c["name"]: c for c in (tuned or {}).get("contrasts", [])}
+    if len(main) < 4 or "Tuned prompt" not in contrasts:
+        return text + ("We don’t yet know which model would win if we gave the simpler models the same chance "
+                       "to improve. We are [testing that](reports/amendment-tuning.md) by tuning every model’s "
+                       "learning rate on separate development stories.")
+    order = sorted(main, key=lambda k: main[k]["test"])
+    ranked = ", then ".join(NAMES[k] for k in order)
+    primary = contrasts["Tuned prompt"]
+    if primary["verdict"] == "contradicts lower NLL":
+        depth = "The single generator still beat HyperHyperLLM."
+    elif primary["verdict"] == "supports lower NLL":
+        depth = "With tuning, HyperHyperLLM beat the single generator."
+    else:
+        depth = "HyperHyperLLM and the single generator could no longer be told apart."
+    return (text + "So we [gave every model the same chance](#does-the-ranking-survive-equal-learning-rate-tuning): "
+            "each tried the same learning rates, and we picked each model’s best setting on separate practice "
+            f"stories before testing. After this tuning, from best to worst, the order was {ranked}. "
+            + depth)
+
+
 def _share(swap):
     """How many swap pairs got worse in each fit, without repeating identical counts."""
     low, high, units = min(swap["raised"]), max(swap["raised"]), swap["units"]
@@ -242,7 +271,7 @@ def stage_results(rows, preservation):
     return "\n".join(table)
 
 
-def render(rows,comparisons,assignments,preservation,plots,progress,contrast,resources,interventions=None):
+def render(rows,comparisons,assignments,preservation,plots,progress,contrast,resources,interventions=None,tuned=None):
     """One template owns the layout. Replace named slots once so model text stays literal."""
     interventions = interventions or {}
     template=(ROOT/"templates/README.md.in").read_text(encoding="utf-8")
@@ -268,5 +297,6 @@ def render(rows,comparisons,assignments,preservation,plots,progress,contrast,res
                progress=progress.strip(), seeds=seed_table(rows, comparisons, include_main=not result).strip(), scorecard=scorecard(rows),
                contrast=(headline(comparisons)+contrast).strip(),
                examples=examples(rows), preservation=stage_results(rows,preservation),
-               assignment=detail.strip(),plots=figures or "Charts pending.",resources=resources)
+               assignment=detail.strip(),plots=figures or "Charts pending.",resources=resources,
+               plain=plain_tuning(tuned), tuning=tuning_section(tuned or {}).strip())
     return re.sub(r"\{\{([a-z]+)\}\}",lambda m:slots[m[1]],template).rstrip()+"\n"

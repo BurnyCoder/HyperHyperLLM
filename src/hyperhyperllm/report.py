@@ -4,10 +4,11 @@ import json
 from pathlib import Path
 import numpy as np
 from .study import ROOT, DESIGN, RUNS, ORDER, RESULTS, name, read, save, now, groups, registered, unresolved
-from .analysis import analyze, tuning
+from .analysis import ARM_LABELS, analyze, tuning
 from . import crossover, evidence_motion, readme
 from .reporting import (baseline_summary, comparison_label, completion, headline,
-                        endpoint_table, costs, resource_ranges, seed_interval, seed_table)
+                        endpoint_table, costs, resource_ranges, seed_interval, seed_table,
+                        tuning_section)
 
 DOC=ROOT/"docs"
 REPORTS=ROOT/"reports"
@@ -15,7 +16,58 @@ REPORTS=ROOT/"reports"
 AMENDMENT="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md"
 
 
-def figures(runs, comparisons):
+ARM_COLORS = {"two": "#6646A7", "one": "#00766F", "direct": "#A84112", "matched": "#10253A"}
+
+
+def tuning_figure(plt, tuned):
+    """Development NLL against log2 peak rate: faint points per seed, line for the seed mean.
+
+    Cells above the axis limit are drawn at the edge with an upward marker so a poor rate
+    cannot flatten the informative range. Failed fits are listed in the legend.
+    """
+    fig, axes = plt.subplots(1, 3, figsize=(12, 3.9), gridspec_kw=dict(width_ratios=(2, 1, 1)))
+    for ax, fam in zip(axes, ("primary", "static", "dense"), strict=True):
+        cells = [c for c in tuned["cells"] if c["family"] == fam and c["dev"] is not None]
+        if not cells:
+            ax.set_axis_off()
+            continue
+        values = [c["dev"] for c in cells]
+        top = min(max(values), min(values) + 1.0) + .02
+        for arm, color in ARM_COLORS.items():
+            own = [c for c in cells if c["arm"] == arm]
+            if not own:
+                continue
+            rates = sorted({c["lr"] for c in own})
+            ax.scatter([c["lr"] for c in own], [min(c["dev"], top) for c in own], s=14, alpha=.35,
+                       color=color, marker="o", linewidths=0)
+            means = [np.mean([c["dev"] for c in own if c["lr"] == lr]) for lr in rates]
+            ax.plot(rates, np.minimum(means, top), color=color, marker="o", ms=4, lw=1.6,
+                    label=ARM_LABELS[arm])
+            pick = (tuned["selection"].get(fam) or {}).get(arm)
+            if pick and pick.get("lr"):
+                ax.scatter([pick["lr"]], [pick["dev"]], s=150, facecolors="none", edgecolors=color, lw=1.8, zorder=4)
+            clipped = [lr for lr, m in zip(rates, means, strict=True) if m > top]
+            if clipped:
+                ax.scatter(clipped, [top] * len(clipped), marker="^", color=color, s=40, zorder=4)
+        failed = [c for c in tuned["cells"] if c["family"] == fam and c["status"] == "failed"]
+        ax.set_xscale("log", base=2)
+        rates = sorted({c["lr"] for c in tuned["cells"] if c["family"] == fam})
+        ax.set_xticks(rates, [f"{r:g}" for r in rates], rotation=35, fontsize=8)
+        ax.minorticks_off()
+        ax.set_ylim(min(values) - .03, top)
+        ax.grid(alpha=.2)
+        ax.set_title({"primary": "Primary arms · seeds 0–2", "static": "Static · seed 0",
+                      "dense": "Dense · seed 0"}[fam] + (f" · {len(failed)} failed" if failed else ""), fontsize=10)
+        ax.set_xlabel("Peak learning rate (log scale)")
+    axes[0].set_ylabel("Development NLL (nats per token)")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(.5, 1), ncol=4, frameon=False, fontsize=9)
+    fig.tight_layout()
+    fig.savefig(DOC / "tuning.png", dpi=135, bbox_inches="tight")
+    plt.close(fig)
+
+
+def figures(runs, comparisons, tuned=None):
     """Use only dated measurement records. Intentionally omit pending charts."""
     import matplotlib
     matplotlib.use("Agg")
@@ -53,6 +105,9 @@ def figures(runs, comparisons):
         ax.set_xlabel("Loss with two generators minus loss with one (nats per token)")
         ax.legend(loc="lower center", bbox_to_anchor=(.5, 1), frameon=False, ncol=5, fontsize=8.5)
         finish(fig, "seed-effects.png", "Loss difference by seed · positive values favor one generator")
+    if tuned and any(c["status"] == "complete" for c in tuned["cells"] if c["lr"] != .001):
+        tuning_figure(plt, tuned)
+        charts.append(dict(url="tuning.png", title="Development loss by peak learning rate · selected rate circled"))
     for stage,path in ((False,"training.png"),(True,"reconstruction.png")):
         selected=[r for r in trained if (r["mode"]=="staged")==stage and
                   (r["id"] in ("15","16","17","18") if stage else r["seed"]==0 and r["lr"]==.001)]
@@ -155,7 +210,7 @@ def seed_details(rows, comparisons):
     return "\n".join(lines)+"\n\n"
 
 
-def documentation(runs,comparisons,preservation,plots,assignments,interventions):
+def documentation(runs,comparisons,preservation,plots,assignments,interventions,tuned=None):
     """All experiment numbers originate in public JSON or design.json."""
     train=[r for r in runs if "train" in r]
     done=[r for r in runs if "eval" in r]
@@ -244,6 +299,7 @@ def documentation(runs,comparisons,preservation,plots,assignments,interventions)
         return text
 
     body=lead()+headline(comparisons)+summary+costs(runs)+seed_table(by_id, comparisons, "../results")+inference+warning
+    body+=tuning_section(tuned or {}, "../results", "amendment-tuning.md", "../docs/tuning.png")+("\n\n" if tuned else "")
     if len(done)==len(chosen) and len(comparisons)==7 and all(r["seeds"]==[0,1,2] for r in comparisons):
         body+="[Final review and limitations](reviews/11-final.md)\n\n"
         body+=seed_details(by_id, comparisons)
@@ -273,7 +329,7 @@ def documentation(runs,comparisons,preservation,plots,assignments,interventions)
     contrast+="mean ± 4.303·SD/√3, so it includes variation from training [(NIST t-table)](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm). "
     contrast+="The registered verdict uses the story interval only."
     page=readme.render(by_id, comparisons, assignments, preservation,
-                       plots,summary+costs(runs),contrast,panel,interventions)
+                       plots,summary+costs(runs),contrast,panel,interventions,tuned)
     (ROOT/"README.md").write_text(page,encoding="utf-8")
 
 
@@ -285,14 +341,16 @@ def report():
     tuned=tuning()
     save(RESULTS/"analysis.json",dict(comparisons=comparisons,interventions=interventions,preservation=preservation,
                                     assignments=assignments,tuning=tuned))
-    plots=figures(runs, comparisons)
+    plots=figures(runs, comparisons, tuned)
     display = [dict(c, label=comparison_label(c)) for c in comparisons]
+    if tuned:
+        tuned = dict(tuned, contrasts=[dict(c, label=comparison_label(c)) for c in tuned["contrasts"]])
     study=dict(updated=now(),runs=runs,order=ORDER,profiles=DESIGN["profiles"],comparisons=display,
                preservation=preservation,interventions=interventions,figures=plots,
                initialization=read(RESULTS/"initialization.json"),assignments=assignments,tuning=tuned)
     study["baseline"]=baseline_summary({r["id"]:r for r in runs}, comparisons)
     study["motion"]=evidence_motion.render(study,DOC)
     save(DOC/"study.json",study)
-    documentation(runs,comparisons,preservation,plots,assignments,interventions)
+    documentation(runs,comparisons,preservation,plots,assignments,interventions,tuned)
     render(study)
     return study
