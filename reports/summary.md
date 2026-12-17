@@ -2,9 +2,9 @@
 
 **Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**59/82 trained · 58 models evaluated · 135/199 scheduled evaluations completed.** 23 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 304.04 min and evaluation 24.19 min. Remaining training forecast 199–1077 min (3.32–17.95 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**59/82 trained · 59 models evaluated · 140/199 scheduled evaluations completed.** 23 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 304.04 min and evaluation 24.34 min. Remaining training forecast 199–1077 min (3.32–17.95 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.2498 kWh across 117 measured stages out of 117. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.2498 kWh across 118 measured stages out of 118. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
@@ -12,7 +12,7 @@ Sampled GPU board energy was 0.2498 kWh across 117 measured stages out of 117. T
 |Static|[0]|0.05793|[0.05443, 0.06152]|preliminary|
 |Token|[0]|0.04710|[0.04324, 0.05089]|preliminary|
 |Dense|[0]|0.00514|[0.00101, 0.00928]|preliminary|
-|Prompt vs direct|[0]|0.14867|[0.14432, 0.15298]|preliminary|
+|Prompt vs direct|[0, 1]|0.13201|[0.12895, 0.13509]|preliminary|
 |Prompt vs matched|[0]|0.17616|[0.17185, 0.18039]|preliminary|
 |Mean across schedules|[0]|0.04740|[0.04468, 0.05015]|preliminary|
 

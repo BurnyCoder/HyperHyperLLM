@@ -16,7 +16,17 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|05|HyperHyperLLM prompt|1|trained|—|—|—|1.05|28.55|0.53|23.62|2.18|
+|05|HyperHyperLLM prompt|1|evaluated|3.033|20.759|0.347|1.05|28.55|0.53|23.62|2.18|
+
+[Endpoint metrics](../../../results/05/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E09.0|Prompt|—|196,252|3.03298|20.759|34.69%|0.70|
+|E10.0|Untrained prompt model|—|196,252|7.51073|1827.544|0.06%|0.45|
+|E11.0|Swapped prompt|—|196,252|3.03457|20.792|34.66%|0.45|
+|E13.0|Prompt noise on Network 2|—|196,252|3.03701|20.843|34.64%|0.58|
+|E13.1|Prompt noise on Network 3|—|196,252|3.03545|20.810|34.65%|0.80|
 
 **prompt**
 
@@ -55,3 +65,21 @@ Timmy&#x27;s mom said, &quot;I want to play with the crack.&quot;</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre> the bowl. She was so happy and saw a big tree. She was so happy and she was so happy.
+
+The little girl was so excited and she was very happy. She was so excited. She was so excited and said, &quot;I&#x27;m going to you.&quot;
+
+The little girl was so excited. She asked, &quot;I&#x27;m going to play with the park. It&#x27;s a big tree. It&#x27;s a big tree. She was so happy</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>
