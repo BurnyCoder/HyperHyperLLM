@@ -16,7 +16,13 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|13|HyperHyperLLM prompt LR 0.0005|0|trained|—|—|—|0.82|36.96|0.53|17.35|2.18|
+|13|HyperHyperLLM prompt LR 0.0005|0|evaluated|3.422|30.630|0.286|0.82|36.96|0.53|17.35|2.18|
+
+[Endpoint metrics](../../../results/13/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E09.0|Prompt|—|196,252|3.42198|30.630|28.63%|0.61|
 
 **prompt**
 
@@ -59,3 +65,21 @@ The little girl was very happy. He was so excited and</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>. She was a big and she was very happy.
+
+One day, she was a big, she was very happy. She was so excited and she was so excited. She was so excited and she was so excited. She was so excited and she was so excited. She was so excited and she was so excited.
+
+The little girl was so excited and she was so she was so excited. She was so excited and she was so excited. She was so</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>

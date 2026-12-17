@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T06:06:35+00:00",
+  "updated": "2026-12-17T06:07:13+00:00",
   "runs": [
     {
       "id": "01",
@@ -6744,7 +6744,7 @@
       "lr": 0.0005,
       "profile": "P",
       "name": "HyperHyperLLM prompt LR 0.0005",
-      "status": "trained",
+      "status": "evaluated",
       "train": {
         "id": "13",
         "updates": 2048,
@@ -7655,6 +7655,92 @@
           "1024": "2cee9a2ce6ca6d2fa7253f03020f25d32675778194d067651874a0a490939120",
           "2048": "75c1ddd0e6bbc5dab7d81c24fb4663fb69ba53cd3fd1c19f2b6841a735881a32"
         }
+      },
+      "eval": {
+        "id": "13",
+        "nll": 3.421983640072275,
+        "ppl": 30.63011392015297,
+        "accuracy": 0.2863359354299574,
+        "lineage": {
+          "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+          "model": "75c1ddd0e6bbc5dab7d81c24fb4663fb69ba53cd3fd1c19f2b6841a735881a32",
+          "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+          "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+          "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+        },
+        "scores": {
+          "E09.0.npz": "381ed01ff9c11b99079b813b834bf8e889fec7a7dca5893e3774061603fdbe13"
+        },
+        "examples": [
+          {
+            "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+            "output": " mom said, \"I want to play with a big, I can I have to play with her.\n\nOne day, Lily's mom said, \"I want to play with you.\"\n\n\"I want to play with the park. \"I want to play with the park. I have to play with the park. I want to play with her mom.\n\n\"I want to play with the park. \"I want to play with you.\"\n\n",
+            "eos": false,
+            "repeated_trigram_fraction": 0.5106382978723405,
+            "train_8gram_fraction": 0.2808988764044944,
+            "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+            "output": " saw a big, he saw a big, he was very happy. He was so excited and he was so excited.\n\nSuddenly, Timmy's mom said, \"I'm so happy to the store. \"I'm so happy to the store. I'm so happy to the store to the store. He was so excited and he was a big and he was very happy.\n\nThe little girl was very happy. He was so excited and",
+            "eos": false,
+            "repeated_trigram_fraction": 0.4042553191489362,
+            "train_8gram_fraction": 0.1797752808988764,
+            "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+            "output": ". She was a big and she was very happy.\n\nOne day, she was a big, she was very happy. She was so excited and she was so excited. She was so excited and she was so excited. She was so excited and she was so excited. She was so excited and she was so excited.\n\nThe little girl was so excited and she was so she was so excited. She was so excited and she was so excited. She was so",
+            "eos": false,
+            "repeated_trigram_fraction": 0.6276595744680851,
+            "train_8gram_fraction": 0.14606741573033707,
+            "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+            "target_index": 0,
+            "length": 96
+          }
+        ],
+        "eos_rate": 0.0,
+        "weights": {
+          "level_2": {
+            "mean": -0.0004729062784463167,
+            "std": 0.14461734890937805,
+            "prompt_difference_rms": 0.0009636340546421707
+          },
+          "level_3": {
+            "mean": -0.002040138700976968,
+            "std": 0.212421253323555,
+            "prompt_difference_rms": 0.0034708743914961815
+          }
+        },
+        "endpoints": {
+          "E09.0": {
+            "nll": 3.421983640072275,
+            "accuracy": 0.2863359354299574,
+            "ppl": 30.63011392015297,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E09.0.npz",
+            "seconds": 0.6090000000003783
+          }
+        },
+        "seconds": 7.031999999999243,
+        "hardware": {
+          "cpu_pct": 8.64,
+          "ram_gib": 1.71983,
+          "vram_gib": 0.21921,
+          "reserved_gib": 0.27148,
+          "gpu_pct": 10.6,
+          "device_gib": 2.41246,
+          "temp_c": 54,
+          "clock_mhz": 1486.4,
+          "watts": 10.2394,
+          "board_kwh": 2.024246111111473e-05
+        },
+        "finished": "2026-12-17T06:06:59+00:00"
       }
     },
     {
