@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T05:42:59+00:00",
+  "updated": "2026-12-17T05:45:12+00:00",
   "runs": [
     {
       "id": "01",
@@ -54849,7 +54849,7 @@
       "lr": 0.001,
       "profile": "U",
       "name": "HyperLLM token",
-      "status": "trained",
+      "status": "evaluated",
       "train": {
         "id": "61",
         "updates": 2048,
@@ -57721,6 +57721,245 @@
           "1024": "34dbf7efeac701630cb4c5441fba732ba38b5800c56f5832112e22cf48fb569f",
           "2048": "fcd283cf5e774e00fc692b505bec2359d55eff94dea5b1aeed2be451bc408130"
         }
+      },
+      "eval": {
+        "id": "61",
+        "nll": 2.9589913817436067,
+        "ppl": 19.27851728159684,
+        "accuracy": 0.3622638240629395,
+        "lineage": {
+          "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+          "model": "fcd283cf5e774e00fc692b505bec2359d55eff94dea5b1aeed2be451bc408130",
+          "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+          "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+          "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+        },
+        "scores": {
+          "E14.0.npz": "f87a0cc268afdd431f3761571d1d7c48387dbdc6518f4e38f0cbd284a323aafa",
+          "E15.0.npz": "761c60bcd41a46ba3c3e22def32453230f201d3d3d248875c56c26ecf0facd43"
+        },
+        "examples": [
+          {
+            "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+            "output": " mom said, \"Hi, I can I have a big, butterfly. Inside, she was a big, butterfly.\n\nShe was so excited to see what was a big, butterfly. She was so excited to see what was. She said, \"I want to play with your toys. I'm going to the park, I have to help you.\"\n\nHer mom said, \"I want",
+            "eos": false,
+            "repeated_trigram_fraction": 0.24468085106382975,
+            "train_8gram_fraction": 0.24719101123595505,
+            "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+            "output": " saw a big, across a big tree. He was very happy and he was very happy.\n\nTimmy was so happy and said, \"I'm sorry, I can't find a big, but he was so excited. He wanted to play with his friends.\n\nTimmy was so excited to see what was. He was so excited and said, \"I'm sorry, I can't find it?\"\n\nHis mom said, \"",
+            "eos": false,
+            "repeated_trigram_fraction": 0.22340425531914898,
+            "train_8gram_fraction": 0.4157303370786517,
+            "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+            "output": ". One day, she saw a big, acidge of the store. She was so excited to see what was a big, butterfly.\n\nThen, she saw a big tree and said, \"I'm sorry, I have to be careful. I'm a big piece of the paper and the puppy. It was a big, butterfly.\n\nThen, the pupp",
+            "eos": false,
+            "repeated_trigram_fraction": 0.19148936170212771,
+            "train_8gram_fraction": 0.20224719101123595,
+            "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+            "target_index": 0,
+            "length": 96
+          }
+        ],
+        "eos_rate": 0.0,
+        "weights": {
+          "level_3": {
+            "mean": -0.002435955684632063,
+            "std": 0.20258592069149017,
+            "prompt_difference_rms": 0.028716295957565308
+          },
+          "token_change_rms": 0.024093342944979668
+        },
+        "endpoints": {
+          "E14.0": {
+            "nll": 2.9589913817436067,
+            "accuracy": 0.3622638240629395,
+            "ppl": 19.27851728159684,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E14.0.npz",
+            "seconds": 40.06300000000192
+          },
+          "E15.0": {
+            "nll": 7.410126299549811,
+            "accuracy": 0.0012585858997615311,
+            "ppl": 1652.6350607481447,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E15.0.npz",
+            "seconds": 36.71900000000096
+          },
+          "E20.0": {
+            "traces": [
+              [
+                0.000785399999585934,
+                0.6470599999993283
+              ],
+              [
+                0.0012145000000600703,
+                0.5695515000006708
+              ],
+              [
+                0.0012042999987897929,
+                0.49871190000339993
+              ],
+              [
+                0.0007592000001750421,
+                0.4781980999978259
+              ],
+              [
+                0.0007387999976344872,
+                0.49913440000091214
+              ],
+              [
+                0.0008301000016217586,
+                0.5083979999981239
+              ],
+              [
+                0.0008141999969666358,
+                0.5653591000009328
+              ],
+              [
+                0.0010804999983520247,
+                0.5498396000002685
+              ],
+              [
+                0.0011374999994586688,
+                0.5446665000017674
+              ],
+              [
+                0.0007869000000937376,
+                0.5243941000007908
+              ],
+              [
+                0.0013342999991436955,
+                0.5587195000007341
+              ],
+              [
+                0.000800499998149462,
+                0.5706157000022358
+              ],
+              [
+                0.0008842999995977152,
+                0.5179889999999432
+              ],
+              [
+                0.0007578000004286878,
+                0.5344500999999582
+              ],
+              [
+                0.0007644999968761113,
+                0.49615690000064205
+              ],
+              [
+                0.0007504000022890978,
+                0.4976284000003943
+              ],
+              [
+                0.0007761999986541923,
+                0.5388945000013337
+              ],
+              [
+                0.0007992999999260064,
+                0.547056799998245
+              ],
+              [
+                0.001574800000526011,
+                0.5109419999971578
+              ],
+              [
+                0.0007578000004286878,
+                0.5221320999989985
+              ],
+              [
+                0.0008928000024752691,
+                0.6013745999989624
+              ],
+              [
+                0.0010497000002942514,
+                0.5926340000005439
+              ],
+              [
+                0.0012525999991339631,
+                0.5689214000012726
+              ],
+              [
+                0.0007583999977214262,
+                0.4950553000016953
+              ],
+              [
+                0.0008463000012852717,
+                0.5241284000003361
+              ],
+              [
+                0.0007632000015291851,
+                0.5419955999968806
+              ],
+              [
+                0.001153699999122182,
+                0.6158656000006886
+              ],
+              [
+                0.0015624999978172127,
+                0.5812339000003703
+              ],
+              [
+                0.001146799997513881,
+                0.5278500000022177
+              ],
+              [
+                0.0008925000001909211,
+                0.570961500001431
+              ],
+              [
+                0.0014121999993221834,
+                0.5380719000022509
+              ],
+              [
+                0.0010741000005509704,
+                0.5599495000024035
+              ]
+            ],
+            "units": "seconds",
+            "columns": [
+              "materialization",
+              "96 forced tokens"
+            ],
+            "median": [
+              0.0008653000004414935,
+              0.5404450499991071
+            ],
+            "p95": [
+              0.0014798349986449464,
+              0.6078955499997392
+            ],
+            "tokens_per_second": 177.6313799157909,
+            "seconds": 19.139999999999418
+          }
+        },
+        "seconds": 102.38999999999942,
+        "hardware": {
+          "cpu_pct": 19.94038,
+          "ram_gib": 1.75883,
+          "vram_gib": 0.20141,
+          "reserved_gib": 0.25391,
+          "gpu_pct": 22.01923,
+          "device_gib": 2.72631,
+          "temp_c": 64,
+          "clock_mhz": 2682.88462,
+          "watts": 35.3161,
+          "board_kwh": 0.0010219742302777788
+        },
+        "finished": "2026-12-17T05:45:00+00:00"
       }
     },
     {
@@ -68763,6 +69002,23 @@
       "negative": 0
     },
     {
+      "name": "Token",
+      "seeds": [
+        0
+      ],
+      "verdict": "preliminary",
+      "delta": 0.04709742972093551,
+      "low": 0.04323672738312473,
+      "high": 0.0508920164109467,
+      "values": [
+        0.04709742972093551
+      ],
+      "sd": null,
+      "minimum": 0.04709742972093551,
+      "maximum": 0.04709742972093551,
+      "negative": 0
+    },
+    {
       "name": "Prompt vs direct",
       "seeds": [
         0
@@ -68794,6 +69050,23 @@
       "sd": null,
       "minimum": 0.17616015392401171,
       "maximum": 0.17616015392401171,
+      "negative": 0
+    },
+    {
+      "name": "Mean across schedules",
+      "seeds": [
+        0
+      ],
+      "verdict": "preliminary",
+      "delta": 0.04740108111744148,
+      "low": 0.04467959252439575,
+      "high": 0.050145469151035967,
+      "values": [
+        0.04740108111744148
+      ],
+      "sd": null,
+      "minimum": 0.04740108111744148,
+      "maximum": 0.04740108111744148,
       "negative": 0
     }
   ],

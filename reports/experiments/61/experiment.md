@@ -16,7 +16,14 @@
 
 |Run|Model|Seed|Status|NLL ↓|PPL ↓|Accuracy ↑|Training min|GPU %|VRAM GiB|CPU %|RAM GiB|
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|61|HyperLLM token|0|trained|—|—|—|69.03|23.06|0.38|22.33|2.20|
+|61|HyperLLM token|0|evaluated|2.959|19.279|0.362|69.03|23.06|0.38|22.33|2.20|
+
+[Endpoint metrics](../../../results/61/eval.json)
+
+|ID|Condition|Original|Tokens|NLL ↓|PPL ↓|Accuracy ↑|Seconds|
+|---|---|---|---:|---:|---:|---:|---:|
+|E14.0|Token, one generator|—|196,252|2.95899|19.279|36.23%|40.06|
+|E15.0|Untrained token, one generator|—|196,252|7.41013|1652.635|0.13%|36.72|
 
 **prompt**
 
@@ -57,3 +64,21 @@ His mom said, &quot;</pre>
 <pre> wanted to invite his friend Billy to come over and play with him. So, he went to Billy&#x27;s house and knocked on the door. Billy&#x27;s mom answered the door and Timmy asked if Billy could come over and play. Billy&#x27;s mom said yes and Timmy was very happy.
 
 When they got to Timmy&#x27;s house, they played with toys and had lots of fun. But then, Timmy ac</pre>
+
+**prompt**
+
+<pre>Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred</pre>
+
+**output**
+
+<pre>. One day, she saw a big, acidge of the store. She was so excited to see what was a big, butterfly.
+
+Then, she saw a big tree and said, &quot;I&#x27;m sorry, I have to be careful. I&#x27;m a big piece of the paper and the puppy. It was a big, butterfly.
+
+Then, the pupp</pre>
+
+**reference**
+
+<pre>ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.
+
+One day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles</pre>

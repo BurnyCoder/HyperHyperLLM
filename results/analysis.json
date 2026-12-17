@@ -35,6 +35,23 @@
       "negative": 0
     },
     {
+      "name": "Token",
+      "seeds": [
+        0
+      ],
+      "verdict": "preliminary",
+      "delta": 0.04709742972093551,
+      "low": 0.04323672738312473,
+      "high": 0.0508920164109467,
+      "values": [
+        0.04709742972093551
+      ],
+      "sd": null,
+      "minimum": 0.04709742972093551,
+      "maximum": 0.04709742972093551,
+      "negative": 0
+    },
+    {
       "name": "Prompt vs direct",
       "seeds": [
         0
@@ -66,6 +83,23 @@
       "sd": null,
       "minimum": 0.17616015392401171,
       "maximum": 0.17616015392401171,
+      "negative": 0
+    },
+    {
+      "name": "Mean across schedules",
+      "seeds": [
+        0
+      ],
+      "verdict": "preliminary",
+      "delta": 0.04740108111744148,
+      "low": 0.04467959252439575,
+      "high": 0.050145469151035967,
+      "values": [
+        0.04740108111744148
+      ],
+      "sd": null,
+      "minimum": 0.04740108111744148,
+      "maximum": 0.04740108111744148,
       "negative": 0
     }
   ],

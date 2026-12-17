@@ -18,9 +18,9 @@ The animation covers the first training seed and the initialization follow-up. U
 
 ## Live study record
 
-**48/81 trained · 47 models evaluated · 112/199 scheduled evaluations completed.** 33 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 163.15 min and evaluation 18.59 min. Remaining training forecast 316–1742 min (5.27–29.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**48/81 trained · 48 models evaluated · 115/199 scheduled evaluations completed.** 33 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 163.15 min and evaluation 20.30 min. Remaining training forecast 316–1742 min (5.27–29.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.1223 kWh across 95 measured stages out of 95. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.1234 kWh across 96 measured stages out of 96. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 ### Which model predicts the story best?
 
@@ -45,8 +45,10 @@ Sampled GPU board energy was 0.1223 kWh across 95 measured stages out of 95. Thi
 |---|---|---:|---|---|
 |Prompt|[0]|0.03718|[0.03359, 0.04084]|preliminary|
 |Static|[0]|0.05793|[0.05443, 0.06152]|preliminary|
+|Token|[0]|0.04710|[0.04324, 0.05089]|preliminary|
 |Prompt vs direct|[0]|0.14867|[0.14432, 0.15298]|preliminary|
 |Prompt vs matched|[0]|0.17616|[0.17185, 0.18039]|preliminary|
+|Mean across schedules|[0]|0.04740|[0.04468, 0.05015]|preliminary|
 
 Negative differences favor the first model. Prompt compares two generators with one. The intervals measure uncertainty across stories conditional on the fitted models.
 
@@ -113,6 +115,12 @@ These are complete greedy samples on the first development story. The model pick
 <p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom told her to her mom and said, &quot;I&#x27;m going to play with your toys.&quot;<br><br>The little girl was so excited to the mouse. She was so excited to see what it was. She was so excited to go to the mouse and she was so excited. She was so excited to go to the mouse and she was so excited.<br><br>The little girl was so excited to the mouse. She was so excited to help her. She</p>
 
 [Full panel](results/60/eval.json) · Stopped at length limit
+
+### 61 · HyperLLM token
+
+<p><em>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</em> →  mom said, &quot;Hi, I can I have a big, butterfly. Inside, she was a big, butterfly.<br><br>She was so excited to see what was a big, butterfly. She was so excited to see what was. She said, &quot;I want to play with your toys. I&#x27;m going to the park, I have to help you.&quot;<br><br>Her mom said, &quot;I want</p>
+
+[Full panel](results/61/eval.json) · Stopped at length limit
 
 <details>
 <summary>Additional ablations and initialization controls</summary>
@@ -306,7 +314,7 @@ Run `uv run hyperhyperllm dashboard` in a second terminal. Reuse both paths to r
 |52|HyperHyperLLM static|0|evaluated|3.082|21.793|0.338|0.90|12.43|0.16|21.52|1.95|
 |53|HyperLLM static|0|evaluated|3.024|20.566|0.345|0.87|13.74|0.15|23.16|1.95|
 |60|HyperHyperLLM token|0|evaluated|3.006|20.208|0.356|74.37|40.07|0.55|22.48|2.20|
-|61|HyperLLM token|0|trained|—|—|—|69.03|23.06|0.38|22.33|2.20|
+|61|HyperLLM token|0|evaluated|2.959|19.279|0.362|69.03|23.06|0.38|22.33|2.20|
 |68|HyperHyperLLM prompt dense|0|planned|—|—|—|—|—|—|—|—|
 |69|HyperLLM prompt dense|0|planned|—|—|—|—|—|—|—|—|
 

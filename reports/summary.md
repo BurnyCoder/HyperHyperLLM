@@ -2,16 +2,18 @@
 
 **Prompt conditioning** — Across 1 matched training seed, the loss with two generators was 0.0372 nats per token higher compared with one generator. The paired difference was +0.0372 (95% story interval +0.0336 to +0.0408). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
-**48/81 trained · 47 models evaluated · 112/199 scheduled evaluations completed.** 33 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 163.15 min and evaluation 18.59 min. Remaining training forecast 316–1742 min (5.27–29.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**48/81 trained · 48 models evaluated · 115/199 scheduled evaluations completed.** 33 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 163.15 min and evaluation 20.30 min. Remaining training forecast 316–1742 min (5.27–29.03 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.1223 kWh across 95 measured stages out of 95. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.1234 kWh across 96 measured stages out of 96. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
 |Prompt|[0]|0.03718|[0.03359, 0.04084]|preliminary|
 |Static|[0]|0.05793|[0.05443, 0.06152]|preliminary|
+|Token|[0]|0.04710|[0.04324, 0.05089]|preliminary|
 |Prompt vs direct|[0]|0.14867|[0.14432, 0.15298]|preliminary|
 |Prompt vs matched|[0]|0.17616|[0.17185, 0.18039]|preliminary|
+|Mean across schedules|[0]|0.04740|[0.04468, 0.05015]|preliminary|
 
 Functional preservation across known checkpoints — contradicted. See the [paired estimates](../results/analysis.json).
 
