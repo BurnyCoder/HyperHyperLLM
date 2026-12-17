@@ -6,7 +6,7 @@ HyperHyperLLM uses three neural networks. The first generates all the weights fo
 
 Take [Lucy’s story](#one-opening-different-continuations). She wants to watch a movie, but there’s no TV at home. The first AI reads that opening and generates the second AI’s **weights**, the numbers that control how it responds. The second does the same for the storyteller. The storyteller writes “mom told her to play with her mom” and soon starts repeating itself.
 
-We trained the models on short English stories and tested them on stories they hadn’t seen. Training the storyteller directly worked best in the main test. A single AI that generates weights for the storyteller also beat HyperHyperLLM. That advantage held even when we [regenerated the storyteller’s weights at every prediction](#alternative-methods-across-three-training-seeds), which took much longer. When the generators read only the opening, the weights they produced barely depended on which story it was: [swapping openings between stories](#live-study-record) hardly changed the predictions.
+We trained the models on short English stories and tested them on stories they hadn’t seen. Training the storyteller directly worked best in the main test. A single AI that generates weights for the storyteller also beat HyperHyperLLM. That advantage held even when we [regenerated the storyteller’s weights at every prediction](#alternative-methods-across-three-training-seeds), which took much longer. At the starting learning rate (0.001), prompt-conditioned generators produced nearly the same weights for every story, while at higher tuned learning rates prompt dependence grew substantially—especially in the dense generators.
 
 {{plain}}
 
@@ -20,7 +20,9 @@ We also tried [copying storytellers we had already trained](#what-survives-recon
 
 {{tuning}}
 
-[Compare each seed](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/) · [Read the paper](reports/paper.pdf) · [See the same story continued by different models](#one-opening-different-continuations)
+{{audit}}
+
+[Compare each seed](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/) · [Read the paper](reports/paper.pdf) · [Independent scientific audit](reports/reviews/16-independent-audit.md) · [See the same story continued by different models](#one-opening-different-continuations)
 
 {{motion}}
 
@@ -70,7 +72,9 @@ Select an experiment in the explorer to inspect its loss curve, settings, metric
 
 {{scorecard}}
 
-Read the first-seed reviews for [reconstruction ablations](reports/reviews/06-staged-ablations.md), [static generation](reports/reviews/07-static.md), [per-token generation](reports/reviews/08-per-token.md), [dense generation and scaling](reports/reviews/09-dense-and-scaling.md) and [learning rate and training duration](reports/reviews/10-sensitivity.md).
+{{diagnostics}}
+
+Read the first-seed reviews for [reconstruction ablations](reports/reviews/06-staged-ablations.md), [static generation](reports/reviews/07-static.md), [per-token generation](reports/reviews/08-per-token.md), [dense generation and scaling](reports/reviews/09-dense-and-scaling.md), [learning rate and training duration](reports/reviews/10-sensitivity.md), and the [independent scientific audit](reports/reviews/16-independent-audit.md).
 
 ## Visual evidence
 
@@ -170,8 +174,10 @@ The study tests complete nested weight generation on short stories, including ma
 
 ## Future work
 
-- [ ] Use Transformers at all three levels.
-- [ ] Train bigger models with more data.
+- [x] Extend the learning-rate grid above 0.016 so every primary, static, and dense arm reaches an interior optimum ([extension amendment](reports/amendment-tuning-extension.md), runs 147–170).
+- [x] Re-test the registered, tuned, extended, and dense comparisons on a fresh, strictly disjoint 2,048-story validation split ([independent audit V3](reports/reviews/16-independent-audit.md)).
+- [ ] Use Transformers at all three levels, preserving complete weight generation.
+- [ ] Train bigger models with more data, broader tuning (including per-token arms and longer prompts), and longer contexts.
 - [ ] Generalize to n full weight generators.
-- [ ] Investigate other modalities.
+- [ ] Investigate other modalities (images, audio, speech, video, time series).
 - [ ] Compare open-weight and frontier LLMs separately from matched training.

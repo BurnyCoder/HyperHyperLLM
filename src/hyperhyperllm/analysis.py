@@ -283,9 +283,36 @@ def select(table, tie=TIE):
     return dict(lr=lr, dev=means[lr], means=means, edge=lr in (min(means), max(means)))
 
 
+def _average_ranks(values):
+    """Compute 1-based midranks (average ranks for ties) in pure NumPy.
+
+    Local explanation: sorts `values`, groups equal elements by run boundaries,
+    and assigns every member of a tie group the midpoint of its 1-based positions.
+    Global context: matches SciPy's `scipy.stats.rankdata(v, method='average')`
+    used by standard Spearman rank correlation:
+    https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html
+    """
+    arr = np.asarray(values, dtype=float)
+    order = np.argsort(arr, kind="mergesort")
+    sorted_arr = arr[order]
+    n = len(sorted_arr)
+    ranks = np.empty(n, dtype=float)
+    # Identify indices where consecutive sorted values change to find tie blocks.
+    edges = np.flatnonzero(np.concatenate(([True], sorted_arr[1:] != sorted_arr[:-1], [True])))
+    for start, stop in zip(edges[:-1], edges[1:], strict=True):
+        # 1-based average position of indices [start, stop - 1] is 0.5 * (start + stop + 1).
+        ranks[order[start:stop]] = 0.5 * (start + stop + 1)
+    return ranks
+
+
 def _spearman(x, y):
-    """Rank correlation without ties correction (scores are continuous)."""
-    rx, ry = (np.argsort(np.argsort(v)) for v in (x, y))
+    """Tie-aware Spearman rank correlation (Pearson correlation of average ranks).
+
+    Global context: handles both continuous scores without ties and discrete/tied
+    scores identically to `scipy.stats.spearmanr`:
+    https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html
+    """
+    rx, ry = _average_ranks(x), _average_ranks(y)
     return float(np.corrcoef(rx, ry)[0, 1])
 
 

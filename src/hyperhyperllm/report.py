@@ -19,15 +19,29 @@ AMENDMENT="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-lan
 ARM_COLORS = {"two": "#6646A7", "one": "#00766F", "direct": "#A84112", "matched": "#10253A"}
 
 
+# Explicit 12-color palette so registered seed-0 curves never wrap matplotlib's 10-color cycle.
+SERIES_COLORS = (
+    "#00766F", "#6646A7", "#A84112", "#10253A",
+    "#2E7D32", "#C2185B", "#0277BD", "#EF6C00",
+    "#6D4C41", "#546E7A", "#8E24AA", "#00838F",
+)
+
+
 def tuning_figure(plt, tuned):
     """Development NLL against log2 peak rate: faint points per seed, line for the seed mean.
 
     Cells above the axis limit are drawn at the edge with an upward marker so a poor rate
-    cannot flatten the informative range. Failed fits are listed in the legend.
+    cannot flatten the informative range. Inline legend explains both arms and selection glyphs.
     """
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+
     grown = tuned.get("extension") or {}
     source = grown or tuned  # the extension's cells include every registered grid cell
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.9), gridspec_kw=dict(width_ratios=(2, 1, 1)))
+    fig, axes = plt.subplots(1, 3, figsize=(12, 4.15), gridspec_kw=dict(width_ratios=(2, 1, 1)))
+    any_clipped = False
+    any_extended = False
+    any_moved = False
     for ax, fam in zip(axes, ("primary", "static", "dense"), strict=True):
         cells = [c for c in source["cells"] if c["family"] == fam and c["dev"] is not None]
         if not cells:
@@ -50,16 +64,19 @@ def tuning_figure(plt, tuned):
                 ax.scatter([pick["lr"]], [pick["dev"]], s=150, facecolors="none", edgecolors=color, lw=1.8, zorder=4)
             moved = (grown.get("selection", {}).get(fam) or {}).get(arm)
             if moved and moved.get("lr") and pick and moved["lr"] != pick.get("lr"):
+                any_moved = True
                 ax.scatter([moved["lr"]], [moved["dev"]], s=150, marker="s", facecolors="none",
                            edgecolors=color, lw=1.8, zorder=4)
             clipped = [lr for lr, m in zip(rates, means, strict=True) if m > top]
             if clipped:
+                any_clipped = True
                 ax.scatter(clipped, [top] * len(clipped), marker="^", color=color, s=40, zorder=4)
         failed = [c for c in source["cells"] if c["family"] == fam and c["status"] in ("failed", "no improvement")]
         ax.set_xscale("log", base=2)
         rates = sorted({c["lr"] for c in source["cells"] if c["family"] == fam})
         top_rate = max(tuned["grid"][fam])
         if rates[-1] > top_rate:  # shade the registered extension beyond the original grid
+            any_extended = True
             ax.axvspan(top_rate * 2 ** .5, rates[-1] * 2 ** .5, color="0.5", alpha=.08, lw=0)
         ax.set_xticks(rates, [f"{r:g}" for r in rates], rotation=35, fontsize=8)
         ax.minorticks_off()
@@ -70,7 +87,19 @@ def tuning_figure(plt, tuned):
         ax.set_xlabel("Peak learning rate (log scale)")
     axes[0].set_ylabel("Development NLL (nats per token)")
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(.5, 1), ncol=4, frameon=False, fontsize=9)
+    # Add self-contained glyph legend entries so circle/square/clip/shading are readable standalone.
+    handles.append(Line2D([0], [0], marker="o", linestyle="none", ms=9, mfc="none", mec="#475D70", mew=1.6))
+    labels.append("Registered grid selection")
+    if any_moved:
+        handles.append(Line2D([0], [0], marker="s", linestyle="none", ms=9, mfc="none", mec="#475D70", mew=1.6))
+        labels.append("Extended grid selection")
+    if any_clipped:
+        handles.append(Line2D([0], [0], marker="^", linestyle="none", ms=6, color="#475D70"))
+        labels.append("Mean clipped above y-cap")
+    if any_extended:
+        handles.append(Patch(facecolor="0.5", alpha=.15, edgecolor="none"))
+        labels.append("Extension rates")
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(.5, 1.0), ncol=4, frameon=False, fontsize=8.5)
     fig.tight_layout()
     fig.savefig(DOC / "tuning.png", dpi=135, bbox_inches="tight")
     plt.close(fig)
@@ -118,24 +147,28 @@ def figures(runs, comparisons, tuned=None):
         tuning_figure(plt, tuned)
         charts.append(dict(url="tuning.png", title="Development loss by peak learning rate · selected rate circled"))
     for stage,path in ((False,"training.png"),(True,"reconstruction.png")):
+        # Exclude tuning repeat-check duplicates (e.g., run 146) by requiring registered(r).
         selected=[r for r in trained if (r["mode"]=="staged")==stage and
-                  (r["id"] in ("15","16","17","18") if stage else r["seed"]==0 and r["lr"]==.001)]
+                  (r["id"] in ("15","16","17","18") if stage
+                   else registered(r) and r["seed"]==0 and r["lr"]==.001)]
         if not selected:
             continue
         fig,ax=plt.subplots(figsize=(9,4))
-        for r in selected:
+        for idx,r in enumerate(selected):
             h=r["train"]["history"]
             key="loss" if stage else "dev_loss"
             pts=[(x["step"],x[key]) for x in h if key in x]
             if pts:
-                ax.plot(*zip(*pts),label=r["id"]+" "+r["name"],marker="." if not stage else None)
+                ax.plot(*zip(*pts),label=r["id"]+" "+r["name"],
+                        color=SERIES_COLORS[idx % len(SERIES_COLORS)],
+                        marker="." if not stage else None)
         if stage:
             ax.set_yscale("log")
         ax.set(xlabel="Optimizer update",ylabel="Normalized MSE" if stage else "Development NLL (32 stories)")
         ax.grid(alpha=.2)
         ax.legend(fontsize=7,ncol=2)
         finish(fig,path,"Reconstruction error" if stage else "Development loss on the same small panel")
-    complete=[r for r in runs if "eval" in r and r["seed"]==0 and r["lr"]==.001
+    complete=[r for r in runs if "eval" in r and registered(r) and r["seed"]==0 and r["lr"]==.001
               and (r["mode"]!="staged" or r["id"] in ("15","18"))]
     if complete:
         fig,ax=plt.subplots(figsize=(9,max(2,len(complete)*.4)))
@@ -221,7 +254,7 @@ def seed_details(rows, comparisons):
     return "\n".join(lines)+"\n\n"
 
 
-def documentation(runs,comparisons,preservation,plots,assignments,interventions,tuned=None):
+def documentation(runs,comparisons,preservation,plots,assignments,interventions,tuned=None,audit=None):
     """All experiment numbers originate in public JSON or design.json."""
     train=[r for r in runs if "train" in r]
     done=[r for r in runs if "eval" in r]
@@ -306,7 +339,7 @@ def documentation(runs,comparisons,preservation,plots,assignments,interventions,
         inference+="\n\nFunctional preservation across known checkpoints — "+preservation["verdict"]+". See the [paired estimates](../results/analysis.json)."
     warning="\n\nNegative differences favor the first model. Intervals describe variation across stories conditional on the trained checkpoints. Single-seed results are preliminary. Accuracy is a fraction. GPU and CPU are sampled means. Memory is the measured peak, with VRAM from the PyTorch allocator.\n\n"
     by_id={r["id"]:r for r in runs}
-    result = baseline_summary(by_id, comparisons)
+    result = baseline_summary(by_id, comparisons, tuned)
     def lead(prefix=""):
         if not result:
             return ""
@@ -320,7 +353,7 @@ def documentation(runs,comparisons,preservation,plots,assignments,interventions,
     body=lead()+headline(comparisons)+summary+costs(runs)+seed_table(by_id, comparisons, "../results")+inference+warning
     body+=tuning_section(tuned or {}, "../results", "amendment-tuning.md", "../docs/tuning.png")+("\n\n" if tuned else "")
     if len(done)==len(chosen) and len(comparisons)==7 and all(r["seeds"]==[0,1,2] for r in comparisons):
-        body+="[Final review and limitations](reviews/11-final.md)\n\n"
+        body+="[Final review and limitations](reviews/11-final.md) · [Independent scientific audit](reviews/16-independent-audit.md)\n\n"
         body+=seed_details(by_id, comparisons)
     body+=crossover.markdown(assignments)+"\n"
     if (RESULTS/"initialization.json").exists():
@@ -350,7 +383,7 @@ def documentation(runs,comparisons,preservation,plots,assignments,interventions,
     contrast+="mean ± 4.303·SD/√3, so it includes variation from training [(NIST t-table)](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm). "
     contrast+="The registered verdict uses the story interval only."
     page=readme.render(by_id, comparisons, assignments, preservation,
-                       plots,summary+costs(runs),contrast,panel,interventions,tuned)
+                       plots,summary+costs(runs),contrast,panel,interventions,tuned,audit)
     (ROOT/"README.md").write_text(page,encoding="utf-8")
 
 
@@ -361,6 +394,7 @@ def report():
     assignments=crossover.analyze()
     tuned=tuning()
     grown=extension()
+    audit=read(RESULTS/"audit"/"summary.json")
     save(RESULTS/"analysis.json",dict(comparisons=comparisons,interventions=interventions,preservation=preservation,
                                     assignments=assignments,tuning=tuned,tuning_extension=grown))
     if tuned and grown:
@@ -373,10 +407,11 @@ def report():
         tuned = dict(tuned, contrasts=[dict(c, label=comparison_label(c)) for c in tuned["contrasts"]])
     study=dict(updated=now(),runs=runs,order=ORDER,profiles=DESIGN["profiles"],comparisons=display,
                preservation=preservation,interventions=interventions,figures=plots,
-               initialization=read(RESULTS/"initialization.json"),assignments=assignments,tuning=tuned)
-    study["baseline"]=baseline_summary({r["id"]:r for r in runs}, comparisons)
+               initialization=read(RESULTS/"initialization.json"),assignments=assignments,tuning=tuned,
+               audit=audit)
+    study["baseline"]=baseline_summary({r["id"]:r for r in runs}, comparisons, tuned)
     study["motion"]=evidence_motion.render(study,DOC)
     save(DOC/"study.json",study)
-    documentation(runs,comparisons,preservation,plots,assignments,interventions,tuned)
+    documentation(runs,comparisons,preservation,plots,assignments,interventions,tuned,audit)
     render(study)
     return study

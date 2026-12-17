@@ -6,7 +6,7 @@ Run from the root of a clone. Use [uv](https://docs.astral.sh/uv/) with Python 3
 
 The [opening table](../README.md#results-across-three-training-seeds) compares the same decoder size and story exposure at the registered learning rate. In the [explorer](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/), select a seed to see an individual training run. The matched direct Transformer starts from the same decoder weights as HyperHyperLLM. Lower loss means the model assigned more probability to the actual next tokens.
 
-The [paired intervals](../results/analysis.json) describe uncertainty across test stories with the fitted models held fixed. The [learning-rate sweep](../reports/reviews/10-sensitivity.md) changed the ranking on the first seed. Only the two-generator models received this sweep. The [publication review](../reports/reviews/12-publication.md) explains how to check the headline against saved scores.
+The [paired intervals](../results/analysis.json) describe uncertainty across test stories with the fitted models held fixed. In the initial exploratory [learning-rate sweep](../reports/reviews/10-sensitivity.md), only the two-generator models received higher rates and pulled ahead on seed 0; when every arm later received equal development-set learning-rate tuning ([tuning amendment](../reports/amendment-tuning.md) and [grid extension](../reports/amendment-tuning-extension.md)), one generator and both direct Transformers again beat HyperHyperLLM across all three seeds. See the [independent scientific audit](../reports/reviews/16-independent-audit.md) and [publication review](../reports/reviews/12-publication.md) for full verification details.
 
 ## Keep local records separate
 

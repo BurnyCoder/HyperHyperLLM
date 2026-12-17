@@ -54,16 +54,26 @@ def checkpoint_digests(row):
     return exports
 
 
-def _context(interventions):
-    """One data-derived sentence on how much the generated decoder depended on its input."""
+def _context(interventions, tuned=None):
+    """Data-derived summary of how much generated decoders depended on their input."""
     from .reporting import swap_range
     prompt, token = swap_range(interventions, "E11"), swap_range(interventions, "E18")
     if not (prompt and token):
         return ""
-    return (f"Swapping story openings between prompt-conditioned two-generator models changed loss by only "
-            f"{prompt['low']:+.4f} to {prompt['high']:+.4f} nats per token; swapping per-token inputs raised "
-            f"it by {token['low']:+.2f} to {token['high']:+.2f}. The prompt-conditioned decoders were nearly "
-            "the same for every story.")
+    extra = ""
+    if tuned and tuned.get("swaps"):
+        e11_hi = max((v["delta"] for k, v in tuned["swaps"].items() if k.endswith("-E11.0")), default=None)
+        e23_hi = max((v["delta"] for k, v in (tuned.get("extension") or tuned).get("swaps", {}).items()
+                      if k.endswith("-E23.0")), default=None)
+        if e11_hi is not None:
+            extra = f" Prompt dependence grew with learning rate (chunked up to {e11_hi:+.4f}"
+            if e23_hi is not None:
+                extra += f", dense two-generator up to {e23_hi:+.4f}"
+            extra += ")."
+    return (f"At the registered 0.001 learning rate, swapping story openings between prompt-conditioned "
+            f"two-generator models changed loss by only {prompt['low']:+.4f} to {prompt['high']:+.4f} nats "
+            f"per token; swapping per-token inputs raised it by {token['low']:+.2f} to {token['high']:+.2f}. "
+            "At 0.001 the prompt-conditioned decoders were nearly static across stories." + extra)
 
 
 def upload(rid=None):
@@ -83,14 +93,20 @@ def upload(rid=None):
                      "Lower loss is better. Accuracy counts correct next-token predictions. "
                      "Each row averages three training seeds. The decoder size and stories match. "
                      "The optimized parameter count and training time differ.", "",
-                     result.get("reversal", ""), "", _context(release.get("interventions", {})),
+                     result.get("reversal", ""), "", _context(release.get("interventions", {}), release.get("tuning")),
                      f"[Registered comparison]({BASE}/blob/main/reports/preregistration.md) · "
-                     f"[Learning-rate caveat]({BASE}/blob/main/reports/reviews/10-sensitivity.md)", ""])
+                     f"[Learning-rate caveat]({BASE}/blob/main/reports/reviews/10-sensitivity.md) · "
+                     f"[Independent scientific audit]({BASE}/blob/main/reports/reviews/16-independent-audit.md)", ""])
     if release.get("tuning"):
         from .reporting import tuning_section
         raw = BASE.replace("https://github.com/", "https://raw.githubusercontent.com/") + "/main/docs/tuning.png"
         card.extend([tuning_section(release["tuning"], BASE+"/blob/main/results",
                                     BASE+"/blob/main/reports/amendment-tuning.md", raw), ""])
+    if release.get("audit"):
+        from .reporting import audit_verification_summary
+        card.extend([audit_verification_summary(
+            release["audit"], BASE+"/blob/main/results",
+            BASE+"/blob/main/reports/reviews/16-independent-audit.md"), ""])
     card.extend([
           "A research collection of full weight generators for short English stories. "
           "Only the optimized root is stored, along with a byte-level tokenizer and the run configuration. "
