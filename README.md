@@ -11,7 +11,7 @@ We train the same small language model three ways in [PyTorch](https://pytorch.o
 - **All at once or in chunks?** [Von Oswald et al.](https://arxiv.org/abs/1906.00695) describe both ways to produce a network’s weights. We compare their prediction quality and count how many parameters each generator needs.
 - **Does a reconstructed model still behave the same way?** [Schürholt et al.](https://arxiv.org/abs/2209.14733) show how a small average error can hide a poorly reconstructed layer. In [Theta: A Foundation Model of Neural Networks](https://arxiv.org/abs/2612.25075), Knyazev and colleagues train Transformers to encode and reconstruct neural network weights. The [Weight Space Labs examples](https://weightspacelabs.ai/theta/) illustrate why we check predictions alongside weight errors.
 
-**The model learned to continue stories.** In the main prompt comparison on the [first training seed](reports/reviews/03-comparisons.md), the two-generator model guessed 33.81% of the next tokens correctly. Its perplexity, a measure of prediction error, was 3.79% higher than with one generator. Both directly trained models scored better. The greedy examples contain repetition and incoherent phrases. The [paired analysis](results/analysis.json) covers 2 of the three planned training seeds.
+**The model learned to continue stories.** In the main prompt comparison on the [first training seed](reports/reviews/03-comparisons.md), the two-generator model guessed 33.81% of the next tokens correctly. Its perplexity, a measure of prediction error, was 3.79% higher than with one generator. Both directly trained models scored better. The greedy examples contain repetition and incoherent phrases. The [paired analysis](results/analysis.json) covers 3 of the three planned training seeds.
 
 **What changed when we generated all weights in one pass?** On the first seed, the two-generator model reached 44.77% accuracy and the one-generator model reached 44.97%. The two-generator model trained 13.4 times as many parameters as the larger chunked model, which reached 43.83%. The [comparison](reports/reviews/09-dense-and-scaling.md) explains why capacity matters here.
 
@@ -27,9 +27,9 @@ The animation covers the first training seed and the initialization follow-up. U
 
 ## Live study record
 
-**64/82 trained · 63 models evaluated · 151/199 scheduled evaluations completed.** 18 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 308.46 min and evaluation 24.84 min. Remaining training forecast 190–1048 min (3.17–17.47 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
+**64/82 trained · 64 models evaluated · 153/199 scheduled evaluations completed.** 18 mandatory training runs remain. The optional scaling slot is counted once selected. Recorded training 308.46 min and evaluation 24.96 min. Remaining training forecast 190–1048 min (3.17–17.47 h) from the original estimates, excluding reviews, uploads and debugging. Local compute, no rented GPU.
 
-Sampled GPU board energy was 0.2524 kWh across 127 measured stages out of 127. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
+Sampled GPU board energy was 0.2524 kWh across 128 measured stages out of 128. This includes other GPU activity and excludes the rest of the computer. Power before a process restart may be missing.
 
 ### Which model predicts the story best?
 
@@ -55,11 +55,11 @@ Sampled GPU board energy was 0.2524 kWh across 127 measured stages out of 127. T
 |Reconstruct A twice|[18 · E06.0](results/18/eval.json)|3.057|21.271|33.67%|
 |Reconstruct A once · plain squared error|[19 · E05.0](results/19/eval.json)|2.927|18.668|36.32%|
 
-**Prompt conditioning** — Across 2 matched training seeds, the loss with two generators was 0.0460 nats per token higher compared with one generator. The paired difference was +0.0460 (95% story interval +0.0435 to +0.0485). The result is preliminary. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
+**Prompt conditioning** — Across 3 matched training seeds, the loss with two generators was 0.0455 nats per token higher compared with one generator. The paired difference was +0.0455 (95% story interval +0.0435 to +0.0475). The result contradicts lower NLL with two generators. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
 |Comparison|Seeds|Δ NLL|95% paired story interval|Verdict|
 |---|---|---:|---|---|
-|Prompt|[0, 1]|0.04601|[0.04348, 0.04849]|preliminary|
+|Prompt|[0, 1, 2]|0.04551|[0.04350, 0.04753]|contradicts lower NLL|
 |Static|[0]|0.05793|[0.05443, 0.06152]|preliminary|
 |Token|[0]|0.04710|[0.04324, 0.05089]|preliminary|
 |Dense|[0]|0.00514|[0.00101, 0.00928]|preliminary|
