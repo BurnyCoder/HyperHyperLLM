@@ -443,8 +443,23 @@ def _dense_sentence(p):
     base = "Adam bounds steps in the optimized parameters, not in the decoder weights they produce [19]"
     if not h3:
         return base + ", so a shared rate gives each parameterization a different effective step size. "
-    return base + (f". Tuned direct decoders ({h3['direct_tuned']:.4f}) beat the dense one-generator model at "
-                   f"the registered rate ({h3['dense_one']:.4f}; H3). ")
+    text = base + (f". Tuned direct decoders ({h3['direct_tuned']:.4f}) beat the dense one-generator model at "
+                   f"the registered rate ({h3['dense_one']:.4f}; H3)")
+    if gap := _dense_gap(p.tuning.get("extension")):
+        text += f"; with both tuned, dense stayed {gap[1] - gap[0]:.3f} lower on seed 0 (Section 4.3)"
+    return text + ". "
+
+
+def _start_sentence(p):
+    """Direct and matched direct differ only in starting weights with equal per-tensor scale (audit F6)."""
+    arms = {a["key"]: a for a in p.baseline.get("arms", [])}
+    if not {"direct", "matched"} <= arms.keys():
+        return ""
+    gap = [p.runs[d]["eval"]["nll"] - p.runs[m]["eval"]["nll"]
+           for d, m in zip(arms["direct"]["ids"], arms["matched"]["ids"], strict=True)]
+    if not all(v > 0 for v in gap):
+        return ""
+    return (f"Starting weights alone moved direct decoders by {min(gap):.3f}–{max(gap):.3f} nats on every seed. ")
 
 
 def _tuned_sentence(p):
@@ -546,6 +561,15 @@ def _key(means, lr):
     return means[lr] if lr in means else means[str(lr)]
 
 
+def _dense_gap(g):
+    """Seed-0 test NLL of the dense one-generator model and of direct, each at its extended selection."""
+    dense = (g or {}).get("arms", {}).get("dense", {}).get("one")
+    pick = (g or {}).get("selection", {}).get("primary", {}).get("direct", {}).get("lr")
+    direct0 = next((c["test"] for c in (g or {}).get("cells", []) if (c["family"], c["arm"], c["seed"], c["lr"]) ==
+                    ("primary", "direct", 0, pick)), None)
+    return (dense["test"], direct0) if dense and direct0 is not None else None
+
+
 def _extension_reading(t, g):
     """What moved, by how much on development and test stories, and the remaining dense gap."""
     parts = []
@@ -557,13 +581,10 @@ def _extension_reading(t, g):
             parts.append(f"The {ARM_NAMES[arm]} arm moved from {old['lr']:g} to {new['lr']:g} by a development "
                          f"margin of {margin:.5f} nats, just past the 0.0001 tie rule; its test NLL changed by "
                          f"{after - before:+.4f}, so the two rates are practically tied.")
-    dense = g["arms"].get("dense", {}).get("one")
-    pick = g["selection"]["primary"]["direct"]["lr"]
-    direct0 = next((c["test"] for c in g["cells"] if (c["family"], c["arm"], c["seed"], c["lr"]) ==
-                    ("primary", "direct", 0, pick)), None)
-    if dense and direct0 is not None:
+    if gap := _dense_gap(g):
+        dense, direct0 = gap
         parts.append(f"On seed 0, with both arms at interior optima, the dense one-generator model scored "
-                     f"{dense['test']:.4f} against {direct0:.4f} for direct ({direct0 - dense['test']:.4f} nats; "
+                     f"{dense:.4f} against {direct0:.4f} for direct ({direct0 - dense:.4f} nats; "
                      "one seed, no interval).")
     return " ".join(parts)
 
@@ -905,12 +926,15 @@ def _discussion(p):
     if p.preservation.get("verdict") == "contradicted" and all(
             r["seeds"] == [0, 1, 2] and r["minimum"] > 0 for r in p.comparisons) and len(p.comparisons) == 7:
         tuned = {c["name"]: c for c in p.tuning.get("contrasts", [])}.get("Tuned prompt")
-        held = (" It also held after equal learning-rate tuning on development stories (Section 4.2) [20, 21]."
+        grown = p.tuning.get("extension", {}).get("hypotheses", {}).get("P1", {}).get("holds")
+        held = (" It also held after equal learning-rate tuning on development stories " +
+                ("and an upward grid extension (Sections 4.2–4.3) [20, 21]." if grown else "(Section 4.2) [20, 21].")
                 if tuned and tuned["verdict"] == "contradicts lower NLL" else
                 " This holds at the registered rate, which every arm shared without per-arm tuning [20, 21].")
         y = p.body(98, _headline(p) + held + " One generator also won every alternative depth comparison. "
                    "Prompt swaps barely changed loss at the registered rate, unlike per-token swaps (Appendix C). "
-                   "Dense decoders have the direct model’s size. " + _dense_sentence(p) + "Weight decay acts "
+                   "Dense decoders have the direct model’s size. " + _dense_sentence(p) + _start_sentence(p) +
+                   "Weight decay acts "
                    "on different raw parameters in each arm, and the sensitivity runs reused the test set. "
                    "These confounds prevent attributing the gaps to depth alone.", size=9.6)
     else:
@@ -960,11 +984,11 @@ def _discussion(p):
             title += "   ·   arXiv " + url
             url = "https://arxiv.org/abs/" + url
         p.source(y+8+14*i, f"[{i:02d}]   {title}  ↗", url)
-    y = p.body(y+8+14*len(refs)+16, "Use uv sync --frozen to restore dependencies and uv run "
-               "hyperhyperllm report to rebuild every table and graphic from archived results.", size=9.4)
+    y = p.body(y+8+14*len(refs)+16, "uv sync --frozen and uv run hyperhyperllm report rebuild every table "
+               "and graphic from archived results.", size=9.4)
     p.heading(y + 16, "AI statement")
     y = p.body(y + 38, "Codex wrote the original codebase and paper. Claude Code (Anthropic) performed the "
-           "independent audit and the learning-rate tuning amendment and revised this codebase and "
+           "independent audit and the learning-rate tuning amendments and revised this codebase and "
            "paper. Human cleanup and rewriting are in progress. A human provided the exact "
            "specifications that both executed.", size=9.5)
     if y > 742:

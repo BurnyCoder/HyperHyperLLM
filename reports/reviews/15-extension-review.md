@@ -79,7 +79,24 @@ As in review 14, selection used development stories only. The person who registe
 - **Generated text.** The extension text in the README, paper §4.3, explorer and card is produced from `tuning_extension` by [`reporting.extension_section`](../../src/hyperhyperllm/reporting.py), [`paper._extension/_extension_reading`](../../src/hyperhyperllm/paper.py) and [`readme._plain_extension/_dense_tuning`](../../src/hyperhyperllm/readme.py).
 - **Tests.** [`tests/test_tuning.py`](../../tests/test_tuning.py) covers the extension grid, identical starting weights and the rung-2 rule. [`tests/test_audit.py`](../../tests/test_audit.py) covers the extension section.
 
-## 5. Recommendation
+## 5. Plan check after publication
+
+I checked every step and verification item of the audit and tuning plan against main.
+
+- **Independent recomputation.** [`scripts/recompute_tuning.py`](../../scripts/recompute_tuning.py) reads only `design.json` and the per-story score files. It does not use `analysis.py`. It recomputes:
+  - every selection in both grids, from the raw development scores;
+  - the three tuned and the three extended contrasts, using the story bootstrap and the seed t-interval.
+
+  Every selection matches `results/analysis.json`. Every interval matches exactly; before the t-constant fix below, they differed by up to 1.4e-12. The audit script [`scripts/audit_independent.py`](../../scripts/audit_independent.py) still reproduces F3, F5 and F6.
+- **Fixed: F6 was missing from the paper.** The README stated that direct and matched direct differ by 0.020–0.052 nats on every seed from starting weights alone. The paper's discussion did not. It now says so.
+- **Fixed: the paper's H3 sentence could mislead after the extension.** It compared tuned direct (2.3637) with dense at the shared rate (2.4316). It now adds that with both tuned, dense stayed 0.038 lower on seed 0 (X2). The discussion also cites Section 4.3, and the AI statement covers both tuning amendments.
+- **Fixed: the t quantile constant.** The code used 4.302652729911275. The exact value for 2 degrees of freedom, from the closed-form t CDF, is 4.3026527297495. The difference is 1.6e-10, and both round to the registered 4.303. The code now uses the closed form, and a test checks it against the CDF. No reported digit changed.
+- **Confirmed:**
+  - No file was deleted since before the audit.
+  - Every extension checkpoint is on Hugging Face (`runs/147` … `runs/170`).
+  - The per-run notes exist for runs 147–170.
+
+## 6. Recommendation
 
 The extension was registered before it ran and was executed by its rule within budget. All three registered predictions held. Every arm now has an interior development optimum. The tuned ranking (direct ≈ matched direct < one generator < two generators in test NLL) and every verdict are unchanged.
 

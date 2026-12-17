@@ -87,3 +87,18 @@ def test_extension_section_reports_moves_skips_and_predictions():
     assert "|Extended prompt|0.004 vs 0.032|" in text
     assert "P3, both dense arms select at least 0.008: **falsified** (one 0.004)." in text
     assert extension_section({}, tuned, "results", "x") == []
+
+
+def test_paper_discussion_reports_the_tuned_dense_gap_and_the_start_effect():
+    from types import SimpleNamespace
+    from hyperhyperllm.paper import _dense_gap, _start_sentence
+    cell = dict(family="primary", arm="direct", seed=0, lr=.032, test=2.3664)
+    grown = dict(arms=dict(dense=dict(one=dict(test=2.3285))), selection=dict(primary=dict(direct=dict(lr=.032))),
+                 cells=[cell, {**cell, "lr": .016, "test": 2.3628}])
+    assert _dense_gap(grown) == (2.3285, 2.3664) and _dense_gap({}) is None
+    runs = {i: dict(eval=dict(nll=v)) for i, v in dict(a=2.93, b=2.90, c=2.91, d=2.89).items()}
+    arms = [dict(key="direct", ids=["a", "c"]), dict(key="matched", ids=["b", "d"])]
+    assert _start_sentence(SimpleNamespace(baseline=dict(arms=arms), runs=runs)).endswith(
+        "by 0.020–0.030 nats on every seed. ")
+    runs["d"]["eval"]["nll"] = 2.95  # one seed favors direct: no "every seed" claim
+    assert _start_sentence(SimpleNamespace(baseline=dict(arms=arms), runs=runs)) == ""

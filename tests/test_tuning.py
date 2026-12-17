@@ -75,8 +75,10 @@ def test_seed_interval_by_hand():
     """Three values 1, 2, 3: mean 2, SD 1, half-width t(0.975, 2)/sqrt(3)."""
     out = seed_t([1., 2., 3.])
     assert out["mean"] == 2 and out["sd"] == pytest.approx(1) and out["df"] == 2
-    assert out["high"] - 2 == pytest.approx(4.302652729911275 / math.sqrt(3))
+    assert out["high"] - 2 == pytest.approx(T975[2] / math.sqrt(3))
     assert T975[2] == pytest.approx(4.303, abs=5e-4)
+    t = T975[2]  # the 0.975 quantile of the df=2 t CDF, 1/2 + t / (2 sqrt(2 + t^2))
+    assert .5 + t / (2 * math.sqrt(2 + t * t)) == pytest.approx(.975, abs=1e-15)
     assert seed_t([1., 2.]) is None
 
 

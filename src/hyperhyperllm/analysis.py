@@ -4,7 +4,10 @@ from .study import RESULTS, RUNS, digest, groups, lineage, primary, read, regist
 
 # Two-sided 95% Student t quantile t(0.975, df=2) for three matched training seeds.
 # NIST/SEMATECH e-Handbook table 1.3.6.7.2: https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm
-T975 = {2: 4.302652729911275}
+# t(0.975, df=2). For two degrees of freedom the t CDF is 1/2 + t / (2 sqrt(2 + t^2)), so the quantile
+# solves t / sqrt(2 + t^2) = 0.95 in closed form; it rounds to the NIST table value 4.303
+# (https://en.wikipedia.org/wiki/Student%27s_t-distribution, https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm).
+T975 = {2: 0.95 * (2 / (1 - 0.95 ** 2)) ** 0.5}
 
 
 def paired(diff,count,relative=False):
