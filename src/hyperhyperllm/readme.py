@@ -4,13 +4,15 @@ import math
 import re
 
 from . import crossover
-from .reporting import baseline_summary, headline, main_table, seed_table, swap_range, tuning_section
+from .reporting import (audit_verification_summary, baseline_summary, headline,
+                        latency_and_generation_summary, main_table, seed_table,
+                        staged_ablation_summary, swap_range, tuning_section)
 from .study import ROOT
 
 SITE = "https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/"
 
 
-def opening(result, rows, preservation, interventions=None, tuned=None):
+def opening(result, rows, preservation, interventions=None, tuned=None, audit=None):
     """Lead with the registered test, keeping the bigram and separate fits in scope."""
     interventions = interventions or {}
     if not result:
@@ -40,17 +42,29 @@ def opening(result, rows, preservation, interventions=None, tuned=None):
     start = [rows[d]["eval"]["nll"] - rows[m]["eval"]["nll"]
              for d, m in zip(arms["direct"]["ids"], arms["matched"]["ids"], strict=True)]
     if all(v > 0 for v in start):
+        v1_note = ""
+        v1b = (audit or {}).get("v1b_paradox_resolution", {}).get("combined_12seed")
+        if v1b:
+            c001, c032 = v1b["0.001"]["all_12seeds"], v1b["0.032"]["all_12seeds"]
+            bis = (audit["v1b_paradox_resolution"].get("bisect_200step", {})
+                   .get("s100_111_200step_lr001", {}).get("pytorch_direct_minus_matched"))
+            bis_s = (f", while a 200-step bisect on 12 fresh seeds (100–111) at 0.001 showed no systematic bias "
+                     f"({bis['mean']:+.4f}, {bis['pos_count']}/{bis['n']})") if bis else ""
+            v1_note = (f" Extending this check to seeds 0–11 gave mean Direct − Matched = "
+                       f"{c001['mean']:+.4f} (p = {c001['p_two_sided']:.4f}) at 0.001 and "
+                       f"{c032['mean']:+.4f} (p = {c032['p_two_sided']:.4f}) at 0.032{bis_s}.")
         lines.append("**Starting values alone moved loss by a similar amount.** The two direct models differ "
-                     "only in their starting weights, which have the same per-tensor scale. Starting from "
-                     f"HyperHyperLLM’s initial decoder lowered loss on all three seeds, by {min(start):.4f} to "
-                     f"{max(start):.4f} nats per token. Effects of the main comparison’s size can therefore "
-                     "arise from initialization alone. [Independent audit](reports/reviews/13-independent-audit.md)")
+                     "only in their starting weights (an exact 32-wide blockwise orthogonal rotation with identical "
+                     "per-tensor scale). Starting from HyperHyperLLM’s initial decoder lowered loss on all three "
+                     f"registered seeds at 0.001, by {min(start):.4f} to {max(start):.4f} nats per token.{v1_note} "
+                     "Effects of the main comparison’s size can therefore arise from initialization sensitivity. "
+                     "[Independent audit](reports/reviews/16-independent-audit.md)")
     if result.get("reversal"):
         tuned_rows = (tuned or {}).get("contrasts", [])
-        after = (" When every model received the same learning-rate search on development stories, all three "
-                 "baselines again beat HyperHyperLLM ([equal tuning](#does-the-ranking-survive-equal-learning-rate-tuning))."
-                 if len(tuned_rows) == 3 and all(c["verdict"] == "contradicts lower NLL" for c in tuned_rows) else "")
-        lines.append("**Did tuning change the ranking?** " + result["reversal"] + after +
+        link = (" ([equal tuning](#does-the-ranking-survive-equal-learning-rate-tuning))."
+                if len(tuned_rows) == 3 and all(c["verdict"] == "contradicts lower NLL" for c in tuned_rows) else "")
+        body = result["reversal"].rstrip(".") + link if link else result["reversal"]
+        lines.append("**Did tuning change the ranking?** " + body +
                      " [Learning-rate comparison](reports/reviews/10-sensitivity.md) · [Run 14](results/14/eval.json)")
     bigram = rows["02"]["eval"].get("endpoints", {}).get("E01.0")
     if bigram and rows["01"]["eval"]["nll"] < bigram["nll"]:
@@ -62,26 +76,34 @@ def opening(result, rows, preservation, interventions=None, tuned=None):
     if token and prompt:
         dense = swap_range(interventions, "E23")
         lines.append(
-            "**Did the generated weights use context?** Only weakly, unless the generators rebuilt weights at "
-            f"every token. There, [swapping their input between stories](results/analysis.json) raised loss by "
+            "**Did the generated weights use context?** Only weakly at the registered 0.001 learning rate, "
+            "unless the generators rebuilt weights at every token. There, "
+            f"[swapping their input between stories](results/analysis.json) raised loss by "
             f"{token['low']:+.2f} to {token['high']:+.2f} nats per token, on {_share(token)} story pairs. "
-            "Swapping the opening given to the "
+            "At 0.001, swapping the opening given to the "
             f"prompt-conditioned two-generator models changed loss by only {prompt['low']:+.4f} to "
             f"{prompt['high']:+.4f} nats per token, raising it on {min(prompt['raised'])/prompt['units']:.0%}–"
             f"{max(prompt['raised'])/prompt['units']:.0%} of pairs"
-            + (f" (dense generators: at most {dense['high']:+.4f})" if dense else "") +
-            ". So at the registered learning rate the prompt-conditioned decoders were nearly the same for "
-            "every story, and the main comparison is between differently parameterized, almost static "
-            "decoders. The decoder still saw the original text in every swap." + _swap_growth(tuned))
+            + (f" (dense generators at 0.001: at most {dense['high']:+.4f})" if dense else "") +
+            ". So at the registered learning rate the prompt-conditioned decoders were nearly static across "
+            "stories, whereas prompt dependence grew sharply at higher tuned learning rates (both chunked and "
+            "dense). The decoder still saw the original text in every swap." + _swap_growth(tuned))
     if preservation.get("verdict") == "contradicted":
+        v4b_note = ""
+        s3 = (audit or {}).get("v4b_staged_e2e", {}).get("stage3")
+        if s3:
+            ppls = ", ".join(f"{t['original_id']}: {t['rel_ppl_change']['delta']:+.2%}" for t in s3["targets"])
+            v4b_note = (f" In an exploratory audit follow-up at LR 0.016 with unshared seeds, two-stage "
+                        f"reconstruction achieved perplexity changes of {ppls} ({s3['verdict']}), showing "
+                        f"the registered 0.001 preservation failure was an optimization bottleneck.")
         lines.append("**Could we rebuild trained models instead?** After two rounds of [weight reconstruction]"
-                     "(#what-survives-reconstruction), the models failed the prespecified test for preserving "
-                     "prediction quality. In a post hoc follow-up, shared starting values explained most of the "
-                     "unusually close first-round fits.")
+                     "(#what-survives-reconstruction) at the registered 0.001 learning rate, the models failed "
+                     "the prespecified +5% perplexity preservation test. In a post hoc follow-up, shared starting "
+                     "values explained most of the unusually close first-round fits." + v4b_note)
     return "\n\n".join(lines)
 
 
-def overview(rows, comparisons, assignments, preservation, interventions=None, *, show_primary=True, tuned=None):
+def overview(rows, comparisons, assignments, preservation, interventions=None, *, show_primary=True, tuned=None, audit=None):
     """Distinguish the fixed seed-zero illustration from the primary multi-seed test."""
     interventions = interventions or {}
     pair = next((p for p in comparisons if p["name"] == "Prompt"), None)
@@ -119,7 +141,7 @@ def overview(rows, comparisons, assignments, preservation, interventions=None, *
                      f"one-generator model reached {rows['69']['eval']['accuracy']:.2%}. "
                      f"The two-generator model trained {ratio:.1f} times as many parameters as the larger "
                      f"chunked model, which reached {large['eval']['accuracy']:.2%}. "
-                     + _dense_caveat(rows, interventions, tuned))
+                     + _dense_caveat(rows, interventions, tuned, audit))
     if preservation and assignments.get("inner") and assignments.get("outer"):
         verdict = "failed" if preservation["verdict"]=="contradicted" else preservation["verdict"]
         lines.append(f"**Starting weights mattered.** The [separate reconstruction experiment](reports/reviews/04-reconstruction.md) "
@@ -172,14 +194,22 @@ def _plain_extension(tuned, order):
 
 
 def _swap_growth(tuned):
-    """How the two-generator prompt swap changes at the rate the tuning selected."""
+    """How chunked and dense two-generator prompt swaps change at tuned learning rates."""
     pick = ((tuned or {}).get("selection", {}).get("primary") or {}).get("two")
     swaps = [v for k, v in (tuned or {}).get("swaps", {}).items()
              if k.endswith("-E11.0") and pick and v["lr"] == pick["lr"]]
+    dense_swaps = {v["lr"]: v["delta"] for k, v in ((tuned or {}).get("extension") or tuned or {}).get("swaps", {}).items()
+                   if k.endswith("-E23.0")}
     if not swaps:
         return ""
-    return (f" Prompt use grew with the learning rate: at the two-generator model’s tuned rate ({pick['lr']:g}) "
-            f"the swap raised loss by {min(v['delta'] for v in swaps):+.4f} to {max(v['delta'] for v in swaps):+.4f}. "
+    extra = ""
+    if 0.008 in dense_swaps:
+        extra = f"; dense two-generator swaps grew to {dense_swaps[0.008]:+.4f} at 0.008"
+        if 0.016 in dense_swaps:
+            extra += f" and {dense_swaps[0.016]:+.4f} at 0.016"
+    return (f" Prompt use grew with the learning rate: at the chunked two-generator model’s tuned rate "
+            f"({pick['lr']:g}) the swap raised loss by {min(v['delta'] for v in swaps):+.4f} to "
+            f"{max(v['delta'] for v in swaps):+.4f}{extra}. "
             "[By rate](#does-the-ranking-survive-equal-learning-rate-tuning)")
 
 
@@ -191,8 +221,8 @@ def _share(swap):
     return f"{low:,}–{high:,} of {units:,}" if low != high else f"{low:,} of {units:,}"
 
 
-def _dense_caveat(rows, interventions, tuned=None):
-    """Keep the parameter count separate from the size of the decoder that makes predictions."""
+def _dense_caveat(rows, interventions, tuned=None, audit=None):
+    """Keep parameter count separate from decoder size, distinguishing 0.001 from tuned dense swaps."""
     swap = swap_range(interventions, "E23")
     # The direct model optimizes exactly the decoder, so its count is the decoder size.
     decoder = rows["02"]["train"]["params"]
@@ -200,11 +230,23 @@ def _dense_caveat(rows, interventions, tuned=None):
     text = (f"The dense generators trained {ratio:.0f} times as many parameters as the direct model, "
             f"but they still emitted a {decoder:,}-weight decoder of the same shape. ")
     if swap:
-        text += (f"Swapping their prompts changed loss by at most {swap['high']:+.4f} nats per token, "
-                 "so the extra parameters did not produce a prompt-dependent decoder. ")
-    text += "Larger capacity therefore does not explain the gain by itself. " + _dense_tuning(tuned)
+        text += (f"At the registered 0.001 learning rate, swapping their prompts changed loss by at most "
+                 f"{swap['high']:+.4f} nats per token, so the extra parameters were nearly static at 0.001. ")
+    v2 = (audit or {}).get("v2_dense_multiseed") or {}
+    v2_s = (audit or {}).get("v2_dense_swaps") or {}
+    if v2 and v2.get("seed0_const_prompt_control"):
+        c_const = v2["seed0_const_prompt_control"]
+        l1_swaps = [v2_s[k]["delta"] for k in ("158-E23", "dense_L1_s1-E23", "dense_L1_s2-E23") if k in v2_s]
+        text += (f"At tuned LR 0.008, however, dense decoders became strongly prompt-dependent: dense "
+                 f"one-generator prompt swaps raised loss by {min(l1_swaps):+.4f} to {max(l1_swaps):+.4f} nats "
+                 f"across seeds 0–2, and freezing the prompt on seed 0 worsened loss from "
+                 f"{c_const['prompt_nll']:.4f} to {c_const['const_nll']:.4f} (erasing the entire advantage over "
+                 f"direct {c_const['direct16_nll']:.4f}). ")
+    else:
+        text += "Larger capacity therefore does not explain the 0.001 gain by itself. "
+    text += _dense_tuning(tuned)
     return text + ("[Dense comparison](reports/reviews/09-dense-and-scaling.md) · "
-                   "[Independent audit](reports/reviews/13-independent-audit.md)")
+                   "[Independent audit](reports/reviews/16-independent-audit.md)")
 
 
 def _dense_tuning(tuned):
@@ -322,7 +364,7 @@ def stage_results(rows, preservation):
     return "\n".join(table)
 
 
-def render(rows,comparisons,assignments,preservation,plots,progress,contrast,resources,interventions=None,tuned=None):
+def render(rows,comparisons,assignments,preservation,plots,progress,contrast,resources,interventions=None,tuned=None,audit=None):
     """One template owns the layout. Replace named slots once so model text stays literal."""
     interventions = interventions or {}
     template=(ROOT/"templates/README.md.in").read_text(encoding="utf-8")
@@ -342,10 +384,13 @@ def render(rows,comparisons,assignments,preservation,plots,progress,contrast,res
                  "draws. [Independent review](reports/reviews/05-initialization.md) · "
                  "[Audit script](scripts/audit_assignment.py)\n")
     figures="\n\n".join(f"![{p['title']}](docs/{p['url']})" for p in plots)
-    result = baseline_summary(rows, comparisons)
-    slots=dict(opening=opening(result, rows, preservation, interventions, tuned),
-               overview=overview(rows,comparisons,assignments,preservation,interventions,show_primary=not result,tuned=tuned), motion=media,
+    result = baseline_summary(rows, comparisons, tuned)
+    diag = (latency_and_generation_summary(rows, audit) + "\n" + staged_ablation_summary(rows)).strip()
+    slots=dict(opening=opening(result, rows, preservation, interventions, tuned, audit),
+               overview=overview(rows,comparisons,assignments,preservation,interventions,show_primary=not result,tuned=tuned,audit=audit), motion=media,
                progress=progress.strip(), seeds=seed_table(rows, comparisons, include_main=not result).strip(), scorecard=scorecard(rows),
+               diagnostics=diag,
+               audit=audit_verification_summary(audit).strip(),
                contrast=(headline(comparisons)+contrast).strip(),
                examples=examples(rows), preservation=stage_results(rows,preservation),
                assignment=detail.strip(),plots=figures or "Charts pending.",resources=resources,

@@ -2,7 +2,7 @@
 
 **Main prompt test. At the registered learning rate, all three neural baselines beat HyperHyperLLM on every seed.** The comparison includes one generator, a direct Transformer and a direct Transformer with matched starting weights. [Protocol](preregistration.md)
 
-On the first seed, raising HyperHyperLLM’s peak learning rate from 0.001 to 0.002 lowered its loss from 3.0743 to 2.7722. That beat all three baselines at their original settings. The baselines did not receive the same sweep, and these rates were compared on the test stories, so this is exploratory. [Learning-rate comparison](reviews/10-sensitivity.md)
+On the first seed, raising only HyperHyperLLM’s peak learning rate from 0.001 to 0.002 lowered its loss from 3.0743 to 2.7722, beating the baselines at their original 0.001 settings (exploratory, scored on test). When every arm later received equal development-set learning-rate tuning, all three baselines again beat HyperHyperLLM. [Learning-rate comparison](reviews/10-sensitivity.md)
 
 **Prompt conditioning** — Across 3 matched training seeds, the loss with two generators was 0.0455 nats per token higher compared with one generator (95% paired story interval +0.0435 to +0.0475). The result favors one generator. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
@@ -79,13 +79,21 @@ Static and dense arms were tuned on seed 0 only and are descriptive.
 
 **Does prompt use depend on the learning rate?** Exploratory: the swap endpoint was scheduled for every two-generator prompt fit, but the amendment registered no prediction for it. Positive values mean loss rose when each story received another story’s opening.
 
-|Peak rate|Swap Δ NLL by seed|Swap pairs with higher loss, by seed|
+|Chunked 2-gen peak rate|Swap Δ NLL by seed (E11.0)|Swap pairs with higher loss, by seed|
 |---:|---|---|
 |0.001|+0.0015, +0.0016, +0.0025|596/1024, 626/1024, 634/1024|
 |0.002|+0.0024, +0.0025, +0.0048|628/1024, 643/1024, 701/1024|
 |0.004|+0.0040, +0.0042, +0.0071|689/1024, 673/1024, 719/1024|
 |0.008|+0.0098, +0.0101, +0.0169|764/1024, 772/1024, 807/1024|
 |0.016|+0.0564, +0.0325, +0.0589|913/1024, 845/1024, 882/1024|
+
+|Dense 2-gen peak rate (seed 0)|Swap Δ NLL (E23.0)|Swap pairs with higher loss|
+|---:|---:|---:|
+|0.00025|+0.0002|524/1024|
+|0.0005|+0.0002|527/1024|
+|0.001|+0.0005|551/1024|
+|0.002|+0.0016|653/1024|
+|0.004|+0.0173|777/1024|
 
 #### Extending the grid upward
 
@@ -117,7 +125,7 @@ Circles mark selections in the registered grid. Squares mark selections that mov
 [Adversarial review of the tuning](reviews/14-tuning-review.md): registration timing, selection leakage, grid edges, the run 98 retry and every number traced.
 
 
-[Final review and limitations](reviews/11-final.md)
+[Final review and limitations](reviews/11-final.md) · [Independent scientific audit](reviews/16-independent-audit.md)
 
 ## Seed sensitivity
 
