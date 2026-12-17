@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T12:46:19+00:00",
+  "updated": "2026-12-17T12:50:43+00:00",
   "runs": [
     {
       "id": "01",
@@ -88638,7 +88638,7 @@
       "lr": 0.001,
       "profile": "T",
       "name": "HyperHyperLLM token",
-      "status": "trained",
+      "status": "evaluated",
       "train": {
         "id": "64",
         "updates": 2048,
@@ -91304,6 +91304,143 @@
           "1024": "6ab9bd68f84d3c0e1af8262adbd65cfc3c0b42a61a6db0e4388ad94069da524a",
           "2048": "54251b5a4f3c80000eac0512f53e385238c41d95f4a04754b09ee4c8d4b8e5ad"
         }
+      },
+      "eval": {
+        "id": "64",
+        "nll": 2.998181924759419,
+        "ppl": 20.04905308104835,
+        "accuracy": 0.35674031347451235,
+        "lineage": {
+          "manifest": "a73e7a674e37db40c9b48777df593b014097353a58fcb23a1f0e2d2953eb61c2",
+          "model": "54251b5a4f3c80000eac0512f53e385238c41d95f4a04754b09ee4c8d4b8e5ad",
+          "windows": "9b3dc9c178a1d68a769ff0b9263b1a85c7366a6691766c499f170b27e8986d45",
+          "stories": "0314d28557f8380f12b7ec5c4cc866624596439a54fb7faed885a6f9e46f690a",
+          "tokenizer": "4bd6a032c6c30a1751b6634a29bcea255e7910842843e317eb6af1963c38f81f"
+        },
+        "scores": {
+          "E12.0.npz": "df740ee14db192783c2439387132b9c2745bc71662a801b6a9fbb9f04497b933",
+          "E16.0.npz": "561179870a9cafff08c16314eb720a798bcac73fb4185dd6b02339c1ee57f287",
+          "E17.0.npz": "097d83e060ad93ffafaf7cd8073522e649f9f1157dae80e778497e40a0fcd556",
+          "E18.0.npz": "56e2571c831188ce2a4e218f51931fb0fd6444cc2a6ff03414f5bd7e293996b4",
+          "E19.0.npz": "a2b67fac7d6eefec944cb77cdd073bd0a405e8a32cf53d217c0936938b8945e4",
+          "E19.1.npz": "8c9422c491844e0436a9f0b2cda203e7066894e67e0f43506f438fecd4c5f3af"
+        },
+        "examples": [
+          {
+            "prompt": "Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her",
+            "output": " mom said, \"I'm going to the park. I'm going to the park and pulled it.\"\n\nOne day, Lucy went to the park and saw a big tree. She was so excited to see what it was. She was so excited to see what it was. She was so excited to see what it was.\n\nThen, she saw a big, and she was very happy. She was so excited to see what it was. She",
+            "eos": false,
+            "repeated_trigram_fraction": 0.37234042553191493,
+            "train_8gram_fraction": 0.3707865168539326,
+            "reference": " mommy said, \"Let's go to the movies!\"\n\nWhen they arrived, Lucy saw a big, shiny box. It had a big, shiny screen in the front. Lucy was so excited! She wanted to touch the screen, but her mommy said, \"No, Lucy. That's a movie screen. You can't touch it.\"\n\nBut then something surprising",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once upon a time, there was a little boy named Timmy. He had a big head and loved to play with his friends. One day, he",
+            "output": " saw a big, but he was very happy. He was very happy and he was very happy.\n\nTimmy's mom said, \"I'm going to the park. You can't be careful and it was a big, but he was very happy. He was very happy and said, \"Yes, I can't be careful. I can't be careful and it was a big, and he was very happy.\n\nThe little girl was very happy and said",
+            "eos": false,
+            "repeated_trigram_fraction": 0.3936170212765957,
+            "train_8gram_fraction": 0.29213483146067415,
+            "reference": " wanted to invite his friend Billy to come over and play with him. So, he went to Billy's house and knocked on the door. Billy's mom answered the door and Timmy asked if Billy could come over and play. Billy's mom said yes and Timmy was very happy.\n\nWhen they got to Timmy's house, they played with toys and had lots of fun. But then, Timmy ac",
+            "target_index": 0,
+            "length": 96
+          },
+          {
+            "prompt": "Once there was a girl who liked to bake in her kitchen. Every day she would gather all of her ingred",
+            "output": "ient. She was very excited to see what was inside.\n\nOne day, she saw a big bush and saw a big tree. She was so excited to see what was inside. She was so excited to see the tree and said, \"I'm going to be across the crap. Inside the babye and said, \"Yes, I can't be across the countain. I",
+            "eos": false,
+            "repeated_trigram_fraction": 0.2021276595744681,
+            "train_8gram_fraction": 0.2808988764044944,
+            "reference": "ients and mix them together with a spoon. Then she would put the dough in the oven and make delicious treats.\n\nOne day she decided to play a game with her treats. She could make a different shape with each one. She cut the cookies different way and made shapes like stars, circles",
+            "target_index": 0,
+            "length": 96
+          }
+        ],
+        "eos_rate": 0.0,
+        "weights": {
+          "level_2": {
+            "mean": 0.0013093473389744759,
+            "std": 0.1485012173652649,
+            "prompt_difference_rms": 0.01697927713394165
+          },
+          "level_3": {
+            "mean": 0.007947106845676899,
+            "std": 0.23476018011569977,
+            "prompt_difference_rms": 0.055549342185258865
+          },
+          "token_change_rms": 0.03584795817732811
+        },
+        "endpoints": {
+          "E16.0": {
+            "nll": 2.998181924759419,
+            "accuracy": 0.35674031347451235,
+            "ppl": 20.04905308104835,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E16.0.npz",
+            "seconds": 36.640999999995984
+          },
+          "E17.0": {
+            "nll": 7.373068118148609,
+            "accuracy": 0.003184680920449218,
+            "ppl": 1592.512311190985,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E17.0.npz",
+            "seconds": 36.78100000000268
+          },
+          "E18.0": {
+            "nll": 4.428706350753052,
+            "accuracy": 0.18353357900431796,
+            "ppl": 83.82290929651657,
+            "tokens": 195926,
+            "stories": 2048,
+            "scores": "E18.0.npz",
+            "seconds": 36.96899999999732
+          },
+          "E19.0": {
+            "nll": 3.002090618773966,
+            "accuracy": 0.3558027434115321,
+            "ppl": 20.127572048165,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E19.0.npz",
+            "seconds": 42.14100000000326
+          },
+          "E19.1": {
+            "nll": 3.000356611879482,
+            "accuracy": 0.3559301306483501,
+            "ppl": 20.092700941571362,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E19.1.npz",
+            "seconds": 62.796000000002095
+          },
+          "E12.0": {
+            "nll": 4.367482433755734,
+            "accuracy": 0.18773311864337688,
+            "ppl": 78.84488440528706,
+            "tokens": 196252,
+            "stories": 2048,
+            "scores": "E12.0.npz",
+            "seconds": 0.5940000000045984
+          }
+        },
+        "seconds": 222.06299999999464,
+        "hardware": {
+          "cpu_pct": 15.95315,
+          "ram_gib": 1.75395,
+          "vram_gib": 0.28484,
+          "reserved_gib": 0.35156,
+          "gpu_pct": 49.05405,
+          "device_gib": 2.24856,
+          "temp_c": 73,
+          "clock_mhz": 2571.33333,
+          "watts": 54.94055,
+          "board_kwh": 0.0034145352338889076
+        },
+        "finished": "2026-12-17T12:50:19+00:00"
       }
     },
     {
@@ -111743,6 +111880,26 @@
       "delta": 1.438431290396026,
       "low": 1.416880477257763,
       "high": 1.4598938538294977
+    },
+    "64-E18.0": {
+      "delta": 1.4307472166618804,
+      "low": 1.4187647654840811,
+      "high": 1.4426053171133446
+    },
+    "64-E19.0": {
+      "delta": 0.003908694014547165,
+      "low": 0.003474831940851375,
+      "high": 0.004336876640991736
+    },
+    "64-E19.1": {
+      "delta": 0.002174687120062825,
+      "low": 0.001862793935476143,
+      "high": 0.002489537537867848
+    },
+    "64-E12.0": {
+      "delta": 1.3693005089963148,
+      "low": 1.3462449788341215,
+      "high": 1.3924871000361698
     },
     "68-E23.0": {
       "delta": 0.0004693820358974165,
