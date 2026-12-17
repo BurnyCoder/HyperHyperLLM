@@ -38,6 +38,18 @@ def test_training_deadline(monkeypatch):
         study.check_budget()
 
 
+def test_archived_failure_is_resolved_by_completed_stage(tmp_path):
+    path=tmp_path/"failure.json"
+    study.save(path,[{"stage":"train"}])
+    assert study.unresolved(tmp_path)
+    study.save(tmp_path/"train.json",{"id":"03"})
+    assert not study.unresolved(tmp_path)
+    study.save(path,[{"stage":"train"},{"stage":"eval"}])
+    assert study.unresolved(tmp_path)
+    study.save(tmp_path/"eval.json",{"id":"03"})
+    assert not study.unresolved(tmp_path)
+
+
 def test_live_reader_temporarily_blocks_rename(tmp_path,monkeypatch):
     """Simulate a Windows dashboard poll colliding with an atomic update."""
     path=tmp_path/"live.json"
