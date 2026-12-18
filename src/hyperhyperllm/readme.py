@@ -277,7 +277,7 @@ def _dense_tuning(tuned):
                 "weight emitted by the one-generator dense model up to eight times further per step than a "
                 "directly trained weight at the same learning rate, before counting updates to the prompt "
                 "encoder. The [learning-rate amendment](reports/amendment-tuning.md) tests this by tuning "
-                "every arm. ")
+                "the primary, static and dense arms. ")
     # Seed-0 comparison at each arm's best rate: the extension's selections once it has decided them.
     source = tuned["extension"] if (tuned.get("extension") or {}).get("hypotheses") else tuned
     pick = source["selection"]["primary"]["direct"]["lr"]

@@ -85,7 +85,7 @@ def baseline_summary(rows, comparisons, tuned=None):
                 f"On the first seed, raising only HyperHyperLLM’s peak learning rate from {rows['01']['lr']} "
                 f"to {sweep['lr']} lowered its loss from {rows['01']['eval']['nll']:.4f} to "
                 f"{sweep['eval']['nll']:.4f}, beating the baselines at their original 0.001 settings "
-                "(exploratory, scored on test). When every arm later received equal development-set "
+                "(exploratory, scored on test). When the four primary arms later received equal development-set "
                 "learning-rate tuning, all three baselines again beat HyperHyperLLM.")
         else:
             result["reversal"] = (
@@ -386,8 +386,9 @@ def tuning_section(tuned, base="results", amendment="reports/amendment-tuning.md
     cells = tuned["cells"]
     done = sum(c["status"] != "pending" for c in cells)
     head = ("### Does the ranking survive equal learning-rate tuning?\n\n"
-            f"The [registered amendment]({amendment}) gives every arm the same search: peak learning rates "
-            f"{', '.join(_rate(x) for x in tuned['grid']['primary'])} on seeds 0–2. Each arm's rate was chosen "
+            f"The [registered amendment]({amendment}) gives the four primary arms the same search: peak learning rates "
+            f"{', '.join(_rate(x) for x in tuned['grid']['primary'])} on seeds 0–2 (static and dense arms on seed 0; "
+            "token-conditioned arms were not tuned). Each arm's rate was chosen "
             "by mean NLL on 512 development stories. Test NLL was computed for every cell for transparency, as "
             "registered, but never entered the selection. "
             f"**{grid_status(cells)}**\n")
@@ -417,7 +418,7 @@ def tuning_section(tuned, base="results", amendment="reports/amendment-tuning.md
     hyp = tuned["hypotheses"]
     verdict = lambda h: "**holds**" if h["holds"] else "**falsified**"
     lines.append("**Prespecified predictions.** "
-                 f"H1, every arm selects a rate above 0.001: {verdict(hyp['H1'])} "
+                 f"H1, each primary arm selects a rate above 0.001: {verdict(hyp['H1'])} "
                  f"({', '.join(f'{k} {_rate(v)}' for k, v in hyp['H1']['selected'].items())}). "
                  f"H2, the spread of arm test NLL shrinks: {verdict(hyp['H2'])} "
                  f"({hyp['H2']['registered']:.4f} at 0.001 → {hyp['H2']['tuned']:.4f} tuned). "

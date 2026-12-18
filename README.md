@@ -35,7 +35,7 @@ HyperHyperLLM reads a story opening and writes every weight of a second network.
 
 **Starting values alone moved loss by a similar amount.** The two direct models differ only in their starting weights: the matched draw is the direct draw transformed blockwise by a 32×32 orthogonal matrix with the same per-tensor scale. Starting from HyperHyperLLM’s initial decoder lowered loss on all three registered seeds at 0.001, by 0.0202 to 0.0524 nats per token. Extending this check to seeds 0–11 gave mean Direct − Matched = +0.0200 (p = 0.0005) at 0.001 and -0.0027 (p = 0.4728) at 0.032. After 200 steps at 0.001 the gap was already present on seeds 0–11 (+0.0149, 10/12 positive) but not on 12 fresh seeds 100–111 (-0.0016, 5/12), so it is specific to the seeds used and remains unexplained. Effects of the main comparison’s size can therefore arise from initialization sensitivity. [Independent audit](reports/reviews/16-independent-audit.md)
 
-**Did tuning change the ranking?** On the first seed, raising only HyperHyperLLM’s peak learning rate from 0.001 to 0.002 lowered its loss from 3.0743 to 2.7722, beating the baselines at their original 0.001 settings (exploratory, scored on test). When every arm later received equal development-set learning-rate tuning, all three baselines again beat HyperHyperLLM ([equal tuning](#does-the-ranking-survive-equal-learning-rate-tuning)). [Learning-rate comparison](reports/reviews/10-sensitivity.md) · [Run 14](results/14/eval.json)
+**Did tuning change the ranking?** On the first seed, raising only HyperHyperLLM’s peak learning rate from 0.001 to 0.002 lowered its loss from 3.0743 to 2.7722, beating the baselines at their original 0.001 settings (exploratory, scored on test). When the four primary arms later received equal development-set learning-rate tuning, all three baselines again beat HyperHyperLLM ([equal tuning](#does-the-ranking-survive-equal-learning-rate-tuning)). [Learning-rate comparison](reports/reviews/10-sensitivity.md) · [Run 14](results/14/eval.json)
 
 **What worked?** On the first seed, HyperHyperLLM beat the [bigram baseline](results/02/eval.json), which uses only the previous token (33.81% versus 22.80% accuracy). The generated stories still repeated phrases.
 
@@ -45,7 +45,7 @@ HyperHyperLLM reads a story opening and writes every weight of a second network.
 
 ### Does the ranking survive equal learning-rate tuning?
 
-The [registered amendment](reports/amendment-tuning.md) gives every arm the same search: peak learning rates 0.001, 0.002, 0.004, 0.008, 0.016 on seeds 0–2. Each arm's rate was chosen by mean NLL on 512 development stories. Test NLL was computed for every cell for transparency, as registered, but never entered the selection. **All 80 grid cells were scored; none failed.**
+The [registered amendment](reports/amendment-tuning.md) gives the four primary arms the same search: peak learning rates 0.001, 0.002, 0.004, 0.008, 0.016 on seeds 0–2 (static and dense arms on seed 0; token-conditioned arms were not tuned). Each arm's rate was chosen by mean NLL on 512 development stories. Test NLL was computed for every cell for transparency, as registered, but never entered the selection. **All 80 grid cells were scored; none failed.**
 
 |Arm|Selected rate|Dev NLL (mean)|Test NLL tuned|Test NLL at 0.001|Runs|
 |---|---:|---:|---:|---:|---|
@@ -62,7 +62,7 @@ The [registered amendment](reports/amendment-tuning.md) gives every arm the same
 
 Positive differences favor the comparator, as in the registered table. Selection used development stories only. The one-generator, direct and matched direct arms selected an edge of the grid. As registered, no runs were added, so those arms might improve further at other rates.
 
-**Prespecified predictions.** H1, every arm selects a rate above 0.001: **holds** (direct 0.016, matched 0.016, one 0.016, two 0.008). H2, the spread of arm test NLL shrinks: **holds** (0.1752 at 0.001 → 0.1075 tuned). H3, tuned direct reaches ≤ 2.6742, half-way to the dense one-generator mean 2.4316: **holds** (tuned direct 2.3637).
+**Prespecified predictions.** H1, each primary arm selects a rate above 0.001: **holds** (direct 0.016, matched 0.016, one 0.016, two 0.008). H2, the spread of arm test NLL shrinks: **holds** (0.1752 at 0.001 → 0.1075 tuned). H3, tuned direct reaches ≤ 2.6742, half-way to the dense one-generator mean 2.4316: **holds** (tuned direct 2.3637).
 
 **Checks.** Repeated configurations: run 82 vs 14 identical test NLL; run 146 vs 02 identical test NLL. Development and test NLL rank the 60 primary cells with Spearman ρ = 0.998.
 
