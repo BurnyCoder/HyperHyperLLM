@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T01:23:57+00:00",
+  "updated": "2026-12-18T01:30:23+00:00",
   "runs": [
     {
       "id": "01",
@@ -206962,7 +206962,7 @@
       }
     },
     "ppl_change": 0.04655914008104435,
-    "reversal": "On the first seed, raising only HyperHyperLLM’s peak learning rate from 0.001 to 0.002 lowered its loss from 3.0743 to 2.7722, beating the baselines at their original 0.001 settings (exploratory, scored on test). When every arm later received equal development-set learning-rate tuning, all three baselines again beat HyperHyperLLM."
+    "reversal": "On the first seed, raising only HyperHyperLLM’s peak learning rate from 0.001 to 0.002 lowered its loss from 3.0743 to 2.7722, beating the baselines at their original 0.001 settings (exploratory, scored on test). When the four primary arms later received equal development-set learning-rate tuning, all three baselines again beat HyperHyperLLM."
   },
   "motion": true
 }

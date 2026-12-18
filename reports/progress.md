@@ -2,7 +2,7 @@
 
 **Main prompt test. At the registered learning rate, all three neural baselines beat HyperHyperLLM on every seed.** The comparison includes one generator, a direct Transformer and a direct Transformer with matched starting weights. [Protocol](preregistration.md)
 
-On the first seed, raising only HyperHyperLLM’s peak learning rate from 0.001 to 0.002 lowered its loss from 3.0743 to 2.7722, beating the baselines at their original 0.001 settings (exploratory, scored on test). When every arm later received equal development-set learning-rate tuning, all three baselines again beat HyperHyperLLM. [Learning-rate comparison](reviews/10-sensitivity.md)
+On the first seed, raising only HyperHyperLLM’s peak learning rate from 0.001 to 0.002 lowered its loss from 3.0743 to 2.7722, beating the baselines at their original 0.001 settings (exploratory, scored on test). When the four primary arms later received equal development-set learning-rate tuning, all three baselines again beat HyperHyperLLM. [Learning-rate comparison](reviews/10-sensitivity.md)
 
 **Prompt conditioning** — Across 3 matched training seeds, the loss with two generators was 0.0455 nats per token higher compared with one generator (95% paired story interval +0.0435 to +0.0475). The result favors one generator. Lower loss means the model assigned more probability to the observed continuation on average. This does not measure story coherence.
 
@@ -47,7 +47,7 @@ Negative differences favor the first model. Intervals describe variation across 
 
 ### Does the ranking survive equal learning-rate tuning?
 
-The [registered amendment](amendment-tuning.md) gives every arm the same search: peak learning rates 0.001, 0.002, 0.004, 0.008, 0.016 on seeds 0–2. Each arm's rate was chosen by mean NLL on 512 development stories. Test NLL was computed for every cell for transparency, as registered, but never entered the selection. **All 80 grid cells were scored; none failed.**
+The [registered amendment](amendment-tuning.md) gives the four primary arms the same search: peak learning rates 0.001, 0.002, 0.004, 0.008, 0.016 on seeds 0–2 (static and dense arms on seed 0; token-conditioned arms were not tuned). Each arm's rate was chosen by mean NLL on 512 development stories. Test NLL was computed for every cell for transparency, as registered, but never entered the selection. **All 80 grid cells were scored; none failed.**
 
 |Arm|Selected rate|Dev NLL (mean)|Test NLL tuned|Test NLL at 0.001|Runs|
 |---|---:|---:|---:|---:|---|
@@ -64,7 +64,7 @@ The [registered amendment](amendment-tuning.md) gives every arm the same search:
 
 Positive differences favor the comparator, as in the registered table. Selection used development stories only. The one-generator, direct and matched direct arms selected an edge of the grid. As registered, no runs were added, so those arms might improve further at other rates.
 
-**Prespecified predictions.** H1, every arm selects a rate above 0.001: **holds** (direct 0.016, matched 0.016, one 0.016, two 0.008). H2, the spread of arm test NLL shrinks: **holds** (0.1752 at 0.001 → 0.1075 tuned). H3, tuned direct reaches ≤ 2.6742, half-way to the dense one-generator mean 2.4316: **holds** (tuned direct 2.3637).
+**Prespecified predictions.** H1, each primary arm selects a rate above 0.001: **holds** (direct 0.016, matched 0.016, one 0.016, two 0.008). H2, the spread of arm test NLL shrinks: **holds** (0.1752 at 0.001 → 0.1075 tuned). H3, tuned direct reaches ≤ 2.6742, half-way to the dense one-generator mean 2.4316: **holds** (tuned direct 2.3637).
 
 **Checks.** Repeated configurations: run 82 vs 14 identical test NLL; run 146 vs 02 identical test NLL. Development and test NLL rank the 60 primary cells with Spearman ρ = 0.998.
 

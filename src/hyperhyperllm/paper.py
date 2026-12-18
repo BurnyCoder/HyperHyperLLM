@@ -429,7 +429,7 @@ def _main_results(p):
         bigram = _score(p, "02").get("endpoints", {}).get("E01.0", {}).get("nll")
         control = (f' The default prompt model beat the bigram control (NLL {bigram:.4f}, Appendix D).'
                    if bigram is not None and bigram > _score(p, "01")["nll"] else "")
-        later = (" Section 4.1 tunes every arm equally on development stories."
+        later = (" Section 4.1 tunes the four primary arms equally on development stories."
                  if p.tuning.get("contrasts") else " The ranking at equal tuning budgets remains unknown.")
         p.body(598, f'At seed 0, doubling the peak rate from {p.runs["01"]["lr"]} to '
                f'{p.runs["14"]["lr"]} lowered two-generator NLL to {a:.4f} (run 14), below the '
@@ -481,7 +481,7 @@ def _tuned_sentence(p):
     r = rows["Tuned prompt"]
     side = ("one generator still won" if r["verdict"] == "contradicts lower NLL" else
             "two generators won" if r["verdict"] == "supports lower NLL" else "the depth contrast was inconclusive")
-    return (f" With every arm's learning rate tuned on development stories, {side} (Δ = {r['delta']:+.4f}, "
+    return (f" With each primary arm's learning rate tuned on development stories, {side} (Δ = {r['delta']:+.4f}, "
             f"[{r['low']:+.4f}, {r['high']:+.4f}]) and the arm spread fell from {h2['registered']:.3f} to "
             f"{h2['tuned']:.3f} nats.")
 
@@ -534,7 +534,7 @@ def _tuning(p):
                    f'{comparison_label(row)}.', size=9.2, face="Sans")
     h = t["hypotheses"]
     word = lambda x: "holds" if x["holds"] else "falsified"
-    y = p.body(y + 4, f'Prespecified predictions. H1, every arm selects a rate above 0.001: {word(h["H1"])}. '
+    y = p.body(y + 4, f'Prespecified predictions. H1, each primary arm selects a rate above 0.001: {word(h["H1"])}. '
                f'H2, the arm spread shrinks from {h["H2"]["registered"]:.4f}: {word(h["H2"])} '
                f'({h["H2"]["tuned"]:.4f}). H3, tuned direct reaches ≤ {h["H3"]["threshold"]:.4f}: '
                f'{word(h["H3"])} ({h["H3"]["direct_tuned"]:.4f}).', size=9.4)

@@ -19,7 +19,8 @@ from hyperhyperllm.study import RESULTS
 RETRACTED = ("9e-7", "orthogonal rotation", "uncontaminated", "erased 100%", "erasing the entire",
              "ruling out", "verified exact", "scored once", "was an optimization bottleneck",
              "same weights for every story", "strongly prompt-dependent", "all verdicts replicated",
-             "SEALED TEST", "won every", "resolves the registered", "exact KV", "1.7%")
+             "SEALED TEST", "won every", "resolves the registered", "exact KV", "1.7%",
+             "gives every arm the same search", "When every arm later")
 
 
 def _audit():
