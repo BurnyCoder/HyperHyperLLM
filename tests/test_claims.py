@@ -20,7 +20,7 @@ RETRACTED = ("9e-7", "orthogonal rotation", "uncontaminated", "erased 100%", "er
              "ruling out", "verified exact", "scored once", "was an optimization bottleneck",
              "same weights for every story", "strongly prompt-dependent", "all verdicts replicated",
              "SEALED TEST", "won every", "resolves the registered", "exact KV", "1.7%",
-             "gives every arm the same search", "When every arm later")
+             "gives every arm the same search", "When every arm later", "Haar-rotated")
 
 
 def _audit():
@@ -102,3 +102,13 @@ def test_ablation_share_and_latency_counts_come_from_code_and_records():
     assert "not tested in isolation" in ablation_note(rows)
     reps = len(rows["01"]["eval"]["endpoints"]["E20.0"]["traces"])
     assert re.search(rf"time {reps} batch-1 repetitions of \d+ forced", latency_note(rows))
+
+
+def test_every_paper_reference_is_cited_in_the_body():
+    """Each entry of the paper's reference list carries at least one in-text number (C1-C10 follow-up)."""
+    from hyperhyperllm.paper import REFS
+    with pymupdf.open("reports/paper.pdf") as doc:
+        text = " ".join(" ".join(page.get_text() for page in doc).split())
+    body = text.split("References and AI statement")[0]
+    uncited = [n for n in range(1, len(REFS) + 1) if not re.search(rf"\[(?:\d+, )*{n}(?:, \d+)*\]", body)]
+    assert uncited == []

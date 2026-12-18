@@ -1,5 +1,5 @@
 {
- "checks": 212,
+ "checks": 213,
  "discrepancies": [],
  "records": [
   {
@@ -1460,6 +1460,12 @@
    ],
    "ok": true,
    "note": ""
+  },
+  {
+   "name": "Shared-projection share of the Stage-3 normalized loss",
+   "value": 0.017519846701341362,
+   "ok": true,
+   "note": "published as 1.75%, not 1.7%"
   },
   {
    "name": "Split sizes",

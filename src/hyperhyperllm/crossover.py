@@ -104,7 +104,7 @@ def markdown(result):
              "Cells show held-out negative log likelihood (NLL) in nats per target token. "
              "For each target, subtract the mean of the other two rows from the bold cell. "
              "Negative differences favor the designated assignment. The overall difference "
-             "weights the three targets equally. Paired 95% story bootstrap intervals are "
+             "weights the three targets equally. Paired 95% story bootstrap intervals ([paired resampling as in Koehn 2004](https://aclanthology.org/W04-3250/)) are "
              "unadjusted and conditional on these fitted models."]
     for kind, title, explanation in [
         ("inner", "Inner generator", "The code seed matches the direct model seed on the diagonal. "

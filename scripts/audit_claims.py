@@ -204,6 +204,12 @@ def facts(led, summary, offline, analysis):
     led.fact("Greedy examples that ended with EOS", eos, eos == 0)
     nll = {r: json.loads((RES / r / "eval.json").read_text())["nll"] for r in ("34", "35", "36", "37", "38")}
     led.fact("chunk=64 ablations NLL range (runs 34–38)", [min(nll.values()), max(nll.values())], True)
+    # Run 15's root is one 32-wide code per 32 decoder values (run 02's size) plus the two shared 64×32
+    # projections; normalized MSE (model.normalized_mse) averages err²/var over all scalars, so each
+    # scalar has equal weight and the projections' loss share is their parameter share.
+    p15, p02 = (json.loads((RES / r / "train.json").read_text())["params"] for r in ("15", "02"))
+    led.fact("Shared-projection share of the Stage-3 normalized loss", (p15 - p02) / p15,
+             p15 - p02 == 2 * 64 * 32 and round((p15 - p02) / p15, 4) == 0.0175, "published as 1.75%, not 1.7%")
     data = json.loads((RES / "data.json").read_text())
     led.fact("Split sizes", {k: v["stories"] for k, v in data["splits"].items()},
              [data["splits"][k]["stories"] for k in ("train", "dev", "test")] == [65536, 512, 2048])

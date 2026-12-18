@@ -13,7 +13,7 @@ The request was to fact-check every claim in the README, docs, experiment notes,
 
 ## Result of the recomputation
 
-**212 checks, 0 discrepancies** at a Monte-Carlo tolerance of 4e-4 nats for bootstrap bounds (about 8× the bound's own standard error at 2,048 stories) and 1e-9 for deterministic quantities. Covered: the 7 registered contrasts (delta, both story bounds, per-seed values, seed interval), the 3 tuned and 3 extended contrasts with their re-derived selections (all 8 selections matched), all 10 `V3` contrasts on the previously unused validation stories, the 12-seed `V1b` t-tests, and the facts listed in the table below. The published statistics are therefore correct. Every defect found is in wording: claims that are broader than, or contradicted by, these records.
+**213 checks, 0 discrepancies** at a Monte-Carlo tolerance of 4e-4 nats for bootstrap bounds (about 8× the bound's own standard error at 2,048 stories) and 1e-9 for deterministic quantities. Covered: the 7 registered contrasts (delta, both story bounds, per-seed values, seed interval), the 3 tuned and 3 extended contrasts with their re-derived selections (all 8 selections matched), all 10 `V3` contrasts on the previously unused validation stories, the 12-seed `V1b` t-tests, the shared-projection loss share (4,096 of 233,792 scalars, 1.75%), and the facts listed in the table below. The published statistics are therefore correct. Every defect found is in wording: claims that are broader than, or contradicted by, these records.
 
 ## Claims corrected
 
@@ -81,6 +81,17 @@ Two read-only reviewers checked the remaining hand-written text and a random sam
 - **[`reports/runs.md`](../runs.md), [`plan.md`](../plan.md).** "The new table gives the additional costs" pointed to no table in the ledger (it is in the [initialization amendment](../amendment-initialization.md#run-matrix-and-resource-forecast)); "every prompt-comparison arm the same learning-rate search" and "every arm now has an interior optimum" now exclude the untuned token arms; "the final 24 test initialization" now says the training seed also sets data order.
 - **Code comments.** `analysis.py` had a comment saying direct replications are "held back from seed analysis", which the loop does not do (removed), and stated the training check backwards (`train.py` *rejects* a fit whose final development loss is not below step 0). `model.py` and `train.py` said only the root is optimized without saying the root includes the prompt encoder (run 04 has 274,944 parameters against 233,792 for static run 53; the 41,152 difference is the embedding, GRU and condition projection). `evaluate.py` called all returned singular values nonzero (after centering at most n − 1 are). `data.py` said no raw stories are published; three fixed development windows are. The Chang et al. reference (`model.py`, §4.1 "Hyperfan-in"; methods review, §4 "Hyperfan initialization") was checked against the PDF and is correct.
 
+## Completion check against the audit plan
+
+A final pass re-checked each step of the plan this review followed:
+
+- **Numeric sweep.** Every number inside prose string literals of `readme.py`, `reporting.py`, `paper.py`, `report.py` and `release.py` was listed by a tokenizer script. What remains typed is registered design constants (the 0.001 rate, the +5% rule, 10,000 resamples, 128/32 positions, the 512 development and 32 monitoring stories), run, section and reference numbers, and the configuration labels of the audit experiments (seeds 0–11 and 100–111, 200 steps). The two counts in the paper's dense paragraph (229,696 and 1,728) are now read from the training records of runs 02, 68 and 69.
+- **Recomputation scope.** The shared-projection loss share was added to `claims_check.json`: run 15 minus run 02 is 4,096 = 2·64·32 parameters, 1.75% of 233,792, and `normalized_mse` weights every scalar equally (213 checks, 0 discrepancies).
+- **Haar wording.** The V1b bullet said "Haar-rotated `Direct`". The audit draws the matrix by QR with a sign correction ([Mezzadri 2007](https://arxiv.org/abs/math-ph/0609050)), which samples the Haar measure on O(32), reflections included; the text now says "transformed by a Haar-random orthogonal matrix", as for D2.
+- **Citations for named methods.** The README now links AdamW, the paired story bootstrap ([Koehn 2004, §6](https://aclanthology.org/W04-3250/)), RMSNorm, Spearman's ρ ([`scipy.stats.spearmanr`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html)), Haar sampling and the KV cache ([Transformers caching guide](https://huggingface.co/docs/transformers/en/cache_explanation)). The paper gains references [28]–[33] for the same sources plus warmup ([Goyal et al. §2.2](https://arxiv.org/abs/1706.02677)) and cosine decay ([SGDR](https://arxiv.org/abs/1608.03983)). Links in text shared with the README become reference numbers in the PDF, and a test checks that each of the 33 references is cited in the body.
+- **Links.** Every URL in lines added by this audit was requested (39 strings; two are not links: the bare `https://arxiv.org/abs/` prefix in `paper.py` and the quoted LessWrong placeholder). 34 return HTTP 200. The two DOIs and the LessWrong post refuse automated requests (403, 429): both DOIs redirect to their publishers (MIT Press, *Neural Computation* 4(1):131–139; ACM, Xiao et al., title confirmed by Crossref) and the LessWrong GraphQL API returns the post with the matching title and slug.
+- **Paper layout and GPU.** All 22 pages were rendered and inspected; nothing overflows. `nvidia-smi` listed no Python process during the audit.
+
 ## What this review did not do
 
 - It ran nothing on a GPU, so it adds no new measurements. The registered static, per-token and dense contrasts remain untested on the previously unused stories, and the seeds 0–11 initialization gap remains unexplained.
@@ -90,7 +101,7 @@ Two read-only reviewers checked the remaining hand-written text and a random sam
 ## Reproduce
 
 ```
-CUDA_VISIBLE_DEVICES=-1 uv run python scripts/audit_claims.py   # 212 checks, 0 discrepancies
+CUDA_VISIBLE_DEVICES=-1 uv run python scripts/audit_claims.py   # 213 checks, 0 discrepancies
 CUDA_VISIBLE_DEVICES=-1 uv run hyperhyperllm report             # rebuild README, paper, explorer, notes
 CUDA_VISIBLE_DEVICES=-1 uv run pytest -q
 ```
