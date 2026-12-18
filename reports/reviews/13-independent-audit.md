@@ -1,5 +1,7 @@
 # Independent audit of methods, statistics and claims
 
+> **Erratum (18 December 2026).** Added by the [CPU-only fact-check](17-independent-fact-check.md); the review below is unchanged. The bootstrap paragraph calls the story bootstrap "the paired bootstrap of Koehn (2004)". It uses the same paired resampling of test units as [Koehn (2004, §6)](https://aclanthology.org/W04-3250/), but Koehn reports the share of resamples in which one system wins, whereas this study reports a percentile 95% interval of the paired difference (C3 in review 17).
+
 17 December 2026 · Reviewer: Claude Code, working independently of reviews 00–12 · Audited revision [bf3c2fc](https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/tree/bf3c2fc) · Recomputation: `uv run python scripts/audit_independent.py` ([script](../../scripts/audit_independent.py))
 
 Every number below is printed by that script from archived files in [`results/`](../../results). Nothing in this review needs a GPU or a checkpoint.
