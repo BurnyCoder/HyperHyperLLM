@@ -431,8 +431,8 @@ def tuning_section(tuned, base="results", amendment="reports/amendment-tuning.md
     agree = tuned.get("agreement")
     lines.append("")
     lines.append(f"**Checks.** Repeated configurations: {checks or 'pending'}. "
-                 + (f"Development and test NLL rank the {agree['cells']} primary cells with Spearman "
-                    f"ρ = {agree['spearman']:.3f}." if agree else ""))
+                 + (f"Development and test NLL rank the {agree['cells']} primary cells with "
+                    f"[Spearman ρ](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html) = {agree['spearman']:.3f}." if agree else ""))
     side = []
     for fam in ("static", "dense"):
         for key, arm in sorted(tuned["arms"].get(fam, {}).items(), reverse=True):
@@ -480,7 +480,7 @@ def latency_note(rows):
     counts = sorted({len(rows[r]["eval"].get("examples") or []) for r in ("01", "02", "04")})
     staged = len(rows["18"]["eval"].get("examples") or []) if rows.get("18", {}).get("eval") else None
     return (f"Preregistered latency endpoints (`E20`/`E24`) time {reps} batch-1 repetitions of {steps} forced "
-            "next-token steps without KV caching (so static and direct models also recompute the prefix at each "
+            "next-token steps without [KV caching](https://huggingface.co/docs/transformers/en/cache_explanation) (so static and direct models also recompute the prefix at each "
             f"step). Text diagnostics summarize the {counts[0]} greedy development samples of each model in the table"
             + (f" ({staged} across 3 targets for run 18)." if staged else "."))
 
@@ -522,7 +522,7 @@ def kv_sentence(audit):
     if not kv:
         return ""
     d_kv, p_kv, t_un = kv["direct_02_kv_cached"], kv["prompt_01_kv_cached"], kv["token_60_uncached"]
-    return (f"With a KV cache whose logits match uncached decoding to `{kv['kv_vs_uncached_fp32_cpu_max_logit_diff']:.1e}` "
+    return (f"With a [KV cache](https://huggingface.co/docs/transformers/en/cache_explanation) whose logits match uncached decoding to `{kv['kv_vs_uncached_fp32_cpu_max_logit_diff']:.1e}` "
             f"(FP32, CPU; `{kv['kv_vs_uncached_bf16_max_logit_diff']:.1e}` in BF16), batch-1 total latency is "
             f"**{d_kv['total_median_ms']:.1f} ms** ({d_kv['tokens_per_second_total']:.0f} tok/s) for direct (`02`) and "
             f"**{p_kv['total_median_ms']:.1f} ms** ({p_kv['tokens_per_second_total']:.0f} tok/s) for prompt "
@@ -713,14 +713,14 @@ def audit_bullets(audit):
             f"averaged `{c001['all_12seeds']['mean']:+.4f}` (p = {c001['all_12seeds']['p_two_sided']:.4f}, "
             f"{c001['direct_gt_matched_count']}/12 positive) at lr 0.001 and `{c032['all_12seeds']['mean']:+.4f}` "
             f"(p = {c032['all_12seeds']['p_two_sided']:.4f}) at lr 0.032. On seeds 0–3 at 0.001, independently drawn "
-            f"`Direct` averaged `{pa['indep_mean_s0_3']:.4f}` and Haar-rotated `Direct` `{pa['numpy_ortho_mean_s0_3']:.4f}`, "
+            f"`Direct` averaged `{pa['indep_mean_s0_3']:.4f}` and `Direct` transformed by a [Haar-random orthogonal matrix](https://arxiv.org/abs/math-ph/0609050) `{pa['numpy_ortho_mean_s0_3']:.4f}`, "
             f"against `{pa['direct_mean_s0_3']:.4f}` (Direct) and `{pa['matched_mean_s0_3']:.4f}` (Matched)." + bis)
     v5 = audit.get("v5_confounders") or {}
     if v5.get("v5a_norm_weight_decay") and v5.get("v5d_reproduction_run04"):
         a16, a32 = v5["v5a_norm_weight_decay"]["0.016"], v5["v5a_norm_weight_decay"]["0.032"]
         repro = v5["v5d_reproduction_run04"]
         out.append(
-            f"**Confounders and reproducibility (`V5`):** exempting 1-D RMSNorm gains from Direct's weight decay changed "
+            f"**Confounders and reproducibility (`V5`):** exempting 1-D [RMSNorm](https://arxiv.org/abs/1910.07467) gains from Direct's weight decay changed "
             f"NLL by `{a16['seed_interval']['mean']:+.4f}` at lr 0.016 (story interval `{_ci(a16['story_bootstrap'])}`, "
             f"seed t-CI `{_ci(a16['seed_interval'])}`) and `{a32['seed_interval']['mean']:+.4f}` at 0.032 (seed t-CI "
             f"`{_ci(a32['seed_interval'])}`), small next to the tuned contrasts above. Retraining run `04` end to end "

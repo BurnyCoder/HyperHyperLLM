@@ -268,10 +268,15 @@ def _methods(p):
            "This adapts layer-wise normalization [7]. Evaluate both reconstruction stages without "
            "language fine-tuning, including comparisons against incorrect identities [1].")
     p.heading(577, "2.3    Whole-vector generation")
+    # Counts read from the training records: run 02 is the direct decoder, 68/69 the dense pair.
+    params = {rid: (p.runs.get(rid, {}).get("train") or {}).get("params") for rid in ("02", "68", "69")}
+    decoder = f"{params['02']:,}" if params["02"] else "decoder-sized"
+    gap = (f"differ by {abs(params['69'] - params['68']):,}" if params["68"] and params["69"]
+           else "are close")
     p.body(600, "In the dense variant each generator has one output layer. The first projects the "
-           "prompt to eight features and emits a full bias-free 1 → 8 → 229,696 network. "
+           f"prompt to eight features and emits a full bias-free 1 → 8 → {decoder} network. "
            "That network receives the constant one. A one-generator control uses 64 hidden "
-           "features. The optimized counts differ by 1,728, but the dense models are much "
+           f"features. The optimized counts {gap}, but the dense models are much "
            "larger than their chunked counterparts [2]. Von Oswald et al. discuss the "
            "trade-off between a single output layer and shared chunks [18]. Bottleneck width "
            "also constrains the space of possible generated vectors.")
@@ -302,14 +307,14 @@ def _protocol(p):
     p.body(347, "Start each window with a beginning marker. Append the story and end marker, crop "
            "to 128 positions and pad on the right. Score positions 32 to 127, excluding padding. "
            "The target budget is 2,048 updates of 32 stories. The reconstruction fits use 4,096 "
-           "updates each. The reference peak learning rate is 0.001 with 5% warmup and cosine "
-           "decay. Clip the global gradient norm at one. Use matched checkpoints if limited by "
+           f"updates each. The reference peak learning rate is 0.001 with 5% warmup [{_cite('1706.02677')}] "
+           f"and cosine decay [{_cite('1608.03983')}]. Clip the global gradient norm at one. Use matched checkpoints if limited by "
            "throughput. Defer rate and duration checks, then repeat across seeds [1, 2].")
     p.heading(453, "3.2    Preregistered analysis")
     p.body(476, "Pool token losses within each model. Average paired two-minus-one differences "
            "equally across the three training seeds. The primary contrast uses prompt conditioning. "
-           "A secondary contrast averages the three conditioning schedules. Resample stories "
-           "10,000 times with replacement, recomputing token-weighted ratios. The percentile "
+           f"A secondary contrast averages the three conditioning schedules. Resample stories in pairs "
+           f"[{_cite('https://aclanthology.org/W04-3250/')}] 10,000 times with replacement, recomputing token-weighted ratios. The percentile "
            "95% bounds support improvement if both are negative, contradict it if both are "
            "positive and otherwise leave it unresolved. Swaps resample donor pairs [1].")
     p.body(582, "For each original model, compute the relative change in perplexity as the exponential "
@@ -542,7 +547,7 @@ def _tuning(p):
                        else f'Δ {c["difference"]:+.4f}') for c in t["checks"])
     agree = t.get("agreement") or {}
     y = p.body(y + 4, f"Repeat checks: {checks}. Development and test NLL rank the {agree.get('cells', 0)} "
-               f"primary cells with Spearman ρ = {agree.get('spearman', float('nan')):.3f}.", size=9.2,
+               f"primary cells with Spearman ρ [{_cite('https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html')}] = {agree.get('spearman', float('nan')):.3f}.", size=9.2,
                face="Sans", color=MUTED)
     edge = [ARM_NAMES[k] for k in ("two", "one", "direct", "matched") if t["selection"]["primary"][k]["edge"]]
     swaps, dense_swaps = {}, {}
@@ -994,8 +999,14 @@ def _audit_appendix(p):
 
 
 def _plain(text):
-    """Markdown from the shared README helpers as plain PDF text: drop links, bold and code marks."""
-    return re.sub(r"\*\*|`", "", re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text))
+    """Markdown from the shared README helpers as plain PDF text.
+
+    A link keeps its text and gains its reference number when the target is in REFS; bold and
+    code marks are dropped.
+    """
+    index = {_ref_url(url): i for i, (_, url) in enumerate(REFS, 1)}
+    link = lambda m: m.group(1) + (f" [{index[m.group(2)]}]" if m.group(2) in index else "")
+    return re.sub(r"\*\*|`", "", re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, text))
 
 
 def _eos_sentence(p):
@@ -1088,45 +1099,64 @@ def _discussion(p):
     p.showPage()
 
 
+# Reference list: (title, arXiv id or URL). Module level so _plain and _cite can number links.
+REFS = [
+    ("Preregistered hypotheses, exclusion rules and statistical plan", REPO+"reports/preregistration.md"),
+    ("Architecture, dataset, run contracts and future research", REPO+"reports/plan.md"),
+    ("Ha et al. HyperNetworks", "1609.09106"),
+    ("Lutati and Wolf. HyperHyperNetwork for the Design of Antenna Arrays. ICML 2021, PMLR 139:7214–7223", "https://proceedings.mlr.press/v139/lutati21a.html"),
+    ("Zhou. Universal Hypernetworks for Arbitrary Models", "2604.02215"),
+    ("Irie et al. Going Beyond Linear Transformers with Recurrent Fast Weight Programmers", "2106.06295"),
+    ("Schürholt et al. Hyper-Representations as Generative Models: Sampling Unseen Neural Network Weights", "2209.14733"),
+    ("Knyazev et al. Theta: A Foundation Model of Neural Networks", "2612.25075"),
+    ("Weight Space Labs. Theta project and reconstruction examples", "https://weightspacelabs.ai/theta/"),
+    ("Ainsworth et al. Git Re-Basin", "2209.04836"),
+    ("PyTorch. Automatic differentiation", "https://docs.pytorch.org/docs/stable/autograd.html"),
+    ("Eldan and Li. TinyStories", "2305.07759"),
+    ("TinyStories dataset. Pinned Parquet source", "https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/data"),
+    ("Xiao et al. Efficient Similarity Joins for Near Duplicate Detection", "https://doi.org/10.1145/1367497.1367516"),
+    ("HyperHyperLLM. Run-level evidence, metrics and examples", BASE+"/tree/main/results"),
+    ("Schmidhuber. Learning to Control Fast-Weight Memories: An Alternative to Dynamic Recurrent Networks. Neural Computation 4(1):131–139 (1992)", "https://doi.org/10.1162/neco.1992.4.1.131"),
+    ("Liao, Liu and Tegmark. Generating Interpretable Networks using Hypernetworks", "2312.03051"),
+    ("von Oswald et al. Continual Learning with Hypernetworks", "1906.00695"),
+    ("Kingma and Ba. Adam: A Method for Stochastic Optimization", "1412.6980"),
+    ("Melis et al. On the State of the Art of Evaluation in Neural Language Models", "1707.05589"),
+    ("Lones. How to Avoid Machine Learning Pitfalls: A Guide for Academic Researchers", "2108.02497"),
+    ("Su et al. RoFormer: Enhanced Transformer with Rotary Position Embedding", "2104.09864"),
+    ("Zhang and Sennrich. Root Mean Square Layer Normalization", "1910.07467"),
+    ("Hendrycks and Gimpel. Gaussian Error Linear Units (GELUs)", "1606.08415"),
+    ("Cho et al. Learning Phrase Representations using RNN Encoder–Decoder (GRU)", "1406.1078"),
+    ("Elfwing, Uchibe and Doya. Sigmoid-Weighted Linear Units (SiLU)", "1702.03118"),
+    ("Loshchilov and Hutter. Decoupled Weight Decay Regularization (AdamW)", "1711.05101"),
+    ("Koehn. Statistical Significance Tests for Machine Translation Evaluation. EMNLP 2004", "https://aclanthology.org/W04-3250/"),
+    ("Goyal et al. Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour", "1706.02677"),
+    ("Loshchilov and Hutter. SGDR: Stochastic Gradient Descent with Warm Restarts", "1608.03983"),
+    ("Mezzadri. How to Generate Random Matrices from the Classical Compact Groups", "math-ph/0609050"),
+    ("SciPy. scipy.stats.spearmanr (Spearman rank correlation)", "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html"),
+    ("Hugging Face Transformers. How caching works (key-value cache)", "https://huggingface.co/docs/transformers/en/cache_explanation"),
+]
+
+
+def _ref_url(url):
+    """arXiv identifiers are stored bare; everything else is a full URL."""
+    return url if url.startswith("https") else "https://arxiv.org/abs/" + url
+
+
+def _cite(url):
+    """Reference number of a source in REFS, so in-text numbers follow the list."""
+    return [_ref_url(u) for _, u in REFS].index(_ref_url(url)) + 1
+
+
 def _references(p):
     """Final page: complete references (including foundational methods), reproducibility, and AI statement."""
     p.header("References and AI statement")
     p.heading(76, "References")
-    refs = [
-        ("Preregistered hypotheses, exclusion rules and statistical plan", REPO+"reports/preregistration.md"),
-        ("Architecture, dataset, run contracts and future research", REPO+"reports/plan.md"),
-        ("Ha et al. HyperNetworks", "1609.09106"),
-        ("Lutati and Wolf. HyperHyperNetwork for the Design of Antenna Arrays. ICML 2021, PMLR 139:7214–7223", "https://proceedings.mlr.press/v139/lutati21a.html"),
-        ("Zhou. Universal Hypernetworks for Arbitrary Models", "2604.02215"),
-        ("Irie et al. Going Beyond Linear Transformers with Recurrent Fast Weight Programmers", "2106.06295"),
-        ("Schürholt et al. Hyper-Representations as Generative Models: Sampling Unseen Neural Network Weights", "2209.14733"),
-        ("Knyazev et al. Theta: A Foundation Model of Neural Networks", "2612.25075"),
-        ("Weight Space Labs. Theta project and reconstruction examples", "https://weightspacelabs.ai/theta/"),
-        ("Ainsworth et al. Git Re-Basin", "2209.04836"),
-        ("PyTorch. Automatic differentiation", "https://docs.pytorch.org/docs/stable/autograd.html"),
-        ("Eldan and Li. TinyStories", "2305.07759"),
-        ("TinyStories dataset. Pinned Parquet source", "https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/data"),
-        ("Xiao et al. Efficient Similarity Joins for Near Duplicate Detection", "https://doi.org/10.1145/1367497.1367516"),
-        ("HyperHyperLLM. Run-level evidence, metrics and examples", BASE+"/tree/main/results"),
-        ("Schmidhuber. Learning to Control Fast-Weight Memories: An Alternative to Dynamic Recurrent Networks. Neural Computation 4(1):131–139 (1992)", "https://doi.org/10.1162/neco.1992.4.1.131"),
-        ("Liao, Liu and Tegmark. Generating Interpretable Networks using Hypernetworks", "2312.03051"),
-        ("von Oswald et al. Continual Learning with Hypernetworks", "1906.00695"),
-        ("Kingma and Ba. Adam: A Method for Stochastic Optimization", "1412.6980"),
-        ("Melis et al. On the State of the Art of Evaluation in Neural Language Models", "1707.05589"),
-        ("Lones. How to Avoid Machine Learning Pitfalls: A Guide for Academic Researchers", "2108.02497"),
-        ("Su et al. RoFormer: Enhanced Transformer with Rotary Position Embedding", "2104.09864"),
-        ("Zhang and Sennrich. Root Mean Square Layer Normalization", "1910.07467"),
-        ("Hendrycks and Gimpel. Gaussian Error Linear Units (GELUs)", "1606.08415"),
-        ("Cho et al. Learning Phrase Representations using RNN Encoder–Decoder (GRU)", "1406.1078"),
-        ("Elfwing, Uchibe and Doya. Sigmoid-Weighted Linear Units (SiLU)", "1702.03118"),
-        ("Loshchilov and Hutter. Decoupled Weight Decay Regularization (AdamW)", "1711.05101"),
-    ]
-    for i, (title, url) in enumerate(refs, 1):
+    for i, (title, url) in enumerate(REFS, 1):
         if not url.startswith("https"):
             title += "   ·   arXiv " + url
             url = "https://arxiv.org/abs/" + url
-        p.source(90 + 16.5 * i, f"[{i:02d}]   {title}  ↗", url)
-    y = 90 + 16.5 * len(refs) + 22
+        p.source(90 + 14.5 * i, f"[{i:02d}]   {title}  ↗", url)
+    y = 90 + 14.5 * len(REFS) + 22
     off = p.audit.get("offline") or {}
     y = p.body(y, "Reproducibility: uv sync --frozen and uv run hyperhyperllm report rebuild every table, "
                "plot, public web snapshot and this PDF from archived measurement records."
