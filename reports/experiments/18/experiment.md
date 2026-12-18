@@ -34,7 +34,11 @@
 |E07.1|Untrained generator|06|196,252|7.25315|1412.550|0.03%|3.00|
 |E07.2|Untrained generator|10|196,252|7.35774|1568.295|0.26%|2.72|
 
+Also recorded without a loss (latency traces): E20.0, E20.1, E20.2.
+
 Aggregate perplexity is the geometric mean across target identities.
+
+The examples below are the first three of 9 recorded, from target index 0 (targets 0, 1, 2 are in [eval.json](../../../results/18/eval.json)).
 
 **prompt**
 

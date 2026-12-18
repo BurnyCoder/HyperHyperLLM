@@ -1,6 +1,6 @@
 # 80 · HHN ← 15,16,17 code roll +1
 
-[Protocol](../../preregistration.md) · [Training record](../../../results/80/train.json) · [Observations](learnings.md)
+[Protocol](../../amendment-initialization.md) · [Training record](../../../results/80/train.json) · [Observations](learnings.md)
 
 
 ```json
@@ -33,6 +33,8 @@
 |E06.2|Recreated hierarchy|10|196,252|5.06476|158.343|12.64%|2.59|
 
 Aggregate perplexity is the geometric mean across target identities.
+
+The examples below are the first three of 9 recorded, from target index 0 (targets 0, 1, 2 are in [eval.json](../../../results/80/eval.json)).
 
 **prompt**
 

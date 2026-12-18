@@ -1,6 +1,6 @@
 # 155 · Direct · matched LR 0.032
 
-[Protocol](../../preregistration.md) · [Training record](../../../results/155/train.json) · [Observations](learnings.md)
+[Protocol](../../amendment-tuning-extension.md) · [Training record](../../../results/155/train.json) · [Observations](learnings.md)
 
 
 ```json

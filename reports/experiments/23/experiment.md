@@ -34,6 +34,8 @@
 
 Aggregate perplexity is the geometric mean across target identities.
 
+The examples below are the first three of 9 recorded, from target index 0 (targets 0, 1, 2 are in [eval.json](../../../results/23/eval.json)).
+
 **prompt**
 
 <pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</pre>

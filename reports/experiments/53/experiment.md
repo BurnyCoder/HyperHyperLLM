@@ -25,6 +25,8 @@
 |E03.0|Static|—|196,252|3.02365|20.566|34.48%|0.72|
 |E04.0|Untrained|—|196,252|7.41013|1652.635|0.13%|0.42|
 
+Also recorded without a loss (latency traces): E20.0.
+
 **prompt**
 
 <pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</pre>

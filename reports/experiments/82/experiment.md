@@ -1,6 +1,6 @@
 # 82 · HyperHyperLLM prompt LR 0.002 · repeat of 14
 
-[Protocol](../../preregistration.md) · [Training record](../../../results/82/train.json) · [Observations](learnings.md)
+[Protocol](../../amendment-tuning.md) · [Training record](../../../results/82/train.json) · [Observations](learnings.md)
 
 
 ```json

@@ -47,7 +47,7 @@ Negative differences favor the first model. Intervals describe variation across 
 
 ### Does the ranking survive equal learning-rate tuning?
 
-The [registered amendment](amendment-tuning.md) gives every arm the same search: peak learning rates 0.001, 0.002, 0.004, 0.008, 0.016 on seeds 0–2. Each arm's rate was chosen by mean NLL on 512 development stories. The test stories were scored once, after the choice. **All 80 grid cells were scored; none failed.**
+The [registered amendment](amendment-tuning.md) gives every arm the same search: peak learning rates 0.001, 0.002, 0.004, 0.008, 0.016 on seeds 0–2. Each arm's rate was chosen by mean NLL on 512 development stories. Test NLL was computed for every cell for transparency, as registered, but never entered the selection. **All 80 grid cells were scored; none failed.**
 
 |Arm|Selected rate|Dev NLL (mean)|Test NLL tuned|Test NLL at 0.001|Runs|
 |---|---:|---:|---:|---:|---|

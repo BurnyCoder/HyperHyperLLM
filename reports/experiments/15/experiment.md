@@ -28,6 +28,8 @@
 |E05.0|Recreated decoder|02|196,252|2.92593|18.652|36.32%|2.14|
 |E07.0|Untrained generator|02|196,252|7.41012|1652.617|0.13%|1.81|
 
+Also recorded without a loss (latency traces): E20.0.
+
 Aggregate perplexity is the geometric mean across target identities.
 
 **prompt**

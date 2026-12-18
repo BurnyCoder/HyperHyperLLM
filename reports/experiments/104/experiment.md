@@ -1,6 +1,6 @@
 # 104 · Direct Transformer LR 0.004
 
-[Protocol](../../preregistration.md) · [Training record](../../../results/104/train.json) · [Observations](learnings.md)
+[Protocol](../../amendment-tuning.md) · [Training record](../../../results/104/train.json) · [Observations](learnings.md)
 
 
 ```json

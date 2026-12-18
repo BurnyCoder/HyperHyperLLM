@@ -29,6 +29,8 @@
 |E19.1|Token noise on Network 3|—|196,252|3.00819|20.251|35.60%|56.11|
 |E12.0|Frozen at prompt|—|196,252|4.69945|109.887|15.34%|0.36|
 
+Also recorded without a loss (latency traces): E20.0.
+
 **prompt**
 
 <pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</pre>
