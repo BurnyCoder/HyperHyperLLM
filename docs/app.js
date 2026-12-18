@@ -506,7 +506,7 @@ async function loadStudy() {
     $("progress-rail").replaceChildren(...scheduled.map(r => node("i", null, r.status)));
     $("snapshot-label").textContent = "Scheduled runs";
     const updated = new Date(study.updated);
-    $("updated").textContent = "Excludes optional scale runs" + (finite(updated.getTime()) ? " · " + updated.toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"}) : "");
+    $("updated").textContent = "Excludes optional scale runs and unneeded rung-2 cells" + (finite(updated.getTime()) ? " · " + updated.toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"}) : "");
     const oldSeed = $("seed").value;
     const seeds = [...new Set(runs.map(r => r.seed))].sort((a,b)=>a-b);
     $("seed").replaceChildren(new Option("All seeds", ""), ...seeds.map(s => new Option("Seed " + s, s)));

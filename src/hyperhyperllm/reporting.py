@@ -217,6 +217,10 @@ def endpoint_table(endpoints):
             condition+=" at update 1,024"
         rows.append(f"|{label}|{condition}|{metric.get('original_id','—')}|{metric['tokens']:,}|"
                     f"{metric['nll']:.5f}|{metric['ppl']:.3f}|{metric['accuracy']:.2%}|{metric['seconds']:.2f}|")
+    # Endpoints without a loss (the E20 latency traces) are named so the note does not hide them.
+    other=[label for label,metric in endpoints.items() if "nll" not in metric]
+    if other:
+        rows.append(f"\nAlso recorded without a loss (latency traces): {', '.join(other)}.")
     return "\n".join(rows)+"\n"
 
 
@@ -275,6 +279,12 @@ def _rate(lr):
     return f"{lr:g}"
 
 
+def _count_word(n):
+    """Spell small counts at the start of a sentence ('Six arms ...')."""
+    words = ("No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten")
+    return words[n] if n < len(words) else str(n)
+
+
 def swap_by_rate(swaps):
     """Prompt-swap effect of two-generator prompt fits (chunked E11.0 and dense E23.0) by rate.
 
@@ -321,8 +331,10 @@ def extension_section(grown, tuned, base, amendment):
             added.setdefault((c["family"], c["arm"]), set()).add(c["lr"])
     pending = sum(c["status"] == "pending" for c in grown["cells"])
     skipped = sorted((k for k, v in grown.get("needed", {}).items() if v is False), key=int)
+    top = sum(pick["lr"] == max(tuned["grid"][fam]) for fam, arms in tuned["selection"].items()
+              for pick in arms.values() if pick)
     lines = ["", "#### Extending the grid upward", "",
-             f"Six arms selected the largest rate in their grid. A [second registration]({amendment}), written "
+             f"{_count_word(top)} arms selected the largest rate in their grid. A [second registration]({amendment}), written "
              "before its runs, doubled their rate once, and a second time only for arms that then selected "
              "the new rate. The two-generator arms already had a rate above their optimum and got no new runs. "
              + (f"{pending} extension cells are still pending. " if pending else "")
@@ -376,7 +388,8 @@ def tuning_section(tuned, base="results", amendment="reports/amendment-tuning.md
     head = ("### Does the ranking survive equal learning-rate tuning?\n\n"
             f"The [registered amendment]({amendment}) gives every arm the same search: peak learning rates "
             f"{', '.join(_rate(x) for x in tuned['grid']['primary'])} on seeds 0–2. Each arm's rate was chosen "
-            "by mean NLL on 512 development stories. The test stories were scored once, after the choice. "
+            "by mean NLL on 512 development stories. Test NLL was computed for every cell for transparency, as "
+            "registered, but never entered the selection. "
             f"**{grid_status(cells)}**\n")
     main = tuned["arms"].get("primary", {})
     if {"two", "one", "direct", "matched"} - set(main):
@@ -451,6 +464,26 @@ def example_diagnostics(ev):
     return ev.get("eos_rate", 0.0), rep, ov
 
 
+def _latency_endpoint(ev):
+    """The preregistered latency record (E24 for staged runs, E20 otherwise), or None."""
+    eps = ev.get("endpoints", {})
+    m = eps.get("E24.0") or eps.get("E20.0")
+    return m if m and "median" in m else None
+
+
+def latency_note(rows):
+    """How the latency endpoints were timed, read from the recorded traces (evaluate._latency)."""
+    m = _latency_endpoint(rows["01"]["eval"])
+    reps = len(m["traces"])
+    steps = round(m["tokens_per_second"] * m["median"][1])
+    counts = sorted({len(rows[r]["eval"].get("examples") or []) for r in ("01", "02", "04")})
+    staged = len(rows["18"]["eval"].get("examples") or []) if rows.get("18", {}).get("eval") else None
+    return (f"Preregistered latency endpoints (`E20`/`E24`) time {reps} batch-1 repetitions of {steps} forced "
+            "next-token steps without KV caching (so static and direct models also recompute the prefix at each "
+            f"step). Text diagnostics summarize the {counts[0]} greedy development samples of each model in the table"
+            + (f" ({staged} across 3 targets for run 18)." if staged else "."))
+
+
 def latency_and_generation_summary(rows, audit=None):
     """Data-derived summary of preregistered latency (E20/E24) and generation diagnostics.
 
@@ -463,13 +496,9 @@ def latency_and_generation_summary(rows, audit=None):
     lat_rows = []
     for rid in panel:
         ev = rows.get(rid, {}).get("eval")
-        if not ev:
+        m = _latency_endpoint(ev) if ev else None
+        if not m:
             continue
-        eps = ev.get("endpoints", {})
-        key = "E24.0" if "E24.0" in eps else "E20.0" if "E20.0" in eps else None
-        if not key or "median" not in eps[key]:
-            continue
-        m = eps[key]
         eos_r, rep_3, tr_8 = example_diagnostics(ev)
         lat_rows.append(
             f"|{rid} · {rows[rid]['name']}|{m['median'][0] * 1000.0:.2f}|"
@@ -478,163 +507,241 @@ def latency_and_generation_summary(rows, audit=None):
         )
     if not lat_rows:
         return ""
-    lines = [
-        "### Latency and generation diagnostics (seed 0)",
-        "",
-        ("Preregistered latency endpoints (`E20`/`E24`) time 32 batch-1 repetitions of 96 forced next-token "
-         "steps without KV caching (so static and direct models also recompute the prefix at each step). "
-         "Text diagnostics summarize the 3 greedy development samples per model (9 across 3 targets for run 18)."),
-        "",
-        "|Run|Materialize ms|Uncached 96-tok ms|Uncached tok/s|EOS rate|Repeated 3-gram|Train 8-gram|",
-        "|---|---:|---:|---:|---:|---:|---:|",
-        *lat_rows,
-    ]
-    kv = (audit or {}).get("v5_confounders", {}).get("v5c_kv_cache_latency")
-    if kv:
-        d_kv = kv["direct_02_kv_cached"]
-        p_kv = kv["prompt_01_kv_cached"]
-        t_un = kv["token_60_uncached"]
-        lines += [
-            "",
-            (f"With a verified exact KV cache (FP32 max logit diff `{kv['kv_vs_uncached_fp32_cpu_max_logit_diff']:.1e}`), "
-             f"batch-1 total latency is **{d_kv['total_median_ms']:.1f} ms** ({d_kv['tokens_per_second_total']:.0f} tok/s) "
-             f"for direct (`02`) and **{p_kv['total_median_ms']:.1f} ms** ({p_kv['tokens_per_second_total']:.0f} tok/s) "
-             f"for prompt two-generator (`01`), versus **{t_un['total_median_ms']:.1f} ms** "
-             f"({t_un['tokens_per_second_total']:.0f} tok/s) for per-token (`60`), which cannot reuse KV states."),
-        ]
+    lines = ["### Latency and generation diagnostics (seed 0)", "", latency_note(rows), "",
+             "|Run|Materialize ms|Uncached 96-tok ms|Uncached tok/s|EOS rate|Repeated 3-gram|Train 8-gram|",
+             "|---|---:|---:|---:|---:|---:|---:|", *lat_rows]
+    if kv := kv_sentence(audit):
+        lines += ["", kv]
     return "\n".join(lines) + "\n"
 
 
-def staged_ablation_summary(rows):
+def kv_sentence(audit):
+    """KV-cached latency (audit V5c). Agreement with uncached decoding is numerical, not bitwise."""
+    kv = (audit or {}).get("v5_confounders", {}).get("v5c_kv_cache_latency")
+    if not kv:
+        return ""
+    d_kv, p_kv, t_un = kv["direct_02_kv_cached"], kv["prompt_01_kv_cached"], kv["token_60_uncached"]
+    return (f"With a KV cache whose logits match uncached decoding to `{kv['kv_vs_uncached_fp32_cpu_max_logit_diff']:.1e}` "
+            f"(FP32, CPU; `{kv['kv_vs_uncached_bf16_max_logit_diff']:.1e}` in BF16), batch-1 total latency is "
+            f"**{d_kv['total_median_ms']:.1f} ms** ({d_kv['tokens_per_second_total']:.0f} tok/s) for direct (`02`) and "
+            f"**{p_kv['total_median_ms']:.1f} ms** ({p_kv['tokens_per_second_total']:.0f} tok/s) for prompt "
+            f"two-generator (`01`), versus **{t_un['total_median_ms']:.1f} ms** ({t_un['tokens_per_second_total']:.0f} "
+            "tok/s) for per-token (`60`), which cannot reuse KV states.")
+
+
+ABLATIONS = (
+    ("15", "Stage 2 · baseline (norm. MSE, w=64, c=32, A)"),
+    ("19", "Stage 2 · plain MSE (A)"),
+    ("24", "Stage 2 · norm. MSE + cosine (A)"),
+    ("29", "Stage 2 · width=128 (A)"),
+    ("34", "Stage 2 · chunk=64 (2:1 compression, A)"),
+    ("18", "Stage 3 · baseline 3-target (norm. MSE, w=64, c=32)"),
+    ("23", "Stage 3 · plain MSE (3 targets)"),
+    ("28", "Stage 3 · norm. MSE + cosine (3 targets)"),
+    ("33", "Stage 3 · width=128 (3 targets)"),
+    ("38", "Stage 3 · chunk=64 (2:1 compression, 3 targets)"),
+    ("39", "Stage 3 · single target A only"),
+    ("40", "Stage 3 · single target B only"),
+    ("41", "Stage 3 · single target C only"),
+    ("45", "Stage 3 · early checkpoint step 1,024"),
+)
+
+
+def ablation_note(rows, audit=None, preservation=None):
+    """Single-seed reading of the staged ablations; the projection share is a hypothesis, not a cause.
+
+    The share counts the shared `first`/`second` projection parameters (two 64×32 matrices, model.py)
+    against all optimized parameters of the inner generator (run 15). Under the per-tensor variance
+    normalization each optimized parameter's error carries equal weight, so this is their loss share.
+    """
+    from .model import CODE
+    chunk = [rows[r]["eval"]["nll"] for r in ("34", "35", "36", "37", "38") if rows.get(r, {}).get("eval")]
+    share = 2 * 64 * CODE / rows["15"]["train"]["params"]
+    text = (f"At the registered `0.001` learning rate (one seed each), 2:1 chunk compression (`chunk=64`, runs `34–38`) "
+            f"collapsed language predictions (`NLL {min(chunk):.2f}` to `{max(chunk):.2f}`), while plain MSE (`23`) and "
+            f"wider hidden width (`33`, `w=128`) beat variance-normalized MSE (`18`) at Stage 3. One candidate "
+            f"explanation, not tested in isolation, is that variance normalization gives the shared `first`/`second` "
+            f"projections only {share:.1%} of the loss weight although they multiply every chunk.")
+    bal = (audit or {}).get("v4_staged_lr", {}).get("s3_18_lr001_balanced")
+    if bal:
+        moves = ", ".join(f"{t['original_id']} `{t['rel_ppl_change']['delta']:+.1%}`" for t in bal["targets"])
+        reg = [(t["original_id"], preservation[t["original_id"]]["delta"]) for t in bal["targets"]
+               if t["original_id"] in (preservation or {})]
+        better = sum(t["rel_ppl_change"]["delta"] < dict(reg)[t["original_id"]] for t in bal["targets"]) if reg else None
+        text += (f" Rebalancing the loss per tensor at `0.001` (audit V4, one fit) gave final perplexity changes of "
+                 f"{moves}" + (f", against " + ", ".join(f"{i} `{d:+.1%}`" for i, d in reg) + " for registered run `18`: "
+                 f"lower for {better} of {len(reg)} targets" if reg else "") + ".")
+    return text
+
+
+def staged_ablation_summary(rows, audit=None, preservation=None):
     """Concise table of registered staged reconstruction ablations (runs 19-45)."""
-    picks = (
-        ("15", "Stage 2 · baseline (norm. MSE, w=64, c=32, A)"),
-        ("19", "Stage 2 · plain MSE (A)"),
-        ("24", "Stage 2 · norm. MSE + cosine (A)"),
-        ("29", "Stage 2 · width=128 (A)"),
-        ("34", "Stage 2 · chunk=64 (2:1 compression, A)"),
-        ("18", "Stage 3 · baseline 3-target (norm. MSE, w=64, c=32)"),
-        ("23", "Stage 3 · plain MSE (3 targets)"),
-        ("28", "Stage 3 · norm. MSE + cosine (3 targets)"),
-        ("33", "Stage 3 · width=128 (3 targets)"),
-        ("38", "Stage 3 · chunk=64 (2:1 compression, 3 targets)"),
-        ("39", "Stage 3 · single target A only"),
-        ("40", "Stage 3 · single target B only"),
-        ("41", "Stage 3 · single target C only"),
-        ("45", "Stage 3 · early checkpoint step 1,024"),
-    )
-    body = []
-    for rid, desc in picks:
-        ev = rows.get(rid, {}).get("eval")
-        if not ev:
-            continue
-        body.append(f"|[{rid}](results/{rid}/eval.json)|{desc}|{ev['nll']:.4f}|{ev['ppl']:.2f}|{ev['accuracy']:.2%}|")
+    body = [f"|[{rid}](results/{rid}/eval.json)|{desc}|{rows[rid]['eval']['nll']:.4f}|{rows[rid]['eval']['ppl']:.2f}|"
+            f"{rows[rid]['eval']['accuracy']:.2%}|" for rid, desc in ABLATIONS if rows.get(rid, {}).get("eval")]
     if not body:
         return ""
-    return "\n".join([
-        "### Registered reconstruction ablations (runs 19–45)",
-        "",
-        ("At the registered `0.001` learning rate, 2:1 chunk compression (`chunk=64`, runs `34–38`) collapsed "
-         "language predictions (`NLL 5.15` to `8.53`), while plain MSE (`23`) and wider hidden width (`33`, `w=128`) "
-         "outperformed variance-normalized MSE (`18`) at Stage 3 because variance normalization gave the shared "
-         "`first`/`second` projections only 1.7% of the loss weight despite multiplying every chunk."),
-        "",
-        "|Run|Variant|NLL ↓|PPL ↓|Accuracy ↑|",
-        "|---|---|---:|---:|---:|",
-        *body,
-    ]) + "\n"
+    return "\n".join(["### Registered reconstruction ablations (runs 19–45)", "", ablation_note(rows, audit, preservation), "",
+                      "|Run|Variant|NLL ↓|PPL ↓|Accuracy ↑|", "|---|---|---:|---:|---:|", *body]) + "\n"
+
+
+def load_audit(results):
+    """Verification summary plus the offline integrity, orthogonality and claim-check facts the prose quotes."""
+    from .study import read
+    audit = read(results / "audit" / "summary.json")
+    if not audit:
+        return None
+    offline = read(results / "audit" / "offline_audit.json")
+    if offline:
+        inv = offline["math_and_antihack"]["direct_vs_matched_orthogonal_invariance"]
+        audit = dict(audit, offline=dict(
+            checkpoints=offline["integrity"]["local_checkpoints_verified"],
+            dev_records=offline["integrity"]["dev_records_verified"],
+            orthogonal_max_err=max(r["blockwise_linear_max_err"] for r in inv),
+            reflection_seeds=[r["seed"] for r in inv if r["matrix_det"] < 0],
+            seeds=[r["seed"] for r in inv]))
+    claims = read(results / "audit" / "claims_check.json")
+    if claims:
+        signs = next((r["value"] for r in claims["records"] if r["name"] == "V3 vs original-test point estimates"), {})
+        audit = dict(audit, claims=dict(checks=claims["checks"], discrepancies=len(claims["discrepancies"]), v3_signs=signs))
+    return audit
+
+
+def _ci(si):
+    return f"[{si['low']:+.4f}, {si['high']:+.4f}]"
+
+
+def _excludes_zero(si):
+    return si["low"] > 0 or si["high"] < 0
+
+
+def _v3_shift(signs):
+    """How far each V3 point estimate moved from the same contrast on the original test (claims_check.json)."""
+    if not signs:
+        return ""
+    flips = [n for n, v in signs.items() if not v["same_sign"]]
+    moved = max(abs(v["v3"] - v["original"]) for v in signs.values())
+    return (f" Against the same pairs on the original test, point estimates moved by at most `{moved:.4f}` nats; "
+            + ("the sign changed only for " + "; ".join(f"{n} (`{signs[n]['original']:+.4f}` → `{signs[n]['v3']:+.4f}`)"
+                                                         for n in flips) if flips else "no sign changed") + ".")
+
+
+def audit_bullets(audit):
+    """Markdown sentences for the verification experiments, each scoped to what its record shows.
+
+    Shared by the README, the Hub card and the paper so one wording exists. Every number is read
+    from results/audit/*.json; see reports/reviews/17-independent-fact-check.md for each claim.
+    """
+    out = []
+    v3, v3_m = audit.get("v3_fresh_test_contrasts") or {}, audit.get("v3_fresh_test_manifest") or {}
+    if v3:
+        both = [n for n, c in v3.items() if _excludes_zero(c) and _excludes_zero(c["seed_interval"])]
+        story = [n for n in v3 if _excludes_zero(v3[n]) and not _excludes_zero(v3[n]["seed_interval"])]
+        if len(both) + len(story) != len(v3):
+            raise ValueError("A V3 contrast has a story interval that includes 0; extend this summary")
+        reg, tun, ext = (v3[k] for k in ("Registered Prompt (2 vs 1, 0.001)", "Tuned Prompt (0.008 vs 0.016)",
+                                          "Extended Prompt vs Direct (0.032)"))
+        same = all(v3[n]["verdict"] == "contradicts lower NLL" for n in both)
+        out.append(
+            f"**Previously unused validation stories (`V3`, {v3_m['stories']:,} stories disjoint from the training, "
+            f"development and test sets, {v3_m['targets']:,} targets):** in {len(both)} of {len(v3)} re-scored contrasts "
+            "both the story and seed intervals excluded 0"
+            + (", each favoring the comparator over the two-generator model as on the original test" if same else "")
+            + f" — e.g. registered prompt `{reg['delta']:+.4f}`, tuned prompt `{tun['delta']:+.4f}` (seed t-CI "
+            f"`{_ci(tun['seed_interval'])}`), extended prompt vs direct `{ext['delta']:+.4f}`. In the other {len(story)}, "
+            "the story interval excluded 0 but the seed interval did not: "
+            + "; ".join(f"{n} `{v3[n]['delta']:+.4f}` (seed t-CI `{_ci(v3[n]['seed_interval'])}`)" for n in story)
+            + "." + _v3_shift((audit.get("claims") or {}).get("v3_signs"))
+            + " The registered static, per-token and dense contrasts at 0.001 were not re-scored.")
+    v2, sw = audit.get("v2_dense_multiseed") or {}, audit.get("v2_dense_swaps") or {}
+    if v2.get("contrasts_3seed"):
+        one = [sw[k]["delta"] for k in ("158-E23", "dense_L1_s1-E23", "dense_L1_s2-E23") if k in sw]
+        two = [sw[k]["delta"] for k in ("157-E23", "dense_L2_s1-E23", "dense_L2_s2-E23") if k in sw]
+        k = v2["seed0_const_prompt_control"]
+        gain = k["direct16_nll"] - k["prompt_nll"]
+        c16 = v2["contrasts_3seed"]["Dense 1-gen (0.008) minus Direct (0.016)"]
+        c32 = v2["contrasts_3seed"]["Dense 1-gen (0.008) minus Direct (0.032)"]
+        out.append(
+            f"**Tuned dense prompt dependence (`V2`, lr 0.008, seeds 0–2):** swapping prompts raised dense one-generator "
+            f"loss on every seed (`{min(one):+.4f}` to `{max(one):+.4f}` nats), but dense two-generator loss by "
+            + ", ".join(f"`{d:+.4f}`" for d in two) + " on seeds 0, 1 and 2, so its prompt use depends on the seed. "
+            f"On seed 0, freezing the one-generator prompt raised NLL from `{k['prompt_nll']:.4f}` to `{k['const_nll']:.4f}`, "
+            f"removing {(k['const_nll'] - k['prompt_nll']) / gain:.0%} of its `{gain:.4f}`-nat advantage over direct at "
+            f"0.016 (`{k['direct16_nll']:.4f}`). Across seeds, dense one-generator (`{v2['dense_1gen_008_mean_nll']:.4f}`) "
+            f"was below direct at its development-selected 0.032 by `{c32['delta']:+.4f}` (seed t-CI `{_ci(c32['seed_interval'])}`) "
+            f"and below direct at 0.016 by `{c16['delta']:+.4f}` (seed t-CI `{_ci(c16['seed_interval'])}`).")
+    v4, v4b = audit.get("v4_staged_lr") or {}, (audit.get("v4b_staged_e2e") or {})
+    if v4b.get("stage3"):
+        s3, s2 = v4b["stage3"], v4b.get("stage2", {})
+        only = v4.get("s3_18_lr016")
+        lead = ""
+        if only:
+            fails = [t for t in only["targets"] if t["rel_ppl_change"]["high"] > .05]
+            lead = (f"Raising only Stage 3 to {only['lr']:g} on the registered Stage-2 generators still failed the +5% "
+                    "rule (upper bounds " + ", ".join(f"{t['original_id']} `{t['rel_ppl_change']['high']:+.2%}`" for t in fails)
+                    + "). ")
+        seeds = sorted(v["seed"] for v in s2.values())
+        out.append(
+            f"**Staged reconstruction at a higher learning rate (`V4`/`V4b`, exploratory, one fit):** {lead}Refitting Stage 2 "
+            f"at {s3['lr']:g} from seeds not shared with the targets ({seeds[0]}–{seeds[-1]}) and then Stage 3 at {s3['lr']:g} "
+            f"(seed {s3['seed']}) gave final perplexity changes of "
+            + ", ".join(f"{t['original_id']} `{t['rel_ppl_change']['delta']:+.2%}` (upper `{t['rel_ppl_change']['high']:+.2%}`)"
+                        for t in s3["targets"])
+            + f", verdict **{s3['verdict']}** under the +5% rule. This changed both the learning rate and the Stage-2 "
+            "initialization, so it is consistent with, but does not isolate, an optimization bottleneck at 0.001.")
+    v1b, off = audit.get("v1b_paradox_resolution") or {}, audit.get("offline") or {}
+    if v1b.get("combined_12seed"):
+        c001, c032 = v1b["combined_12seed"]["0.001"], v1b["combined_12seed"]["0.032"]
+        pa = v1b["part_a"]["0.001"]
+        b = v1b.get("bisect_200step") or {}
+        old, new = b.get("s0_11_200step_lr001"), (b.get("s100_111_200step_lr001") or {}).get("pytorch_direct_minus_matched")
+        init = ""
+        if off:
+            refl = off["reflection_seeds"]
+            init = (f"At step 0, `Direct · matched` is `Direct`'s Gaussian draw transformed blockwise by a 32×32 orthogonal "
+                    f"matrix with the same per-tensor scale (max FP32 error `{off['orthogonal_max_err']:.1e}` over seeds "
+                    f"{off['seeds'][0]}–{off['seeds'][-1]}"
+                    + (f"; determinant −1, a reflection, on seed {', '.join(map(str, refl))}" if refl else "") + "). ")
+        bis = ""
+        if old and new:
+            bis = (f" After 200 steps at 0.001 the gap was already present on seeds 0–11 (`{old['mean_direct_minus_matched']:+.4f}`, "
+                   f"t = {old['t_stat']:+.2f}, {old['pos_count']}/{old['n']} positive) but not on 12 fresh seeds 100–111 "
+                   f"(`{new['mean']:+.4f}`, t = {new['t_stat']:+.2f}, {new['pos_count']}/{new['n']} positive), so the 0.001 "
+                   "gap is specific to the seed set used and remains unexplained.")
+        out.append(
+            f"**Direct vs Direct · matched initialization (`V1`/`V1b`, 12 seeds):** {init}Across seeds 0–11, Direct − Matched "
+            f"averaged `{c001['all_12seeds']['mean']:+.4f}` (p = {c001['all_12seeds']['p_two_sided']:.4f}, "
+            f"{c001['direct_gt_matched_count']}/12 positive) at lr 0.001 and `{c032['all_12seeds']['mean']:+.4f}` "
+            f"(p = {c032['all_12seeds']['p_two_sided']:.4f}) at lr 0.032. On seeds 0–3 at 0.001, independently drawn "
+            f"`Direct` averaged `{pa['indep_mean_s0_3']:.4f}` and Haar-rotated `Direct` `{pa['numpy_ortho_mean_s0_3']:.4f}`, "
+            f"against `{pa['direct_mean_s0_3']:.4f}` (Direct) and `{pa['matched_mean_s0_3']:.4f}` (Matched)." + bis)
+    v5 = audit.get("v5_confounders") or {}
+    if v5.get("v5a_norm_weight_decay") and v5.get("v5d_reproduction_run04"):
+        a16, a32 = v5["v5a_norm_weight_decay"]["0.016"], v5["v5a_norm_weight_decay"]["0.032"]
+        repro = v5["v5d_reproduction_run04"]
+        out.append(
+            f"**Confounders and reproducibility (`V5`):** exempting 1-D RMSNorm gains from Direct's weight decay changed "
+            f"NLL by `{a16['seed_interval']['mean']:+.4f}` at lr 0.016 (story interval `{_ci(a16['story_bootstrap'])}`, "
+            f"seed t-CI `{_ci(a16['seed_interval'])}`) and `{a32['seed_interval']['mean']:+.4f}` at 0.032 (seed t-CI "
+            f"`{_ci(a32['seed_interval'])}`), small next to the tuned contrasts above. Retraining run `04` end to end "
+            f"reproduced its published test NLL within `{repro['nll_diff']:+.2e}` (not bitwise: max |Δw| = "
+            f"`{repro['max_parameter_abs_diff']:.2e}`).")
+    return out
 
 
 def audit_verification_summary(audit, base="results", review_path="reports/reviews/16-independent-audit.md"):
-    """Summarize independent audit verification experiments (V1-V5, V1b, V4b) from summary.json."""
+    """Summarize the independent audit's verification experiments (V1-V5, V1b, V4b) from its records."""
     if not audit:
         return ""
-    lines = [
-        "### Independent scientific audit and verification experiments",
-        "",
-        (f"An [independent NeurIPS-style audit]({review_path}) verified all 164 checkpoints, 98 dev records, "
-         f"preregistration git chronology, FP64 finite-difference gradients, and statistical contrasts from scratch "
-         f"([offline audit]({base}/audit/offline_audit.json)), then ran targeted GPU verification experiments "
-         f"({audit.get('gpu_minutes_used', 0):.1f} GPU-min total; [verification summary]({base}/audit/summary.json)):"),
-        "",
-    ]
-    v3 = audit.get("v3_fresh_test_contrasts") or {}
-    v3_m = audit.get("v3_fresh_test_manifest") or {}
-    if v3:
-        reg = v3.get("Registered Prompt (2 vs 1, 0.001)")
-        tun = v3.get("Tuned Prompt (0.008 vs 0.016)")
-        ext = v3.get("Extended Prompt vs Direct (0.032)")
-        d1 = v3.get("Dense 1-gen (0.008) minus Direct (0.016)")
-        if reg and tun and ext and d1:
-            lines.append(
-                f"- **Fresh uncontaminated test split (`V3`, {v3_m.get('stories', 2048):,} disjoint validation stories, "
-                f"{v3_m.get('targets', 0):,} targets):** Every registered, tuned, and extended conclusion replicated "
-                f"without test-reuse distortion — registered prompt `{reg['delta']:+.4f}`, tuned prompt "
-                f"`{tun['delta']:+.4f}` (seed t-CI `[{tun['seed_interval']['low']:+.4f}, {tun['seed_interval']['high']:+.4f}]`), "
-                f"extended prompt vs direct `{ext['delta']:+.4f}`, and dense 1-gen vs direct `{d1['delta']:+.4f}`."
-            )
-    v2 = audit.get("v2_dense_multiseed") or {}
-    v2_s = audit.get("v2_dense_swaps") or {}
-    if v2 and v2.get("contrasts_3seed"):
-        c_d1_dir32 = v2["contrasts_3seed"]["Dense 1-gen (0.008) minus Direct (0.032)"]
-        c_const = v2["seed0_const_prompt_control"]
-        l1_swaps = [v2_s[k]["delta"] for k in ("158-E23", "dense_L1_s1-E23", "dense_L1_s2-E23") if k in v2_s]
-        lines.append(
-            f"- **Tuned dense models are strongly prompt-dependent (`V2`):** Contrary to the `lr=0.001` "
-            f"caveat (`E23 ≤ +0.0008`), tuned dense 1-gen (`lr=0.008`) showed large prompt-swap degradation across "
-            f"seeds 0–2 (`{min(l1_swaps):+.4f}` to `{max(l1_swaps):+.4f}` nats). Freezing its prompt (`{c_const['const_nll']:.4f}`) "
-            f"erased 100% of its gain over direct (`{c_const['direct16_nll']:.4f}`, Δ `{c_const['const_minus_prompt']['delta']:+.4f}`). "
-            f"Across 3 seeds, tuned dense 1-gen (`{v2['dense_1gen_008_mean_nll']:.4f}`) beat direct `0.032` by "
-            f"`{c_d1_dir32['delta']:+.4f}` (seed t-CI `[{c_d1_dir32['seed_interval']['low']:+.4f}, {c_d1_dir32['seed_interval']['high']:+.4f}]`)."
-        )
-    v4b = audit.get("v4b_staged_e2e") or {}
-    if v4b.get("stage3"):
-        s3 = v4b["stage3"]
-        ppls = ", ".join(f"{t['original_id']}: `{t['rel_ppl_change']['delta']:+.2%}`" for t in s3["targets"])
-        lines.append(
-            f"- **Staged reconstruction preservation depends on learning rate (`V4`/`V4b`):** Raising both Stage 2 "
-            f"(independent unshared seeds 10–12) and Stage 3 (`seed=13`) from `0.001` to `0.016` yielded final "
-            f"two-stage perplexity changes of {ppls} — verdict **{s3['verdict']}** under the preregistered `+5%` rule."
-        )
-    v1b = audit.get("v1b_paradox_resolution") or {}
-    v1 = audit.get("v1_direct_matched") or {}
-    if v1b.get("combined_12seed"):
-        c001 = v1b["combined_12seed"]["0.001"]["all_12seeds"]
-        c032 = v1b["combined_12seed"]["0.032"]["all_12seeds"]
-        pa001 = v1b["part_a"]["0.001"]
-        bis = (v1b.get("bisect_200step") or {}).get("s100_111_200step_lr001", {}).get("pytorch_direct_minus_matched")
-        bis_txt = (
-            f" A 200-step causal bisect on 12 fresh seeds `100–111` at `0.001` found no systematic bias "
-            f"(`{bis['mean']:+.4f}`, `t = {bis['t_stat']:+.2f}`, `{bis['pos_count']}/{bis['n']}` positive)."
-            if bis else ""
-        )
-        lines.append(
-            f"- **Direct vs Direct · matched initialization (`V1`/`V1b`, 12 seeds):** Although `Direct · matched` "
-            f"is an exact blockwise orthogonal rotation of `Direct`'s i.i.d. Gaussian weights (`max err < 9e-7`), "
-            f"across seeds `0–11` `Direct - Matched` averaged `{c001['mean']:+.4f}` (p = {c001['p_two_sided']:.4f}) at "
-            f"`lr=0.001` and `{c032['mean']:+.4f}` (p = {c032['p_two_sided']:.4f}) at `lr=0.032`; on seeds 0–3 at "
-            f"`0.001`, independent `Direct` averaged `{pa001['indep_mean_s0_3']:.4f}` and Haar NumPy-rotated "
-            f"`Direct` averaged `{pa001['numpy_ortho_mean_s0_3']:.4f}` vs `{pa001['direct_mean_s0_3']:.4f}` (Direct) "
-            f"and `{pa001['matched_mean_s0_3']:.4f}` (Matched).{bis_txt}"
-        )
-    elif v1.get("0.001") and v1.get("0.032"):
-        c001 = v1["0.001"]["all_8seeds"]
-        c032 = v1["0.032"]["all_8seeds"]
-        lines.append(
-            f"- **Direct vs Direct · matched (`V1`, 8 seeds):** `Direct - Matched` averaged `{c001['mean']:+.4f}` "
-            f"(p = {c001['p_two_sided']:.4f}) at `lr=0.001` and `{c032['mean']:+.4f}` (p = {c032['p_two_sided']:.4f}) "
-            f"at `lr=0.032`."
-        )
-    v5 = audit.get("v5_confounders") or {}
-    if v5.get("v5a_norm_weight_decay") and v5.get("v5d_reproduction_run04"):
-        s16 = v5["v5a_norm_weight_decay"]["0.016"]["seed_interval"]
-        s32 = v5["v5a_norm_weight_decay"]["0.032"]["seed_interval"]
-        repro = v5["v5d_reproduction_run04"]
-        lines.append(
-            f"- **Confounders & reproducibility (`V5`):** Excluding 1D RMSNorm gains from Direct weight decay "
-            f"changed NLL by `{s16['mean']:+.4f}` (`lr=0.016`) and `{s32['mean']:+.4f}` (`lr=0.032`), ruling out "
-            f"norm-decay bias; end-to-end retraining of run `04` reproduced published test NLL within "
-            f"`{repro['nll_diff']:+.2e}` (`max |Δw| = {repro['max_parameter_abs_diff']:.2e}`)."
-        )
-    return "\n".join(lines) + "\n"
-
+    off, claims = audit.get("offline") or {}, audit.get("claims") or {}
+    review17 = review_path.replace("16-independent-audit.md", "17-independent-fact-check.md")
+    lead = (f"An [independent NeurIPS-style audit]({review_path}) re-verified "
+            + (f"{off['checkpoints']} checkpoints and {off['dev_records']} development records by SHA-256, " if off else "")
+            + "the preregistration git chronology, FP64 finite-difference gradients and the statistical contrasts "
+            f"([offline audit]({base}/audit/offline_audit.json)), then ran exploratory GPU verification experiments "
+            f"({audit.get('gpu_minutes_used', 0):.1f} GPU-min; [verification summary]({base}/audit/summary.json)).")
+    if claims:
+        lead += (f" A later CPU-only [fact-check]({review17}) recomputed {claims['checks']} published numbers from the "
+                 f"per-story loss files with SciPy and found {claims['discrepancies']} discrepancies "
+                 f"([claims check]({base}/audit/claims_check.json)); it corrected wording that went beyond these records.")
+    return "\n".join(["### Independent scientific audit and verification experiments", "", lead, "",
+                      *(f"- {b}" for b in audit_bullets(audit))]) + "\n"

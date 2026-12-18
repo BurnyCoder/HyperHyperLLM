@@ -76,13 +76,8 @@ def _context(interventions, tuned=None):
             "At 0.001 the prompt-conditioned decoders were nearly static across stories." + extra)
 
 
-def upload(rid=None):
-    """Ship a verified root-only export and the source, evidence and card together."""
-    from huggingface_hub import HfApi,CommitOperationAdd
-    api=HfApi()
-    if api.whoami()["name"]!="BurnyCoder":
-        raise RuntimeError("Wrong Hub owner")
-    release=read(ROOT/"docs/study.json")
+def model_card(release):
+    """The Hub model card, built only from the regenerated study record (docs/study.json)."""
     rows=[r for r in release["runs"] if "train" in r]
     card=["---","language:","- en","datasets:","- roneneldan/TinyStories","tags:",
           "- hypernetwork","- text-generation","- pytorch","---","# HyperHyperLLM",""]
@@ -136,8 +131,27 @@ def upload(rid=None):
         for x in e.get("examples",row["train"]["examples"])[:1]:
             import html
             card.extend(["<pre>"+html.escape(x["prompt"]+" → "+x["output"])+"</pre>",""])
+    return "\n".join(card)+"\n"
+
+
+def upload(rid=None, card_only=False):
+    """Ship a verified root-only export and the source, evidence and card together.
+
+    card_only=True replaces only README.md on the Hub (no checkpoint or study files are read or sent),
+    for wording corrections that change no measured record. API: https://huggingface.co/docs/huggingface_hub/package_reference/hf_api#huggingface_hub.HfApi.create_commit
+    """
+    from huggingface_hub import HfApi,CommitOperationAdd
+    api=HfApi()
+    if api.whoami()["name"]!="BurnyCoder":
+        raise RuntimeError("Wrong Hub owner")
+    release=read(ROOT/"docs/study.json")
+    rows=[r for r in release["runs"] if "train" in r]
     add=CommitOperationAdd
-    ops=[add(path_in_repo="README.md",path_or_fileobj=("\n".join(card)+"\n").encode())]
+    ops=[add(path_in_repo="README.md",path_or_fileobj=model_card(release).encode())]
+    if card_only:
+        ref=api.create_commit(repo_id=REPO,operations=ops,commit_message="Correct model card wording (CPU-only fact-check)")
+        print(ref.commit_url,flush=True)
+        return
     marker=LOGS/"hub-files.json"
     before=read(marker,{})
     current={}

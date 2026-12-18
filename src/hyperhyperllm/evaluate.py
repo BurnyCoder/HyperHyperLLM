@@ -94,7 +94,7 @@ def _map(vector):
 
 
 def _spectrum(weights):
-    """Nonzero singular values via the small story Gram matrix, centered over prompts."""
+    """Singular values via the small story Gram matrix, centered over prompts (at most n-1 are nonzero)."""
     x = weights.double()
     x = x - x.mean(0)
     singular = torch.linalg.eigvalsh(x @ x.T).clamp_min(0).sqrt().flip(0)

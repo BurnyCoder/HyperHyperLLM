@@ -1,4 +1,4 @@
-"""Optimize only the registered root. Keep resumable state separate from public tensors."""
+"""Optimize only the registered root (outermost generator and any prompt encoder). Keep resumable state separate from public tensors."""
 import math
 import random
 import time

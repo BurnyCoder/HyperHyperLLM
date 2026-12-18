@@ -4,10 +4,10 @@ import json
 from pathlib import Path
 import numpy as np
 from .study import ROOT, DESIGN, RUNS, ORDER, RESULTS, name, read, save, now, groups, registered, unresolved
-from .analysis import ARM_LABELS, analyze, extension, needed, tuning
+from .analysis import ARM_LABELS, T975, analyze, extension, needed, tuning
 from . import crossover, evidence_motion, readme
 from .reporting import (baseline_summary, comparison_label, completion, headline,
-                        endpoint_table, costs, resource_ranges, seed_interval, seed_table,
+                        endpoint_table, costs, load_audit, resource_ranges, seed_interval, seed_table,
                         tuning_section)
 
 DOC=ROOT/"docs"
@@ -308,7 +308,12 @@ def documentation(runs,comparisons,preservation,plots,assignments,interventions,
         folder=exp/rid
         folder.mkdir(exist_ok=True)
         config=json.dumps(RUNS[rid],indent=2)
-        entry=(f"# {rid} · {r['name']}\n\n[Protocol](../../preregistration.md) · "
+        # Link the document that registered this run (keyed on the fields each amendment introduced).
+        protocol=("amendment-tuning-extension.md" if RUNS[rid].get("extension") else
+                  "amendment-tuning.md" if RUNS[rid].get("tuning") else
+                  "amendment-initialization.md" if {"code_seed","code_roll"} & RUNS[rid].keys() else
+                  "preregistration.md")
+        entry=(f"# {rid} · {r['name']}\n\n[Protocol](../../{protocol}) · "
                f"[Training record](../../../results/{rid}/train.json) · [Observations](learnings.md)\n\n"
                f"\n```json\n{config}\n```\n\n"+"\n".join(table[:2]+[table[-1]])+"\n")
         if ev:
@@ -322,7 +327,14 @@ def documentation(runs,comparisons,preservation,plots,assignments,interventions,
             observation=f"Regression objective from first logged {fmt(history[0]['loss'],6)} to {fmt(history[-1]['loss'],6)}. Weight error alone cannot establish functional preservation."
         else:
             observation=f"Small development panel NLL from {fmt(history[0]['dev_loss'])} to {fmt(history[-1]['dev_loss'])}. Inspect held-out comparisons before interpreting this trajectory."
-        for pair in ev.get("examples",tr.get("examples",[]))[:3]:
+        shown=ev.get("examples",tr.get("examples",[]))
+        targets=sorted({x.get("target_index",0) for x in shown})
+        if len(targets)>1:
+            # Multi-target staged runs: say which target the first three examples belong to.
+            entry+=(f"\nThe examples below are the first three of {len(shown)} recorded, from target index "
+                    f"{', '.join(map(str,sorted({x.get('target_index',0) for x in shown[:3]})))} "
+                    f"(targets {', '.join(map(str,targets))} are in [eval.json](../../../results/{rid}/eval.json)).\n")
+        for pair in shown[:3]:
             content="\n".join(f"**{k}**\n\n<pre>{html.escape(str(pair[k]))}</pre>\n" for k in ("prompt","output","reference") if k in pair)
             entry+="\n"+content
         if ev and ev.get("examples") and rid in ("01","02","03","04","15","18","52","60","68","69"):
@@ -380,7 +392,7 @@ def documentation(runs,comparisons,preservation,plots,assignments,interventions,
     contrast+="Positive values favor the baseline. Unless a direct model is named, the baseline has one generator. "
     contrast+="The story intervals measure uncertainty across stories conditional on the fitted models. "
     contrast+="The seed interval is a paired t-interval over the three per-seed differences, "
-    contrast+="mean ± 4.303·SD/√3, so it includes variation from training [(NIST t-table)](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm). "
+    contrast+=f"mean ± {T975[2]:.3f}·SD/√3, so it includes variation from training [(NIST t-table)](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm). "
     contrast+="The registered verdict uses the story interval only."
     page=readme.render(by_id, comparisons, assignments, preservation,
                        plots,summary+costs(runs),contrast,panel,interventions,tuned,audit)
@@ -394,7 +406,7 @@ def report():
     assignments=crossover.analyze()
     tuned=tuning()
     grown=extension()
-    audit=read(RESULTS/"audit"/"summary.json")
+    audit=load_audit(RESULTS)
     save(RESULTS/"analysis.json",dict(comparisons=comparisons,interventions=interventions,preservation=preservation,
                                     assignments=assignments,tuning=tuned,tuning_extension=grown))
     if tuned and grown:

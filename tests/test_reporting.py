@@ -14,7 +14,8 @@ def test_staged_id_table():
     arms={"E06.1":dict(accuracy=.2,nll=4.,ppl=54.6,original_id="06",tokens=195000,seconds=4),
           "E20.0":dict(seconds=2)}
     table=endpoint_table(arms)
-    assert "06" in table and "195,000" in table and "E20" not in table
+    assert "06" in table and "195,000" in table and "|E20" not in table  # no loss row for latency
+    assert "(latency traces): E20.0." in table  # but the note names it
 
 
 def test_resource_ranges():

@@ -1,4 +1,6 @@
-"""Reproduce the preregistered TinyStories windows without publishing raw stories.
+"""Reproduce the preregistered TinyStories windows without publishing training or test stories.
+
+Three fixed development windows are published as greedy-sample prompts and references.
 
 Only the selected training texts fit the final BPE. A vocabulary that exposes an
 overlapping truncated window is discarded and refitted after exclusions.

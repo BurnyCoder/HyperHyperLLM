@@ -157,7 +157,6 @@ def analyze():
             ids=[f"{n:02}" for n in (a,b)]
             if set(ids)<=complete:
                 table[i]=contrast(*(endpoint(x) for x in ids))
-            # Direct target replications are held back from seed analysis.
         summary(title,table)
         collected[title]=table
     joint={}
@@ -233,7 +232,7 @@ def cells(rungs=(0,)):
             cell.update(status="complete", test=ev["nll"], accuracy=ev["accuracy"])
             # Registered rule: a fit whose monitored development loss never fell below its
             # step-zero value made no development improvement and counts as +inf.
-            # Note: train.py enforces final dev_loss >= step-0 (exit code 3), while this
+            # Note: train.py rejects a fit whose final dev_loss >= step-0 (exit code 3), while this
             # analysis gate enforces min(logged[1:]) >= step-0; neither triggered on any
             # completed run across the 164-run study (verified in results/audit/offline_audit.json).
             dev_curve = [h["dev_loss"] for h in (read(RESULTS / rid / "train.json") or {}).get("history", [])
