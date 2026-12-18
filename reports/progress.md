@@ -66,7 +66,7 @@ Positive differences favor the comparator, as in the registered table. Selection
 
 **Prespecified predictions.** H1, each primary arm selects a rate above 0.001: **holds** (direct 0.016, matched 0.016, one 0.016, two 0.008). H2, the spread of arm test NLL shrinks: **holds** (0.1752 at 0.001 → 0.1075 tuned). H3, tuned direct reaches ≤ 2.6742, half-way to the dense one-generator mean 2.4316: **holds** (tuned direct 2.3637).
 
-**Checks.** Repeated configurations: run 82 vs 14 identical test NLL; run 146 vs 02 identical test NLL. Development and test NLL rank the 60 primary cells with Spearman ρ = 0.998.
+**Checks.** Repeated configurations: run 82 vs 14 identical test NLL; run 146 vs 02 identical test NLL. Development and test NLL rank the 60 primary cells with [Spearman ρ](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html) = 0.998.
 
 Static and dense arms were tuned on seed 0 only and are descriptive.
 
@@ -169,7 +169,7 @@ Each story uses its partner’s prefix in the generator. Decoder input stays unc
 
 ## Code assignment crossover · descriptive post hoc analysis
 
-Cells show held-out negative log likelihood (NLL) in nats per target token. For each target, subtract the mean of the other two rows from the bold cell. Negative differences favor the designated assignment. The overall difference weights the three targets equally. Paired 95% story bootstrap intervals are unadjusted and conditional on these fitted models.
+Cells show held-out negative log likelihood (NLL) in nats per target token. For each target, subtract the mean of the other two rows from the bold cell. Negative differences favor the designated assignment. The overall difference weights the three targets equally. Paired 95% story bootstrap intervals ([paired resampling as in Koehn 2004](https://aclanthology.org/W04-3250/)) are unadjusted and conditional on these fitted models.
 
 ### Inner generator
 
