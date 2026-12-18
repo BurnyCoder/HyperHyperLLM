@@ -21,7 +21,12 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest", "ruff", "playwright"]
+dev = [
+    "pytest",
+    "ruff",
+    "playwright",
+    "scipy>=1.18.1",
+]
 
 [build-system]
 requires = ["uv_build>=0.9"]

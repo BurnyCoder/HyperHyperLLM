@@ -1,0 +1,1581 @@
+{
+ "checks": 212,
+ "discrepancies": [],
+ "records": [
+  {
+   "name": "Prompt: delta",
+   "recomputed": 0.045507773568071654,
+   "published": 0.045507773568071654,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Prompt: seed value 0",
+   "recomputed": 0.03718064570790887,
+   "published": 0.03718064570790887,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Prompt: seed value 1",
+   "recomputed": 0.05483883122698568,
+   "published": 0.05483883122698568,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Prompt: seed value 2",
+   "recomputed": 0.0445038437693204,
+   "published": 0.0445038437693204,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Prompt: story low",
+   "recomputed": 0.04347716215476606,
+   "published": 0.04350413808008417,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Prompt: story high",
+   "recomputed": 0.04757463081554742,
+   "published": 0.047528594703394475,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Prompt: seed low",
+   "recomputed": 0.023469007617460316,
+   "published": 0.023469007617460312,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Prompt: seed high",
+   "recomputed": 0.06754653951868297,
+   "published": 0.06754653951868297,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Static: delta",
+   "recomputed": 0.06703230972347934,
+   "published": 0.06703230972347934,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Static: seed value 0",
+   "recomputed": 0.057925167923480056,
+   "published": 0.057925167923480056,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Static: seed value 1",
+   "recomputed": 0.07756969559505654,
+   "published": 0.07756969559505654,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Static: seed value 2",
+   "recomputed": 0.06560206565190142,
+   "published": 0.06560206565190142,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Static: story low",
+   "recomputed": 0.0650599885997197,
+   "published": 0.06503508531139905,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Static: story high",
+   "recomputed": 0.06901949714298339,
+   "published": 0.0690746949705754,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Static: seed low",
+   "recomputed": 0.042439212706058264,
+   "published": 0.04243921270605826,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Static: seed high",
+   "recomputed": 0.09162540674090042,
+   "published": 0.09162540674090043,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Token: delta",
+   "recomputed": 0.040500393421195505,
+   "published": 0.040500393421195505,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Token: seed value 0",
+   "recomputed": 0.04709742972093551,
+   "published": 0.04709742972093551,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Token: seed value 1",
+   "recomputed": 0.043287623686484776,
+   "published": 0.043287623686484776,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Token: seed value 2",
+   "recomputed": 0.031116126856166233,
+   "published": 0.031116126856166233,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Token: story low",
+   "recomputed": 0.03819892955869231,
+   "published": 0.03825501037506242,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Token: story high",
+   "recomputed": 0.04275745107181894,
+   "published": 0.042802576598954506,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Token: seed low",
+   "recomputed": 0.019764612832798994,
+   "published": 0.019764612832798987,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Token: seed high",
+   "recomputed": 0.06123617400959201,
+   "published": 0.061236174009592026,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Dense: delta",
+   "recomputed": 0.018628912678518492,
+   "published": 0.018628912678518492,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Dense: seed value 0",
+   "recomputed": 0.0051435249206696594,
+   "published": 0.0051435249206696594,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Dense: seed value 1",
+   "recomputed": 0.03596181962828942,
+   "published": 0.03596181962828942,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Dense: seed value 2",
+   "recomputed": 0.014781393486596402,
+   "published": 0.014781393486596402,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Dense: story low",
+   "recomputed": 0.016250461312862077,
+   "published": 0.01622143359663682,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Dense: story high",
+   "recomputed": 0.020933445135895058,
+   "published": 0.020958960109999047,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Dense: seed low",
+   "recomputed": -0.020534239246381845,
+   "published": -0.02053423924638185,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Dense: seed high",
+   "recomputed": 0.05779206460341883,
+   "published": 0.05779206460341883,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Prompt vs direct: delta",
+   "recomputed": 0.14185694789987585,
+   "published": 0.14185694789987585,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Prompt vs direct: seed value 0",
+   "recomputed": 0.14867002982677502,
+   "published": 0.14867002982677502,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Prompt vs direct: seed value 1",
+   "recomputed": 0.11534707881851548,
+   "published": 0.11534707881851548,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Prompt vs direct: seed value 2",
+   "recomputed": 0.16155373505433704,
+   "published": 0.16155373505433704,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Prompt vs direct: story low",
+   "recomputed": 0.13926587691450656,
+   "published": 0.13924981500287648,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Prompt vs direct: story high",
+   "recomputed": 0.14451324097681814,
+   "published": 0.1445183834865529,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Prompt vs direct: seed low",
+   "recomputed": 0.0826230326867651,
+   "published": 0.0826230326867651,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Prompt vs direct: seed high",
+   "recomputed": 0.20109086311298655,
+   "published": 0.20109086311298655,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Prompt vs matched: delta",
+   "recomputed": 0.17520683151499689,
+   "published": 0.17520683151499689,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Prompt vs matched: seed value 0",
+   "recomputed": 0.17616015392401171,
+   "published": 0.17616015392401171,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Prompt vs matched: seed value 1",
+   "recomputed": 0.16773714358681927,
+   "published": 0.16773714358681927,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Prompt vs matched: seed value 2",
+   "recomputed": 0.18172319703415973,
+   "published": 0.18172319703415973,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Prompt vs matched: story low",
+   "recomputed": 0.17248022642103178,
+   "published": 0.17244551495584465,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Prompt vs matched: story high",
+   "recomputed": 0.17788258853723476,
+   "published": 0.1779631542664528,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Prompt vs matched: seed low",
+   "recomputed": 0.1577145432949995,
+   "published": 0.1577145432949995,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Prompt vs matched: seed high",
+   "recomputed": 0.19269911973499432,
+   "published": 0.19269911973499432,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Mean across schedules: delta",
+   "recomputed": 0.05101349223758216,
+   "published": 0.05101349223758216,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Mean across schedules: seed value 0",
+   "recomputed": 0.04740108111744148,
+   "published": 0.04740108111744148,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Mean across schedules: seed value 1",
+   "recomputed": 0.05856538350284233,
+   "published": 0.05856538350284233,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Mean across schedules: seed value 2",
+   "recomputed": 0.04707401209246268,
+   "published": 0.04707401209246268,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Mean across schedules: story low",
+   "recomputed": 0.049409446982057625,
+   "published": 0.04941457317947866,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Mean across schedules: story high",
+   "recomputed": 0.05263603048738106,
+   "published": 0.052614243998499656,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Mean across schedules: seed low",
+   "recomputed": 0.0347618312483029,
+   "published": 0.03476183124830289,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Mean across schedules: seed high",
+   "recomputed": 0.06726515322686143,
+   "published": 0.06726515322686144,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Tuned selected rate \u00b7 two",
+   "recomputed": 0.008,
+   "published": 0.008,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "name": "Tuned selected rate \u00b7 one",
+   "recomputed": 0.016,
+   "published": 0.016,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "name": "Tuned selected rate \u00b7 direct",
+   "recomputed": 0.016,
+   "published": 0.016,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "name": "Tuned selected rate \u00b7 matched",
+   "recomputed": 0.016,
+   "published": 0.016,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt: delta",
+   "recomputed": 0.08520552118241392,
+   "published": 0.08520552118241392,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt: seed value 0",
+   "recomputed": 0.08292832213587596,
+   "published": 0.08292832213587596,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt: seed value 1",
+   "recomputed": 0.0927023550035423,
+   "published": 0.0927023550035423,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt: seed value 2",
+   "recomputed": 0.07998588640782349,
+   "published": 0.07998588640782349,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt: story low",
+   "recomputed": 0.08276537877275297,
+   "published": 0.08279602907549698,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt: story high",
+   "recomputed": 0.08765041049573699,
+   "published": 0.08761442971001505,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt: seed low",
+   "recomputed": 0.06866848190923264,
+   "published": 0.06866848190923264,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt: seed high",
+   "recomputed": 0.10174256045559521,
+   "published": 0.10174256045559521,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt vs direct: delta",
+   "recomputed": 0.10753865739463259,
+   "published": 0.10753865739463259,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt vs direct: seed value 0",
+   "recomputed": 0.10840588605827826,
+   "published": 0.10840588605827826,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt vs direct: seed value 1",
+   "recomputed": 0.12188079487627525,
+   "published": 0.12188079487627525,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt vs direct: seed value 2",
+   "recomputed": 0.0923292912493442,
+   "published": 0.0923292912493442,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt vs direct: story low",
+   "recomputed": 0.10496653729783992,
+   "published": 0.10489773933256014,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt vs direct: story high",
+   "recomputed": 0.11010933949643693,
+   "published": 0.11014292342643384,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt vs direct: seed low",
+   "recomputed": 0.07078626971690703,
+   "published": 0.07078626971690702,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt vs direct: seed high",
+   "recomputed": 0.14429104507235813,
+   "published": 0.14429104507235813,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt vs matched: delta",
+   "recomputed": 0.10218543941038633,
+   "published": 0.10218543941038633,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt vs matched: seed value 0",
+   "recomputed": 0.11504358750796055,
+   "published": 0.11504358750796055,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt vs matched: seed value 1",
+   "recomputed": 0.09547371575789898,
+   "published": 0.09547371575789898,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt vs matched: seed value 2",
+   "recomputed": 0.09603901496529944,
+   "published": 0.09603901496529944,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt vs matched: story low",
+   "recomputed": 0.0994749109143109,
+   "published": 0.09951847540435167,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt vs matched: story high",
+   "recomputed": 0.10488347973985201,
+   "published": 0.10487485563532656,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt vs matched: seed low",
+   "recomputed": 0.07451445669718257,
+   "published": 0.07451445669718257,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Tuned \u00b7 Tuned prompt vs matched: seed high",
+   "recomputed": 0.12985642212359008,
+   "published": 0.12985642212359008,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Extended selected rate \u00b7 two",
+   "recomputed": 0.008,
+   "published": 0.008,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "name": "Extended selected rate \u00b7 one",
+   "recomputed": 0.016,
+   "published": 0.016,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "name": "Extended selected rate \u00b7 direct",
+   "recomputed": 0.032,
+   "published": 0.032,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "name": "Extended selected rate \u00b7 matched",
+   "recomputed": 0.016,
+   "published": 0.016,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt: delta",
+   "recomputed": 0.08520552118241392,
+   "published": 0.08520552118241392,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt: seed value 0",
+   "recomputed": 0.08292832213587596,
+   "published": 0.08292832213587596,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt: seed value 1",
+   "recomputed": 0.0927023550035423,
+   "published": 0.0927023550035423,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt: seed value 2",
+   "recomputed": 0.07998588640782349,
+   "published": 0.07998588640782349,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt: story low",
+   "recomputed": 0.08276537877275297,
+   "published": 0.08279602907549698,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt: story high",
+   "recomputed": 0.08765041049573699,
+   "published": 0.08761442971001505,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt: seed low",
+   "recomputed": 0.06866848190923264,
+   "published": 0.06866848190923264,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt: seed high",
+   "recomputed": 0.10174256045559521,
+   "published": 0.10174256045559521,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt vs direct: delta",
+   "recomputed": 0.10580925168910382,
+   "published": 0.10580925168910382,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt vs direct: seed value 0",
+   "recomputed": 0.10478535973075724,
+   "published": 0.10478535973075724,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt vs direct: seed value 1",
+   "recomputed": 0.11402888633721613,
+   "published": 0.11402888633721613,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt vs direct: seed value 2",
+   "recomputed": 0.09861350899933811,
+   "published": 0.09861350899933811,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt vs direct: story low",
+   "recomputed": 0.10313949165960293,
+   "published": 0.10317553433700878,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt vs direct: story high",
+   "recomputed": 0.10839990233714067,
+   "published": 0.10834840242531286,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt vs direct: seed low",
+   "recomputed": 0.08653600386743357,
+   "published": 0.08653600386743357,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt vs direct: seed high",
+   "recomputed": 0.12508249951077408,
+   "published": 0.12508249951077408,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt vs matched: delta",
+   "recomputed": 0.10218543941038633,
+   "published": 0.10218543941038633,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt vs matched: seed value 0",
+   "recomputed": 0.11504358750796055,
+   "published": 0.11504358750796055,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt vs matched: seed value 1",
+   "recomputed": 0.09547371575789898,
+   "published": 0.09547371575789898,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt vs matched: seed value 2",
+   "recomputed": 0.09603901496529944,
+   "published": 0.09603901496529944,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt vs matched: story low",
+   "recomputed": 0.0994749109143109,
+   "published": 0.09951847540435167,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt vs matched: story high",
+   "recomputed": 0.10488347973985201,
+   "published": 0.10487485563532656,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt vs matched: seed low",
+   "recomputed": 0.07451445669718257,
+   "published": 0.07451445669718257,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "Extended \u00b7 Tuned prompt vs matched: seed high",
+   "recomputed": 0.12985642212359008,
+   "published": 0.12985642212359008,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 contrast set",
+   "value": [
+    "Dense 1-gen (0.008) minus Direct (0.016)",
+    "Dense 2-gen minus Dense 1-gen (0.008)",
+    "Extended Direct (0.032) minus Direct (0.016)",
+    "Extended Prompt vs Direct (0.032)",
+    "Registered Prompt (2 vs 1, 0.001)",
+    "Registered Prompt vs Direct (0.001)",
+    "Registered Prompt vs Matched (0.001)",
+    "Tuned Prompt (0.008 vs 0.016)",
+    "Tuned Prompt vs Direct (0.016)",
+    "Tuned Prompt vs Matched (0.016)"
+   ],
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt (2 vs 1, 0.001): delta",
+   "recomputed": 0.044842927577597495,
+   "published": 0.044842927577597495,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt (2 vs 1, 0.001): seed value 0",
+   "recomputed": 0.0357827042229583,
+   "published": 0.0357827042229583,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt (2 vs 1, 0.001): seed value 1",
+   "recomputed": 0.05373172671083742,
+   "published": 0.05373172671083742,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt (2 vs 1, 0.001): seed value 2",
+   "recomputed": 0.04501435179899679,
+   "published": 0.04501435179899679,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt (2 vs 1, 0.001): story low",
+   "recomputed": 0.04266445029768362,
+   "published": 0.04261865033208954,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt (2 vs 1, 0.001): story high",
+   "recomputed": 0.047026876531555385,
+   "published": 0.04701560989851361,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt (2 vs 1, 0.001): seed low",
+   "recomputed": 0.022545955675069316,
+   "published": 0.02254595567506931,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt (2 vs 1, 0.001): seed high",
+   "recomputed": 0.06713989948012569,
+   "published": 0.06713989948012569,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt vs Direct (0.001): delta",
+   "recomputed": 0.1406513556534806,
+   "published": 0.1406513556534806,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt vs Direct (0.001): seed value 0",
+   "recomputed": 0.14938173826007128,
+   "published": 0.14938173826007128,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt vs Direct (0.001): seed value 1",
+   "recomputed": 0.1116810193898722,
+   "published": 0.1116810193898722,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt vs Direct (0.001): seed value 2",
+   "recomputed": 0.1608913093104983,
+   "published": 0.1608913093104983,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt vs Direct (0.001): story low",
+   "recomputed": 0.13799180000675504,
+   "published": 0.13799884111509347,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt vs Direct (0.001): story high",
+   "recomputed": 0.14334379322473353,
+   "published": 0.14331644103161648,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt vs Direct (0.001): seed low",
+   "recomputed": 0.07670819156960472,
+   "published": 0.0767081915696047,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt vs Direct (0.001): seed high",
+   "recomputed": 0.20459451973735648,
+   "published": 0.2045945197373565,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt vs Matched (0.001): delta",
+   "recomputed": 0.173102527016206,
+   "published": 0.173102527016206,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt vs Matched (0.001): seed value 0",
+   "recomputed": 0.17489123599679163,
+   "published": 0.17489123599679163,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt vs Matched (0.001): seed value 1",
+   "recomputed": 0.16324629974850258,
+   "published": 0.16324629974850258,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt vs Matched (0.001): seed value 2",
+   "recomputed": 0.18117004530332378,
+   "published": 0.18117004530332378,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt vs Matched (0.001): story low",
+   "recomputed": 0.17040206848212824,
+   "published": 0.1703338740877398,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt vs Matched (0.001): story high",
+   "recomputed": 0.17586346384364065,
+   "published": 0.17578261229595657,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt vs Matched (0.001): seed low",
+   "recomputed": 0.15050987514049802,
+   "published": 0.15050987514049802,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Registered Prompt vs Matched (0.001): seed high",
+   "recomputed": 0.19569517889191396,
+   "published": 0.19569517889191396,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt (0.008 vs 0.016): delta",
+   "recomputed": 0.08752639005611493,
+   "published": 0.08752639005611493,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt (0.008 vs 0.016): seed value 0",
+   "recomputed": 0.08390185153046478,
+   "published": 0.08390185153046478,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt (0.008 vs 0.016): seed value 1",
+   "recomputed": 0.09784381442705639,
+   "published": 0.09784381442705639,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt (0.008 vs 0.016): seed value 2",
+   "recomputed": 0.08083350421082361,
+   "published": 0.08083350421082361,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt (0.008 vs 0.016): story low",
+   "recomputed": 0.08503902730686036,
+   "published": 0.08510659388046454,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt (0.008 vs 0.016): story high",
+   "recomputed": 0.08995658487665588,
+   "published": 0.09000253386182425,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt (0.008 vs 0.016): seed low",
+   "recomputed": 0.06500543498109108,
+   "published": 0.06500543498109108,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt (0.008 vs 0.016): seed high",
+   "recomputed": 0.11004734513113874,
+   "published": 0.11004734513113874,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt vs Direct (0.016): delta",
+   "recomputed": 0.10808286010377346,
+   "published": 0.10808286010377346,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt vs Direct (0.016): seed value 0",
+   "recomputed": 0.1068109900917671,
+   "published": 0.1068109900917671,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt vs Direct (0.016): seed value 1",
+   "recomputed": 0.12514629902787303,
+   "published": 0.12514629902787303,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt vs Direct (0.016): seed value 2",
+   "recomputed": 0.0922912911916803,
+   "published": 0.0922912911916803,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt vs Direct (0.016): story low",
+   "recomputed": 0.10542136170103346,
+   "published": 0.10545531744336843,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt vs Direct (0.016): story high",
+   "recomputed": 0.11069618054626765,
+   "published": 0.11074424544440434,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt vs Direct (0.016): seed low",
+   "recomputed": 0.06718304899187617,
+   "published": 0.06718304899187616,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt vs Direct (0.016): seed high",
+   "recomputed": 0.14898267121567077,
+   "published": 0.1489826712156708,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt vs Matched (0.016): delta",
+   "recomputed": 0.10279301093359096,
+   "published": 0.10279301093359096,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt vs Matched (0.016): seed value 0",
+   "recomputed": 0.11490468823224056,
+   "published": 0.11490468823224056,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt vs Matched (0.016): seed value 1",
+   "recomputed": 0.09877196945730089,
+   "published": 0.09877196945730089,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt vs Matched (0.016): seed value 2",
+   "recomputed": 0.09470237511123142,
+   "published": 0.09470237511123142,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt vs Matched (0.016): story low",
+   "recomputed": 0.10013029319885154,
+   "published": 0.10003467738759275,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt vs Matched (0.016): story high",
+   "recomputed": 0.10552807882306545,
+   "published": 0.10559159348818421,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt vs Matched (0.016): seed low",
+   "recomputed": 0.07625107827738506,
+   "published": 0.07625107827738505,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Tuned Prompt vs Matched (0.016): seed high",
+   "recomputed": 0.12933494358979686,
+   "published": 0.12933494358979686,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Extended Prompt vs Direct (0.032): delta",
+   "recomputed": 0.11068957053310866,
+   "published": 0.11068957053310866,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Extended Prompt vs Direct (0.032): seed value 0",
+   "recomputed": 0.10926567041456327,
+   "published": 0.10926567041456327,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Extended Prompt vs Direct (0.032): seed value 1",
+   "recomputed": 0.12080307946441785,
+   "published": 0.12080307946441785,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Extended Prompt vs Direct (0.032): seed value 2",
+   "recomputed": 0.10199996172034485,
+   "published": 0.10199996172034485,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Extended Prompt vs Direct (0.032): story low",
+   "recomputed": 0.10794489981843525,
+   "published": 0.10799052973115002,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Extended Prompt vs Direct (0.032): story high",
+   "recomputed": 0.11341050303530038,
+   "published": 0.11342391563697857,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Extended Prompt vs Direct (0.032): seed low",
+   "recomputed": 0.08713476665465808,
+   "published": 0.08713476665465808,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Extended Prompt vs Direct (0.032): seed high",
+   "recomputed": 0.13424437441155926,
+   "published": 0.13424437441155926,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Extended Direct (0.032) minus Direct (0.016): delta",
+   "recomputed": -0.0026067104293351798,
+   "published": -0.0026067104293351798,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Extended Direct (0.032) minus Direct (0.016): seed value 0",
+   "recomputed": -0.0024546803227961586,
+   "published": -0.0024546803227961586,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Extended Direct (0.032) minus Direct (0.016): seed value 1",
+   "recomputed": 0.004343219563455186,
+   "published": 0.004343219563455186,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Extended Direct (0.032) minus Direct (0.016): seed value 2",
+   "recomputed": -0.009708670528664566,
+   "published": -0.009708670528664566,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Extended Direct (0.032) minus Direct (0.016): story low",
+   "recomputed": -0.00470738610684085,
+   "published": -0.004713894462829898,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Extended Direct (0.032) minus Direct (0.016): story high",
+   "recomputed": -0.0005093557715899463,
+   "published": -0.0004878496329649541,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Extended Direct (0.032) minus Direct (0.016): seed low",
+   "recomputed": -0.020063189722374343,
+   "published": -0.020063189722374346,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Extended Direct (0.032) minus Direct (0.016): seed high",
+   "recomputed": 0.014849768863703983,
+   "published": 0.014849768863703986,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Dense 2-gen minus Dense 1-gen (0.008): delta",
+   "recomputed": 0.00840263309710208,
+   "published": 0.00840263309710208,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Dense 2-gen minus Dense 1-gen (0.008): seed value 0",
+   "recomputed": 0.012020552561062176,
+   "published": 0.012020552561062176,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Dense 2-gen minus Dense 1-gen (0.008): seed value 1",
+   "recomputed": 0.022787427789769152,
+   "published": 0.022787427789769152,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Dense 2-gen minus Dense 1-gen (0.008): seed value 2",
+   "recomputed": -0.009600081059525093,
+   "published": -0.009600081059525093,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Dense 2-gen minus Dense 1-gen (0.008): story low",
+   "recomputed": 0.005844207767127982,
+   "published": 0.005866356697874002,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Dense 2-gen minus Dense 1-gen (0.008): story high",
+   "recomputed": 0.010959450514138125,
+   "published": 0.010956616250136561,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Dense 2-gen minus Dense 1-gen (0.008): seed low",
+   "recomputed": -0.032570934049689845,
+   "published": -0.03257093404968986,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Dense 2-gen minus Dense 1-gen (0.008): seed high",
+   "recomputed": 0.049376200243894,
+   "published": 0.04937620024389401,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Dense 1-gen (0.008) minus Direct (0.016): delta",
+   "recomputed": -0.028229519319777394,
+   "published": -0.028229519319777394,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Dense 1-gen (0.008) minus Direct (0.016): seed value 0",
+   "recomputed": -0.03366092376762221,
+   "published": -0.03366092376762221,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Dense 1-gen (0.008) minus Direct (0.016): seed value 1",
+   "recomputed": -0.013896260408154672,
+   "published": -0.013896260408154672,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Dense 1-gen (0.008) minus Direct (0.016): seed value 2",
+   "recomputed": -0.0371313737835553,
+   "published": -0.0371313737835553,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Dense 1-gen (0.008) minus Direct (0.016): story low",
+   "recomputed": -0.031149215241270952,
+   "published": -0.031066263489797456,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Dense 1-gen (0.008) minus Direct (0.016): story high",
+   "recomputed": -0.02540315898078675,
+   "published": -0.02544169291009074,
+   "tolerance": 0.0004,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Dense 1-gen (0.008) minus Direct (0.016): seed low",
+   "recomputed": -0.05936486730673474,
+   "published": -0.059364867306734743,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 \u00b7 Dense 1-gen (0.008) minus Direct (0.016): seed high",
+   "recomputed": 0.002905828667179946,
+   "published": 0.0029058286671799563,
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "V3 vs original-test point estimates",
+   "value": {
+    "Registered Prompt (2 vs 1, 0.001)": {
+     "original": 0.045507773568071654,
+     "v3": 0.044842927577597495,
+     "same_sign": true
+    },
+    "Registered Prompt vs Direct (0.001)": {
+     "original": 0.14185694789987585,
+     "v3": 0.1406513556534806,
+     "same_sign": true
+    },
+    "Registered Prompt vs Matched (0.001)": {
+     "original": 0.17520683151499689,
+     "v3": 0.173102527016206,
+     "same_sign": true
+    },
+    "Tuned Prompt (0.008 vs 0.016)": {
+     "original": 0.08520552118241392,
+     "v3": 0.08752639005611493,
+     "same_sign": true
+    },
+    "Tuned Prompt vs Direct (0.016)": {
+     "original": 0.10753865739463259,
+     "v3": 0.10808286010377346,
+     "same_sign": true
+    },
+    "Tuned Prompt vs Matched (0.016)": {
+     "original": 0.10218543941038633,
+     "v3": 0.10279301093359096,
+     "same_sign": true
+    },
+    "Extended Prompt vs Direct (0.032)": {
+     "original": 0.10580925168910382,
+     "v3": 0.11068957053310866,
+     "same_sign": true
+    },
+    "Extended Direct (0.032) minus Direct (0.016)": {
+     "original": 0.0017294057055287399,
+     "v3": -0.0026067104293351798,
+     "same_sign": false
+    },
+    "Dense 2-gen minus Dense 1-gen (0.008)": {
+     "original": 0.008315735945343728,
+     "v3": 0.00840263309710208,
+     "same_sign": true
+    },
+    "Dense 1-gen (0.008) minus Direct (0.016)": {
+     "original": -0.028422604659541786,
+     "v3": -0.028229519319777394,
+     "same_sign": true
+    }
+   },
+   "ok": true,
+   "note": "a sign change must be reported, not called a replication"
+  },
+  {
+   "name": "Direct\u2192matched blockwise max error (FP32)",
+   "value": 9.059906005859375e-06,
+   "ok": true,
+   "note": "published text must not claim < 9e-7"
+  },
+  {
+   "name": "Orthogonal map determinants per seed",
+   "value": [
+    1,
+    1,
+    -1
+   ],
+   "ok": true,
+   "note": "det \u22121 on a seed means a reflection, so 'rotation' is wrong"
+  },
+  {
+   "name": "Greedy examples per run (count \u2192 runs)",
+   "value": {
+    "3": 146,
+    "9": 15,
+    "6": 3
+   },
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "Greedy examples that ended with EOS",
+   "value": 0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "chunk=64 ablations NLL range (runs 34\u201338)",
+   "value": [
+    5.151711818623876,
+    8.530758724967725
+   ],
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "Split sizes",
+   "value": {
+    "train": 65536,
+    "dev": 512,
+    "test": 2048
+   },
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "Offline integrity counts",
+   "value": [
+    164,
+    98
+   ],
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "V1b 0.001 mean",
+   "recomputed": 0.019958807977182896,
+   "published": 0.019958807977182896,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V1b 0.001 p",
+   "recomputed": 0.0004538050501625423,
+   "published": 0.00045380520270499325,
+   "tolerance": 1e-06,
+   "ok": true
+  },
+  {
+   "name": "V1b 0.032 mean",
+   "recomputed": -0.002662823597885685,
+   "published": -0.002662823597885685,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "name": "V1b 0.032 p",
+   "recomputed": 0.47275174120273494,
+   "published": 0.47275174249507,
+   "tolerance": 1e-06,
+   "ok": true
+  },
+  {
+   "name": "200-step test, seeds 0\u201311",
+   "value": {
+    "seeds": "0..11",
+    "steps": 200,
+    "mean_direct_minus_matched": 0.01492,
+    "sd": 0.01348,
+    "t_stat": 3.83,
+    "pos_count": 10,
+    "n": 12
+   },
+   "ok": true,
+   "note": "must be reported with the fresh-seed result"
+  },
+  {
+   "name": "V2 frozen prompt removes this fraction of the gain over direct@0.016",
+   "value": 1.1726759757403653,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "Dense 2-gen swap \u0394 by seed (0.008)",
+   "value": [
+    0.022686601063570008,
+    0.0010340913085014663,
+    0.09797831686634968
+   ],
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "Dense 1-gen swap \u0394 by seed (0.008)",
+   "value": [
+    0.09201040789602113,
+    0.12200593963612873,
+    0.14470601331693772
+   ],
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "V4 stage-3-only 0.016 passes +5%",
+   "value": [
+    0.0005431376396149284,
+    0.05423797156661216,
+    0.05498239535827333
+   ],
+   "ok": true,
+   "note": "stage-3 LR alone does not meet the rule"
+  },
+  {
+   "name": "V4b upper bounds",
+   "value": [
+    0.01024706282169422,
+    0.04560437193477921,
+    0.014302936592408283
+   ],
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "V5 norm-decay effect at 0.016 (story interval)",
+   "value": [
+    0.0011979168902330846,
+    0.004153725873817435
+   ],
+   "ok": true,
+   "note": "excludes zero, so the effect is small but not ruled out"
+  }
+ ]
+}
