@@ -1,6 +1,6 @@
 # 153 · HyperLLM prompt LR 0.032
 
-[Protocol](../../preregistration.md) · [Training record](../../../results/153/train.json) · [Observations](learnings.md)
+[Protocol](../../amendment-tuning-extension.md) · [Training record](../../../results/153/train.json) · [Observations](learnings.md)
 
 
 ```json

@@ -99,6 +99,9 @@ def test_paper_discussion_reports_the_tuned_dense_gap_and_the_start_effect():
     runs = {i: dict(eval=dict(nll=v)) for i, v in dict(a=2.93, b=2.90, c=2.91, d=2.89).items()}
     arms = [dict(key="direct", ids=["a", "c"]), dict(key="matched", ids=["b", "d"])]
     assert _start_sentence(SimpleNamespace(baseline=dict(arms=arms), runs=runs)).endswith(
-        "by 0.020–0.030 nats on every seed. ")
+        "by 0.020–0.030 nats on each registered seed at 0.001. ")
+    # With the audit's fresh-seed 200-step check on record, the sentence must say the gap is seed-specific.
+    audit = dict(v1b_paradox_resolution=dict(bisect_200step=dict(s100_111_200step_lr001={})))
+    assert "fresh seeds 100–111" in _start_sentence(SimpleNamespace(baseline=dict(arms=arms), runs=runs, audit=audit))
     runs["d"]["eval"]["nll"] = 2.95  # one seed favors direct: no "every seed" claim
     assert _start_sentence(SimpleNamespace(baseline=dict(arms=arms), runs=runs)) == ""

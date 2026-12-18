@@ -1,6 +1,6 @@
 # 151 · Direct Transformer LR 0.032
 
-[Protocol](../../preregistration.md) · [Training record](../../../results/151/train.json) · [Observations](learnings.md)
+[Protocol](../../amendment-tuning-extension.md) · [Training record](../../../results/151/train.json) · [Observations](learnings.md)
 
 
 ```json

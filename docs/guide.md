@@ -6,7 +6,7 @@ Run from the root of a clone. Use [uv](https://docs.astral.sh/uv/) with Python 3
 
 The [opening table](../README.md#results-across-three-training-seeds) compares the same decoder size and story exposure at the registered learning rate. In the [explorer](https://burnycoder.github.io/HyperHyperLLM-hyperhypernetwork-for-language-generation/), select a seed to see an individual training run. The matched direct Transformer starts from the same decoder weights as HyperHyperLLM. Lower loss means the model assigned more probability to the actual next tokens.
 
-The [paired intervals](../results/analysis.json) describe uncertainty across test stories with the fitted models held fixed. In the initial exploratory [learning-rate sweep](../reports/reviews/10-sensitivity.md), only the two-generator models received higher rates and pulled ahead on seed 0; when every arm later received equal development-set learning-rate tuning ([tuning amendment](../reports/amendment-tuning.md) and [grid extension](../reports/amendment-tuning-extension.md)), one generator and both direct Transformers again beat HyperHyperLLM across all three seeds. See the [independent scientific audit](../reports/reviews/16-independent-audit.md) and [publication review](../reports/reviews/12-publication.md) for full verification details.
+The [paired intervals](../results/analysis.json) describe uncertainty across test stories with the fitted models held fixed. In the registered [learning-rate sensitivity runs](../reports/reviews/10-sensitivity.md) (0.0005 and 0.002 on seed 0), only the two-generator models received other rates, and at 0.002 they pulled ahead on seed 0; when the four primary arms later received equal development-set learning-rate tuning ([tuning amendment](../reports/amendment-tuning.md) and [grid extension](../reports/amendment-tuning-extension.md)), one generator and both direct Transformers again beat HyperHyperLLM across all three seeds. See the [independent scientific audit](../reports/reviews/16-independent-audit.md), the [CPU-only fact-check](../reports/reviews/17-independent-fact-check.md), which corrects some of its wording, and [publication review](../reports/reviews/12-publication.md) for full verification details.
 
 ## Keep local records separate
 
@@ -55,7 +55,7 @@ The local run monitor reads the most recent training or evaluation event. Check 
 
 ## Registered variants
 
-See [the exact order](../reports/runs.md) before running comparisons. The [CLI](../src/hyperhyperllm/cli.py) accepts a permanent ID with `--run`. Direct training is 02, matched initialization is 03 and the prompt model with one generator is 04. Train and evaluate each ID separately for matched comparisons.
+See [the original order](../reports/runs.md) and the amended queue in [`design.json`](../design.json) (`order`) before running comparisons. The [CLI](../src/hyperhyperllm/cli.py) accepts a permanent ID with `--run`. Direct training is 02, matched initialization is 03 and the prompt model with one generator is 04. Train and evaluate each ID separately for matched comparisons.
 
 ### Staged reconstruction
 
@@ -149,7 +149,7 @@ The [final seed review](../reports/reviews/11-final.md) checks which direct deco
 
 ```powershell
 uv run hf download BurnyCoder/HyperHyperLLM --include "runs/4[6-9]/step-0.safetensors" --include "runs/5[01]/step-0.safetensors" --local-dir .private/export
-uv run python scripts/initialization.py --repeats --checkpoints .private/export/runs
+uv run python scripts/initialization.py --repeats --checkpoints .private/export/runs --results results
 ```
 
 To reproduce the [independent assignment review](../reports/reviews/05-initialization.md), download the additional controls after the preceding seven models. The audit checks digests, code values, projections and the two independent calculations of the paired intervals.

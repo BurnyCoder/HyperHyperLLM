@@ -42,8 +42,11 @@ def test_spearman_handles_ties_with_midranks():
     assert math.isclose(analysis._spearman([1, 2, 3, 4], [40, 30, 20, 10]), -1.0, abs_tol=1e-12)
 
 
-def test_direct_and_matched_are_exact_blockwise_orthogonal_rotations():
-    """Verify Chain(levels=0, matched=True) equals center + scale * (Z @ M) with M orthogonal."""
+def test_direct_and_matched_differ_by_a_blockwise_orthogonal_matrix():
+    """Verify Chain(levels=0, matched=True) equals center + scale * (Z @ M) with M orthogonal (to FP32 tolerance).
+
+    M may be a rotation (det +1) or a reflection (det -1); the published text says "orthogonal" for that reason.
+    """
     center, scale = model._decoder_stats(False)
     for seed in (0, 1, 2):
         wd = model.Chain(mode="static", levels=0, seed=seed, matched=False).direct.detach()
@@ -56,6 +59,7 @@ def test_direct_and_matched_are_exact_blockwise_orthogonal_rotations():
         recon_err = float((zd @ m_est - zm).abs().max())
         assert ortho_err < 2e-5
         assert recon_err < 2e-5
+        assert abs(abs(float(torch.linalg.det(m_est))) - 1) < 1e-3
 
 
 def test_swap_by_rate_includes_chunked_and_dense():

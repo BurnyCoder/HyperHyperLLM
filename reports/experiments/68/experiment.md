@@ -26,6 +26,8 @@
 |E21.0|Dense, two generators|—|196,252|2.44462|11.526|44.77%|0.70|
 |E23.0|Swapped prompt|—|196,252|2.44509|11.532|44.81%|0.39|
 
+Also recorded without a loss (latency traces): E24.0.
+
 **prompt**
 
 <pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</pre>

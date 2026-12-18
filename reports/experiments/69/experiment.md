@@ -25,6 +25,8 @@
 |---|---|---|---:|---:|---:|---:|---:|
 |E22.0|Dense, one generator|—|196,252|2.43947|11.467|44.97%|0.55|
 
+Also recorded without a loss (latency traces): E24.0.
+
 **prompt**
 
 <pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</pre>

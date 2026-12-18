@@ -1,6 +1,7 @@
 """Entire generated networks with gradients all the way to the outermost generator.
 
-The only stored trainable module is the root of a particular experiment. Flat vectors
+The only stored trainable module is the root of a particular experiment: the outermost
+generator plus, for prompt and token arms, its prompt encoder (embed, gru, condition). Flat vectors
 are the interchange format for interventions, reconstruction targets and standalone
 decoding. Templates on the meta device specify names without allocating base weights.
 """
@@ -42,7 +43,7 @@ def decoder_sizes(large: bool = False) -> list[int]:
 def _decoder_stats(large: bool) -> tuple[Tensor, Tensor]:
     """Fixed affine calibration on emission, never applied a second time at decode.
 
-    Adapt fan-in targets from https://arxiv.org/pdf/2312.08399 section 4.1. The
+    Adapt fan-in targets from https://arxiv.org/pdf/2312.08399 section 4.1 ("Hyperfan-in"). The
     idea of matching target statistics comes from https://arxiv.org/pdf/2604.02215
     appendix B.6 ("Initialization target statistics", per-level matching in Alg. 3);
     the 1/sqrt(fan_in) scales used here are our adaptation, not that paper's values.

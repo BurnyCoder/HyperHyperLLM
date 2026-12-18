@@ -25,6 +25,8 @@
 |E14.0|Token, one generator|—|196,252|2.95899|19.279|36.23%|40.06|
 |E15.0|Untrained token, one generator|—|196,252|7.41013|1652.635|0.13%|36.72|
 
+Also recorded without a loss (latency traces): E20.0.
+
 **prompt**
 
 <pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</pre>

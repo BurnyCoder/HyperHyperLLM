@@ -1,6 +1,6 @@
 # 132 · HyperHyperLLM static LR 0.004
 
-[Protocol](../../preregistration.md) · [Training record](../../../results/132/train.json) · [Observations](learnings.md)
+[Protocol](../../amendment-tuning.md) · [Training record](../../../results/132/train.json) · [Observations](learnings.md)
 
 
 ```json

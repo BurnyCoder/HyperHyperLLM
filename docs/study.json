@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T23:50:55+00:00",
+  "updated": "2026-12-18T01:23:57+00:00",
   "runs": [
     {
       "id": "01",
@@ -206805,6 +206805,75 @@
         "nll_diff": -9.638655697719045e-05,
         "max_parameter_abs_diff": 0.034711599349975586,
         "seconds": 62.52
+      }
+    },
+    "offline": {
+      "checkpoints": 164,
+      "dev_records": 98,
+      "orthogonal_max_err": 9.059906005859375e-06,
+      "reflection_seeds": [
+        2
+      ],
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "claims": {
+      "checks": 212,
+      "discrepancies": 0,
+      "v3_signs": {
+        "Registered Prompt (2 vs 1, 0.001)": {
+          "original": 0.045507773568071654,
+          "v3": 0.044842927577597495,
+          "same_sign": true
+        },
+        "Registered Prompt vs Direct (0.001)": {
+          "original": 0.14185694789987585,
+          "v3": 0.1406513556534806,
+          "same_sign": true
+        },
+        "Registered Prompt vs Matched (0.001)": {
+          "original": 0.17520683151499689,
+          "v3": 0.173102527016206,
+          "same_sign": true
+        },
+        "Tuned Prompt (0.008 vs 0.016)": {
+          "original": 0.08520552118241392,
+          "v3": 0.08752639005611493,
+          "same_sign": true
+        },
+        "Tuned Prompt vs Direct (0.016)": {
+          "original": 0.10753865739463259,
+          "v3": 0.10808286010377346,
+          "same_sign": true
+        },
+        "Tuned Prompt vs Matched (0.016)": {
+          "original": 0.10218543941038633,
+          "v3": 0.10279301093359096,
+          "same_sign": true
+        },
+        "Extended Prompt vs Direct (0.032)": {
+          "original": 0.10580925168910382,
+          "v3": 0.11068957053310866,
+          "same_sign": true
+        },
+        "Extended Direct (0.032) minus Direct (0.016)": {
+          "original": 0.0017294057055287399,
+          "v3": -0.0026067104293351798,
+          "same_sign": false
+        },
+        "Dense 2-gen minus Dense 1-gen (0.008)": {
+          "original": 0.008315735945343728,
+          "v3": 0.00840263309710208,
+          "same_sign": true
+        },
+        "Dense 1-gen (0.008) minus Direct (0.016)": {
+          "original": -0.028422604659541786,
+          "v3": -0.028229519319777394,
+          "same_sign": true
+        }
       }
     }
   },

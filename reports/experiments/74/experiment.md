@@ -1,6 +1,6 @@
 # 74 · HN ← 02 code seed 1
 
-[Protocol](../../preregistration.md) · [Training record](../../../results/74/train.json) · [Observations](learnings.md)
+[Protocol](../../amendment-initialization.md) · [Training record](../../../results/74/train.json) · [Observations](learnings.md)
 
 
 ```json

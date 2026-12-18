@@ -1,6 +1,6 @@
 # 138 · HyperHyperLLM prompt dense LR 0.00025
 
-[Protocol](../../preregistration.md) · [Training record](../../../results/138/train.json) · [Observations](learnings.md)
+[Protocol](../../amendment-tuning.md) · [Training record](../../../results/138/train.json) · [Observations](learnings.md)
 
 
 ```json

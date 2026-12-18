@@ -5,6 +5,7 @@ standalone graphics are rasterized. No checkpoint, log or held-out raw text
 file is opened here. Drawing API: https://docs.reportlab.com/reportlab/userguide/ch2_graphics/
 """
 
+import re
 from datetime import datetime
 from io import BytesIO
 from pathlib import Path
@@ -17,8 +18,9 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
-from .reporting import (ARM_NAMES, _series, comparison_label, example_diagnostics,
-                        grid_status, swap_range)
+from .reporting import (ARM_NAMES, _series, ablation_note, audit_bullets, comparison_label,
+                        example_diagnostics, grid_status, latency_note, swap_range)
+from .study import RESULTS, read
 
 BASE = "https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation"
 REPO = BASE + "/blob/main/"
@@ -160,7 +162,8 @@ def _staged(p):
     failed = all(p.preservation.get(rid, {}).get("low", 0) > .05 for rid in ("02", "06", "10"))
     if len(targets) == 3 and all(t["delta"] < 0 for t in targets.values()) and failed:
         return ("Matching initial code draws lowered loss for each inner target (post hoc). "
-                "The outer generator raised perplexity by more than 5% for all three models.")
+                "At the registered 0.001 rate, the outer generator raised perplexity by more than 5% "
+                "for all three models.")
     return "A separate experiment tests whether reconstruction preserves predictive behavior."
 
 
@@ -183,8 +186,9 @@ def _context(p):
     prompt, token = swap_range(p.interventions, "E11"), swap_range(p.interventions, "E18")
     if not prompt:
         return ""
-    text = (f"Swapping prompts between stories changed loss by at most {prompt['high']:+.4f} nats "
-            "per token, so prompt-conditioned decoders were nearly static")
+    text = (f"At 0.001, swapping prompts between stories changed loss by at most {prompt['high']:+.4f} nats "
+            "per token, so prompt-conditioned decoders were nearly static at that rate (prompt dependence "
+            "grew at tuned rates, Section 4.1)")
     if token:
         text += f"; per-token swaps raised it by {token['low']:+.2f} to {token['high']:+.2f}"
     return text + ". "
@@ -284,13 +288,14 @@ def _protocol(p):
            "development and the next for testing. Remove exact duplicates and screen full texts "
            "and decoded windows against held-out examples with five-word Jaccard similarity "
            "of at least 0.8 [14]. These filters cannot rule out semantic overlap.")
-    for x, name, text, color in [(48, "TRAIN", "65,536 stories", TEAL),
-                                  (229, "DEVELOPMENT", "512 stories", PURPLE),
-                                  (410, "SEALED TEST", "2,048 stories", ORANGE)]:
+    splits = (read(RESULTS / "data.json") or {}).get("splits", {})
+    for x, name, key, color in [(48, "TRAIN", "train", TEAL), (229, "DEVELOPMENT", "dev", PURPLE),
+                                (410, "TEST", "test", ORANGE)]:
         p.block(x, 201, 154, 48, FAINT)
         p.label(x+9, 217, name, 8, "Bold", color)
-        p.label(x+9, 239, text, 12, "Bold")
-    p.body(271, "Figure 2. Registered split sizes [1]. Only training stories fit the 1,024-token "
+        p.label(x+9, 239, f"{splits[key]['stories']:,} stories" if key in splits else "pending", 12, "Bold")
+    p.body(271, "Figure 2. Split sizes from the data manifest [1, 15]. The test split was registered as sealed; "
+           "exploratory sensitivity runs later reused it (Section 5). Only training stories fit the 1,024-token "
            "byte-pair vocabulary. One random permutation per seed fixes the shared training order.",
            size=9, face="Sans", color=MUTED)
     p.heading(324, "3.1    Training and stopping")
@@ -461,7 +466,10 @@ def _start_sentence(p):
            for d, m in zip(arms["direct"]["ids"], arms["matched"]["ids"], strict=True)]
     if not all(v > 0 for v in gap):
         return ""
-    return (f"Starting weights alone moved direct decoders by {min(gap):.3f}–{max(gap):.3f} nats on every seed. ")
+    bisect = ((getattr(p, "audit", None) or {}).get("v1b_paradox_resolution") or {}).get("bisect_200step") or {}
+    note = " (absent after 200 steps on fresh seeds 100–111; Appendix F.2)" if "s100_111_200step_lr001" in bisect else ""
+    return (f"Starting weights alone moved direct decoders by {min(gap):.3f}–{max(gap):.3f} nats on each registered "
+            f"seed at 0.001{note}. ")
 
 
 def _tuned_sentence(p):
@@ -487,8 +495,8 @@ def _tuning(p):
     p.heading(76, "4.1    Equal learning-rate tuning (registered amendment)")
     y = p.body(100, "Every arm received the same search over peak learning rates "
                f"{', '.join(f'{x:g}' for x in t['grid']['primary'])} on seeds 0–2, with all other settings "
-               "unchanged. Each arm's rate minimized mean NLL on 512 development stories. Test stories "
-               f"were scored once, after selection [20, 21]. {grid_status(t['cells'])} "
+               "unchanged. Each arm's rate minimized mean NLL on 512 development stories. Test NLL was "
+               f"computed for every cell for transparency, as registered, but never entered the selection [20, 21]. {grid_status(t['cells'])} "
                + ("Circles mark selections in this grid; squares mark selections after the extension in "
                   "Section 4.2, whose rates are shaded." if t.get("extension") else "Circles mark selected rates."),
                size=9.6)
@@ -934,10 +942,7 @@ def _audit_appendix(p):
     """Report latency, generation diagnostics, staged ablations, and independent verification."""
     p.header("Appendix F   /   Diagnostics, ablations and audit")
     p.heading(76, "F    Latency, text diagnostics, ablations and independent verification")
-    y = p.body(99, "Preregistered latency endpoints (E20/E24) time 32 batch-1 repetitions of 96 forced "
-               "next-token steps without KV caching, so static and direct baselines recompute the prefix. "
-               "Text diagnostics cover the 3 greedy development continuations per run (9 for run 18). "
-               "Every model had 0.0% EOS termination within 96 tokens.", size=9.2)
+    y = p.body(99, _plain(latency_note(p.runs)) + " " + _eos_sentence(p), size=9.2)
     # Compact table of latency + diagnostics on first-seed panel.
     lat_ids = ("01", "04", "02", "15", "18", "52", "60", "68", "69")
     cols = (52, 242, 312, 368, 420, 488, 560)
@@ -979,77 +984,53 @@ def _audit_appendix(p):
         ev = _score(p, rid)
         if ev:
             ab_parts.append(f"{rid} {tag}: {ev['nll']:.3f}")
-    y = p.body(y, "At the registered 0.001 rate, 2:1 chunk compression (chunk=64, runs 34–38) collapsed language "
-               "modeling, whereas Stage 3 plain MSE (run 23) and wider width=128 (run 33) beat variance-normalized "
-               f"MSE (run 18, NLL {_value(_score(p, '18').get('nll'))}) because variance normalization weighted shared "
-               "projections at only 1.7% of the loss. Held-out NLL: " + "; ".join(ab_parts) + ".", size=8.9)
-    if p.audit:
-        y += 10
-        p.heading(y, "F.2    Independent scientific audit and GPU verification")
-        y += 18
-        bullets = []
-        v3 = p.audit.get("v3_fresh_test_contrasts") or {}
-        if v3:
-            reg = v3.get("Registered Prompt (2 vs 1, 0.001)")
-            tun = v3.get("Tuned Prompt (0.008 vs 0.016)")
-            ext = v3.get("Extended Prompt vs Direct (0.032)")
-            if reg and tun and ext:
-                bullets.append(
-                    f"Fresh disjoint 2,048-story test split (V3, {p.audit['v3_fresh_test_manifest']['targets']:,} targets): "
-                    f"registered prompt {reg['delta']:+.4f}, tuned prompt {tun['delta']:+.4f} "
-                    f"(seed t-CI [{tun['seed_interval']['low']:+.4f}, {tun['seed_interval']['high']:+.4f}]), "
-                    f"extended prompt vs direct {ext['delta']:+.4f} — all verdicts replicated."
-                )
-        v2 = p.audit.get("v2_dense_multiseed") or {}
-        v2s = p.audit.get("v2_dense_swaps") or {}
-        if v2 and v2.get("contrasts_3seed"):
-            d1_32 = v2["contrasts_3seed"]["Dense 1-gen (0.008) minus Direct (0.032)"]
-            cc = v2["seed0_const_prompt_control"]
-            l1sw = [v2s[k]["delta"] for k in ("158-E23", "dense_L1_s1-E23", "dense_L1_s2-E23") if k in v2s]
-            bullets.append(
-                f"Tuned dense prompt dependence (V2, LR 0.008): dense 1-gen swaps rose to "
-                f"{min(l1sw):+.4f}–{max(l1sw):+.4f} across seeds 0–2; freezing the prompt on seed 0 "
-                f"worsened NLL {cc['prompt_nll']:.4f} → {cc['const_nll']:.4f} (erasing the gain over direct "
-                f"{cc['direct16_nll']:.4f}); 3-seed dense 1-gen beat direct 0.032 by {d1_32['delta']:+.4f} "
-                f"(seed t-CI [{d1_32['seed_interval']['low']:+.4f}, {d1_32['seed_interval']['high']:+.4f}])."
-            )
-        v4b = (p.audit.get("v4b_staged_e2e") or {}).get("stage3")
-        if v4b:
-            ppls = ", ".join(f"{t['original_id']} {t['rel_ppl_change']['delta']:+.2%}" for t in v4b["targets"])
-            bullets.append(
-                f"Tuned end-to-end staged reconstruction (V4b, LR 0.016, unshared seeds 10–13): final "
-                f"two-stage PPL changes {ppls} — verdict {v4b['verdict']} under the +5% rule."
-            )
-        v1b = (p.audit.get("v1b_paradox_resolution") or {}).get("combined_12seed")
-        if v1b:
-            c001, c032 = v1b["0.001"]["all_12seeds"], v1b["0.032"]["all_12seeds"]
-            bis = ((p.audit["v1b_paradox_resolution"].get("bisect_200step") or {})
-                   .get("s100_111_200step_lr001", {}).get("pytorch_direct_minus_matched"))
-            bis_s = f"; 200-step bisect on fresh seeds 100–111 gave {bis['mean']:+.4f} ({bis['pos_count']}/{bis['n']})" if bis else ""
-            bullets.append(
-                f"Direct vs matched direct (V1/V1b, seeds 0–11): mean Direct − Matched was "
-                f"{c001['mean']:+.4f} (p = {c001['p_two_sided']:.4f}) at 0.001 and {c032['mean']:+.4f} "
-                f"(p = {c032['p_two_sided']:.4f}) at 0.032{bis_s}."
-            )
-        v5 = p.audit.get("v5_confounders") or {}
-        if v5.get("v5a_norm_weight_decay") and v5.get("v5c_kv_cache_latency") and v5.get("v5d_reproduction_run04"):
-            s16 = v5["v5a_norm_weight_decay"]["0.016"]["seed_interval"]
-            kv = v5["v5c_kv_cache_latency"]
-            repro = v5["v5d_reproduction_run04"]
-            bullets.append(
-                f"Confounders & reproducibility (V5): removing 1D RMSNorm weight decay changed Direct 0.016 "
-                f"by {s16['mean']:+.4f}; exact KV-cached latency is {kv['direct_02_kv_cached']['total_median_ms']:.1f} ms "
-                f"(direct) and {kv['prompt_01_kv_cached']['total_median_ms']:.1f} ms (prompt 2-gen) vs "
-                f"{kv['token_60_uncached']['total_median_ms']:.1f} ms (per-token); retraining run 04 matched "
-                f"published NLL within {repro['nll_diff']:+.2e}."
-            )
-        for btxt in bullets:
-            y = p.body(y, "•  " + btxt, size=8.8, face="Sans")
-            y += 2
+    y = p.body(y, _plain(ablation_note(p.runs, p.audit, p.preservation)) + " Held-out NLL: run 18 "
+               f"{_value(_score(p, '18').get('nll'))}; " + "; ".join(ab_parts) + ".", size=8.9)
     if y > 704:
         raise ValueError(f"Audit appendix page overflows (y = {y:.0f})")
     p.source(715, "Independent audit   /   Full adversarial review and verification records  ↗",
              REPO+"reports/reviews/16-independent-audit.md")
+    p.showPage()
+
+
+def _plain(text):
+    """Markdown from the shared README helpers as plain PDF text: drop links, bold and code marks."""
+    return re.sub(r"\*\*|`", "", re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text))
+
+
+def _eos_sentence(p):
+    """How many recorded greedy samples ended with the end marker, counted over every evaluated run."""
+    samples = [x for r in p.runs.values() for x in (r.get("eval") or {}).get("examples") or []]
+    if not samples:
+        return ""
+    ended = sum(bool(x.get("eos")) for x in samples)
+    runs = sum(bool((r.get("eval") or {}).get("examples")) for r in p.runs.values())
+    longest = max(x.get("length", 0) for x in samples)
+    return (f"{ended or 'None'} of the {len(samples):,} recorded greedy samples from {runs} evaluated runs ended "
+            f"with the end marker within {longest} generated tokens.")
+
+
+def _verification(p):
+    """Appendix F.2: the audit's verification experiments, each claim scoped to its record (review 17)."""
+    bullets = audit_bullets(p.audit) if p.audit else []
+    if not bullets:
+        return
+    p.header("Appendix F.2   /   Independent verification")
+    p.heading(76, "F.2    Independent scientific audit and verification experiments")
+    off, claims = p.audit.get("offline") or {}, p.audit.get("claims") or {}
+    lead = ("An independent audit re-checked the records and ran exploratory GPU verification experiments "
+            f"({p.audit.get('gpu_minutes_used', 0):.1f} GPU-min). These runs were not preregistered; one fit or "
+            "three seeds each.")
+    if claims:
+        lead += (f" A later CPU-only fact-check recomputed {claims['checks']} published numbers from the per-story "
+                 f"loss files with SciPy and found {claims['discrepancies']} discrepancies.")
+    y = p.body(99, lead, size=9.2)
+    for text in bullets:
+        y = p.body(y + 4, "•  " + _plain(text), size=8.6, face="Sans")
+    if y > 704:
+        raise ValueError(f"Verification appendix page overflows (y = {y:.0f})")
+    p.source(715, "Fact-check   /   Every checked claim, its record and the correction  ↗",
+             REPO+"reports/reviews/17-independent-fact-check.md")
     p.showPage()
 
 
@@ -1065,25 +1046,34 @@ def _discussion(p):
                 ("and an upward grid extension (Sections 4.1–4.2) [20, 21]." if grown else "(Section 4.1) [20, 21].")
                 if tuned and tuned["verdict"] == "contradicts lower NLL" else
                 " This holds at the registered rate, which every arm shared without per-arm tuning [20, 21].")
-        y = p.body(98, _headline(p) + held + " One generator also won every alternative depth comparison. "
+        wide = [c["name"].lower() for c in p.comparisons if c["name"] not in ("Prompt", "Prompt vs direct",
+                "Prompt vs matched") and c.get("seed_interval")
+                and c["seed_interval"]["low"] <= 0 <= c["seed_interval"]["high"]]
+        y = p.body(98, _headline(p) + held + " One generator also had lower loss in every alternative depth "
+                   "comparison on every seed" + (f"; the seed-level t-interval includes 0 for the {_series(wide)} "
+                   "contrast" if wide else "") + ". "
                    "Prompt swaps barely changed loss at the registered 0.001 rate, unlike per-token swaps "
-                   "(Appendix C), but prompt dependence grew substantially at higher tuned rates for both "
-                   "chunked and dense generators (Section 4.1, Appendix F). "
+                   "(Appendix C). Prompt dependence grew at higher tuned rates for the chunked two-generator model "
+                   "and, on every seed, for the dense one-generator model, but for the dense two-generator model it "
+                   "varied by seed (Section 4.1, Appendix F.2). "
                    "Dense decoders have the direct model’s size. " + _dense_sentence(p) + _start_sentence(p) +
                    "Weight decay acts on different raw parameters in each arm (tested for direct RMSNorm gains in "
-                   "Appendix F), and exploratory sensitivity runs reused the original test set (independently "
-                   "re-verified on a fresh 2,048-story split in Appendix F). These confounds prevent attributing "
+                   "Appendix F), and exploratory sensitivity runs reused the original test set (ten contrasts were "
+                   "re-scored on a previously unused validation split, Appendix F.2). These confounds prevent attributing "
                    "all gaps to generator depth alone.", size=9.6)
     else:
         y = p.body(98, _finding(p) + " Decoder size and examples are matched, but optimized "
                    "parameter counts and computation differ. A prompt swap tests dependence on the "
                    "conditioning path. A change in loss alone cannot establish what it encodes.")
     if p.initialization:
+        v4b = (p.audit.get("v4b_staged_e2e") or {}).get("stage3")
+        refit = (f" One exploratory refit at learning rate {v4b['lr']:g} with unshared first-round seeds gave the "
+                 f"verdict “{v4b['verdict']}” under the +5% rule, but it changed two factors at once and raising only the "
+                 "second-round rate still failed (Appendix F.2)." if v4b else "")
         y = p.body(y + 8, _staged(p) + " Shared draws for source A confound identity with initialization "
-                   "(Appendix E), while tuning reconstruction learning rate to 0.016 with unshared seeds "
-                   "resolves the registered 0.001 preservation failure (Appendix F). All targets were known. "
-                   "Short synthetic stories, 0% EOS termination in greedy 96-token samples, and three primary "
-                   "training seeds limit generalization. See [2] for planned extensions.", size=9.6)
+                   "(Appendix E)." + refit + " All targets were known. " + _eos_sentence(p) +
+                   " Short synthetic stories and three primary training seeds limit generalization. "
+                   "See [2] for planned extensions.", size=9.6)
         p.source(y + 10, "Independent audit    /    Full verification of methods, math, code and claims  ↗",
                  REPO+"reports/reviews/16-independent-audit.md")
         y += 28
@@ -1106,7 +1096,7 @@ def _references(p):
         ("Preregistered hypotheses, exclusion rules and statistical plan", REPO+"reports/preregistration.md"),
         ("Architecture, dataset, run contracts and future research", REPO+"reports/plan.md"),
         ("Ha et al. HyperNetworks", "1609.09106"),
-        ("Lutati and Wolf. HyperHyperNetworks for the Design of Antenna Arrays. ICML (2021)", "https://proceedings.mlr.press/v139/lutati21a.html"),
+        ("Lutati and Wolf. HyperHyperNetwork for the Design of Antenna Arrays. ICML 2021, PMLR 139:7214–7223", "https://proceedings.mlr.press/v139/lutati21a.html"),
         ("Zhou. Universal Hypernetworks for Arbitrary Models", "2604.02215"),
         ("Irie et al. Going Beyond Linear Transformers with Recurrent Fast Weight Programmers", "2106.06295"),
         ("Schürholt et al. Hyper-Representations as Generative Models: Sampling Unseen Neural Network Weights", "2209.14733"),
@@ -1118,7 +1108,7 @@ def _references(p):
         ("TinyStories dataset. Pinned Parquet source", "https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/data"),
         ("Xiao et al. Efficient Similarity Joins for Near Duplicate Detection", "https://doi.org/10.1145/1367497.1367516"),
         ("HyperHyperLLM. Run-level evidence, metrics and examples", BASE+"/tree/main/results"),
-        ("Schmidhuber. Learning to Control Fast-Weight Memories. Neural Computation (1992)", "https://people.idsia.ch/~juergen/fastweights/"),
+        ("Schmidhuber. Learning to Control Fast-Weight Memories: An Alternative to Dynamic Recurrent Networks. Neural Computation 4(1):131–139 (1992)", "https://doi.org/10.1162/neco.1992.4.1.131"),
         ("Liao, Liu and Tegmark. Generating Interpretable Networks using Hypernetworks", "2312.03051"),
         ("von Oswald et al. Continual Learning with Hypernetworks", "1906.00695"),
         ("Kingma and Ba. Adam: A Method for Stochastic Optimization", "1412.6980"),
@@ -1137,9 +1127,11 @@ def _references(p):
             url = "https://arxiv.org/abs/" + url
         p.source(90 + 16.5 * i, f"[{i:02d}]   {title}  ↗", url)
     y = 90 + 16.5 * len(refs) + 22
+    off = p.audit.get("offline") or {}
     y = p.body(y, "Reproducibility: uv sync --frozen and uv run hyperhyperllm report rebuild every table, "
-               "plot, public web snapshot and this PDF from archived measurement records. All 164 evaluated "
-               "checkpoints and 98 development scores are verified by SHA-256 lineage digests (Appendix F).", size=9.2)
+               "plot, public web snapshot and this PDF from archived measurement records."
+               + (f" The audit verified {off['checkpoints']} evaluated checkpoints and {off['dev_records']} development "
+                  "scores against their SHA-256 lineage digests (Appendix F.2)." if off else ""), size=9.2)
     p.heading(y + 12, "AI statement")
     y = p.body(y + 32, "Codex wrote the original codebase and paper. Claude Code (Anthropic) performed earlier "
                "audits and the learning-rate tuning amendments and revised the codebase and paper. "
@@ -1192,7 +1184,7 @@ def _graphic(study, poster):
     p.label(564, p.height-14, p.progress, 8.5, "Sans", "#76DED3", right=True)
     p.save()
     path = Path("docs") / ("poster.png" if poster else "social.png")
-    # https://pymupdf.readthedocs.io/en/latest/page.html#Page.get_pixmap
+    # https://pymupdf.readthedocs.io/en/latest/classes/page/images.html#Page.get_pixmap
     with pymupdf.open(stream=stream.getvalue(), filetype="pdf") as doc:
         doc[0].get_pixmap(dpi=288 if poster else 216).save(path)
 
@@ -1204,7 +1196,7 @@ def render(study):
     Path("docs").mkdir(exist_ok=True)
     p = _Page("reports/paper.pdf", 792, study)
     for section in (_intro, _methods, _protocol, _main_results, _tuning, _extension, _results, _samples, _appendix,
-                    _estimates, _interventions, _controls, _assignment_results, _audit_appendix, _discussion, _references):
+                    _estimates, _interventions, _controls, _assignment_results, _audit_appendix, _verification, _discussion, _references):
         section(p)
     p.save()
     _graphic(study, True)

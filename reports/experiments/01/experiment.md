@@ -28,6 +28,8 @@
 |E13.0|Prompt noise on Network 2|—|196,252|3.07832|21.722|33.74%|0.70|
 |E13.1|Prompt noise on Network 3|—|196,252|3.07671|21.687|33.75%|0.81|
 
+Also recorded without a loss (latency traces): E20.0.
+
 **prompt**
 
 <pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</pre>

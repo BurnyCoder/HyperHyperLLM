@@ -27,6 +27,8 @@
 |E08.0|Static noise on Network 2|—|196,252|3.08546|21.878|33.68%|0.62|
 |E08.1|Static noise on Network 3|—|196,252|3.08391|21.844|33.64%|0.70|
 
+Also recorded without a loss (latency traces): E20.0.
+
 **prompt**
 
 <pre>Once there was a little girl named Lucy. She wanted to watch a movie but there was no TV in her house. But then her</pre>
