@@ -8,7 +8,7 @@ Global context:
           (seeds 3-7 at LR 0.001 and 0.032 -> N=8 paired analysis).
       V2: Multi-seed tuned Dense (LR 0.008, seeds 1-2), Dense 1-gen prompt swap
           E23, and constant-prompt Dense 1-gen static control.
-      V3: Truly fresh, deduplicated 2,048-story TinyStories validation split
+      V3: Previously unused, deduplicated 2,048-story TinyStories validation split
           evaluating frozen registered, tuned, extended, and dense checkpoints.
       V4: Staged reconstruction LR sweep (0.004, 0.008, 0.016) and tensor-balanced
           Stage 3 projection weighting diagnostic.
@@ -699,7 +699,7 @@ def run_v3(v2_data: dict) -> dict:
     saved = _read_json(out_path, {"scores": {}})
     npz_dir = AUDIT_DIR / "v3_npz"
     npz_dir.mkdir(parents=True, exist_ok=True)
-    _log("=== V3: Fresh, uncontaminated 2,048-story validation split evaluation ===")
+    _log("=== V3: Previously unused, deduplicated 2,048-story validation split evaluation ===")
 
     fresh_np, manifest = _build_fresh_test_split()
     fresh_rows = torch.as_tensor(fresh_np, device=DEVICE, dtype=torch.long)
@@ -944,7 +944,10 @@ def run_v4(test_rows: torch.Tensor) -> dict:
 # ---------------------------------------------------------------------------
 @torch.no_grad()
 def _decode_kv_cached(tokens_prompt: torch.Tensor, cont_tokens: torch.Tensor, flat_w3: torch.Tensor) -> torch.Tensor:
-    """Standard exact KV-cached autoregressive decoding for a single batch-1 direct/prompt decoder.
+    """Standard KV-cached autoregressive decoding for a single batch-1 direct/prompt decoder.
+
+    Algebraically identical to uncached decoding; numerically the logits agree to ~7e-6 in FP32 on CPU
+    (results/audit/summary.json, v5c_kv_cache_latency).
 
     Mirrors model._Decoder exactly (Pre-RMSNorm, RoPE, 4 heads, GELU MLP, BF16 autocast on CUDA)
     while caching K and V tensors across steps 32..127 (valid whenever weights do not change per token).

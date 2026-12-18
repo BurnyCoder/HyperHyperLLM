@@ -85,7 +85,7 @@
         <figcaption>
           <div id="method-text" aria-live="polite">
             <strong>Once per prompt</strong>
-            <p>A recurrent encoder reads the prompt. The outer network generates all the inner network’s weights. The inner network generates all the decoder’s weights. Gradients flow through all three, and the optimizer updates only the outer network.</p>
+            <p>A recurrent encoder reads the prompt. The outer network generates all the inner network’s weights. The inner network generates all the decoder’s weights. Gradients flow through all three, and the optimizer updates only the outer network and its prompt encoder.</p>
           </div>
           <a id="method-filter" href="#runs">Explore runs <span aria-hidden="true">↓</span></a>
         </figcaption>
@@ -123,7 +123,7 @@
         <label>Status
           <select id="status">
             <option value="">All statuses</option><option>planned</option><option>trained</option>
-            <option>evaluated</option><option>failed</option><option>not selected</option>
+            <option>evaluated</option><option>failed</option><option>not selected</option><option>not needed</option>
           </select>
         </label>
         <label>Seed<select id="seed"><option value="">All seeds</option></select></label>
@@ -154,7 +154,7 @@
         <div id="comparisons"></div>
         <section id="tuning-panel" hidden aria-labelledby="tuning-heading">
           <h3 id="tuning-heading">Does the ranking survive equal learning-rate tuning?</h3>
-          <p>Every primary arm tried the same peak learning rates on three seeds. Each arm’s rate was chosen on 512 development stories, then scored once on the test stories. Dashed text gives the seed-level interval, which includes training variation. <a href="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md">Registered amendment ↗</a></p>
+          <p>Every primary arm tried the same five peak learning rates (0.001–0.016) on three seeds, and arms selected at the grid edge were then extended upward. Each arm’s rate was chosen on 512 development stories. Test loss was computed for every cell for transparency, as registered, but never entered the selection. The line “95% seed interval (t, df = 2)” gives the seed-level interval, which includes training variation; the dashed vertical line marks zero. <a href="https://github.com/BurnyCoder/HyperHyperLLM-hyperhypernetwork-for-language-generation/blob/main/reports/amendment-tuning.md">Registered amendment ↗</a></p>
           <div id="tuning"></div>
         </section>
         <div id="preservation"></div>
@@ -205,7 +205,7 @@
           <h3>Materials</h3>
           <ul class="links">
             <li><a href="https://arxiv.org/abs/1609.09106">HyperNetworks · Ha et al. ↗</a></li>
-            <li><a href="https://people.idsia.ch/~juergen/fastweights/">Fast-weight memories · Jürgen Schmidhuber ↗</a></li>
+            <li><a href="https://doi.org/10.1162/neco.1992.4.1.131">Learning to control fast-weight memories · Jürgen Schmidhuber (1992) ↗</a></li>
             <li><a href="https://arxiv.org/abs/2106.06295">Recurrent fast weight programmers · Irie et al. ↗</a></li>
             <li><a href="https://arxiv.org/abs/2612.25075">Theta · Knyazev et al. ↗</a> <a href="https://weightspacelabs.ai/theta/">Weight Space Labs · Theta examples ↗</a></li>
             <li><a href="https://huggingface.co/collections/BurnyCoder/hyperhyperllm-6b2335577d950870b34590e2">Model collection ↗</a></li>
@@ -221,8 +221,8 @@
       <details class="future">
         <summary>Future work</summary>
         <ul>
-          <li><strong>Done:</strong> Extended the learning-rate grid above 0.016 so all primary, static, and dense arms reached interior optima (runs 147–170).</li>
-          <li><strong>Done:</strong> Re-tested registered, tuned, extended, and dense contrasts on a fresh, disjoint 2,048-story validation split (independent audit V3).</li>
+          <li><strong>Done:</strong> Extended the edge arms upward (one-generator, direct and matched direct to 0.032, direct also to 0.064; static one-generator to 0.032; dense to 0.008 and 0.016) until every tuned arm had an interior optimum (runs 147–158, 160, 163, 166, 169 and 170; the other seven rung-2 cells were not needed).</li>
+          <li><strong>Done:</strong> Re-scored ten registered, tuned, extended and tuned-dense contrasts on 2,048 previously unused validation stories (independent audit V3); the registered static, per-token and dense contrasts were not re-scored.</li>
           <li>Tune per-token conditioning arms across learning rates and broader hyperparameter budgets.</li>
           <li>Use Transformers as the outer generator, inner generator and language model.</li>
           <li>Train larger models on more diverse data and longer contexts.</li>

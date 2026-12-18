@@ -41,9 +41,9 @@ Use uv, a local environment, private timestamped logs, local restart state and a
 
 ## Future work
 
-- [x] *(Done: the [grid extension](amendment-tuning-extension.md), runs 147–170; every arm now has an interior optimum, [review 15](reviews/15-extension-review.md).)* Extend the learning-rate grid above 0.016 for the one-generator and direct arms, whose selected rates sat at the grid edge ([tuning review](reviews/14-tuning-review.md)).
+- [x] *(Done: the [grid extension](amendment-tuning-extension.md), runs 147–170; every tuned arm now has an interior optimum (token-conditioned arms were not tuned), [review 15](reviews/15-extension-review.md).)* Extend the learning-rate grid above 0.016 for the one-generator and direct arms, whose selected rates sat at the grid edge ([tuning review](reviews/14-tuning-review.md)).
 - [ ] Tune the per-token arms, which were too slow for the 2-hour tuning budget.
-- [x] *(Done: [independent audit V3](reviews/16-independent-audit.md) evaluated all registered, tuned, extended, and dense models on a fresh, strictly disjoint 2,048-story validation split; every verdict replicated.)* Re-test the tuned comparison on a fresh test split, since the current test stories were reused for exploratory choices.
+- [x] *(Done: [independent audit V3](reviews/16-independent-audit.md) re-scored ten registered, tuned, extended and tuned-dense contrasts on 2,048 previously unused validation stories; nine kept their sign and seven had both story and seed intervals excluding 0. The registered static, per-token and dense contrasts were not re-scored ([fact-check](reviews/17-independent-fact-check.md)).)* Re-test the tuned comparison on a fresh test split, since the current test stories were reused for exploratory choices.
 - [ ] Test whether stronger prompt dependence (higher rates, longer prompts, prompt-only decoders) changes the depth ranking. Prompt-swap effects grew with the learning rate across the tuning grid.
 - [ ] Tune more than the peak learning rate (warm-up, weight decay, batch size) with equal budgets per arm, following [Dodge et al.](https://arxiv.org/abs/1909.03004).
 - [ ] Try Transformers at every network level, preserving complete weight generation.
