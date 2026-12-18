@@ -1,6 +1,6 @@
 # Independent Scientific Audit and Adversarial Review
 
-> **Erratum (18 December 2026).** Added by the [CPU-only fact-check](17-independent-fact-check.md), which recomputed this review's statistics from the per-story records (212 checks, 0 discrepancies) and corrected wording that goes beyond them. The review below is unchanged; read these points with it:
+> **Erratum (18 December 2026).** Added by the [CPU-only fact-check](17-independent-fact-check.md), which recomputed this review's statistics from the per-story records (213 checks, 0 discrepancies) and corrected wording that goes beyond them. The review below is unchanged; read these points with it:
 > - The direct → matched map has max FP32 error 9.1e-6, not "< 9e-7", and it is a reflection (determinant −1) on seed 2, so "orthogonal transformation", not "rotation" (D1, D2).
 > - `V3` re-scored ten contrasts on previously unused stories, not "every" conclusion; three have seed t-intervals including 0, the registered static, per-token and dense contrasts were not re-scored, and the direct 0.032 − 0.016 difference changed sign (+0.0017 → −0.0026) (D3, D18).
 > - Tuned dense prompt dependence holds on every seed for the **one**-generator model only; dense two-generator swaps were +0.0227, +0.0010, +0.0980 by seed. Freezing the prompt removed 117% of the advantage over direct at 0.016 (D4, D5).
